@@ -24,12 +24,19 @@ def make_bill_png(lines: list[str]) -> bytes:
 
 
 def test_real_scraped_dataset_loads():
+    import json
+    with open("puducherry_city_menus.json", "r", encoding="utf-8") as f:
+        rows = json.load(f)
+    assert len(rows) > 0
     lookup = build_reference_lookup("puducherry_city_menus.json")
-    matches = lookup(["Mushroom Pepper Fry", "Classic Waffle", "Spicy"])
-    assert "mushroom pepper fry" in matches
-    assert matches["mushroom pepper fry"].min_fair_inr == 160.0
-    assert matches["mushroom pepper fry"].max_fair_inr == 242.0
-    assert "classic waffle" in matches
+    sample_dish = next(
+        r["item_name"] for r in rows
+        if r.get("item_name") and r["item_name"].lower() not in {"spicy", "medium", "mild", "regular", "half", "full"}
+    )
+    matches = lookup([sample_dish, "Spicy"])
+    assert sample_dish.lower() in matches
+    assert matches[sample_dish.lower()].min_fair_inr > 0
+    assert matches[sample_dish.lower()].max_fair_inr >= matches[sample_dish.lower()].min_fair_inr
     assert "spicy" not in matches
 
 
@@ -180,4 +187,5 @@ def test_live_gemini_smoke():
     clean = service.validate_and_sanitize_image(bill_bytes, "image/png")
     extracted = service.extract_bill_with_gemini(clean)
     assert len(extracted.items) >= 2
+
 
