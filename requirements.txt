@@ -5,3 +5,7 @@ pymongo
 python-dotenv
 pytest
 httpx
+uvicorn
+python-multipart
+pillow
+google-genai
