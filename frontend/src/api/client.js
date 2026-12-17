@@ -11,6 +11,7 @@ import { buildFeed } from '../utils/feedRules.js'
 import { haversine } from '../utils/geo.js'
 import { rankFacilities } from '../utils/mobilityRules.js'
 import { evaluateFairPrice, explainBill as explainBillRule } from '../utils/priceRules.js'
+import { firstRoute, scanReceipt, withMenuPrices, popularDishBenchmarks, menuBenchmark, menuBenchmarksForLines, teamRestaurants, teamEateries } from './team.js'
 import { applyReportsToFacilities, applyReportsToPlaces, summarizeReports, reportStatusFor, verifyProgress, DEFAULT_REPORTER_TRUST } from '../utils/trustRules.js'
 import { getWalkingRoute, getDrivingDistance, geocode } from './routing.js'
 import { compareRideApps } from '../utils/tripRules.js'
@@ -119,22 +120,46 @@ export async function getPlace(id) {
 
 /** All places (tourist spots + stores & eateries) for the map. */
 export async function getAllPlaces() {
-  return withFallback('places', async () => N.asArray(await http('/places')).map(N.place), async () => demoPlaces())
+  // Team backend: our place list plus the real restaurants from its menu dataset.
+  return withFallback('places', () => firstRoute(
+    async () => N.asArray(await http('/places')).map(N.place),
+    async () => [...demoPlaces(), ...(await teamEateries()).map(N.place)],
+  ), async () => demoPlaces())
 }
 
 /* ================================ PRICES ================================ */
 
 export async function getBenchmarks() {
-  return withFallback('benchmarks', async () => N.asArray(await http('/benchmarks')).map(N.benchmark), async () => seed.benchmarks)
+  // Team backend: food prices come from real Puducherry menus; fares and entry fees stay as before.
+  return withFallback('benchmarks', () => firstRoute(
+    async () => N.asArray(await http('/benchmarks')).map(N.benchmark),
+    async () => {
+      const base = await withMenuPrices(seed.benchmarks)
+      return [...base, ...(await popularDishBenchmarks(base))].map(N.benchmark)
+    },
+  ), async () => seed.benchmarks)
 }
 
 export async function checkPrice(itemKey, quotedInr, opts = {}) {
   return withFallback(
     'price/check',
-    async () => N.verdict(await http('/price/check', {
-      method: 'POST',
-      body: { item_key: itemKey, quoted_inr: Number(quotedInr), is_peak_or_premium: Boolean(opts.isPeakOrPremium), km: opts.km ?? null, qty: opts.qty ?? 1 },
-    })),
+    () => firstRoute(
+      async () => N.verdict(await http('/price/check', {
+        method: 'POST',
+        body: { item_key: itemKey, quoted_inr: Number(quotedInr), is_peak_or_premium: Boolean(opts.isPeakOrPremium), km: opts.km ?? null, qty: opts.qty ?? 1 },
+      })),
+      async () => {
+        // Team backend: judge food against real menu prices, everything else against our fares.
+        const target = seed.benchmarks.find((b) => b.item_key === itemKey)
+        if (!target && itemKey.startsWith('menu_')) {
+          const dish = await menuBenchmark(itemKey.slice(5).replace(/_/g, ' '))
+          return evaluateFairPrice(itemKey, quotedInr, opts, dish ? [dish] : [])
+        }
+        const [real] = target?.category === 'food' ? await withMenuPrices([target]) : [target]
+        const list = seed.benchmarks.map((b) => (b.item_key === itemKey && real ? real : b))
+        return evaluateFairPrice(itemKey, quotedInr, opts, list)
+      },
+    ),
     async () => {
       await delay(250)
       return evaluateFairPrice(itemKey, quotedInr, opts, seed.benchmarks)
@@ -183,16 +208,20 @@ export async function scanBill(fileOrSampleId) {
     await delay(400)
     return { lines: bill ? bill.lines.map((l) => ({ ...l })) : [], source: 'sample', title: bill?.title }
   }
-  // OCR runs on the backend (POST /bill/scan). The frontend does no AI processing.
+  // Reading the photo happens on the backend: the team's Scan-and-Pay first, then POST /bill/scan.
+  // The frontend does no AI processing.
   return withFallback(
     'bill/scan',
-    async () => {
-      const fd = new FormData()
-      fd.append('file', fileOrSampleId, 'bill.jpg')
-      const r = await http('/bill/scan', { method: 'POST', form: fd, timeout: 30000 })
-      const lines = N.asArray(r?.lines).map((l) => ({ name: String(l.name || ''), qty: Number(l.qty) || 1, amount_inr: Number(l.amount_inr) || 0 }))
-      return { lines, source: 'ocr', title: 'Read from your photo. Check each line', confidence: r?.confidence ?? null }
-    },
+    () => firstRoute(
+      () => scanReceipt(fileOrSampleId),
+      async () => {
+        const fd = new FormData()
+        fd.append('file', fileOrSampleId, 'bill.jpg')
+        const r = await http('/bill/scan', { method: 'POST', form: fd, timeout: 30000 })
+        const lines = N.asArray(r?.lines).map((l) => ({ name: String(l.name || ''), qty: Number(l.qty) || 1, amount_inr: Number(l.amount_inr) || 0 }))
+        return { lines, source: 'ocr', title: 'Read from your photo. Check each line', confidence: r?.confidence ?? null }
+      },
+    ),
     async () => {
       const ocrLines = await runOcr(fileOrSampleId)
       if (ocrLines && ocrLines.length) return { lines: ocrLines, source: 'ocr' }
@@ -207,12 +236,19 @@ export async function explainBill(lines) {
   const clean = lines.filter((l) => String(l.name).trim() || Number(l.amount_inr))
   return withFallback(
     'bill/explain',
-    async () => {
-      const r = await http('/bill/explain', { method: 'POST', body: { lines: clean } })
-      const local = explainBillRule(clean, seed.benchmarks)
-      // Keep line order/indexes stable even if the server drops a field.
-      return { ...local, ...r, lines: N.asArray(r?.lines).length === clean.length ? r.lines : local.lines }
-    },
+    () => firstRoute(
+      async () => {
+        const r = await http('/bill/explain', { method: 'POST', body: { lines: clean } })
+        const local = explainBillRule(clean, seed.benchmarks)
+        // Keep line order/indexes stable even if the server drops a field.
+        return { ...local, ...r, lines: N.asArray(r?.lines).length === clean.length ? r.lines : local.lines }
+      },
+      async () => {
+        // Team backend: each dish is checked against what Puducherry restaurants charge for it.
+        const [base, perLine] = await Promise.all([withMenuPrices(seed.benchmarks), menuBenchmarksForLines(clean)])
+        return explainBillRule(clean, [...perLine, ...base])
+      },
+    ),
     async () => explainBillRule(clean, seed.benchmarks),
   )
 }
@@ -238,7 +274,11 @@ export async function getAreaGuides() {
 
 /** Restaurants with a price tier. → [{ id, name, tier, cuisine, lat, lng, price_inr:{min,max}, known_for, veg }] */
 export async function getRestaurants() {
-  return withFallback('restaurants', async () => N.asArray(await http('/restaurants')).map(N.restaurant), async () => tripSeed.restaurants)
+  // Team backend: real restaurants from its menu dataset first, then our list.
+  return withFallback('restaurants', () => firstRoute(
+    async () => N.asArray(await http('/restaurants')).map(N.restaurant),
+    async () => [...(await teamRestaurants()).map(N.restaurant), ...tripSeed.restaurants],
+  ), async () => tripSeed.restaurants)
 }
 
 /** Town bus corridors (route numbers, stops, first/last bus, trips per day). */

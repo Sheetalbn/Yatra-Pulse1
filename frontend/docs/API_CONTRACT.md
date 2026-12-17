@@ -301,3 +301,15 @@ Hot ranking used by the frontend: `(score + answers × 0.5 + 1) / (hours_old + 2
 Place objects may carry `address` (string, e.g. "99 Mission Street, Heritage Town, Puducherry 605001") and
 `address_verified` (bool). When `address` is missing the app looks up the street itself with Geoapify reverse
 geocoding and labels it "approx. street".
+
+## Team backend routes in use (v1.16.0)
+The shared FastAPI app (`uvicorn backend.app.main:app`, port 8000) serves these under `/api`. The frontend
+calls them through `src/api/team.js` whenever the matching route above answers 404.
+
+| Frontend need | Team route | Owner |
+|---|---|---|
+| Read a bill photo | `POST /api/scan-pay/analyze` (multipart `file`, `is_peak_or_premium`) | Sanjay |
+| Fair range for a dish | `GET /api/pricing/benchmark?item=` | Sheetal / Sanjay's data |
+| Restaurants (map, Trip Plan) | `GET /api/places/` | Sheetal |
+| One restaurant's menu | `GET /api/menus/{place_id}` | Sheetal |
+| Connection check | `GET /health` | Sheetal |

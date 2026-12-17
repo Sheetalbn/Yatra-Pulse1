@@ -1,5 +1,20 @@
 # Yatra Pulse frontend — status (v1.7.0, 15 Dec 2026)
 
+## v1.16.0 (Dec 17): connected to the team backend
+The frontend now talks to the team's FastAPI app (repo Sheetalbn/Yatra-Pulse1: Sheetal's backend/ and
+Sanjay's scan_pay/ + menu dataset). Connector: src/api/team.js. Each call tries our API contract route
+first and, when the backend answers 404, the team route; anything neither has stays on labelled sample data.
+- Bill scan: POST /api/scan-pay/analyze (Sanjay's Scan-and-Pay, Gemini). Needs GEMINI_API_KEY in the
+  backend's .env; without it the backend answers 502 and the app shows its labelled example reading.
+- Bill check: every dish is judged against GET /api/pricing/benchmark (real Puducherry menus). If the exact
+  name has too few prices it uses the dish word ("Veg Shawarma" uses "shawarma").
+- Fair Price: food items use real menu prices where the menus hold 3+ prices; Biryani, Shawarma, Pizza and
+  Burger are added from the menus (24, 17, 13 and 13 prices). Fair top = 1.5 x median, never above the dearest.
+- Map and Trip Plan: the 31 restaurants in the menu dataset (GET /api/places/) appear as eateries, labelled
+  "Community" with "hours and access not checked".
+- Still sample (not in the team backend yet): accounts, swipe feed, facilities, reports, Ask away, buses.
+- Tested against the real backend code (uvicorn) plus the full test matrix.
+
 ## v1.15.3 (Dec 16)
 - Map is light now, in every theme: Geoapify "osm-bright" street map (CARTO Voyager without a key),
   a little extra contrast so street names are darker, place names in bold dark emerald with a white halo,
