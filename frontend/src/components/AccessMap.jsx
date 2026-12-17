@@ -1,0 +1,544 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { MapContainer, TileLayer, Marker, Polyline, Circle, Tooltip, useMap, useMapEvents } from 'react-leaflet'
+import L from 'leaflet'
+import {
+  Accessibility, Toilet, Droplets, Hospital, ParkingCircle, Armchair, Baby, Bus, TrendingUp, MapPin, X, Flag, Navigation, AlertTriangle,
+  ShieldCheck, Clock, Store, Landmark, Layers, Loader2, Heart,
+} from 'lucide-react'
+import { useApp } from '../state/AppContext.jsx'
+import { getNearbyFacilities, getAllPlaces, getRoute, getRecentReports } from '../api/client.js'
+import { FACILITY_TYPES, recommendedAlternative, placeMeetsProfile } from '../utils/mobilityRules.js'
+import { needsLabel, isStandard } from '../utils/needs.js'
+import { walkDistance, formatWalk, formatDistance } from '../utils/geo.js'
+import { effectiveReliability } from '../utils/trustRules.js'
+import { CITY, GEOAPIFY_TILES_KEY } from '../config/env.js'
+import { SectionTitle, Chip, DataBadge, AccessBadges, spendLabel, formatDate, CATEGORY_LABEL, ErrorState, LoadingState, errorText, AddressLine } from './ui.jsx'
+import { CATEGORY_ICON } from './SwipeCard.jsx'
+import ReportStatus, { ISSUE_LABEL, timeAgo, VerifyBar } from './ReportStatus.jsx'
+
+const FAC_ICON = {
+  toilet: Toilet, wheelchair_toilet: Accessibility, water: Droplets, hospital: Hospital, parking: ParkingCircle,
+  rest_area: Armchair, baby_care: Baby, bus_stop: Bus, ramp: TrendingUp,
+}
+
+import { facilityIcon, placeIcon, userIcon, routeStartIcon, routeEndIcon, PLACE_COLOR, isStore } from './mapMarkers.js'
+
+/* ---------------- custom L.divIcon markers (never default PNGs) ---------------- */
+
+/* ---------------- base map tiles ---------------- */
+// Light street map. Geoapify "osm-bright" (key 1 = VITE_GEOAPIFY_TILES_KEY) at @2x on 512-px tiles:
+// street names render twice as large and crisp, and each tile covers 4x the area (fewer credits).
+// A touch of extra contrast in CSS (.yp-tiles) darkens street names. Without a key: CARTO Voyager (light).
+// The required credit is shown in small text UNDER the map (MAP_CREDIT), not on it.
+const GEO_TILES = GEOAPIFY_TILES_KEY
+  ? `https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}@2x.png?apiKey=${GEOAPIFY_TILES_KEY}`
+  : null
+const BASE_TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
+// Hosted preview (npm run build:preview): the host blocks outside images, so no street-map
+// background; markers, names, routes and panels all still work.
+const NO_TILES = import.meta.env.VITE_HOSTED_PREVIEW === 'true'
+export const MAP_CREDIT = GEO_TILES
+  ? 'Powered by Geoapify · © OpenMapTiles · © OpenStreetMap contributors · Routes: Geoapify, OpenRouteService'
+  : 'Map data © OpenStreetMap contributors · Map style © CARTO · Routes: Geoapify, OpenRouteService, OSRM'
+
+/** Tracks the zoom level so place names can show permanently once zoomed in. */
+function ZoomWatch({ onZoom }) {
+  const map = useMapEvents({ zoomend: () => onZoom(map.getZoom()) })
+  return null
+}
+
+/* ---------------- map controller: fly on selection ---------------- */
+
+function FlyTo({ target, zoom = 17 }) {
+  const map = useMap()
+  useEffect(() => {
+    if (target) map.flyTo([target.lat, target.lng], Math.max(map.getZoom(), zoom), { duration: 0.8 })
+  }, [target?.lat, target?.lng, target?.nonce]) // eslint-disable-line react-hooks/exhaustive-deps
+  return null
+}
+
+function FitTo({ points, nonce }) {
+  const map = useMap()
+  useEffect(() => {
+    if (points?.length >= 2) map.flyToBounds(L.latLngBounds(points), { padding: [80, 80], duration: 0.8, maxZoom: 17 })
+  }, [nonce]) // eslint-disable-line react-hooks/exhaustive-deps
+  return null
+}
+
+/* ================================ Component ================================ */
+
+export default function AccessMap() {
+  const { profile, userLocation, mapFocus, openReport, reportsVersion, dataVersion, savedIds, toggleSave, announce } = useApp()
+  const [loadError, setLoadError] = useState(null)
+  const [tries, setTries] = useState(0)
+  const [facilities, setFacilities] = useState(null)
+  const [places, setPlaces] = useState([])
+  const [types, setTypes] = useState([]) // [] = all
+  const [zoom, setZoom] = useState(CITY.zoom)
+  const [openOnly, setOpenOnly] = useState(false)
+  const [layers, setLayers] = useState({ facilities: true, tourist: true, stores: true })
+  const [selected, setSelected] = useState(null) // { kind: 'facility'|'place', id }
+  const [route, setRoute] = useState(null) // { from, to, nonce, loading, coords, distance_m, duration_min, steps, provider, approximate, note }
+  const routeReq = useRef(0)
+  const handledFocus = useRef(null)
+  const [listTab, setListTab] = useState('facilities')
+  const [flyTarget, setFlyTarget] = useState(null)
+  const listRef = useRef(null)
+
+  const [recent, setRecent] = useState([])
+  // Reload whenever a report is submitted so trust-weighted changes show up at once.
+  useEffect(() => {
+    let alive = true
+    setLoadError(null)
+    getNearbyFacilities(userLocation, profile, null)
+      .then((f) => alive && setFacilities(f))
+      .catch((e) => alive && (setLoadError(e), setFacilities([])))
+    getAllPlaces().then((p) => alive && setPlaces(p)).catch((e) => alive && (setLoadError(e), setPlaces([])))
+    getRecentReports(8).then((r) => alive && setRecent(r)).catch(() => alive && setRecent([]))
+    return () => { alive = false }
+  }, [userLocation, profile, reportsVersion, dataVersion, tries])
+
+  // Respond to focusFacilityOnMap(id) from other tabs
+  useEffect(() => {
+    if (!mapFocus || !facilities || handledFocus.current === mapFocus.nonce) return
+    const f = facilities.find((x) => x.id === mapFocus.id)
+    const p = places.find((x) => x.id === mapFocus.id)
+    if (!f && !p) return // data not loaded yet, try again when it is
+    handledFocus.current = mapFocus.nonce // act once; later data reloads must not re-select or re-route
+    if (f) select({ kind: 'facility', id: f.id }, f)
+    else if (p) select({ kind: 'place', id: p.id }, p)
+    if (mapFocus.route && (f || p)) routeTo(f || p) // "Get there" from a card or the saved trip
+  }, [mapFocus?.nonce, facilities, places]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  function select(sel, obj) {
+    setSelected(sel)
+    setRoute(null)
+    if (obj) setFlyTarget({ lat: obj.lat, lng: obj.lng, nonce: Date.now() })
+    if (sel.kind === 'place') setListTab('places')
+    else setListTab('facilities')
+  }
+
+  const visibleFacilities = useMemo(
+    () => (facilities || []).filter((f) => (!types.length || types.includes(f.type)) && (!openOnly || f.is_open)),
+    [facilities, types, openOnly],
+  )
+  const visiblePlaces = useMemo(
+    () =>
+      places
+        .filter((p) => (isStore(p) ? layers.stores : layers.tourist))
+        .map((p) => ({ ...p, distance_m: walkDistance(userLocation, p) }))
+        .sort((a, b) => a.distance_m - b.distance_m),
+    [places, layers, userLocation],
+  )
+
+  const selFacility = selected?.kind === 'facility' ? facilities?.find((f) => f.id === selected.id) : null
+  const selPlace = selected?.kind === 'place' ? visiblePlaces.find((p) => p.id === selected.id) || places.find((p) => p.id === selected.id) : null
+  const needsAlternative = selFacility && (!selFacility.is_open || !selFacility.meets_profile)
+  const alternative = needsAlternative ? recommendedAlternative(selFacility, facilities || []) : null
+  const presetLabel = needsLabel(profile)
+
+  const routeTo = async (target) => {
+    const req = ++routeReq.current
+    const from = { lat: userLocation.lat, lng: userLocation.lng }
+    setSelected({ kind: target.type ? 'facility' : 'place', id: target.id })
+    setRoute({ from, to: target, loading: true, nonce: Date.now() })
+    const r = await getRoute(from, { lat: target.lat, lng: target.lng }, profile)
+    if (req !== routeReq.current) return // a newer route was requested
+    setRoute({ from, to: target, ...r, loading: false, nonce: Date.now() })
+    announce(`Route to ${target.name}: about ${r.duration_min} minutes, ${formatDistance(r.distance_m)}${r.approximate ? ', approximate' : ''}`)
+  }
+
+  const toggleType = (t) => setTypes((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]))
+
+  return (
+    <div>
+      <SectionTitle icon={Accessibility} title="Yatra Access" />
+
+      {/* Filters */}
+      <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
+        <Chip active={layers.tourist} onClick={() => setLayers((l) => ({ ...l, tourist: !l.tourist }))}><span className="inline-flex items-center gap-1.5"><Landmark size={16} aria-hidden />Tourist spots</span></Chip>
+        <Chip active={layers.stores} onClick={() => setLayers((l) => ({ ...l, stores: !l.stores }))}><span className="inline-flex items-center gap-1.5"><Store size={16} aria-hidden />Stores & eateries</span></Chip>
+        <Chip active={layers.facilities} onClick={() => setLayers((l) => ({ ...l, facilities: !l.facilities }))}><span className="inline-flex items-center gap-1.5"><Layers size={16} aria-hidden />Facilities</span></Chip>
+        <span className="mx-1 w-px shrink-0 bg-slate-300" aria-hidden />
+        <Chip active={openOnly} onClick={() => setOpenOnly((o) => !o)}>Open only</Chip>
+      </div>
+      {layers.facilities && (
+        <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-3">
+          {Object.entries(FACILITY_TYPES).filter(([t]) => t !== 'parking').map(([t, meta]) => {
+            const Icon = FAC_ICON[t]
+            const on = types.includes(t)
+            return (
+              <button key={t} type="button" aria-pressed={on} onClick={() => toggleType(t)}
+                className={`inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold ring-1 ${on ? 'text-white ring-transparent' : 'bg-white text-slate-700 ring-slate-300'}`}
+                style={on ? { background: meta.color } : undefined}>
+                <Icon size={16} aria-hidden style={on ? undefined : { color: meta.color }} /> {meta.label}
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
+        {/* Map */}
+        <div className="yp-lightmap relative isolate min-w-0 h-[58vh] min-h-[380px] overflow-hidden rounded-3xl bg-[#f2eee4] shadow-xl ring-1 ring-gold-300/60 lg:h-[calc(100vh-260px)]">
+          {/* Reroute banner */}
+          {needsAlternative && (
+            <div className="absolute inset-x-2 top-2 z-[500] rounded-2xl bg-[#8c2f39] p-3 text-white shadow-lg" role="alert">
+              <p className="flex items-start gap-2 text-sm font-bold">
+                <AlertTriangle size={18} className="mt-0.5 shrink-0" aria-hidden />
+                {!selFacility.is_open ? `${selFacility.name} is reported closed.` : `${selFacility.name} may not work for you (${presetLabel}).`}
+              </p>
+              {alternative ? (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <p className="text-sm">Nearest working option: <strong>{alternative.name}</strong> · {formatWalk(alternative.distance_m, profile)}</p>
+                  <button type="button" onClick={() => routeTo(alternative)} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-bold text-rose-700">
+                    <Navigation size={16} aria-hidden /> Route to alternative
+                  </button>
+                </div>
+              ) : (
+                <p className="mt-1 text-sm">No working alternative of this type nearby yet.</p>
+              )}
+            </div>
+          )}
+
+          <MapContainer center={[CITY.center.lat, CITY.center.lng]} zoom={CITY.zoom} className={`h-full w-full ${NO_TILES ? 'yp-gridmap' : ''}`} zoomControl={false} attributionControl={false}
+            preferCanvas maxBounds={CITY.bounds} maxBoundsViscosity={0.8} minZoom={12} maxZoom={19}>
+            {NO_TILES ? null : GEO_TILES ? (
+              <TileLayer url={GEO_TILES} tileSize={512} zoomOffset={-1} maxNativeZoom={20} maxZoom={19} className="yp-tiles"
+                updateWhenIdle updateWhenZooming={false} keepBuffer={1} crossOrigin="anonymous" />
+            ) : (
+              <TileLayer url={BASE_TILES} maxNativeZoom={19} maxZoom={19} className="yp-tiles" detectRetina={false}
+                updateWhenIdle updateWhenZooming={false} keepBuffer={1} crossOrigin="anonymous" />
+            )}
+            <ZoomWatch onZoom={setZoom} />
+            <FlyTo target={flyTarget} />
+            {route && <FitTo points={route.coords || [[route.from.lat, route.from.lng], [route.to.lat, route.to.lng]]} nonce={route.nonce} />}
+
+            {userLocation.accuracy && <Circle center={[userLocation.lat, userLocation.lng]} radius={userLocation.accuracy} pathOptions={{ color: '#0a5c48', weight: 1, fillOpacity: 0.08 }} />}
+            <Marker position={[userLocation.lat, userLocation.lng]} icon={userIcon} keyboard={false} title="You are here" zIndexOffset={1000} />
+
+            {visiblePlaces.map((p) => (
+              <Marker key={p.id} position={[p.lat, p.lng]} icon={placeIcon(p, selected?.id === p.id)} alt={p.name}
+                eventHandlers={{ click: () => select({ kind: 'place', id: p.id }, p) }} zIndexOffset={selected?.id === p.id ? 900 : 0}>
+                {selected?.id === p.id
+                  ? <Tooltip key="sel" direction="top" className="yp-tip" permanent>{p.name}</Tooltip>
+                  : zoom >= (isStore(p) ? 17 : 15) // attractions named from the default zoom, shops when zoomed in
+                    ? <Tooltip key="name" direction="right" offset={[12, -14]} className={`yp-name ${isStore(p) ? 'yp-name-sm' : ''}`} permanent>{p.name}</Tooltip>
+                    : <Tooltip key="hover" direction="top" className="yp-tip">{p.name}</Tooltip>}
+              </Marker>
+            ))}
+            {layers.facilities && visibleFacilities.map((f) => (
+              <Marker key={f.id} position={[f.lat, f.lng]} icon={facilityIcon(f, selected?.id === f.id)} alt={f.name}
+                eventHandlers={{ click: () => select({ kind: 'facility', id: f.id }, f) }} zIndexOffset={selected?.id === f.id ? 900 : 100}>
+                {selected?.id === f.id
+                  ? <Tooltip key="sel" direction="top" className="yp-tip" permanent>{f.name}{f.is_open ? '' : ' · closed'}</Tooltip>
+                  : zoom >= 17
+                    ? <Tooltip key="name" direction="right" offset={[12, -14]} className="yp-name yp-name-sm" permanent>{f.name}{f.is_open ? '' : ' · closed'}</Tooltip>
+                    : <Tooltip key="hover" direction="top" className="yp-tip">{f.name}{f.is_open ? '' : ' · closed'}</Tooltip>}
+              </Marker>
+            ))}
+
+            {route?.coords && (
+              <>
+                {/* glow: wide faint layers under a bright core (canvas has no CSS blur) */}
+                <Polyline positions={route.coords} interactive={false} pathOptions={{ color: '#f8c42e', weight: 18, opacity: 0.28, lineCap: 'round', lineJoin: 'round' }} />
+                <Polyline positions={route.coords} interactive={false} pathOptions={{ color: '#ffffff', weight: 10, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }} />
+                <Polyline positions={route.coords} interactive={false} pathOptions={{ color: '#0a5c48', weight: 6, opacity: 1, lineCap: 'round', lineJoin: 'round', dashArray: route.approximate ? '12 9' : null }} />
+                <Polyline positions={route.coords} interactive={false} pathOptions={{ color: '#f8c42e', weight: 2, opacity: 1, lineCap: 'round', lineJoin: 'round', dashArray: route.approximate ? '12 9' : null }} />
+                <Marker position={route.coords[0]} icon={routeStartIcon} interactive={false} keyboard={false} zIndexOffset={1100} />
+                <Marker position={route.coords.at(-1)} icon={routeEndIcon} interactive={false} keyboard={false} zIndexOffset={1200} />
+              </>
+            )}
+          </MapContainer>
+          {NO_TILES && (
+            <p className="pointer-events-none absolute bottom-3 left-3 z-[500] max-w-[70%] rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-medium text-gold-100/90 ring-1 ring-white/10 backdrop-blur">
+              Preview copy: the street map background is off here. Pins, names and routes still work.
+            </p>
+          )}
+          <MapLegend facilitiesOn={layers.facilities} />
+
+          {route && <RouteHud route={route} profile={profile} onClear={() => setRoute(null)} />}
+        </div>
+
+        {/* Side: selected details + synced list */}
+        <div className="min-w-0 space-y-3">
+          {route && !route.loading && <RouteSteps route={route} />}
+          {selFacility && <FacilityCard f={selFacility} profile={profile} onClose={() => setSelected(null)} onRoute={() => routeTo(selFacility)} onReport={() => openReport({ target_type: 'facility', target_id: selFacility.id, name: selFacility.name })} />}
+          {selPlace && (
+            <PlaceCard p={selPlace} profile={profile} saved={savedIds.includes(selPlace.id)} onSave={() => toggleSave(selPlace.id)} onClose={() => setSelected(null)}
+              onRoute={() => routeTo(selPlace)} onReport={() => openReport({ target_type: 'place', target_id: selPlace.id, name: selPlace.name })} />
+          )}
+
+          <div role="tablist" aria-label="List" className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-200/70 p-1">
+            <button role="tab" type="button" aria-selected={listTab === 'facilities'} onClick={() => setListTab('facilities')} className={`min-h-12 rounded-xl text-sm font-bold ${listTab === 'facilities' ? 'bg-white shadow-sm' : 'text-slate-600'}`}>
+              Facilities ({layers.facilities ? visibleFacilities.length : 0})
+            </button>
+            <button role="tab" type="button" aria-selected={listTab === 'places'} onClick={() => setListTab('places')} className={`min-h-12 rounded-xl text-sm font-bold ${listTab === 'places' ? 'bg-white shadow-sm' : 'text-slate-600'}`}>
+              Places & stores ({visiblePlaces.length})
+            </button>
+          </div>
+
+          <ul ref={listRef} className="max-h-[52vh] space-y-2 overflow-y-auto pr-1">
+            {loadError ? (
+              <li><ErrorState title="Couldn't load the map data" message={errorText(loadError)} onRetry={() => setTries((t) => t + 1)} /></li>
+            ) : !facilities ? (
+              <li><LoadingState label="Loading toilets, water and places…" /></li>
+            ) : listTab === 'facilities' ? (
+              layers.facilities && visibleFacilities.length ? visibleFacilities.map((f) => <FacilityRow key={f.id} f={f} profile={profile} active={selected?.id === f.id} onClick={() => select({ kind: 'facility', id: f.id }, f)} />)
+                : <li className="rounded-2xl bg-white p-4 text-sm text-slate-600">No facilities match these filters.</li>
+            ) : visiblePlaces.length ? (
+              visiblePlaces.map((p) => <PlaceRow key={p.id} p={p} profile={profile} active={selected?.id === p.id} onClick={() => select({ kind: 'place', id: p.id }, p)} />)
+            ) : (
+              <li className="rounded-2xl bg-white p-4 text-sm text-slate-600">Turn on Tourist spots or Stores to see places.</li>
+            )}
+          </ul>
+
+          <section className="card-surface rounded-3xl bg-white p-4 ring-1 ring-slate-200" aria-label="Recent community reports">
+            <h2 className="text-sm font-bold uppercase tracking-wide text-slate-600">Recent community reports ({recent.length})</h2>
+            {recent.length === 0 ? (
+              <p className="mt-1 text-sm text-slate-600">No reports yet. Use “Report issue” on any place or facility.</p>
+            ) : (
+              <ul className="mt-2 space-y-2">
+                {recent.map((r) => {
+                  const f = facilities?.find((x) => x.id === r.target_id)
+                  const p = places.find((x) => x.id === r.target_id)
+                  const target = f || p
+                  return (
+                    <li key={r.id}>
+                      <button type="button" disabled={!target} onClick={() => target && select({ kind: f ? 'facility' : 'place', id: target.id }, target)}
+                        className="w-full rounded-xl bg-slate-50 p-2.5 text-left text-sm hover:bg-slate-100 disabled:cursor-default">
+                        <span className="flex justify-between gap-2">
+                          <span className="font-semibold text-slate-900">{ISSUE_LABEL[r.issue]} · {r.target_name || target?.name || r.target_id}</span>
+                          <span className="shrink-0 text-xs text-slate-500">{timeAgo(r.created_at)}</span>
+                        </span>
+                        <span className="mt-1 block text-xs font-semibold text-slate-700">{r.verified ? '✓ Verified, map updated' : `${r.count} of ${r.count + r.remaining_reports} reports · ${r.remaining_reports} more to verify`}</span>
+                        <span className="mt-1 block"><VerifyBar progress={r.progress} verified={r.verified} /></span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          </section>
+        </div>
+      </div>
+      <p className="mt-2 text-[11px] text-slate-500">{MAP_CREDIT}</p>
+    </div>
+  )
+}
+
+/* ---------------- list rows & cards ---------------- */
+
+function FacilityRow({ f, profile, active, onClick }) {
+  const Icon = FAC_ICON[f.type] || MapPin
+  const rel = f.reliability_effective ?? effectiveReliability(f)
+  return (
+    <li>
+      <button type="button" onClick={onClick} aria-current={active || undefined}
+        className={`card-surface flex w-full items-center gap-3 rounded-2xl bg-white p-3 text-left ring-1 transition ${active ? 'ring-2 ring-brand-600' : 'ring-slate-200 hover:ring-slate-300'}`}>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white" style={{ background: f.is_open ? FACILITY_TYPES[f.type]?.color : '#94a3b8' }}><Icon size={20} aria-hidden /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate font-semibold text-slate-900">{f.name}</span>
+          <span className="block text-sm text-slate-600">
+            {formatWalk(f.distance_m, profile)} · {f.is_free ? 'Free' : `₹${f.fee_inr}`} · {Math.round(rel * 100)}% reliable
+          </span>
+          <span className="mt-1 flex flex-wrap gap-1">
+            {!f.is_open && <Tag cls="bg-rose-100 text-rose-800">Closed</Tag>}
+            {f.not_usable && <Tag cls="bg-rose-100 text-rose-800">Not usable for you</Tag>}
+            {f.is_open && !f.not_usable && !f.meets_profile && <Tag cls="bg-amber-100 text-amber-900">Partly suits you</Tag>}
+            {f.accessibility?.wheelchair && <Tag cls="bg-gold-100 text-brand-800">♿ Wheelchair</Tag>}
+            {f.accessibility?.baby_change && <Tag cls="bg-pink-100 text-pink-800">Baby change</Tag>}
+            {f.report_count > 0 && <Tag cls={f.report_count > (f.base_report_count || 0) ? 'bg-brand-100 text-brand-800' : 'bg-slate-100 text-slate-700'}>{f.report_count} report{f.report_count === 1 ? '' : 's'}{f.report_count > (f.base_report_count || 0) ? ' · new' : ''}</Tag>}
+            {f.data_status === 'community' && <Tag cls="bg-amber-100 text-amber-900">Updated by community</Tag>}
+          </span>
+        </span>
+      </button>
+    </li>
+  )
+}
+
+function PlaceRow({ p, profile, active, onClick }) {
+  const Icon = CATEGORY_ICON[p.category] || MapPin
+  return (
+    <li>
+      <button type="button" onClick={onClick} aria-current={active || undefined}
+        className={`card-surface flex w-full items-center gap-3 rounded-2xl bg-white p-3 text-left ring-1 transition ${active ? 'ring-2 ring-brand-600' : 'ring-slate-200 hover:ring-slate-300'}`}>
+        <span className={`grid h-11 w-11 shrink-0 place-items-center text-white ${isStore(p) ? 'rounded-xl' : 'rounded-full'}`} style={{ background: PLACE_COLOR[p.category] }}><Icon size={20} aria-hidden /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate font-semibold text-slate-900">{p.name}</span>
+          <span className="block text-sm text-slate-600">{isStore(p) ? 'Store / eatery' : CATEGORY_LABEL[p.category]} · {formatWalk(p.distance_m, profile)} · {spendLabel(p.est_spend_inr)}</span>
+          <span className="mt-1 flex flex-wrap gap-1">
+            {p.tags?.includes('family-run') && <Tag cls="bg-rose-100 text-rose-800">Family-run</Tag>}
+            {p.community_closed && <Tag cls="bg-rose-100 text-rose-800">Reported closed</Tag>}
+            {p.report_count > 0 && <Tag cls="bg-brand-100 text-brand-800">{p.report_count} report{p.report_count === 1 ? '' : 's'}</Tag>}
+          </span>
+        </span>
+      </button>
+    </li>
+  )
+}
+
+const Tag = ({ cls, children }) => <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${cls}`}>{children}</span>
+
+function CardShell({ title, onClose, children, badge }) {
+  return (
+    <section className="card-surface rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200" aria-label={title}>
+      <div className="flex items-start justify-between gap-2">
+        <h2 className="text-lg font-bold leading-tight text-slate-900">{title}</h2>
+        <button type="button" onClick={onClose} aria-label="Close" className="-mr-1 -mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-xl hover:bg-slate-100"><X size={18} aria-hidden /></button>
+      </div>
+      {badge}
+      {children}
+    </section>
+  )
+}
+
+function FacilityCard({ f, profile, onClose, onRoute, onReport }) {
+  const rel = f.reliability_effective ?? effectiveReliability(f)
+  return (
+    <CardShell title={f.name} onClose={onClose} badge={<div className="mt-1"><DataBadge status={f.data_status} updatedAt={f.updated_at} sourceLabel={f.source_label} /></div>}>
+      <div className="mt-3 space-y-1.5 text-sm text-slate-700">
+        <p className="flex items-center gap-2"><Clock size={15} aria-hidden />{f.hours} · {f.is_open ? <span className="font-semibold text-emerald-700">Open</span> : <span className="font-semibold text-rose-700">Reported closed</span>}</p>
+        <p className="flex items-center gap-2"><MapPin size={15} aria-hidden />{formatWalk(f.distance_m, profile)} ({formatDistance(f.distance_m)}) · {f.is_free ? 'Free' : `₹${f.fee_inr} fee`}</p>
+        <p className="flex items-center gap-2"><ShieldCheck size={15} aria-hidden />{Math.round(rel * 100)}% reliable · last checked {formatDate(f.last_verified_at)}</p>
+        {f.reason && <p className={`font-medium ${f.not_usable || !f.is_open ? 'text-rose-700' : 'text-slate-700'}`}>{f.reason}</p>}
+      </div>
+      <div className="mt-3"><ReportStatus targetId={f.id} targetType="facility" targetName={f.name} baseCount={f.base_report_count || 0} compact /></div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" onClick={onRoute} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-brand-700 px-4 text-sm font-bold text-white"><Navigation size={16} aria-hidden />Route here</button>
+        <button type="button" onClick={onReport} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-rose-700 ring-1 ring-rose-200 hover:bg-rose-50"><Flag size={16} aria-hidden />Report issue</button>
+      </div>
+    </CardShell>
+  )
+}
+
+function PlaceCard({ p, profile, saved, onSave, onClose, onRoute, onReport }) {
+  const { userLocation } = useApp()
+  const fit = placeMeetsProfile(p, profile)
+  return (
+    <CardShell title={p.name} onClose={onClose} badge={<div className="mt-1 flex flex-wrap gap-1.5"><DataBadge status={p.data_status} updatedAt={p.updated_at} sourceLabel={p.source_label} />{isStore(p) && <Tag cls="bg-gold-100 text-gold-700">Store / eatery</Tag>}</div>}>
+      <AddressLine place={p} className="mt-1.5" />
+      <p className="mt-2 text-sm text-slate-600">{p.short_desc}</p>
+      <p className="mt-2 text-sm text-slate-700"><strong>{spendLabel(p.est_spend_inr)}</strong> · {formatWalk(walkDistance(userLocation, p), profile)} · quiet {p.quiet_hours}</p>
+      {!isStandard(profile) && !fit.ok && <p className="mt-1 text-sm font-medium text-rose-700">⚠ {fit.reason}</p>}
+      {p.community_closed && <p className="mt-1 text-sm font-semibold text-rose-700">Reported closed by the community</p>}
+      <div className="mt-2"><AccessBadges accessibility={p.accessibility} small /></div>
+      <div className="mt-3"><ReportStatus targetId={p.id} targetType="place" targetName={p.name} compact /></div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" onClick={onRoute} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-brand-700 px-4 text-sm font-bold text-white"><Navigation size={16} aria-hidden />Route here</button>
+        <button type="button" onClick={onSave} aria-pressed={saved} className={`inline-flex min-h-12 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold ring-1 ${saved ? 'bg-emerald-50 text-emerald-800 ring-emerald-300' : 'text-slate-800 ring-slate-300'}`}>
+          <Heart size={16} fill={saved ? 'currentColor' : 'none'} aria-hidden />{saved ? 'Saved' : 'Save'}
+        </button>
+        <button type="button" onClick={onReport} aria-label={`Report an issue at ${p.name}`} className="grid h-12 w-12 place-items-center rounded-xl text-rose-700 ring-1 ring-rose-200 hover:bg-rose-50"><Flag size={16} aria-hidden /></button>
+      </div>
+    </CardShell>
+  )
+}
+
+/* ---------------- turn-by-turn panel ---------------- */
+
+/* ---------------- route HUD: time · type · distance · arrival ---------------- */
+function RouteHud({ route, profile, onClear }) {
+  const now = new Date()
+  const arrive = route.loading ? null : new Date(now.getTime() + (route.duration_min || 0) * 60000)
+  const hhmm = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  const type = profile.includes('wheelchair') ? 'Wheelchair' : 'Walk'
+  const Cell = ({ label, children }) => (
+    <div className="min-w-[78px] rounded-lg border border-gold-500/30 bg-[#0b1512]/85 px-2.5 py-1.5 backdrop-blur-md">
+      <p className="text-[10px] font-semibold uppercase tracking-[.14em] text-gold-300/80">{label}</p>
+      <p className="text-sm font-bold text-white">{children}</p>
+    </div>
+  )
+  return (
+    <div className="pointer-events-none absolute left-2 top-2 z-[500] flex max-w-[calc(100%-120px)] flex-col gap-1.5" aria-live="polite">
+      {route.loading ? (
+        <div className="flex items-center gap-2 rounded-lg border border-gold-500/30 bg-[#0b1512]/85 px-3 py-2 text-sm text-white backdrop-blur-md">
+          <Loader2 size={15} className="animate-spin text-gold-300" aria-hidden /> Finding a route to {route.to.name}…
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-wrap gap-1.5">
+            <Cell label="Time">{route.duration_min} min</Cell>
+            <Cell label="Type">{type}</Cell>
+            <Cell label="Distance">{formatDistance(route.distance_m)}</Cell>
+            <Cell label="Arrive">{hhmm(arrive)}</Cell>
+          </div>
+          <p className="max-w-[280px] rounded-lg bg-[#0b1512]/80 px-2.5 py-1 text-xs text-gold-100/85 backdrop-blur-md">
+            To <b className="text-white">{route.to.name}</b>{route.approximate ? ' · straight line, not a real path' : ''}
+          </p>
+        </>
+      )}
+      <button type="button" onClick={onClear} aria-label="Clear route"
+        className="pointer-events-auto inline-flex min-h-10 w-fit items-center gap-1.5 rounded-lg border border-gold-500/30 bg-[#0b1512]/85 px-3 text-xs font-bold text-gold-100 backdrop-blur-md hover:text-white">
+        <X size={14} aria-hidden /> Clear route
+      </button>
+    </div>
+  )
+}
+
+function RouteSteps({ route }) {
+  const osm = `https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${route.from.lat.toFixed(5)}%2C${route.from.lng.toFixed(5)}%3B${route.to.lat.toFixed(5)}%2C${route.to.lng.toFixed(5)}`
+  return (
+    <section className="card-surface rounded-3xl bg-white p-4 ring-1 ring-slate-200" aria-label="Directions">
+      <h2 className="flex items-center gap-1.5 font-bold text-slate-900"><Navigation size={18} className="text-brand-700" aria-hidden />Walking directions</h2>
+      <p className="mt-1 text-sm text-slate-700">≈ {route.duration_min} min · {formatDistance(route.distance_m)} · {route.provider}</p>
+      {route.note && <p className="mt-2 rounded-xl bg-amber-50 p-2.5 text-sm text-amber-950 ring-1 ring-amber-200">{route.note}</p>}
+      {route.steps?.length > 0 && (
+        <details className="mt-2" open={route.steps.length <= 6}>
+          <summary className="flex min-h-12 cursor-pointer items-center text-sm font-semibold text-brand-800">{route.steps.length} steps</summary>
+          <ol className="space-y-1.5 text-sm">
+            {route.steps.map((st, i) => (
+              <li key={i} className="flex justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2">
+                <span className="text-slate-800">{i + 1}. {st.text}</span>
+                {st.distance_m > 0 && <span className="shrink-0 text-slate-500">{formatDistance(st.distance_m)}</span>}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+      <a href={osm} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-12 items-center text-sm font-semibold text-brand-800 underline">Open in OpenStreetMap</a>
+    </section>
+  )
+}
+
+/* ---------------- legend: what each colour + icon means ---------------- */
+
+function MapLegend({ facilitiesOn }) {
+  const [open, setOpen] = useState(false)
+  const fac = Object.entries(FACILITY_TYPES).filter(([t]) => t !== 'parking')
+  const spots = [['beach', 'Beach'], ['heritage', 'Heritage'], ['spiritual', 'Spiritual'], ['nature', 'Nature'], ['hidden_gem', 'Hidden gem']]
+  const stores = [['food', 'Food & eateries'], ['market', 'Markets & stores']]
+  return (
+    <div className="absolute right-2 top-2 z-[450]">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-gold-500/30 bg-[#0b1512]/85 px-3 text-xs font-bold text-gold-100 shadow-md backdrop-blur-md">
+        <Layers size={14} aria-hidden /> {open ? 'Hide key' : 'Map key'}
+      </button>
+      {open && (
+        <div className="mt-2 max-h-[46vh] w-56 overflow-y-auto rounded-2xl border border-gold-500/25 bg-[#0b1512]/92 p-3 text-xs text-gold-100 shadow-xl backdrop-blur-md">
+          <p className="mb-1.5 font-bold text-gold-300">Tourist spots</p>
+          {spots.map(([c, label]) => <KeyRow key={c} color={PLACE_COLOR[c]} Icon={CATEGORY_ICON[c]} label={label} shape="pin" />)}
+          <p className="mb-1.5 mt-3 font-bold text-gold-300">Stores & eateries</p>
+          {stores.map(([c, label]) => <KeyRow key={c} color={PLACE_COLOR[c]} Icon={CATEGORY_ICON[c]} label={label} shape="square" />)}
+          {facilitiesOn && <>
+            <p className="mb-1.5 mt-3 font-bold text-gold-300">Facilities</p>
+            {fac.map(([t, m]) => <KeyRow key={t} color={m.color} Icon={FAC_ICON[t]} label={m.label} shape="round" />)}
+            <KeyRow color="#94a3b8" Icon={X} label="Reported closed" shape="round" />
+          </>}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function KeyRow({ color, Icon, label, shape }) {
+  const r = shape === 'round' ? 'rounded-full' : shape === 'square' ? 'rounded-md' : 'rounded-[50%_50%_50%_3px] -rotate-45'
+  return (
+    <p className="flex items-center gap-2 py-0.5">
+      <span className={`grid h-6 w-6 shrink-0 place-items-center border-2 border-white shadow ${r}`} style={{ background: color }}>
+        <Icon size={13} color="#fff" strokeWidth={2.5} className={shape === 'pin' ? 'rotate-45' : ''} aria-hidden />
+      </span>
+      {label}
+    </p>
+  )
+}

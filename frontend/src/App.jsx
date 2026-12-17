@@ -1,0 +1,97 @@
+import { AppProvider, useApp } from './state/AppContext.jsx'
+import Navbar, { PresetBar } from './components/Navbar.jsx'
+import { lazy, Suspense, useEffect } from 'react'
+import { checkHealth } from './api/http.js'
+import { Loader2 } from 'lucide-react'
+import SwipeDeck from './components/SwipeDeck.jsx'
+import ReportModal from './components/ReportModal.jsx'
+import LoginPage from './components/LoginPage.jsx'
+import LiveClock from './components/LiveClock.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
+import { useSession } from './api/auth.js'
+
+// Heavier tabs load on demand (the map pulls in Leaflet).
+const SavedItinerary = lazy(() => import('./components/SavedItinerary.jsx'))
+const PriceScanner = lazy(() => import('./components/PriceScanner.jsx'))
+const TripPlanner = lazy(() => import('./components/TripPlanner.jsx'))
+const ProfileSettings = lazy(() => import('./components/ProfileSettings.jsx'))
+const AskAway = lazy(() => import('./components/AskAway.jsx'))
+const loadMap = () => import('./components/AccessMap.jsx')
+const AccessMap = lazy(loadMap)
+
+// Download the other tabs in the background once the first screen is up,
+// so opening the map later is instant.
+if (typeof window !== 'undefined') {
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500))
+  idle(() => {
+    loadMap()
+    import('./components/PriceScanner.jsx')
+    import('./components/SavedItinerary.jsx')
+    import('./components/TripPlanner.jsx')
+  })
+}
+
+const SCREENS = {
+  discover: SwipeDeck,
+  price: PriceScanner,
+  plan: TripPlanner,
+  access: AccessMap,
+  saved: SavedItinerary,
+  profile: ProfileSettings,
+  ask: AskAway,
+}
+
+function Shell() {
+  const { activeTab, announcement, reportTarget, immersive, darkPage } = useApp()
+  useEffect(() => { checkHealth() }, []) // find out early whether the FastAPI backend is up
+  const Screen = SCREENS[activeTab] || SwipeDeck
+
+  return (
+    <div className="min-h-full">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">
+        Skip to content
+      </a>
+      <Navbar immersive={immersive} />
+
+      <div className={`min-h-screen overflow-x-clip md:pl-64 ${darkPage ? 'md:bg-brand-900' : ''}`}>
+        <div className={`${immersive ? 'max-md:hidden' : ''} sticky top-[65px] z-20 border-b ${darkPage ? 'md:border-gold-500/15 md:bg-brand-900/90' : ''} border-gold-200/60 bg-ivory/90 px-3 backdrop-blur md:top-0 md:px-8`}>
+          <div className="mx-auto flex max-w-6xl items-center gap-3 py-1.5">
+            <span className={`hidden shrink-0 text-xs font-semibold uppercase tracking-wide sm:block ${darkPage ? 'md:text-gold-300' : 'text-slate-600'}`}>I'm travelling with</span>
+            <PresetBar dark={darkPage} />
+            <LiveClock dark={darkPage} className="ml-auto max-md:hidden" />
+          </div>
+        </div>
+
+        <main id="main" className="mx-auto max-w-6xl px-3 pb-28 pt-4 md:px-8 md:pb-10 md:pt-6">
+          <Suspense fallback={<Loader2 className="animate-spin text-brand-700" size={32} aria-label="Loading" />}>
+            <ErrorBoundary resetKey={activeTab}>
+              <Screen key={activeTab} />
+            </ErrorBoundary>
+          </Suspense>
+        </main>
+      </div>
+
+      {reportTarget && <ReportModal />}
+
+      {/* Visual Assist: swipe results and verdicts are announced here */}
+      <div aria-live="polite" role="status" className="sr-only">
+        {announcement}
+      </div>
+    </div>
+  )
+}
+
+// First visit (no account and no "guest" choice yet) → the sign-in page.
+function Gate() {
+  const session = useSession()
+  if (!session) return <LoginPage onDone={() => window.scrollTo(0, 0)} />
+  return <Shell />
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <Gate />
+    </AppProvider>
+  )
+}

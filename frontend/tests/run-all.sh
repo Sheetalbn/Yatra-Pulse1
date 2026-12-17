@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Runs every automated check: rule self-test, production build, and the
+# end-to-end smoke test in five backend situations (uses the test-only
+# contract stub in place of the FastAPI backend).
+#   bash tests/run-all.sh [path-to-chrome]
+set -u
+cd "$(dirname "$0")/.."
+CHROME=${1:-}
+CHROME_ARG=${CHROME:+--chrome "$CHROME"}
+mkdir -p test-results
+FAILED=0
+PIDS=()
+cleanup() { for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null; done; }
+trap cleanup EXIT
+
+run() { echo; echo "=== $1 ==="; shift; "$@" || FAILED=$((FAILED + 1)); }
+
+run "business rules" node src/utils/selfTest.js
+
+build() { # $1 = mode, $2 = outDir
+  VITE_API_MODE=$1 VITE_API_URL=http://localhost:8000 VITE_GOOGLE_CLIENT_ID=test-client.apps.googleusercontent.com VITE_FACEBOOK_APP_ID=1234567890 npx vite build --outDir "$2" --logLevel error || FAILED=$((FAILED + 1))
+}
+build mock dist-test-mock
+build auto dist-test-auto
+build live dist-test-live
+
+# plain static server (Vite only allows one "preview" per project at a time)
+serve() { python3 -m http.server "$2" --bind 127.0.0.1 --directory "$1" >/dev/null 2>&1 & PIDS+=($!); sleep 1; }
+stub() { env "$@" node tests/contract-stub/server.mjs >/dev/null 2>&1 & STUB=$!; PIDS+=($STUB); sleep 1; }
+
+serve dist-test-mock 4301
+serve dist-test-auto 4302
+serve dist-test-live 4303
+
+run "offline demo (mock)" python3 tests/e2e/smoke.py --url http://127.0.0.1:4301 --expect offline $CHROME_ARG --shots test-results
+
+run "auto, no backend → sample" python3 tests/e2e/smoke.py --url http://127.0.0.1:4302 --expect sample $CHROME_ARG --shots test-results
+run "live, no backend → error screens" python3 tests/e2e/smoke.py --url http://127.0.0.1:4303 --expect error $CHROME_ARG --shots test-results
+
+stub PORT=8000
+run "auto, full backend (stub) → live" python3 tests/e2e/smoke.py --url http://127.0.0.1:4302 --expect live $CHROME_ARG --shots test-results
+kill $STUB 2>/dev/null; sleep 1
+
+stub PORT=8000 STUB_MISSING=feed,bill/scan,places/reports,rides/quote STUB_BROKEN=reports/status
+run "auto, partial backend → mixed" python3 tests/e2e/smoke.py --url http://127.0.0.1:4302 --expect mixed $CHROME_ARG --shots test-results
+kill $STUB 2>/dev/null
+
+rm -rf dist-test-mock dist-test-auto dist-test-live
+echo
+if [ "$FAILED" -eq 0 ]; then echo "ALL TEST RUNS PASSED"; else echo "$FAILED TEST RUN(S) FAILED"; fi
+exit "$FAILED"

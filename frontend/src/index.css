@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  /* ---- Ivory & Emerald (luxury) ---- */
+  --font-sans: "Plus Jakarta Sans Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* brand = deep emerald */
+  --color-brand-50: #eef5f1;
+  --color-brand-100: #dde9e3;
+  --color-brand-500: #2a8670;
+  --color-brand-600: #1d6a57;
+  --color-brand-700: #0f3d33;
+  --color-brand-800: #0a2e26;
+  --color-brand-900: #06201a;
+
+  /* gold */
+  --color-gold-100: #fef5d9;
+  --color-gold-200: #fde7a6;
+  --color-gold-300: #fbd76a;
+  --color-gold-400: #f9cd4a;
+  --color-gold-500: #f8c42e;
+  --color-gold-600: #b5880a;
+  --color-gold-700: #8a6400;
+
+  /* ivory surfaces — there is no pure white anywhere in the app */
+  --color-white: #fbf6ea;   /* every bg-white / text-white becomes warm ivory */
+  --color-ivory: #efe7d5;   /* page background */
+  --color-paper: #f7f0e1;   /* raised surfaces */
+
+  /* warm the whole grey scale so every existing screen turns ivory/ink */
+  --color-slate-50: #faf7f0;
+  --color-slate-100: #f2ede1;
+  --color-slate-200: #e7dfcd;
+  --color-slate-300: #d5c9b0;
+  --color-slate-400: #a99f8b;
+  --color-slate-500: #7b7364;
+  --color-slate-600: #5c5548;
+  --color-slate-700: #3f3a31;
+  --color-slate-800: #2a2620;
+  --color-slate-900: #1a1714;
+
+  --color-ink: #06201a;
+}
+
+/* Serif headlines everywhere */
+h1, h2, .font-serif-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  font-weight: 560;
+}
+/* Cards: paper white, gold hairline, soft warm shadow */
+.card-surface { box-shadow: 0 1px 0 rgba(255,250,238,.8) inset, 0 18px 40px -24px rgba(60,44,12,.32); }
+/* Leaflet's own white controls → ivory */
+.leaflet-bar a, .leaflet-control-attribution { background: #f7f0e1 !important; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #fbf6ea; }
+/* Luxury film look for card art (keeps the colourful seeds refined) */
+.yp-art { filter: saturate(.82) sepia(.12) contrast(1.04); }
+
+/* ---------- Home hero stage (dark, from the Iris spec) ---------- */
+.yp-stage { background: #06201a; isolation: isolate; }
+.yp-stage::after { /* faint vertical lines over everything (canvas included), like the spec */
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 7px);
+}
+/* Robot canvas: edges fade into the page so its box can never show, on any screen or GPU */
+.robot-canvas {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+.yp-hero > .yp-copy { position: relative; z-index: 2; }
+.btn-try {
+  display: inline-flex; align-items: center; justify-content: center; height: 59px; padding: 0 38px; border-radius: 999px;
+  background: #f8c42e; color: #06201a; font-weight: 600; font-size: 20px; letter-spacing: -0.005em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22); transition: transform .25s, filter .25s;
+}
+.btn-try:hover { transform: translateY(-2px); filter: brightness(1.08); }
+@media (max-width: 480px) { .btn-try { height: 54px; padding: 0 32px; font-size: 18px; } }
+.reveal { opacity: 0; transform: translateY(18px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+.reveal.d1 { animation-delay: .08s } .reveal.d2 { animation-delay: .2s } .reveal.d3 { animation-delay: .32s }
+@keyframes rise { to { opacity: 1; transform: none } }
+.robot-loader {
+  width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(248,196,46,.22); border-top-color: #f8c42e;
+  transform: translate(-50%, -50%); animation: yp-spin 1s linear infinite;
+}
+@keyframes yp-spin { to { transform: translate(-50%, -50%) rotate(360deg) } }
+.brand-orb-lg {
+  background: #f8c42e;
+  box-shadow: 0 0 40px rgba(248,196,46,.45), inset -6px -9px 18px rgba(80,55,10,.45);
+}
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; transform: none; } }
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #efe7d5;
+  color: #1a1714;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 3px solid #f8c42e; outline-offset: 2px; border-radius: 8px; }
+
+/* Screen-reader-only helper */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ---------- Visual Assist: high contrast + larger text ---------- */
+/* Light high-contrast theme: near-black text, thick borders, bigger type. */
+html.hc { font-size: 112.5%; }
+.hc body { background: #ffffff; }
+.hc .text-slate-400, .hc .text-slate-500, .hc .text-slate-600, .hc .text-slate-700, .hc .text-stone-500, .hc .text-stone-600 { color: #000 !important; }
+.hc .card-surface { border: 2px solid #000 !important; box-shadow: none !important; }
+.hc button:not(.hc-skip), .hc input, .hc select, .hc textarea { border-width: 2px !important; border-color: #000 !important; }
+.hc .hc-dark-bg { background: #000 !important; color: #fff !important; }
+.hc .leaflet-container { filter: contrast(1.2) saturate(1.2); }
+.hc .leaflet-tile-pane { filter: grayscale(0.4); }
+
+/* ---------- Leaflet tweaks ---------- */
+.leaflet-container { font: inherit; background: #ece3cf; }
+.yp-marker { background: transparent; border: none; }
+.leaflet-popup-content-wrapper { border-radius: 14px; }
+.leaflet-popup-content { margin: 12px 14px; }
+
+/* Pulsing user-location dot */
+@keyframes yp-pulse { 0% { transform: scale(.6); opacity: .8 } 100% { transform: scale(2.2); opacity: 0 } }
+.yp-pulse { animation: yp-pulse 1.8s ease-out infinite; }
+
+/* Hide scrollbars on chip rows but keep scrolling */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Film grain for card art (no image download: inline SVG noise) */
+.yp-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Map marker name labels */
+.leaflet-tooltip.yp-tip {
+  background: #06201a; color: #fff; border: 0; border-radius: 999px; padding: 4px 10px;
+  font: 600 12px/1.3 "Plus Jakarta Sans Variable", system-ui, sans-serif; box-shadow: 0 6px 16px rgba(0,0,0,.3);
+}
+.leaflet-tooltip.yp-tip::before { border-top-color: #06201a; }
+
+/* Place photos on cards: gentle grade + slow zoom for depth */
+.yp-photo { filter: saturate(1.08) contrast(1.04); }
+.yp-kenburns { animation: yp-kenburns 18s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+@keyframes yp-kenburns { from { transform: scale(1.02); } to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); } }
+@media (prefers-reduced-motion: reduce) { .yp-kenburns { animation: none; } }
+
+/* Light street map (Yatra Access), in every theme so streets stay readable */
+.yp-lightmap .leaflet-container { background: #f2eee4; }
+.yp-lightmap .leaflet-bar a { background: #ffffff !important; color: #0a2e26 !important; border-color: rgba(10,46,38,.15) !important; }
+
+/* =====================================================================
+   THEMES — html[data-theme="light" | "dark"]; no attribute = Default (Ivory & Emerald)
+   The emerald brand surfaces (sidebar, Discover stage, login panel) stay the same in every theme.
+   ===================================================================== */
+html[data-theme="light"] {
+  --color-white: #ffffff;
+  --color-ivory: #f1f4f2;
+  --color-paper: #f8faf9;
+  --color-slate-50: #f8fafc; --color-slate-100: #f1f5f9; --color-slate-200: #e2e8f0; --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8; --color-slate-500: #64748b; --color-slate-600: #475569; --color-slate-700: #334155;
+  --color-slate-800: #1e293b; --color-slate-900: #0f172a;
+}
+html[data-theme="light"] .card-surface { box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 14px 32px -22px rgba(15,23,42,.22); }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ivory: #0c1a16;   /* page */
+  --color-paper: #10211c;
+  /* neutral scale flipped: dark borders, light text */
+  --color-slate-50: #16302a; --color-slate-100: #1b3630; --color-slate-200: #274139; --color-slate-300: #35524a;
+  --color-slate-400: #6f8a82; --color-slate-500: #a3b6b0; --color-slate-600: #bfcdc8; --color-slate-700: #d6e0dc;
+  --color-slate-800: #e7eeeb; --color-slate-900: #f4f8f6;
+  --color-brand-50: #12302a; --color-brand-100: #183a32;
+}
+html[data-theme="dark"] body { background: #0c1a16; color: #e7eeeb; }
+html[data-theme="light"] body { background: #f1f4f2; color: #0f172a; }
+/* cards and inputs: dark emerald surfaces (bg-white also means ivory TEXT on emerald, so only the background class changes) */
+html[data-theme="dark"] .bg-white { background-color: #132722; }
+html[data-theme="dark"] .hover\:bg-white:hover { background-color: #1a332c; }
+html[data-theme="dark"] .bg-gold-100 { background-color: rgba(248,196,46,.14); }
+html[data-theme="dark"] .bg-rose-50 { background-color: rgba(225,29,72,.14); }
+html[data-theme="dark"] .text-\[\#8c2f39\] { color: #fda4af; }
+/* emerald text on dark surfaces → warm ivory, except on solid gold where dark text is right */
+html[data-theme="dark"] :is(.text-brand-900, .text-brand-800, .text-brand-700, .text-brand-600):not([class*="bg-gold-2"], [class*="bg-gold-3"], [class*="bg-gold-4"], [class*="bg-gold-5"]) { color: #f1e6c4; }
+html[data-theme="dark"] [class*="bg-gold-5"] :is(.text-brand-900, .text-brand-800) { color: #06201a; }
+html[data-theme="dark"] .card-surface { box-shadow: 0 0 0 1px rgba(248,196,46,.08), 0 18px 40px -24px rgba(0,0,0,.7); }
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { color: #f4f8f6; }
+
+/* Map names on the light map: a little extra tile contrast darkens street names; place names are
+   bold dark-emerald labels with a white halo so they read over any street or park colour */
+.yp-tiles { filter: contrast(1.12) saturate(1.08); }
+.leaflet-tooltip.yp-name {
+  background: transparent; border: 0; box-shadow: none; padding: 0;
+  color: #06261f; font: 800 12.5px/1.2 var(--font-sans); white-space: nowrap;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px #fff, 0 1px 6px rgba(255,255,255,.95);
+}
+.leaflet-tooltip.yp-name::before { display: none; }
+.leaflet-tooltip.yp-name-sm { font-size: 11px; font-weight: 700; color: #6b4a00; }
+
+/* Dark theme: soft status tints (amber warnings, emerald OK, rose problems, sky/teal info) */
+html[data-theme="dark"] :is(.bg-amber-50, .bg-amber-100) { background-color: rgba(245,158,11,.13); }
+html[data-theme="dark"] :is(.bg-emerald-50, .bg-emerald-100) { background-color: rgba(16,185,129,.14); }
+html[data-theme="dark"] .bg-rose-100 { background-color: rgba(225,29,72,.18); }
+html[data-theme="dark"] :is(.bg-sky-50, .bg-teal-50) { background-color: rgba(14,165,233,.12); }
+html[data-theme="dark"] :is(.text-amber-700, .text-amber-800, .text-amber-900, .text-amber-950, .text-orange-900) { color: #fcd34d; }
+html[data-theme="dark"] :is(.text-emerald-700, .text-emerald-800, .text-emerald-900, .text-lime-800) { color: #6ee7b7; }
+html[data-theme="dark"] :is(.text-rose-700, .text-rose-800, .text-rose-900, .text-rose-950) { color: #fda4af; }
+html[data-theme="dark"] :is(.text-sky-800, .text-sky-950, .text-teal-900) { color: #7dd3fc; }
+html[data-theme="dark"] :is(.ring-amber-200, .ring-amber-300) { --tw-ring-color: rgba(245,158,11,.35); }
+html[data-theme="dark"] :is(.ring-emerald-200, .ring-emerald-300) { --tw-ring-color: rgba(16,185,129,.35); }
+html[data-theme="dark"] :is(.ring-rose-200, .ring-rose-300) { --tw-ring-color: rgba(225,29,72,.4); }
+html[data-theme="dark"] .leaflet-container:not(.yp-gridmap) { background: #f2eee4; }
+
+/* hosted preview: no map tiles, so a faint street-grid backdrop keeps the map readable */
+.yp-gridmap.leaflet-container {
+  background-color: #f2eee4;
+  background-image:
+    linear-gradient(rgba(10,46,38,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,46,38,.07) 1px, transparent 1px),
+    radial-gradient(ellipse at 78% 45%, rgba(56,189,248,.16), transparent 55%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+}

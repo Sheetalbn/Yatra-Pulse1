@@ -1,0 +1,428 @@
+// The ONLY module that touches data. Components call these async functions.
+// Each function asks the FastAPI backend first and falls back to the built-in
+// sample data (seed + localStorage) only for endpoints that are not ready or
+// when the server is unreachable — see api/http.js and docs/API_CONTRACT.md.
+import { http, withFallback } from './http.js'
+import * as N from './normalize.js'
+import { toNeeds } from '../utils/needs.js'
+import * as seed from '../data/puducherrySeed.js'
+import * as tripSeed from '../data/tripSeed.js'
+import { buildFeed } from '../utils/feedRules.js'
+import { haversine } from '../utils/geo.js'
+import { rankFacilities } from '../utils/mobilityRules.js'
+import { evaluateFairPrice, explainBill as explainBillRule } from '../utils/priceRules.js'
+import { applyReportsToFacilities, applyReportsToPlaces, summarizeReports, reportStatusFor, verifyProgress, DEFAULT_REPORTER_TRUST } from '../utils/trustRules.js'
+import { getWalkingRoute, getDrivingDistance, geocode } from './routing.js'
+import { compareRideApps } from '../utils/tripRules.js'
+
+/* ---------------- localStorage helpers (prefix yp:, always try/catch) ---------------- */
+
+export const LS = {
+  get(key, fallback) {
+    try {
+      const v = localStorage.getItem(`yp:${key}`)
+      return v == null ? fallback : JSON.parse(v)
+    } catch {
+      return fallback
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(`yp:${key}`, JSON.stringify(value))
+      return true
+    } catch {
+      return false
+    }
+  },
+}
+
+const todayKey = () => new Date().toISOString().slice(0, 10)
+const delay = (ms = 120) => new Promise((r) => setTimeout(r, ms))
+const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `id-${Date.now()}-${Math.random().toString(36).slice(2)}`)
+
+/* ---------------- internal demo state ---------------- */
+
+const getReports = () => LS.get('reports', [])
+const getExposureCounts = () => LS.get(`exposure:${todayKey()}`, {})
+const demoFacilities = () => applyReportsToFacilities(seed.facilities, getReports())
+const demoPlaces = () => applyReportsToPlaces(seed.places, getReports())
+
+/* ================================ PLACES ================================ */
+
+export async function getDiscoveryFeed({ mode = 'popular', budgetMax = 3000, categories = ['all'], radiusKm = null, userLocation } = {}) {
+  const opts = { mode, budgetMax, categories, radiusKm, userLocation }
+  return withFallback(
+    'feed',
+    async () => {
+      const q = new URLSearchParams({ mode, budget_max: budgetMax, categories: categories.join(','), radius_km: radiusKm ?? '', lat: userLocation?.lat ?? '', lng: userLocation?.lng ?? '' })
+      try {
+        return N.asArray(await http(`/feed?${q}`)).map((p) => ({ ...N.place(p), distance_m: p.distance_m ?? null }))
+      } catch (e) {
+        // /feed not built yet but /places is: rank the backend's places with our own rules.
+        if (![404, 405, 501].includes(e.status)) throw e
+        const places = N.asArray(await http('/places')).map(N.place)
+        return buildFeed(places, opts, getExposureCounts())
+      }
+    },
+    async () => {
+      await delay()
+      return buildFeed(demoPlaces(), opts, getExposureCounts())
+    },
+  )
+}
+
+/** Count a view of a capped hidden gem (exposure cap, 6c). */
+export async function recordView(placeId) {
+  // The calm-limit counter is also kept locally so it works without the backend.
+  withFallback('views', () => http('/views', { method: 'POST', body: { place_id: placeId } }), async () => null).catch(() => null)
+  const key = `exposure:${todayKey()}`
+  const counts = LS.get(key, {})
+  counts[placeId] = (counts[placeId] || 0) + 1
+  LS.set(key, counts)
+  return counts[placeId]
+}
+
+export async function recordSwipe(placeId, dir) {
+  const entry = { placeId, dir, at: new Date().toISOString() }
+  // Fire-and-forget: a failed swipe log must never block swiping.
+  withFallback('swipes', () => http('/swipes', { method: 'POST', body: { place_id: placeId, dir, at: entry.at } }), async () => null).catch(() => null)
+  const swipes = LS.get('swipes', [])
+  swipes.push(entry)
+  LS.set('swipes', swipes.slice(-500))
+  return { ok: true }
+}
+
+export function loadSavedIds() {
+  return LS.get('saved', [])
+}
+export function persistSavedIds(ids) {
+  return LS.set('saved', ids)
+}
+
+export async function getSavedPlaces(ids = loadSavedIds()) {
+  if (!ids.length) return []
+  const order = (list) => ids.map((id) => list.find((p) => p.id === id)).filter(Boolean)
+  return withFallback(
+    'places',
+    async () => order(N.asArray(await http(`/places?ids=${encodeURIComponent(ids.join(','))}`)).map(N.place)),
+    async () => order(demoPlaces()),
+  )
+}
+
+export async function getPlace(id) {
+  return withFallback(
+    'places',
+    async () => N.place(await http(`/places/${encodeURIComponent(id)}`)),
+    async () => demoPlaces().find((p) => p.id === id) || null,
+  )
+}
+
+/** All places (tourist spots + stores & eateries) for the map. */
+export async function getAllPlaces() {
+  return withFallback('places', async () => N.asArray(await http('/places')).map(N.place), async () => demoPlaces())
+}
+
+/* ================================ PRICES ================================ */
+
+export async function getBenchmarks() {
+  return withFallback('benchmarks', async () => N.asArray(await http('/benchmarks')).map(N.benchmark), async () => seed.benchmarks)
+}
+
+export async function checkPrice(itemKey, quotedInr, opts = {}) {
+  return withFallback(
+    'price/check',
+    async () => N.verdict(await http('/price/check', {
+      method: 'POST',
+      body: { item_key: itemKey, quoted_inr: Number(quotedInr), is_peak_or_premium: Boolean(opts.isPeakOrPremium), km: opts.km ?? null, qty: opts.qty ?? 1 },
+    })),
+    async () => {
+      await delay(250)
+      return evaluateFairPrice(itemKey, quotedInr, opts, seed.benchmarks)
+    },
+  )
+}
+
+export async function getSampleBills() {
+  return seed.sampleBills.map(({ id, title }) => ({ id, title }))
+}
+
+/**
+ * ───────────── OCR HOOK (tesseract.js) ─────────────
+ * To enable real OCR:  npm install tesseract.js  then replace the body with:
+ *
+ *   const { createWorker } = await import('tesseract.js')
+ *   const worker = await createWorker('eng')           // Tamil 'tam' is unreliable on menus — keep off
+ *   const { data } = await worker.recognize(blob)
+ *   await worker.terminate()
+ *   return parseBillText(data.text)
+ *
+ * Returning null means "no OCR available" and the demo falls back to sample lines.
+ */
+async function runOcr(/* blob */) {
+  return null
+}
+
+/** Turn raw OCR text into { name, qty, amount_inr } lines. */
+export function parseBillText(text = '') {
+  return text
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => {
+      const m = l.match(/^(.*?)(?:\s+x?\s*(\d+))?\s+(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d{1,2})?)$/i)
+      if (!m) return null
+      return { name: m[1].trim(), qty: m[2] ? Number(m[2]) : 1, amount_inr: Number(m[3].replace(/,/g, '')) }
+    })
+    .filter((l) => l && l.name && Number.isFinite(l.amount_inr))
+}
+
+/** scanBill(fileOrSampleId) → { lines:[{name, qty, amount_inr}], source } */
+export async function scanBill(fileOrSampleId) {
+  if (typeof fileOrSampleId === 'string') {
+    const bill = seed.sampleBills.find((b) => b.id === fileOrSampleId)
+    await delay(400)
+    return { lines: bill ? bill.lines.map((l) => ({ ...l })) : [], source: 'sample', title: bill?.title }
+  }
+  // OCR runs on the backend (POST /bill/scan). The frontend does no AI processing.
+  return withFallback(
+    'bill/scan',
+    async () => {
+      const fd = new FormData()
+      fd.append('file', fileOrSampleId, 'bill.jpg')
+      const r = await http('/bill/scan', { method: 'POST', form: fd, timeout: 30000 })
+      const lines = N.asArray(r?.lines).map((l) => ({ name: String(l.name || ''), qty: Number(l.qty) || 1, amount_inr: Number(l.amount_inr) || 0 }))
+      return { lines, source: 'ocr', title: 'Read from your photo. Check each line', confidence: r?.confidence ?? null }
+    },
+    async () => {
+      const ocrLines = await runOcr(fileOrSampleId)
+      if (ocrLines && ocrLines.length) return { lines: ocrLines, source: 'ocr' }
+      await delay(600)
+      const fallback = seed.sampleBills.find((b) => b.id === 'bill-inflated')
+      return { lines: fallback.lines.map((l) => ({ ...l })), source: 'demo-fallback', title: 'Example reading. Photo reading isn’t connected yet' }
+    },
+  )
+}
+
+export async function explainBill(lines) {
+  const clean = lines.filter((l) => String(l.name).trim() || Number(l.amount_inr))
+  return withFallback(
+    'bill/explain',
+    async () => {
+      const r = await http('/bill/explain', { method: 'POST', body: { lines: clean } })
+      const local = explainBillRule(clean, seed.benchmarks)
+      // Keep line order/indexes stable even if the server drops a field.
+      return { ...local, ...r, lines: N.asArray(r?.lines).length === clean.length ? r.lines : local.lines }
+    },
+    async () => explainBillRule(clean, seed.benchmarks),
+  )
+}
+
+/* ================================ ROUTES ================================ */
+
+/** Real walking route (wheelchair-aware when an ORS key is set). */
+export async function getRoute(from, to, profile) {
+  return getWalkingRoute(from, to, profile)
+}
+
+/** Road distance between two points, for auto fares. */
+export async function getAutoDistance(from, to) {
+  return getDrivingDistance(from, to)
+}
+
+/* ============================== TRIP PLANNER ============================== */
+
+/** Area guides: famous sights + must-try foods. → [{ id, name, lat, lng, radius_km, famous_for[], must_try[] }] */
+export async function getAreaGuides() {
+  return withFallback('areas', async () => N.asArray(await http('/areas')).map(N.area), async () => tripSeed.areas)
+}
+
+/** Restaurants with a price tier. → [{ id, name, tier, cuisine, lat, lng, price_inr:{min,max}, known_for, veg }] */
+export async function getRestaurants() {
+  return withFallback('restaurants', async () => N.asArray(await http('/restaurants')).map(N.restaurant), async () => tripSeed.restaurants)
+}
+
+/** Town bus corridors (route numbers, stops, first/last bus, trips per day). */
+export async function getBusRoutes() {
+  return withFallback('bus/routes', async () => N.asArray(await http('/bus/routes')).map(N.busRoute).filter((r) => r.stops.length >= 2), async () => tripSeed.busRoutes)
+}
+
+/**
+ * Ride-app price comparison for one leg and a group.
+ * Backend: POST /rides/quote → same shape as compareRideApps (live quotes when the team has them).
+ */
+export async function getRideQuotes({ from, to, km, minutes, people = 1, needs = [] }) {
+  return withFallback(
+    'rides/quote',
+    async () => N.asArray(await http('/rides/quote', {
+      method: 'POST',
+      body: { from: { lat: from.lat, lng: from.lng }, to: { lat: to.lat, lng: to.lng }, km, minutes, people, needs },
+    })).map(N.rideQuote),
+    async () => compareRideApps(km, minutes, people, needs),
+  )
+}
+
+/**
+ * Search From / To points: our own landmarks and places first (instant, offline),
+ * then OpenStreetMap results. → [{ id, name, detail, lat, lng, source }]
+ */
+export async function searchLocations(query, near) {
+  const q = query.trim().toLowerCase()
+  const local = [...seed.landmarks, ...seed.places]
+    .filter((p) => !q || p.name.toLowerCase().includes(q))
+    .slice(0, q ? 8 : 12)
+    .map((p) => ({ id: p.id, name: p.name, detail: p.category ? 'Yatra Pulse place' : 'Landmark', lat: p.lat, lng: p.lng, source: 'local' }))
+  if (q.length < 3) return local
+  const remote = await geocode(query, near)
+  const seen = new Set(local.map((l) => l.name.toLowerCase()))
+  return [...local, ...remote.filter((r) => !seen.has(r.name.toLowerCase()))].slice(0, 12)
+}
+
+/* ============================== FACILITIES ============================== */
+
+export async function getNearbyFacilities(latlng, profile = [], types = null) {
+  const wanted = (f) => !types || !types.length || types.includes(f.type)
+  return withFallback(
+    'facilities',
+    async () => {
+      const q = new URLSearchParams({ lat: latlng.lat, lng: latlng.lng, needs: toNeeds(profile).join(','), types: types ? types.join(',') : '' })
+      const list = N.asArray(await http(`/facilities?${q}`)).map(N.facility).filter(wanted)
+      // Ranking (walk time, access penalties) is done here so it matches the rest of the app.
+      return rankFacilities(list, latlng, profile)
+    },
+    async () => rankFacilities(demoFacilities().filter(wanted), latlng, profile),
+  )
+}
+
+/** All facilities with community reports applied (for Comfort Score). */
+export async function getFacilities() {
+  return withFallback('facilities', async () => N.asArray(await http('/facilities')).map(N.facility), async () => demoFacilities())
+}
+
+/* ================================ REPORTS =============================== */
+
+export async function submitReport(report) {
+  const full = {
+    id: uid(),
+    target_type: report.target_type,
+    target_id: report.target_id,
+    issue: report.issue,
+    note: report.note || '',
+    photo_preview_url: report.photo_preview_url || null,
+    lat: report.lat ?? null,
+    lng: report.lng ?? null,
+    gps_accuracy_m: report.gps_accuracy_m ?? null,
+    created_at: new Date().toISOString(),
+    reporter_trust: LS.get('trust', DEFAULT_REPORTER_TRUST),
+    target_name: report.target_name || null,
+    reported_inr: Number.isFinite(Number(report.reported_inr)) && Number(report.reported_inr) > 0 ? Number(report.reported_inr) : null,
+  }
+  // Keep photos out of localStorage (size); keep only a flag.
+  const stored = { ...full, photo_preview_url: full.photo_preview_url ? 'attached' : null }
+  const keepLocal = (extra = {}) => {
+    const all = getReports()
+    all.push({ ...stored, ...extra })
+    LS.set('reports', all.slice(-300))
+    return all
+  }
+  return withFallback(
+    'reports',
+    async () => {
+      // The blob: preview URL is useless to the server; photo upload is a later step.
+      const r = await http('/reports', { method: 'POST', body: { ...full, photo_preview_url: null, has_photo: Boolean(full.photo_preview_url) } })
+      keepLocal({ synced: true, id: r?.report?.id || full.id }) // so history still shows it if a later call falls back
+      return { ok: true, report: r?.report || stored, summary: N.reportSummary(r?.summary) }
+    },
+    async () => {
+      const all = keepLocal({ synced: false })
+      await delay(300)
+      const summary = summarizeReports(all, full.target_id, full.issue)
+      return { ok: true, report: stored, summary: { ...summary, progress: verifyProgress(summary) } }
+    },
+  )
+}
+
+/** Community-report status for one facility, place or price item. */
+export async function getReportStatus(targetId) {
+  return withFallback(
+    'reports/status',
+    async () => N.reportStatus(await http(`/reports/status/${encodeURIComponent(targetId)}`)),
+    async () => reportStatusFor(getReports(), targetId),
+  )
+}
+
+/**
+ * Report history for one city card: reports on the place itself plus on
+ * facilities within 500 m (toilets, ramps, water…). Newest first.
+ * → [{ ...report, target_name, distance_m, about: 'place'|'nearby', verified, remaining_reports, progress }]
+ */
+export async function getPlaceReportHistory(place, limit = 12) {
+  return withFallback(
+    'places/reports',
+    async () => N.asArray(await http(`/places/${encodeURIComponent(place.id)}/reports?limit=${limit}`)).map(N.reportRow),
+    async () => localPlaceHistory(place, limit),
+  )
+}
+
+function localPlaceHistory(place, limit) {
+  const all = getReports()
+  const nearby = new Map(
+    seed.facilities
+      .map((f) => [f.id, { name: f.name, d: Math.round(haversine(place, f)) }])
+      .filter(([, v]) => v.d <= 500),
+  )
+  return all
+    .filter((r) => r.target_id === place.id || nearby.has(r.target_id))
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .slice(0, limit)
+    .map((r) => {
+      const s = summarizeReports(all, r.target_id, r.issue)
+      const near = nearby.get(r.target_id)
+      return {
+        ...r,
+        target_name: r.target_name || near?.name || place.name,
+        about: r.target_id === place.id ? 'place' : 'nearby',
+        distance_m: near?.d ?? 0,
+        ...s,
+        progress: verifyProgress(s),
+      }
+    })
+}
+
+/** Recent reports (newest first) with their verification progress. */
+export async function getRecentReports(limit = 20) {
+  // (also used by the Report history screen)
+  return withFallback(
+    'reports/list',
+    async () => N.asArray(await http(`/reports?limit=${limit}`)).map(N.reportRow),
+    async () => localRecentReports(limit),
+  )
+}
+
+function localRecentReports(limit) {
+  const all = getReports()
+  return [...all]
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .slice(0, limit)
+    .map((r) => {
+      const s = summarizeReports(all, r.target_id, r.issue)
+      return { ...r, ...s, progress: verifyProgress(s) }
+    })
+}
+
+/* ============================== GROUP SWIPE ============================= */
+
+/**
+ * Demo group sync: BroadcastChannel('yatra-group-' + code) between browser tabs.
+ * Later swap this for Supabase Realtime with the same { post, close } shape.
+ */
+export function openGroupChannel(code, onMessage) {
+  if (typeof BroadcastChannel === 'undefined') return { post() {}, close() {}, supported: false }
+  const ch = new BroadcastChannel(`yatra-group-${code}`)
+  ch.onmessage = (e) => onMessage?.(e.data)
+  return { post: (msg) => ch.postMessage(msg), close: () => ch.close(), supported: true }
+}
+
+export function makeGroupCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  return Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('')
+}
