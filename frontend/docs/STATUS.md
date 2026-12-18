@@ -1,5 +1,11 @@
 # Yatra Pulse frontend — status (v1.22.0, 18 Dec 2026)
 
+## Plan section 2 (Dec 18): architecture docs, no app changes
+
+- New `docs/ARCHITECTURE.md`: current stack vs the plan's MVP stack, what each gap needs and who owns it, the 7 backend modules mapped to today's routes, tables and frontend files.
+- `docs/DATA_MODEL.md`: report `detail` (JSONB), evidence consent check, one-report-per-day unique index, observation-date index, moderation and independent-confirmation rules, retention table. Schema loads cleanly in PostgreSQL 16 (PostGIS stubbed) and the new constraints were tested.
+- Team decisions left open: Next.js/TypeScript (after review), MongoDB → PostgreSQL, Supabase Auth, n8n → Python worker, one AI provider.
+
 ## v1.22.0 (Dec 18): plan section 1 gaps closed
 - §1.1 Accessibility first: Yatra Access moved next to Discover in the menu; Fair Price and Ask away are
   marked Beta (secondary modules); Yatra Access says "Pilot city Puducherry, wheelchair access first".

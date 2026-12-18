@@ -98,7 +98,10 @@ create table accessibility_reports (
   value           text not null check (value in ('yes','no','partial')),
   kind            text not null check (kind in ('confirm','change')),
   note            text check (length(note) <= 280),
+  detail          jsonb check (detail is null or jsonb_typeof(detail) = 'object'),  -- ramp gradient/width/condition, door width_cm, lift status, toilet details
   evidence_key    text,                             -- object-storage key, EXIF stripped
+  evidence_consent boolean not null default false,
+  check (evidence_key is null or evidence_consent),
   observed_at     timestamptz not null,
   submitted_at    timestamptz not null,
   received_at     timestamptz not null default now(),
@@ -107,6 +110,10 @@ create table accessibility_reports (
 );
 create index ar_place_attr_idx on accessibility_reports (place_id, attribute, observed_at desc);
 create index ar_moderation_idx on accessibility_reports (moderation) where moderation = 'pending';
+create index ar_observed_idx on accessibility_reports (observed_at desc);
+-- One report per fact per person per day (frontend: accessFacts.reportAllowed). The 20-a-day cap is checked in the service / Redis.
+create unique index ar_one_per_day on accessibility_reports
+  (reporter_id, place_id, attribute, ((received_at at time zone 'Asia/Kolkata')::date));
 
 create table report_votes (
   report_id       uuid not null references accessibility_reports(id) on delete cascade,
@@ -203,6 +210,20 @@ create table notifications (
 | Price benchmark needs at least 3 comparable observations; under 10 it is "indicative". Fair maximum = min(max, 1.5 × median). | Same numbers as `src/utils/priceRules.js` and `src/api/team.js`. |
 | Deleting an account removes profile and accessibility profile; reports stay without the reporter id. | `on delete set null` / `cascade`. |
 | Evidence photos: EXIF stripped before storage, kept 180 days, then deleted. | Upload service + retention job. |
+| Safety-critical changes (step-free entrance, ramp, door, lift, toilet) and any change to a known value start as `pending` and need a moderator. | Service layer; same list as `SAFETY_CRITICAL` in `accessFacts.js`. |
+| Confirmations count once per person (independent confirmations only). | `count(distinct reporter_id)` in the fact update. |
+
+## Retention and deletion
+
+| Data | Kept | Then |
+|---|---|---|
+| Evidence photos (object storage) | 180 days after the report is moderated | Deleted by the retention job; `evidence_key` set to null. |
+| Rejected reports | 1 year | Deleted, keeping the `moderation_actions` row. |
+| Accessibility reports (accepted) | While the place exists | Reporter id set to null on account deletion. |
+| User profile, accessibility profile, connections, posts | Until the account is deleted | Deleted (`cascade`) within 30 days of the request. |
+| Notifications | 90 days | Deleted. |
+| Request logs | 30 days, no tokens, no passwords, IPs truncated | Deleted. |
+| Price observations | Indefinitely (no personal data) | — |
 
 ## Freshness and confidence (same as the frontend)
 
