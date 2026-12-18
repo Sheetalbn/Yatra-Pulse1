@@ -313,3 +313,54 @@ calls them through `src/api/team.js` whenever the matching route above answers 4
 | Restaurants (map, Trip Plan) | `GET /api/places/` | Sheetal |
 | One restaurant's menu | `GET /api/menus/{place_id}` | Sheetal |
 | Connection check | `GET /health` | Sheetal |
+
+## Accessibility facts and offline reports (v1.18.0, proposed)
+
+From the Improvements & Implementation Plan §1.2–1.4 and §8. Until these routes exist the app keeps
+reports on the device and labels them "kept on this device only". Full table design: `docs/DATA_MODEL.md`.
+
+### Idempotency (all POSTs that create a report)
+
+The app sends `Idempotency-Key: <id>` and the same `id` in the body. It retries with the **same key**
+after a network error or when the device comes back online. The server must store the key and, on a
+repeat, return the first answer (200/201) without creating a second row. 404/405/501 tells the app the
+route isn't ready; it then stops retrying and keeps the item on the device.
+
+### Place and facility objects: optional `access_facts`
+
+```json
+"access_facts": [
+  { "key": "ramp", "value": "partial", "detail": "Ramp at side door, steep (about 1:8)",
+    "source_type": "team_survey", "observed_at": "2026-12-10T09:30:00Z", "verified_at": "2026-12-15T11:00:00Z",
+    "confirmations": 2, "disputes": 0 }
+]
+```
+
+- `key`: one of `step_free_entrance, ramp, door_width, parking_dropoff, lift, circulation, seating,
+  accessible_toilet, shade, visual_support, hearing_support, quiet_space`.
+- `value`: `yes | no | partial | unknown`. Leave a key out (or send `unknown`) when nobody has seen it.
+  **Never** send `no` for missing data.
+- `source_type`: `official | team_survey | community | estimate`. Never "certified".
+- The app works out freshness (Current, Needs reconfirmation, Outdated, Disputed, Unverified) and
+  confidence itself; the server may also send `status` and `expires_at`.
+- Without `access_facts` the app reads the older `accessibility` object and shows those facts as
+  "Team estimate", Unverified. A missing field stays unknown.
+
+### `POST /places/{place_id}/accessibility-reports`
+
+```json
+{ "id": "obs-promenade-beach-ramp-m4x2k1-ab12c", "place_id": "promenade-beach", "attribute": "ramp",
+  "value": "no", "kind": "change", "note": "Ramp blocked by a cart", "has_photo": false,
+  "observed_at": "2026-12-18T05:10:00Z", "submitted_at": "2026-12-18T05:10:00Z" }
+```
+
+`kind` is `confirm` (still true) or `change`. → `201 { "report": { …, "moderation": "pending" } }`.
+A `change` must not overwrite the published fact; it adds a dispute until moderated.
+
+### `GET /places/{place_id}/accessibility-reports?limit=20`
+
+→ reports newest first (for the fact's history list). Reporter shown only as "traveller".
+
+### `POST /reports` (existing)
+
+Now also sent with `Idempotency-Key`; the body `id` is the key.

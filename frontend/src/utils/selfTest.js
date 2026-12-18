@@ -3,13 +3,14 @@
 import { places, facilities, benchmarks, sampleBills } from '../data/puducherrySeed.js'
 import { evaluateFairPrice, explainBill } from './priceRules.js'
 import { rankFacilities, recommendedAlternative, comfortScore } from './mobilityRules.js'
-import { buildFeed } from './feedRules.js'
+import { buildFeed, tipsFor } from './feedRules.js'
 import { summarizeReports } from './trustRules.js'
 import { toNeeds, needsLabel } from './needs.js'
 import { placeMeetsProfile } from './mobilityRules.js'
 import { legOptions, recommendMode, compareRideApps, foodCost, restaurantsNear, areaFor, planTotals, tierForAmount, busPlan, busTiming, toMinutes } from './tripRules.js'
 import { areas, restaurants, busRoutes } from '../data/tripSeed.js'
 import { cityParts, cityHHMM, cityTime } from '../state/clock.js'
+import { placeFacts, freshness, confidence, matchRequirements, makeObservation, lastConfirmed, reportAllowed, detailText } from './accessFacts.js'
 
 const PROMENADE = { lat: 11.9338, lng: 79.8342 }
 
@@ -57,7 +58,27 @@ export function runSelfTest() {
   const quiet = buildFeed(places, { mode: 'quiet', userLocation: PROMENADE })
   check('Quiet feed only has calm places', quiet.every((p) => p.peace_score >= 7 || p.is_hidden_gem))
   const popular = buildFeed(places, { mode: 'popular', userLocation: PROMENADE })
-  check('Popular feed: 4th card is lesser-known', popular[3]?.popularity_score < 50, popular[3]?.name)
+  const picks = places.filter((p) => p.featured_rank != null).length
+  check('Popular feed: team picks first, in their order', popular.slice(0, picks).every((p, i) => p.featured_rank === i + 1), popular.slice(0, 3).map((p) => p.name))
+  check('Popular feed: after the picks, every 4th card is lesser-known', popular[picks + 3]?.popularity_score < 50, popular[picks + 3]?.name)
+  const stays = buildFeed(places, { categories: ['stay'] })
+  check('Where to stay filter shows only stays, each with a stay type', stays.length >= 4 && stays.every((p) => p.category === 'stay' && p.stay_type), stays.map((p) => p.name))
+  const exp = buildFeed(places, { categories: ['experience'] })
+  check('Experiences filter: pottery, bamboo, sailing, surfing, scuba', ['pottery-workshop', 'bamboo-workshop', 'sunset-yacht-sailing', 'surfing-serenity', 'scuba-diving'].every((id) => exp.some((p) => p.id === id)), exp.map((p) => p.name))
+  check('Every card in a group says which group', places.filter((p) => p.collections).every((p) => p.collections[0]?.length > 3))
+  check('Tips show for one chosen category only', tipsFor(['stay']).length === 2 && tipsFor(['food', 'stay']).length === 0 && /Rock Beach/.test(tipsFor(['stay'])[0][1]))
+  const prices = (id) => places.find((p) => p.id === id)?.est_spend_inr
+  check('Team budgets: Surguru ₹100–250, scuba ₹5,000–8,000, sunrise date free', prices('family-tiffin-mission-st').max === 250 && prices('scuba-diving').min === 5000 && prices('beach-sunrise-date').max === 0)
+  // §1.4 evidence-based verification
+  const p3 = { id: 'y', name: 'Y', access_facts: [{ key: 'seating', value: 'yes', source_type: 'community', observed_at: '2026-12-10', confirmations: 0 }] }
+  const same = [1, 2, 3].map((i) => ({ ...makeObservation({ placeId: 'y', attribute: 'seating', value: 'yes', kind: 'confirm', reporterId: 'u1', now: new Date(`2026-12-1${i}T10:00:00Z`) }) }))
+  check('The same person confirming three times counts once', placeFacts(p3, same, new Date('2026-12-18T12:00:00Z').getTime()).find((f) => f.key === 'seating').confirmations === 1)
+  check('A change to a safety-critical fact goes to moderation', makeObservation({ placeId: 'y', attribute: 'ramp', value: 'no', kind: 'change', currentValue: 'yes' }).moderation === 'pending'
+    && makeObservation({ placeId: 'y', attribute: 'shade', value: 'yes', kind: 'change', currentValue: 'unknown' }).moderation === 'none')
+  const today = [makeObservation({ placeId: 'y', attribute: 'ramp', value: 'no', reporterId: 'u1' })]
+  check('One report per fact per person per day', !reportAllowed(today, { reporterId: 'u1', placeId: 'y', attribute: 'ramp' }).ok && reportAllowed(today, { reporterId: 'u2', placeId: 'y', attribute: 'ramp' }).ok)
+  check('Ramp details are kept with the report', detailText(makeObservation({ placeId: 'y', attribute: 'ramp', value: 'partial', detail: { gradient: 'Steep', condition: 'Damaged' } }).detail).includes('Steep'))
+  check('Closed shops are gone (Kasha Ki Aasha, Handmade Paper Factory)', !places.some((p) => /kasha|handmade paper/i.test(p.name)))
 
   const now = Date.now()
   const reports = [0, 1, 2].map((i) => ({ target_id: 'x', issue: 'closed', created_at: new Date(now - i * 3600e3).toISOString(), reporter_trust: 0.55 }))
@@ -112,6 +133,35 @@ export function runSelfTest() {
   check('Before the first bus: wait until the first one', tm.available && /First bus 4:00 AM/.test(tm.text), tm.text)
   const withBus = legOptions({ km: 9, driveMinutes: 25, people: 2, benchmarks, bus: toParadise }).find((o) => o.id === 'bus')
   check('Bus option carries the route plan', withBus.available && withBus.bus_plan && /22A/.test(withBus.note))
+
+  // structured accessibility facts (plan §1.2–1.4)
+  const NOW = new Date('2026-12-18T12:00:00Z').getTime()
+  const promenade = places.find((p) => p.id === 'promenade-beach') || places[0]
+  const pf = placeFacts(promenade, [], NOW)
+  check('Facts: 12 attributes, missing ones stay "unknown"', pf.length === 12 && pf.find((f) => f.key === 'lift').value === 'unknown' && pf.find((f) => f.key === 'accessible_toilet').value === 'unknown')
+  check('Facts: seed estimates are Unverified, never Current', pf.filter((f) => f.value !== 'unknown').every((f) => f.status === 'unverified'))
+  const toilet = facilities.find((f) => f.type === 'toilet' && !f.accessibility.wheelchair)
+  check('Facts: a facility\'s default "false" is not turned into "No"', placeFacts(toilet, [], NOW).every((f) => f.value !== 'no'))
+  const lift = { key: 'lift', value: 'yes', source_type: 'team_survey', observed_at: '2026-11-03', confirmations: 2 }
+  const door = { key: 'door_width', value: 'yes', source_type: 'team_survey', observed_at: '2026-11-03', confirmations: 2 }
+  check('Freshness: a lift seen 45 days ago needs reconfirmation, a door is still current', freshness(lift, NOW) === 'needs_reconfirmation' && freshness(door, NOW) === 'current')
+  check('Freshness: lift report goes Outdated after two windows', freshness({ ...lift, observed_at: '2026-09-01' }, NOW) === 'outdated')
+  check('Confidence decays faster for lifts than doors', confidence(lift, NOW) < confidence(door, NOW), { lift: confidence(lift, NOW), door: confidence(door, NOW) })
+  const p2 = { id: 'x', name: 'X', access_facts: [{ key: 'ramp', value: 'yes', source_type: 'team_survey', observed_at: '2026-12-10', confirmations: 1 }] }
+  const change = { ...makeObservation({ placeId: 'x', attribute: 'ramp', value: 'no', kind: 'change', now: new Date('2026-12-17T09:00:00Z') }) }
+  const ramp = placeFacts(p2, [change], NOW).find((f) => f.key === 'ramp')
+  check('Change report: fact becomes Disputed, old value and history kept', ramp.status === 'disputed' && ramp.value === 'yes' && ramp.reported_change.value === 'no' && ramp.history.length === 1)
+  const confirm = makeObservation({ placeId: 'x', attribute: 'ramp', value: 'yes', kind: 'confirm', now: new Date('2026-12-18T09:00:00Z') })
+  const ramp2 = placeFacts(p2, [confirm], NOW).find((f) => f.key === 'ramp')
+  check('Confirmation raises confidence and sets last confirmed', ramp2.confirmations === 2 && ramp2.confidence > placeFacts(p2, [], NOW).find((f) => f.key === 'ramp').confidence && lastConfirmed([ramp2]).startsWith('2026-12-18'))
+  const m = matchRequirements(pf, ['step_free_entrance', 'lift', 'accessible_toilet'])
+  check('Requirements: unknowns are counted as "not known", not as met or not met', m.total === 3 && m.unknown.length === 2)
+
+  // price fairness wording (plan §5.3–5.4)
+  const few = evaluateFairPrice('x', 300, {}, [{ item_key: 'x', item_name: 'X', min_inr: 100, max_inr: 150, median_inr: 120, sample_size: 4, source_label: 'Menus', unit: 'per_item' }])
+  check('Few prices: result is labelled indicative and shows the median', few.indicative === true && few.median_inr === 120)
+  check('Under 3 prices: no verdict at all', evaluateFairPrice('x', 300, {}, [{ item_key: 'x', min_inr: 100, max_inr: 150, sample_size: 2 }]).verdict === 'Insufficient Data')
+  check('Advice never accuses the business', !/overcharg|cheat|scam|rip.?off/i.test(few.advice), few.advice)
 
   const failed = results.filter((r) => !r.pass).length
   console.log(`\n${results.length - failed}/${results.length} checks passed`)

@@ -6,10 +6,10 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, animate } from 'framer-motion'
 import {
-  Heart, X, Waves, Landmark, UtensilsCrossed, ShoppingBag, Flower2, Trees, Gem, Leaf, Users, Clock, Info, Sparkles, Store,
+  Heart, X, Waves, Landmark, UtensilsCrossed, ShoppingBag, Flower2, Trees, Gem, BedDouble, Compass, Leaf, Users, Clock, Info, Sparkles, Store,
   AlertTriangle, RotateCw, Flag, BadgeCheck, MapPin, Footprints, Wallet, Flame, CheckCircle2,
 } from 'lucide-react'
-import { AccessBadges, DataBadge, spendLabel, CATEGORY_LABEL, WebsiteLink, AddressLine } from './ui.jsx'
+import { AccessBadges, DataBadge, placeSpend, PlaceNotes, CATEGORY_LABEL, WebsiteLink, AddressLine } from './ui.jsx'
 import { formatWalk, formatDistance } from '../utils/geo.js'
 import { placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard } from '../utils/needs.js'
@@ -20,7 +20,7 @@ import { usePlacePhoto } from '../api/photos.js'
 import { ISSUE_LABEL, timeAgo, VerifyBar } from './ReportStatus.jsx'
 
 export const CATEGORY_ICON = {
-  beach: Waves, heritage: Landmark, food: UtensilsCrossed, market: ShoppingBag, spiritual: Flower2, nature: Trees, hidden_gem: Gem,
+  beach: Waves, heritage: Landmark, food: UtensilsCrossed, market: ShoppingBag, spiritual: Flower2, nature: Trees, hidden_gem: Gem, stay: BedDouble, experience: Compass,
 }
 
 const SWIPE_THRESHOLD = 110
@@ -164,7 +164,7 @@ const SwipeCard = forwardRef(function SwipeCard(
             <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2.5 py-1 text-xs font-bold text-slate-800 backdrop-blur">
                 {isStore ? <Store size={13} aria-hidden /> : <Icon size={13} aria-hidden />}
-                {CATEGORY_LABEL[place.category]}
+                {place.stay_type || place.collections?.[0] || CATEGORY_LABEL[place.category]}
               </span>
               {place.is_hidden_gem && place.category !== 'hidden_gem' && <span className="inline-flex items-center gap-1 rounded-full bg-slate-900/80 px-2.5 py-1 text-xs font-bold text-amber-200 backdrop-blur"><Gem size={13} aria-hidden />Hidden gem</span>}
               {place.tags?.includes('family-run') && <span className="rounded-full bg-white/85 px-2.5 py-1 text-xs font-bold text-rose-700 backdrop-blur">Family-run</span>}
@@ -204,11 +204,12 @@ const SwipeCard = forwardRef(function SwipeCard(
             ) : (
               <>
                 <p className="text-[15px] leading-snug text-slate-700">{place.short_desc}</p>
+                <PlaceNotes place={place} />
                 <AddressLine place={place} />
                 {place.website && <WebsiteLink place={place} className="self-start" />}
 
                 <div className="grid grid-cols-2 gap-2">
-                  <Stat Icon={Wallet} label="Spend" value={spendLabel(place.est_spend_inr)} />
+                  <Stat Icon={Wallet} label="Spend" value={placeSpend(place)} />
                   <Stat Icon={Footprints} label="From you" value={formatWalk(place.distance_m, profile).replace(' walk', '')} />
                 </div>
                 {mode === 'quiet'

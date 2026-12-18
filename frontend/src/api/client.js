@@ -2,6 +2,7 @@
 // Each function asks the FastAPI backend first and falls back to the built-in
 // sample data (seed + localStorage) only for endpoints that are not ready or
 // when the server is unreachable — see api/http.js and docs/API_CONTRACT.md.
+import { enqueue } from '../state/outbox.js'
 import { http, withFallback } from './http.js'
 import * as N from './normalize.js'
 import { toNeeds } from '../utils/needs.js'
@@ -11,7 +12,7 @@ import { buildFeed } from '../utils/feedRules.js'
 import { haversine } from '../utils/geo.js'
 import { rankFacilities } from '../utils/mobilityRules.js'
 import { evaluateFairPrice, explainBill as explainBillRule } from '../utils/priceRules.js'
-import { firstRoute, scanReceipt, withMenuPrices, popularDishBenchmarks, menuBenchmark, menuBenchmarksForLines, teamRestaurants, teamEateries } from './team.js'
+import { firstRoute, scanReceipt, withMenuPrices, popularDishBenchmarks, menuBenchmark, menuBenchmarksForLines, teamRestaurants, teamEateries, bundledRestaurants, bundledEateries } from './team.js'
 import { applyReportsToFacilities, applyReportsToPlaces, summarizeReports, reportStatusFor, verifyProgress, DEFAULT_REPORTER_TRUST } from '../utils/trustRules.js'
 import { getWalkingRoute, getDrivingDistance, geocode } from './routing.js'
 import { compareRideApps } from '../utils/tripRules.js'
@@ -118,13 +119,20 @@ export async function getPlace(id) {
   )
 }
 
+/** Add the bundled menu restaurants to a list, skipping any the list already has (same id). */
+function withRestaurants(list, bundled, norm = N.place) {
+  const have = new Set(list.map((x) => String(x.id)))
+  return [...list, ...bundled().map(norm).filter((x) => !have.has(String(x.id)))]
+}
+
 /** All places (tourist spots + stores & eateries) for the map. */
 export async function getAllPlaces() {
   // Team backend: our place list plus the real restaurants from its menu dataset.
-  return withFallback('places', () => firstRoute(
+  // The 31 menu restaurants are always added (bundled menus); a backend's own copy of one wins.
+  return withFallback('places', async () => withRestaurants(await firstRoute(
     async () => N.asArray(await http('/places')).map(N.place),
     async () => [...demoPlaces(), ...(await teamEateries()).map(N.place)],
-  ), async () => demoPlaces())
+  ), bundledEateries), async () => withRestaurants(demoPlaces(), bundledEateries))
 }
 
 /* ================================ PRICES ================================ */
@@ -275,10 +283,10 @@ export async function getAreaGuides() {
 /** Restaurants with a price tier. → [{ id, name, tier, cuisine, lat, lng, price_inr:{min,max}, known_for, veg }] */
 export async function getRestaurants() {
   // Team backend: real restaurants from its menu dataset first, then our list.
-  return withFallback('restaurants', () => firstRoute(
+  return withFallback('restaurants', async () => withRestaurants(await firstRoute(
     async () => N.asArray(await http('/restaurants')).map(N.restaurant),
     async () => [...(await teamRestaurants()).map(N.restaurant), ...tripSeed.restaurants],
-  ), async () => tripSeed.restaurants)
+  ), bundledRestaurants, N.restaurant), async () => withRestaurants(tripSeed.restaurants, bundledRestaurants, N.restaurant))
 }
 
 /** Town bus corridors (route numbers, stops, first/last bus, trips per day). */
@@ -374,6 +382,8 @@ export async function submitReport(report) {
     },
     async () => {
       const all = keepLocal({ synced: false })
+      // Offline or backend down: queue it with its id as the idempotency key; sent when back online.
+      enqueue({ id: full.id, path: '/reports', body: { ...full, photo_preview_url: null, has_photo: Boolean(full.photo_preview_url) }, label: `Report: ${full.issue} at ${full.target_name || full.target_id}` })
       await delay(300)
       const summary = summarizeReports(all, full.target_id, full.issue)
       return { ok: true, report: stored, summary: { ...summary, progress: verifyProgress(summary) } }

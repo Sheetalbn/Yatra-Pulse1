@@ -3,7 +3,7 @@
 import L from 'leaflet'
 import {
   Toilet, Accessibility, Droplets, Hospital, CircleParking, Armchair, Baby, Bus, TrendingUp, MapPin,
-  Waves, Landmark, UtensilsCrossed, ShoppingBag, Flower2, Trees, Gem,
+  Waves, Landmark, UtensilsCrossed, ShoppingBag, Flower2, Trees, Gem, BedDouble, Compass,
 } from 'lucide'
 import { FACILITY_TYPES } from '../utils/mobilityRules.js'
 
@@ -12,11 +12,11 @@ export const FAC_ICON_NODE = {
   rest_area: Armchair, baby_care: Baby, bus_stop: Bus, ramp: TrendingUp,
 }
 export const PLACE_ICON_NODE = {
-  beach: Waves, heritage: Landmark, food: UtensilsCrossed, market: ShoppingBag, spiritual: Flower2, nature: Trees, hidden_gem: Gem,
+  beach: Waves, heritage: Landmark, food: UtensilsCrossed, market: ShoppingBag, spiritual: Flower2, nature: Trees, hidden_gem: Gem, stay: BedDouble, experience: Compass,
 }
 export const PLACE_COLOR = {
   // jewel tones that sit well on the ivory map
-  beach: '#2c6e8f', heritage: '#9c6b2f', spiritual: '#a8592b', nature: '#2f6b4f', hidden_gem: '#1f5f55', food: '#8c2f39', market: '#5b4a8b',
+  beach: '#2c6e8f', heritage: '#9c6b2f', spiritual: '#a8592b', nature: '#2f6b4f', hidden_gem: '#1f5f55', food: '#8c2f39', market: '#5b4a8b', stay: '#0f5b78', experience: '#b4532a',
 }
 export const isStore = (p) => p.category === 'food' || p.category === 'market'
 

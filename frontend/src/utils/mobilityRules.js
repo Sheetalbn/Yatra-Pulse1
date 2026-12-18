@@ -112,7 +112,10 @@ function placeMeetsNeed(place, need) {
     case 'wheelchair':
       if (a.wheelchair === 'yes') return { ok: true, reason: 'Wheelchair accessible' }
       if (a.wheelchair === 'partial' && a.step_free_entry) return { ok: true, reason: 'Partly accessible, step-free entry' }
-      return { ok: false, reason: 'not wheelchair-accessible' }
+      // Never turn missing data into a verdict (plan §1.2): unknown is said as unknown.
+      if (!a.wheelchair || a.wheelchair === 'unknown') return { ok: false, unknown: true, reason: 'wheelchair access not known yet' }
+      if (a.wheelchair === 'partial') return { ok: false, reason: 'reported only partly wheelchair-accessible' }
+      return { ok: false, reason: 'reported not wheelchair-accessible' }
     case 'senior_visual':
       if (a.effort === 'tiring') return { ok: false, reason: 'tiring and uneven for senior or visual assist' }
       return { ok: true, reason: '' }

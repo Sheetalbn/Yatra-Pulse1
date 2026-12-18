@@ -1,15 +1,18 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue } from 'framer-motion'
-import { Compass, Navigation, Heart, Info, Flame, Leaf, SlidersHorizontal, RotateCcw, Undo2, Users, X, MapPin, Droplets, Toilet, IndianRupee, Loader2, Map as MapIcon, Flag } from 'lucide-react'
+import { Compass, Navigation, Heart, Info, Flame, Leaf, SlidersHorizontal, RotateCcw, Undo2, Users, X, MapPin, Droplets, Toilet, IndianRupee, Loader2, Map as MapIcon, Flag, List } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { getDiscoveryFeed, recordSwipe, recordView, getNearbyFacilities, getBenchmarks } from '../api/client.js'
-import { CATEGORY_FILTERS } from '../utils/feedRules.js'
+import { CATEGORY_FILTERS, BUDGET_ANY, budgetText, tipsFor } from '../utils/feedRules.js'
 import { FACILITY_TYPES } from '../utils/mobilityRules.js'
 import { formatWalk } from '../utils/geo.js'
 import SwipeCard, { SwipeButtons } from './SwipeCard.jsx'
 import GroupSwipe from './GroupSwipe.jsx'
 import StoryPlayer from './StoryPlayer.jsx'
-import { Chip, DataBadge, AccessBadges, spendLabel, inr, ErrorState, errorText, EmeraldPanel, WebsiteLink, AddressLine } from './ui.jsx'
+import { Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, CategoryTips, inr, ErrorState, errorText, EmeraldPanel, WebsiteLink, AddressLine } from './ui.jsx'
+import AccessFacts from './AccessFacts.jsx'
+import PlaceList from './PlaceList.jsx'
+import { useA11yPrefs, setA11yPref } from '../state/a11yPrefs.js'
 import ReportStatus from './ReportStatus.jsx'
 import MobileDiscover from './MobileDiscover.jsx'
 import { useMediaQuery, PHONE_QUERY } from '../utils/useMediaQuery.js'
@@ -38,12 +41,13 @@ export default function SwipeDeck() {
   const [detailsFor, setDetailsFor] = useState(null)
   const [groupOpen, setGroupOpen] = useState(Boolean(group))
   const isPhone = useMediaQuery(PHONE_QUERY)
+  const { listView } = useA11yPrefs()
   const { setDarkPage } = useApp()
   // Desktop Discover: paint the whole page emerald (no ivory strips around the hero).
   useEffect(() => {
-    setDarkPage(!isPhone && !groupOpen)
+    setDarkPage(!isPhone && !groupOpen && !listView)
     return () => setDarkPage(false)
-  }, [isPhone, groupOpen, setDarkPage])
+  }, [isPhone, groupOpen, listView, setDarkPage])
   // One handle per card, keyed by place id. (A single shared ref broke after the
   // first swipe: the departing card cleared it after the new top card had set it.)
   const handles = useRef({})
@@ -150,6 +154,18 @@ export default function SwipeDeck() {
 
   if (groupOpen) return <GroupSwipe onClose={() => setGroupOpen(false)} />
 
+  if (listView) {
+    return (
+      <>
+        <PlaceList feed={feed} loading={loading} mode={mode} setMode={setMode} categories={categories} toggleCategory={toggleCategory}
+          onDetails={setDetailsFor} onCards={() => setA11yPref('listView', false)} />
+        <AnimatePresence>
+          {detailsFor && <DetailsDrawer place={detailsFor} onClose={() => setDetailsFor(null)} onSave={() => { saveOnly(detailsFor.id); announce(`Saved ${detailsFor.name}`); setDetailsFor(null) }} />}
+        </AnimatePresence>
+      </>
+    )
+  }
+
   if (isPhone) {
     return (
       <>
@@ -222,14 +238,14 @@ export default function SwipeDeck() {
             <button type="button" onClick={() => setShowFilters((s) => !s)} aria-expanded={showFilters}
               className="inline-flex min-h-12 items-center gap-2 rounded-xl px-2 text-sm font-semibold text-[#e9e1cc] hover:bg-white/5 hover:text-white">
               <SlidersHorizontal size={18} aria-hidden /> Filters
-              <span className="text-[#b7c6bd]">· up to {inr(budgetMax)} · {radiusKm ? `${radiusKm} km` : 'any distance'}</span>
+              <span className="text-[#b7c6bd]">· {budgetText(budgetMax)} · {radiusKm ? `${radiusKm} km` : 'any distance'}</span>
             </button>
             {showFilters && (
               <div className="mt-2 space-y-4 rounded-2xl bg-white/[.06] p-4 ring-1 ring-white/10">
                 <label className="block">
-                  <span className="flex justify-between text-sm font-semibold text-white"><span>Budget per stop</span><span>{inr(budgetMax)}</span></span>
+                  <span className="flex justify-between text-sm font-semibold text-white"><span>Budget per stop</span><span>{budgetMax >= BUDGET_ANY ? 'Any' : inr(budgetMax)}</span></span>
                   <input type="range" min={100} max={3000} step={100} value={budgetMax} onChange={(e) => setBudgetMax(Number(e.target.value))}
-                    className="mt-2 h-12 w-full accent-[#f8c42e]" aria-valuetext={`${budgetMax} rupees`} />
+                    className="mt-2 h-12 w-full accent-[#f8c42e]" aria-valuetext={budgetMax >= BUDGET_ANY ? 'Any budget' : `${budgetMax} rupees`} />
                 </label>
                 <div>
                   <span className="text-sm font-semibold text-white">Distance</span>
@@ -244,6 +260,7 @@ export default function SwipeDeck() {
                 <Chip tone="dark" key={c.id} active={categories.includes(c.id)} onClick={() => toggleCategory(c.id)}>{c.label}</Chip>
               ))}
             </div>
+            <CategoryTips tips={tipsFor(categories)} dark className="mt-2" />
           </div>
 
           {/* Deck */}
@@ -322,6 +339,9 @@ export default function SwipeDeck() {
             )}
             <button type="button" onClick={undo} disabled={!history.length} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl px-3 font-semibold text-[#e9e1cc] hover:bg-white/5 hover:text-white disabled:opacity-40">
               <Undo2 size={16} aria-hidden /> Undo
+            </button>
+            <button type="button" onClick={() => setA11yPref('listView', true)} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl px-3 font-semibold text-[#e9e1cc] hover:bg-white/5 hover:text-white">
+              <List size={16} aria-hidden /> List view
             </button>
           </div>
         </div>
@@ -413,12 +433,14 @@ export function PlaceDetails({ place, compact = false }) {
           <DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} />
         </div>
         <p className="mt-1 text-sm text-slate-600">{place.short_desc}</p>
+        <PlaceNotes place={place} className="mt-1.5" />
         <AddressLine place={place} className="mt-1.5" />
         {place.website && <WebsiteLink place={place} className="mt-2" />}
-        <p className="mt-2 text-sm text-slate-700"><strong>Typical spend:</strong> {spendLabel(place.est_spend_inr)} · <strong>Quiet:</strong> {place.quiet_hours}</p>
+        <p className="mt-2 text-sm text-slate-700"><strong>Typical spend:</strong> {placeSpend(place)} · <strong>Quiet:</strong> {place.quiet_hours}</p>
       </div>
 
       {!compact && <AccessBadges accessibility={place.accessibility} />}
+      <AccessFacts place={place} />
       {!compact && place.story && <StoryPlayer place={place} />}
 
       <section>

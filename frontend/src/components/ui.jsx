@@ -104,6 +104,34 @@ export function formatDate(d) {
 
 export const inr = (n) => (n == null || Number.isNaN(n) ? 'N/A' : `₹${Math.round(n).toLocaleString('en-IN')}`)
 
+/** Spend with its unit when known: "₹200 to ₹500 per person", "₹1,000 to ₹2,000 a night". */
+export function placeSpend(p) {
+  const base = spendLabel(p?.est_spend_inr)
+  return p?.budget_note && base !== 'Free' && base !== 'N/A' ? `${base} ${p.budget_note}` : base
+}
+
+/** The team's hacks for the chosen category (stay, food, experience). */
+export function CategoryTips({ tips = [], dark = false, className = '' }) {
+  if (!tips.length) return null
+  return (
+    <div role="note" aria-label="Tips" className={`rounded-2xl p-3 text-sm ring-1 ${dark ? 'bg-gold-300/10 text-gold-100 ring-gold-300/30' : 'bg-gold-100 text-brand-900 ring-gold-300'} ${className}`}>
+      {tips.map(([title, text]) => <p key={title} className="mt-0.5 first:mt-0"><strong>{title}:</strong> {text}</p>)}
+    </div>
+  )
+}
+
+/** Must-try dish and the team's one-line verdict, when a place has them. */
+export function PlaceNotes({ place: p, glass = false, className = '' }) {
+  if (!p?.must_try && !p?.team_says) return null
+  const tone = glass ? 'text-gold-100' : 'text-slate-800'
+  return (
+    <div className={`space-y-0.5 text-sm ${tone} ${className}`}>
+      {p.must_try && <p><strong>Must try:</strong> {p.must_try}</p>}
+      {p.team_says && <p><strong>Team says:</strong> {p.team_says}</p>}
+    </div>
+  )
+}
+
 export function spendLabel(est) {
   if (!est) return 'N/A'
   if (est.max === 0) return 'Free'
@@ -112,10 +140,10 @@ export function spendLabel(est) {
 }
 
 const WHEEL = {
-  yes: { text: 'Wheelchair OK', cls: 'bg-emerald-50 text-emerald-800 ring-emerald-200' },
-  partial: { text: 'Partly accessible', cls: 'bg-amber-50 text-amber-900 ring-amber-200' },
-  no: { text: 'Not wheelchair accessible', cls: 'bg-rose-50 text-rose-800 ring-rose-200' },
-  unknown: { text: 'Access unknown', cls: 'bg-slate-50 text-slate-700 ring-slate-200' },
+  yes: { text: 'Wheelchair: reported OK', cls: 'bg-emerald-50 text-emerald-800 ring-emerald-200' },
+  partial: { text: 'Wheelchair: partly', cls: 'bg-amber-50 text-amber-900 ring-amber-200' },
+  no: { text: 'Wheelchair: reported hard', cls: 'bg-rose-50 text-rose-800 ring-rose-200' },
+  unknown: { text: 'Wheelchair: not known', cls: 'bg-slate-50 text-slate-700 ring-slate-200' },
 }
 
 export function AccessBadges({ accessibility: a = {}, small = false }) {
@@ -170,7 +198,7 @@ export function SectionTitle({ icon: Icon, title, subtitle, right, hideSubtitleO
 }
 
 export const CATEGORY_LABEL = {
-  beach: 'Beach', heritage: 'Heritage', food: 'Food', market: 'Market & Stores', spiritual: 'Spiritual', nature: 'Nature', hidden_gem: 'Hidden Gem',
+  beach: 'Beach', heritage: 'Heritage', food: 'Food', market: 'Market & Stores', spiritual: 'Spiritual', nature: 'Nature', hidden_gem: 'Hidden Gem', stay: 'Where to stay', experience: 'Experiences',
 }
 
 /** Standard error block with a Retry button. */

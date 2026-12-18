@@ -6,7 +6,7 @@ import { useApp } from '../state/AppContext.jsx'
 import { getBenchmarks, checkPrice, getSampleBills, scanBill, explainBill, getAutoDistance, getBusRoutes } from '../api/client.js'
 import { busPlan } from '../utils/tripRules.js'
 import BusDetails from './BusDetails.jsx'
-import { VERDICTS } from '../utils/priceRules.js'
+import { VERDICTS, ESTABLISHED_SAMPLE_SIZE, PRICE_DISCLAIMER } from '../utils/priceRules.js'
 import { SectionTitle, Chip, DataBadge, inr, formatDate, ErrorState, errorText, EmeraldPanel } from './ui.jsx'
 import { stripExif } from '../utils/image.js'
 import ReportStatus from './ReportStatus.jsx'
@@ -23,8 +23,8 @@ const CATEGORIES = [
 
 const VERDICT_STYLE = {
   [VERDICTS.WITHIN]: { cls: 'bg-emerald-50 text-emerald-900 ring-emerald-300', chip: 'bg-emerald-600 text-white', Icon: CheckCircle2, short: 'Fair' },
-  [VERDICTS.SLIGHT]: { cls: 'bg-amber-50 text-amber-950 ring-amber-300', chip: 'bg-amber-400 text-slate-900', Icon: AlertTriangle, short: 'A bit high' },
-  [VERDICTS.SIGNIFICANT]: { cls: 'bg-rose-50 text-rose-950 ring-rose-300', chip: 'bg-[#8c2f39] text-white', Icon: AlertOctagon, short: 'Well above' },
+  [VERDICTS.SLIGHT]: { cls: 'bg-amber-50 text-amber-950 ring-amber-300', chip: 'bg-amber-400 text-slate-900', Icon: AlertTriangle, short: 'A bit high', title: 'A little above reported local prices' },
+  [VERDICTS.SIGNIFICANT]: { cls: 'bg-rose-50 text-rose-950 ring-rose-300', chip: 'bg-[#8c2f39] text-white', Icon: AlertOctagon, short: 'Above usual', title: 'Well above reported local prices' },
   [VERDICTS.INSUFFICIENT]: { cls: 'bg-slate-50 text-slate-900 ring-slate-300', chip: 'bg-slate-500 text-white', Icon: HelpCircle, short: 'Not enough data' },
   [VERDICTS.TAX]: { cls: 'bg-sky-50 text-sky-950 ring-sky-200', chip: 'bg-sky-600 text-white', Icon: Receipt, short: 'Tax' },
   [VERDICTS.OPTIONAL]: { cls: 'bg-brand-50 text-brand-900 ring-gold-300', chip: 'bg-brand-700 text-white', Icon: Info, short: 'Optional' },
@@ -249,12 +249,13 @@ function VerdictCard({ benchmarkId, result, quoted, itemName, onReport }) {
   const s = VERDICT_STYLE[result.verdict] || VERDICT_STYLE[VERDICTS.INSUFFICIENT]
   return (
     <section className={`card-surface rounded-3xl p-5 ring-2 ${s.cls}`} aria-live="polite">
-      <p className="flex items-center gap-2 text-xl font-black"><s.Icon size={26} aria-hidden /> {result.verdict}</p>
+      <p className="flex items-center gap-2 text-xl font-black"><s.Icon size={26} aria-hidden /> {s.title || result.verdict}</p>
       <p className="mt-1 text-sm opacity-90">{itemName} · you were quoted <strong>{inr(quoted)}</strong>{result.pct_over > 0 && <> · {result.pct_over}% above the usual top price</>}</p>
       {result.fair_max != null && (
         <div className="mt-4 rounded-2xl bg-white/70 p-3">
-          <p className="text-xs font-semibold uppercase tracking-wide opacity-80">Usual local range</p>
+          <p className="text-xs font-semibold uppercase tracking-wide opacity-80">Usual local range{result.indicative ? ' · indicative' : ''}</p>
           <p className="text-2xl font-black">{inr(result.fair_min)} to {inr(result.fair_max)}</p>
+          {result.median_inr != null && <p className="text-sm font-semibold">Median {inr(result.median_inr)}</p>}
           <RangeBar min={result.fair_min} max={result.fair_max} value={quoted} />
         </div>
       )}
@@ -263,6 +264,10 @@ function VerdictCard({ benchmarkId, result, quoted, itemName, onReport }) {
         <DataBadge status={result.data_status} updatedAt={result.updated_at} sourceLabel={result.source_label} />
         <span className="opacity-80">Based on {result.sample_size} price{result.sample_size === 1 ? '' : 's'} · {result.source_label}{result.updated_at ? ` · updated ${formatDate(result.updated_at)}` : ''}</span>
       </div>
+      {result.indicative && result.verdict !== VERDICTS.INSUFFICIENT && (
+        <p className="mt-2 rounded-xl bg-white/70 p-2 text-xs font-semibold">Indicative only: fewer than {ESTABLISHED_SAMPLE_SIZE} prices so far.</p>
+      )}
+      <p className="mt-2 text-xs opacity-80">{PRICE_DISCLAIMER}</p>
       {benchmarkId && <div className="mt-4 text-slate-900"><ReportStatus targetId={benchmarkId} targetType="price" targetName={itemName} compact /></div>}
       <button type="button" onClick={onReport} className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50">
         <Flag size={16} aria-hidden /> Report this price
@@ -461,7 +466,7 @@ function BillResults({ lines, source, explained, updateLine, setLines, openRepor
                 </div>
                 {ex?.kind === 'item' && ex.fair_max != null && ex.verdict !== VERDICTS.INSUFFICIENT && (
                   <p className="mt-1 px-2 text-sm text-slate-600">
-                    {inr(ex.unit_price)} each · usual {inr(ex.fair_min)}–{inr(ex.fair_max)} ({ex.matched.item_name}, {ex.sample_size} prices)
+                    {inr(ex.unit_price)} each · usual {inr(ex.fair_min)}–{inr(ex.fair_max)} ({ex.matched.item_name}, {ex.sample_size} prices{ex.indicative ? ', indicative' : ''})
                     {ex.verdict !== VERDICTS.WITHIN && <span className="block font-medium text-slate-800">{ex.advice}</span>}
                   </p>
                 )}
@@ -470,7 +475,7 @@ function BillResults({ lines, source, explained, updateLine, setLines, openRepor
                 {ex?.kind === 'item' && (ex.verdict === VERDICTS.SLIGHT || ex.verdict === VERDICTS.SIGNIFICANT) && (
                   <button type="button" onClick={() => openReport({ target_type: 'price', target_id: ex.matched.id, name: ex.matched.item_name, issue: 'wrong_price' })}
                     className="ml-2 mt-1 inline-flex min-h-12 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-rose-700 hover:bg-rose-50">
-                    <Flag size={14} aria-hidden /> Report overcharge
+                    <Flag size={14} aria-hidden /> Report this price
                   </button>
                 )}
               </li>

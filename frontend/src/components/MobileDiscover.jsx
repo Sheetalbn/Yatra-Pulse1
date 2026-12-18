@@ -5,15 +5,16 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Users, SlidersHorizontal, Undo2, X, Heart, RotateCcw, Check } from 'lucide-react'
+import { Users, SlidersHorizontal, Undo2, X, Heart, RotateCcw, Check, List } from 'lucide-react'
+import { setA11yPref } from '../state/a11yPrefs.js'
 import { useApp } from '../state/AppContext.jsx'
-import { CATEGORY_FILTERS } from '../utils/feedRules.js'
+import { CATEGORY_FILTERS, BUDGET_ANY, tipsFor } from '../utils/feedRules.js'
 import { NEEDS } from '../utils/needs.js'
 import ImmersiveCard, { PlaceArt } from './ImmersiveCard.jsx'
 import { usePlacePhoto } from '../api/photos.js'
 import DataSourcePill from './DataSourcePill.jsx'
 import LiveClock from './LiveClock.jsx'
-import { ErrorState, errorText, inr } from './ui.jsx'
+import { ErrorState, errorText, inr, CategoryTips } from './ui.jsx'
 import { useMediaQuery } from '../utils/useMediaQuery.js'
 
 // The 3D guide loads separately (Three.js is large) so the cards show first.
@@ -171,6 +172,10 @@ export default function MobileDiscover({
                 <h2 className="text-xl font-semibold">Filters</h2>
                 <button type="button" onClick={() => setSheet(false)} aria-label="Close filters" className="grid h-11 w-11 place-items-center rounded-full bg-white/10"><X size={18} aria-hidden /></button>
               </div>
+              <button type="button" onClick={() => { setSheet(false); setA11yPref('listView', true) }}
+                className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-white/10 text-sm font-semibold ring-1 ring-white/15">
+                <List size={17} aria-hidden /> Show as a list (no swiping)
+              </button>
 
               <section className="mt-4">
                 <h3 className="text-sm font-semibold text-white/70">I'm travelling with</h3>
@@ -183,9 +188,9 @@ export default function MobileDiscover({
               </section>
 
               <section className="mt-5">
-                <h3 className="flex justify-between text-sm font-semibold text-white/70"><span>Budget per stop</span><span className="text-white">{inr(budgetMax)}</span></h3>
+                <h3 className="flex justify-between text-sm font-semibold text-white/70"><span>Budget per stop</span><span className="text-white">{budgetMax >= BUDGET_ANY ? 'Any' : inr(budgetMax)}</span></h3>
                 <input type="range" min={100} max={3000} step={100} value={budgetMax} onChange={(e) => setBudgetMax(Number(e.target.value))}
-                  className="mt-2 h-10 w-full accent-[#f8c42e]" aria-label="Budget per stop" aria-valuetext={`${budgetMax} rupees`} />
+                  className="mt-2 h-10 w-full accent-[#f8c42e]" aria-label="Budget per stop" aria-valuetext={budgetMax >= BUDGET_ANY ? 'Any budget' : `${budgetMax} rupees`} />
               </section>
 
               <section className="mt-3">
@@ -200,6 +205,7 @@ export default function MobileDiscover({
                 <div className="mt-2 flex flex-wrap gap-2">
                   {CATEGORY_FILTERS.map((c) => <SheetChip key={c.id} active={categories.includes(c.id)} onClick={() => toggleCategory(c.id)}>{c.label}</SheetChip>)}
                 </div>
+                <CategoryTips tips={tipsFor(categories)} dark className="mt-3" />
               </section>
 
               <div className="mt-6 flex items-center justify-between gap-3">

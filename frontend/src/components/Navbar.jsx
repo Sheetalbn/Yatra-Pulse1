@@ -8,11 +8,12 @@ import DataSourcePill from './DataSourcePill.jsx'
 import LiveClock from './LiveClock.jsx'
 
 export const TABS = [
+  // Mobility Intelligence is the core product (plan §1.1): Yatra Access sits next to Discover.
   { id: 'discover', label: 'Discover', Icon: Compass },
-  { id: 'price', label: 'Fair Price', Icon: IndianRupee },
-  { id: 'plan', label: 'Trip Plan', Icon: Route },
-  { id: 'ask', label: 'Ask away', Icon: MessagesSquare },
   { id: 'access', label: 'Yatra Access', Icon: Accessibility },
+  { id: 'plan', label: 'Trip Plan', Icon: Route },
+  { id: 'price', label: 'Fair Price', Icon: IndianRupee, beta: true },
+  { id: 'ask', label: 'Ask away', Icon: MessagesSquare, beta: true },
   { id: 'saved', label: 'Saved', Icon: Heart },
 ]
 
@@ -89,7 +90,7 @@ export default function Navbar({ immersive = false }) {
         <Logo />
         <div className="mt-3"><DataSourcePill /></div>
         <nav aria-label="Main" className="mt-8 flex flex-col gap-1">
-          {TABS.map(({ id, label, Icon }) => (
+          {TABS.map(({ id, label, Icon, beta }) => (
             <button
               key={id}
               type="button"
@@ -101,6 +102,7 @@ export default function Navbar({ immersive = false }) {
             >
               <Icon size={20} aria-hidden />
               {label}
+              {beta && <span aria-hidden title="Secondary module, still in testing" className="ml-auto rounded-full px-1.5 text-[10px] font-bold uppercase tracking-wide opacity-70 ring-1 ring-current">Beta</span>}
               {id === 'saved' && savedIds.length > 0 && (
                 <span className={`ml-auto rounded-full px-2 text-xs ${activeTab === id ? 'bg-brand-900 text-gold-200' : 'bg-gold-300/20 text-gold-200'}`}>{savedIds.length}</span>
               )}

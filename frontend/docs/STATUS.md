@@ -1,4 +1,118 @@
-# Yatra Pulse frontend — status (v1.7.0, 15 Dec 2026)
+# Yatra Pulse frontend — status (v1.22.0, 18 Dec 2026)
+
+## v1.22.0 (Dec 18): plan section 1 gaps closed
+- §1.1 Accessibility first: Yatra Access moved next to Discover in the menu; Fair Price and Ask away are
+  marked Beta (secondary modules); Yatra Access says "Pilot city Puducherry, wheelchair access first".
+- §1.2 Structured details on reports: ramp slope / width / condition, door width in cm, lift status,
+  toilet details. Shown in the fact and its history.
+- §1.3 Reconfirm prompt: the facts panel lists facts that need reconfirming and asks recent visitors.
+- §1.4 Evidence-based verification: guests can read but must sign in to report (signing in shows who
+  reported, not that it is true); optional photo evidence with EXIF stripped and a consent box; the same
+  person confirming twice counts once (independent confirmations); changes to safety-critical facts
+  (step-free, ramp, door, lift, toilet) or to a known value go to moderator review and keep the old value;
+  abuse limits (one report per fact per person per day, 20 a day); reputation level in Profile.
+- §1.5 already in place (v1.18): keyboard, focus, screen-reader names, text size, reduced motion, icons
+  plus words, large targets, list view instead of swiping. Testing with disabled users is in TEST_PLAN.md.
+
+## v1.21.0 (Dec 18): budgets, must-tries, hacks and more places
+- Where to stay by budget: Budget (Hotel Coramandal Heritage, La Villa Creole, Treebo), Mid-range (Ginger,
+  Shenbaga), Luxury (Radisson Resort Pondicherry Bay, Palais de Mahé), each with its band a night.
+- Cards can show "Must try" and "Team says"; spend shows its unit (per person, a night, ticket).
+  Must-tries and per-person budgets from the team: Baker Street and Bread & Chocolate (croissants &
+  coffee, ₹200–500), Coromandel and Café des Arts (pasta, sandwiches & pancakes, ₹400–800), Tanto
+  (₹300–600), Surguru (₹100–250), Marc's Café (new; cold brew & cappuccino, ₹150–350), GMT (₹100–300).
+- Experiences budgets: mangrove kayaking ₹400–1,000, surfing ₹1,500–2,500, scuba ₹5,000–8,000, pottery
+  ₹500–1,500 (Auroville), cycling ₹100–200, and a new free "Beach sunrise date".
+- New places: Chez Artizan (team photo), Nalla Thambi Mess, The Tree Top Kafe (team photo), Cherrypond
+  Garden Café, Clay & Glaze Studio Pottery (Maison Maati), Live Art Museum. Starbucks uses the team photo.
+- Tips: choosing Where to stay, Food or Experiences on Discover shows the team's hacks (pro hack, budget
+  bands, food hack, veg tip, couple hack, "prices are approximate").
+- Places whose address could not be checked say so and have an approximate pin (Nalla Thambi Mess,
+  Live Art Museum, some hotels).
+
+## v1.20.0 (Dec 18): Where to eat and Experiences
+- Cards now carry a group (`collections`), shown where the category normally shows:
+  Sea-view café (Le Café, Bay of Buddha, Seagulls, Blueline at The Promenade), Insta-worthy café
+  (Le Dupleix, The Spot by Villa Shanti, Eat My Cake!, Café des Arts, Coromandel Café, Bread & Chocolate),
+  Must-try eatery (Surguru, Kamatchi White Town, Baker Street, Auroville Bakery, Tanto),
+  Things to do (pottery workshop, Auroville bamboo workshop, sunset yacht sailing, surfing at Serenity
+  Beach, scuba diving), Beyond the usual (Pichavaram mangroves, Arikamedu, Ousteri Lake, the "Canyon").
+- New category "Experiences" (filter chip, map key, compass icon). Food cards stay under Food.
+- The groups come after the earlier team picks, in the order given. "The Promenade" is the hotel that
+  holds Blueline and Bay of Buddha, so it is the Blueline card.
+- Budget slider: its top (₹3,000) now means "any budget", so stays and diving (over ₹3,000) still show.
+- Several places have no free photo (Eat My Cake!, Coromandel, sailing, surfing, scuba, the Canyon) and
+  show their colour card; pins marked approximate say so on the map.
+
+## v1.19.1 (Dec 18): more places and "Where to stay"
+- New cards after the team picks: Notre Dame des Anges Church, Sri Varadaraja Perumal Temple, Pondy Old
+  Lighthouse, VN Seabae Residency (budget homestay) and 4 East Coast Home (nature stay near Auroville).
+- New category "Where to stay" (filter chip, map key, bed icon). Each stay shows its type: Heritage stay
+  (Maison Perumal, Le Dupleix), Budget homestay, Nature stay near Auroville. Beachside resorts and
+  aesthetic café & villa stays are ready as types but have no listings yet.
+- VN Seabae Residency details are the team's and could not be found online; its map pin is approximate
+  and the card says so. 4 East Coast Home matches the host's public listing (exact address on booking).
+- Casablanca now uses the team's photo. Manakula Vinayagar card renamed "Manakula Vinayagar Temple (Ganapati)".
+
+## v1.19.0 (Dec 18): Discover cards updated
+- Removed Kasha Ki Aasha and the Sri Aurobindo Handmade Paper Factory (no longer open); Kasha also
+  removed from Trip Plan restaurants.
+- 22 team picks now come first on Discover, in this order: French Colony (White Town), Promenade Beach
+  (Rock Beach), Starbucks, mangrove boat ride, Eden Beach, Manakula Vinayagar (Ganapati) Temple, café
+  hopping in White Town, Auroville, sea boat ride, night street walk, Chettiar heritage stay (Maison
+  Perumal), cycling through White Town, traditional meal at Maison Perumal, GMT gelato, coffee and
+  croissants by the Promenade, souvenir shopping, Cluny Embroidery Centre, Art and Craft Village (with
+  pottery), Bay of Buddha, Laboratoires Senteurs, Casablanca, Le Dupleix. `featured_rank` in the seed;
+  rankPopular puts them first, then the usual popularity order.
+- Rock Beach is the Promenade, and "go café hopping" is the same as café hopping in White Town, so each
+  is one card. Addresses come from public listings; spend, hours and access are labelled team estimates.
+- Photos: the team's own photos (src/data/img) for Goubert Market, Bharathi Park, Baker Street, Le Café
+  and Sunday Market. New cards use a hand-picked free-licence Wikimedia Commons file (`photo.file`);
+  where it shows the same kind of place rather than the place itself, the credit says "Similar scene".
+  Casablanca has no free photo, so it shows its colour card.
+
+## v1.18.0 (Dec 18): Improvements & Implementation Plan, frontend parts
+What the plan asks of the React app is built; database, auth and workers are written up for the team
+(docs/DATA_MODEL.md, docs/THREAT_MODEL.md, docs/TEST_PLAN.md, API_CONTRACT.md "Accessibility facts").
+- Accessibility facts (§1.2): every place and facility shows 12 specific facts (step-free entrance, ramp,
+  door width, parking/drop-off, lift, room inside, seating, accessible toilet, shade, visual, hearing,
+  quiet space). Each says Yes / No / Partly / Not known with an icon (not colour alone), its source, date
+  seen, recheck date and confidence. Missing data is "Not known", never "No": the old code turned a
+  missing field into "no", now fixed in normalize.js, team.js and the wheelchair rule.
+- Freshness (§1.3): Current / Needs reconfirmation / Outdated / Disputed / Unverified; 30-day window for
+  lift, ramp and toilet, 365 days for the rest; confidence halves over each window; "Last confirmed"
+  shown at the top. Seed data is labelled "Team estimate", so it shows as Unverified.
+- Confirm or report a change (§1.4): "Still true" and "It's changed" on each fact. A change never
+  overwrites the fact: it marks it Disputed and keeps the earlier value; every report is in its history.
+  No "certified" anywhere. Rules: src/utils/accessFacts.js (unit-tested).
+- Your needs (§1.1, §3.2): optional accessibility profile in Profile (guests too), explained, saved on the
+  device, with "Delete my accessibility data". Places then say "For your needs: x met, y not met, z not known".
+- Interface (§1.5, §7): text size 100/115/130 %, Reduce motion (also stops the 3D pin and card animation),
+  and a list view of Discover with search and Save buttons instead of swiping (Profile, the "List view"
+  button under the deck, or the phone filter sheet).
+- Routes (§4.1): labelled "advisory, not verified"; the place's facts are stated as separate from the route.
+- Prices (§5.3): median, sample size and date shown; under 10 prices = "Indicative only"; headings now say
+  "Well above reported local prices"; every result says a price difference does not mean the business did
+  anything wrong; "Report overcharge" is now "Report this price"; every menu dish has a "Wrong?" button.
+- Offline (§8): reports are saved on the device first and sent with an Idempotency-Key, retried when back
+  online; a banner shows when offline or when reports are waiting. Profile, "Your data" shows waiting /
+  kept on device / sent counts, "Send now" and "Export my data" (JSON, no sign-in tokens).
+- Not done here (backend or later): PostgreSQL/PostGIS, Supabase Auth, roles and moderation queue,
+  server rate limits and upload scanning, Redis/workers, Next.js/TypeScript (kept React + Vite, as agreed).
+
+## v1.17.0 (Dec 17): restaurant menus, Google sign-in on, Facebook off
+- Restaurant menus: the team's menu file (all_menus.txt: 31 restaurants, 316 rows, 273 different dishes
+  after removing ₹1 duplicates) is bundled as src/data/restaurantMenus.js, with each restaurant's address
+  and map position from puducherry_city_menus.json. "See menu" on Trip Plan restaurant cards and on the
+  map's place panel opens the menu: dishes by price, veg / non-veg mark, Veg and Non-veg filters, search,
+  and a link to the full online menu. The restaurants appear in every mode, with or without the backend.
+- Dish photos: a free-licence photo of the same kind of dish from Wikimedia Commons, matched by dish type
+  (the photo's file name must name it, so "Gobi 65" gets cauliflower, not chicken), credited on each dish,
+  and labelled "similar dish": they are not the restaurant's own food. No photo → a plain dish icon.
+- Google sign-in: client ID set in src/config/signin.js (project "Yatra Pulse"; origins localhost:5173
+  and :5174). Add the deployed address to the client's JavaScript origins when the site goes live.
+- Facebook sign-in removed from the sign-in page and Profile settings (no Facebook App ID). The code
+  stays in src/api/social.js for later.
 
 ## v1.16.0 (Dec 17): connected to the team backend
 The frontend now talks to the team's FastAPI app (repo Sheetalbn/Yatra-Pulse1: Sheetal's backend/ and

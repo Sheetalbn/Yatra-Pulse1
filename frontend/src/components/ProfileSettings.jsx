@@ -9,12 +9,13 @@ import {
 import {
   useSession, loadProfile, updateProfile, verifyPhone, changePassword, linkProvider, unlinkProvider, resizePhoto, deleteAccount, signOut, isEmail, normalizePhone,
 } from '../api/auth.js'
-import { socialConfigured, prepareGoogle, prepareFacebook } from '../api/social.js'
+import { socialConfigured, prepareGoogle } from '../api/social.js'
 import { useApp } from '../state/AppContext.jsx'
 import { NEEDS } from '../utils/needs.js'
 import { FOOD_TIERS } from '../utils/tripRules.js'
 import { SectionTitle, errorText } from './ui.jsx'
 import { THEMES, useTheme, setTheme } from '../state/theme.js'
+import AccessibilitySettings from './AccessibilitySettings.jsx'
 
 const card = 'card-surface rounded-3xl bg-white p-5 sm:p-6'
 const input = 'mt-1 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-900 outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-300'
@@ -59,7 +60,6 @@ export default function ProfileSettings() {
     if (!isUser) return
     loadProfile().catch(setLoadErr)
     prepareGoogle().catch(() => {})
-    prepareFacebook().catch(() => {})
   }, [isUser])
 
   if (!isUser) {
@@ -68,8 +68,12 @@ export default function ProfileSettings() {
         <SectionTitle icon={UserRound} title="Profile settings" />
         <div className={`${card} text-center`}>
           <p className="text-lg font-semibold text-brand-900">You’re exploring as a guest</p>
-          <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Create an account or sign in with Google or Facebook to keep your saved places, trip plans and preferences on every device.</p>
+          <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Create an account or sign in with Google to keep your saved places, trip plans and preferences on every device.</p>
           <button type="button" onClick={signOut} className={`${primary} mt-4`}>Sign in or create an account</button>
+        </div>
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <AccessibilitySettings />
+          <Appearance />
         </div>
       </div>
     )
@@ -93,6 +97,7 @@ export default function ProfileSettings() {
         <Contact user={user} sample={session.sample} />
         <SignInMethods user={user} sample={session.sample} />
         <Preferences user={user} />
+        <AccessibilitySettings />
         <Appearance />
         <DangerZone />
       </div>
@@ -321,7 +326,6 @@ function Contact({ user, sample }) {
 
 const PROVIDERS = [
   { id: 'google', label: 'Google' },
-  { id: 'facebook', label: 'Facebook' },
 ]
 
 function SignInMethods({ user, sample }) {
@@ -353,7 +357,7 @@ function SignInMethods({ user, sample }) {
   }
 
   return (
-    <Section id="pf-signin" icon={ShieldCheck} title="Sign-in methods" hint="Connect Google or Facebook to sign in with one tap.">
+    <Section id="pf-signin" icon={ShieldCheck} title="Sign-in methods" hint="Connect Google to sign in with one tap.">
       <ul className="space-y-2">
         {PROVIDERS.map((p) => {
           const on = user.providers.includes(p.id)

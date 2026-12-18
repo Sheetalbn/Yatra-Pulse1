@@ -74,7 +74,7 @@ function authHeader() {
   }
 }
 
-export async function http(path, { method = 'GET', body, form, timeout = TIMEOUT_MS } = {}) {
+export async function http(path, { method = 'GET', body, form, timeout = TIMEOUT_MS, idempotencyKey } = {}) {
   const ctrl = new AbortController()
   const t = setTimeout(() => ctrl.abort(), timeout)
   let res
@@ -82,7 +82,7 @@ export async function http(path, { method = 'GET', body, form, timeout = TIMEOUT
     res = await fetch(`${API_URL}${path}`, {
       method,
       signal: ctrl.signal,
-      headers: { ...(form ? { Accept: 'application/json' } : { 'Content-Type': 'application/json', Accept: 'application/json' }), ...authHeader() },
+      headers: { ...(form ? { Accept: 'application/json' } : { 'Content-Type': 'application/json', Accept: 'application/json' }), ...authHeader(), ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}) },
       body: form || (body !== undefined ? JSON.stringify(body) : undefined),
     })
   } catch (e) {

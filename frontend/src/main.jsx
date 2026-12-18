@@ -5,8 +5,10 @@ import '@fontsource-variable/fraunces'
 import './index.css'
 import App from './App.jsx'
 import { applyTheme } from './state/theme.js'
+import { applyA11yPrefs } from './state/a11yPrefs.js'
 
 applyTheme()
+applyA11yPrefs()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

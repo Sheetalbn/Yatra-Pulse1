@@ -12,6 +12,9 @@ export const VERDICTS = {
 
 export const PEAK_MULTIPLIER = 1.2
 export const MIN_SAMPLE_SIZE = 3
+/** Below this many prices a comparison is shown as "indicative" only (plan §5.3). */
+export const ESTABLISHED_SAMPLE_SIZE = 10
+export const PRICE_DISCLAIMER = 'This compares prices only. It does not mean the business did anything wrong; prices vary with portion, quality and location.'
 
 export const SERVICE_CHARGE_RE = /service\s*charge|\bS\.?\s?C\b\.?/i
 export const TAX_RE = /\b(c|s|i|u)?gst\b|\btax\b|\bvat\b|\bcess\b/i
@@ -33,7 +36,7 @@ function adviceFor(verdict, b, fairMax) {
     case VERDICTS.SIGNIFICANT:
       if (b?.source_label === 'Product MRP')
         return `This is well above the printed MRP (₹${b.max_inr}). Shops should not charge above MRP; restaurants and hotels may charge more when serving it at your table. You can politely ask to see the printed price.`
-      return `Most visitors pay up to about ₹${round(fairMax)} for this. You could kindly ask for a price breakdown, or compare with a nearby shop before paying.`
+      return `Others report paying up to about ₹${round(fairMax)} for this. Portion or quality may differ. You could kindly ask what is included, or compare with a nearby place before paying.`
     default:
       return 'We don’t have enough local price reports for this yet. If you pay, consider reporting the price to help the next traveller.'
   }
@@ -49,6 +52,8 @@ function insufficient(b, extra = {}) {
     updated_at: b?.updated_at || null,
     data_status: b?.data_status || 'demo',
     sample_size: b?.sample_size || 0,
+    median_inr: b?.median_inr ?? null,
+    indicative: true,
     advice: adviceFor(VERDICTS.INSUFFICIENT),
     ...extra,
   }
@@ -100,6 +105,8 @@ export function evaluateFairPrice(itemKey, quotedInr, opts = {}, benchmarks = []
     updated_at: b.updated_at,
     data_status: b.data_status,
     sample_size: sampleSize,
+    median_inr: b.unit === 'minimum' ? null : b.median_inr != null ? round(b.median_inr * Math.max(1, Number(qty) || 1)) : null,
+    indicative: sampleSize < ESTABLISHED_SAMPLE_SIZE,
     advice: adviceFor(verdict, b, fairMax),
   }
 }

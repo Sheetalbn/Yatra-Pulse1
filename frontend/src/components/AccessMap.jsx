@@ -12,7 +12,9 @@ import { needsLabel, isStandard } from '../utils/needs.js'
 import { walkDistance, formatWalk, formatDistance } from '../utils/geo.js'
 import { effectiveReliability } from '../utils/trustRules.js'
 import { CITY, GEOAPIFY_TILES_KEY } from '../config/env.js'
-import { SectionTitle, Chip, DataBadge, AccessBadges, spendLabel, formatDate, CATEGORY_LABEL, ErrorState, LoadingState, errorText, AddressLine } from './ui.jsx'
+import { SectionTitle, Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, formatDate, CATEGORY_LABEL, ErrorState, LoadingState, errorText, AddressLine } from './ui.jsx'
+import { MenuButton } from './MenuSheet.jsx'
+import AccessFacts from './AccessFacts.jsx'
 import { CATEGORY_ICON } from './SwipeCard.jsx'
 import ReportStatus, { ISSUE_LABEL, timeAgo, VerifyBar } from './ReportStatus.jsx'
 
@@ -152,7 +154,7 @@ export default function AccessMap() {
 
   return (
     <div>
-      <SectionTitle icon={Accessibility} title="Yatra Access" />
+      <SectionTitle icon={Accessibility} title="Yatra Access" subtitle="Pilot city Puducherry. Wheelchair access first; other needs through your accessibility profile." />
 
       {/* Filters */}
       <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
@@ -366,7 +368,7 @@ function PlaceRow({ p, profile, active, onClick }) {
         <span className={`grid h-11 w-11 shrink-0 place-items-center text-white ${isStore(p) ? 'rounded-xl' : 'rounded-full'}`} style={{ background: PLACE_COLOR[p.category] }}><Icon size={20} aria-hidden /></span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold text-slate-900">{p.name}</span>
-          <span className="block text-sm text-slate-600">{isStore(p) ? 'Store / eatery' : CATEGORY_LABEL[p.category]} · {formatWalk(p.distance_m, profile)} · {spendLabel(p.est_spend_inr)}</span>
+          <span className="block text-sm text-slate-600">{isStore(p) ? 'Store / eatery' : (p.stay_type || p.collections?.[0] || CATEGORY_LABEL[p.category])} · {formatWalk(p.distance_m, profile)} · {placeSpend(p)}</span>
           <span className="mt-1 flex flex-wrap gap-1">
             {p.tags?.includes('family-run') && <Tag cls="bg-rose-100 text-rose-800">Family-run</Tag>}
             {p.community_closed && <Tag cls="bg-rose-100 text-rose-800">Reported closed</Tag>}
@@ -403,6 +405,7 @@ function FacilityCard({ f, profile, onClose, onRoute, onReport }) {
         <p className="flex items-center gap-2"><ShieldCheck size={15} aria-hidden />{Math.round(rel * 100)}% reliable · last checked {formatDate(f.last_verified_at)}</p>
         {f.reason && <p className={`font-medium ${f.not_usable || !f.is_open ? 'text-rose-700' : 'text-slate-700'}`}>{f.reason}</p>}
       </div>
+      <AccessFacts place={f} className="mt-3" />
       <div className="mt-3"><ReportStatus targetId={f.id} targetType="facility" targetName={f.name} baseCount={f.base_report_count || 0} compact /></div>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={onRoute} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-brand-700 px-4 text-sm font-bold text-white"><Navigation size={16} aria-hidden />Route here</button>
@@ -418,11 +421,15 @@ function PlaceCard({ p, profile, saved, onSave, onClose, onRoute, onReport }) {
   return (
     <CardShell title={p.name} onClose={onClose} badge={<div className="mt-1 flex flex-wrap gap-1.5"><DataBadge status={p.data_status} updatedAt={p.updated_at} sourceLabel={p.source_label} />{isStore(p) && <Tag cls="bg-gold-100 text-gold-700">Store / eatery</Tag>}</div>}>
       <AddressLine place={p} className="mt-1.5" />
+      {p.location_approx && <p className="mt-1 text-xs font-semibold text-amber-900">Map pin is approximate. Confirm the address with the host.</p>}
       <p className="mt-2 text-sm text-slate-600">{p.short_desc}</p>
-      <p className="mt-2 text-sm text-slate-700"><strong>{spendLabel(p.est_spend_inr)}</strong> · {formatWalk(walkDistance(userLocation, p), profile)} · quiet {p.quiet_hours}</p>
+      <PlaceNotes place={p} className="mt-1.5" />
+      <MenuButton restaurant={p} className="mt-3" />
+      <p className="mt-2 text-sm text-slate-700"><strong>{placeSpend(p)}</strong> · {formatWalk(walkDistance(userLocation, p), profile)} · quiet {p.quiet_hours}</p>
       {!isStandard(profile) && !fit.ok && <p className="mt-1 text-sm font-medium text-rose-700">⚠ {fit.reason}</p>}
       {p.community_closed && <p className="mt-1 text-sm font-semibold text-rose-700">Reported closed by the community</p>}
       <div className="mt-2"><AccessBadges accessibility={p.accessibility} small /></div>
+      <AccessFacts place={p} className="mt-3" />
       <div className="mt-3"><ReportStatus targetId={p.id} targetType="place" targetName={p.name} compact /></div>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={onRoute} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-brand-700 px-4 text-sm font-bold text-white"><Navigation size={16} aria-hidden />Route here</button>
@@ -442,7 +449,7 @@ function RouteHud({ route, profile, onClear }) {
   const now = new Date()
   const arrive = route.loading ? null : new Date(now.getTime() + (route.duration_min || 0) * 60000)
   const hhmm = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-  const type = profile.includes('wheelchair') ? 'Wheelchair' : 'Walk'
+  const type = profile.includes('wheelchair') ? 'Wheelchair (advisory)' : 'Walk'
   const Cell = ({ label, children }) => (
     <div className="min-w-[78px] rounded-lg border border-gold-500/30 bg-[#0b1512]/85 px-2.5 py-1.5 backdrop-blur-md">
       <p className="text-[10px] font-semibold uppercase tracking-[.14em] text-gold-300/80">{label}</p>
@@ -483,6 +490,7 @@ function RouteSteps({ route }) {
       <h2 className="flex items-center gap-1.5 font-bold text-slate-900"><Navigation size={18} className="text-brand-700" aria-hidden />Walking directions</h2>
       <p className="mt-1 text-sm text-slate-700">≈ {route.duration_min} min · {formatDistance(route.distance_m)} · {route.provider}</p>
       {route.note && <p className="mt-2 rounded-xl bg-amber-50 p-2.5 text-sm text-amber-950 ring-1 ring-amber-200">{route.note}</p>}
+      <p className="mt-2 text-xs text-slate-600">The route and the destination are rated separately: the place's own accessibility facts do not tell you about the street on the way.</p>
       {route.steps?.length > 0 && (
         <details className="mt-2" open={route.steps.length <= 6}>
           <summary className="flex min-h-12 cursor-pointer items-center text-sm font-semibold text-brand-800">{route.steps.length} steps</summary>
@@ -506,7 +514,7 @@ function RouteSteps({ route }) {
 function MapLegend({ facilitiesOn }) {
   const [open, setOpen] = useState(false)
   const fac = Object.entries(FACILITY_TYPES).filter(([t]) => t !== 'parking')
-  const spots = [['beach', 'Beach'], ['heritage', 'Heritage'], ['spiritual', 'Spiritual'], ['nature', 'Nature'], ['hidden_gem', 'Hidden gem']]
+  const spots = [['beach', 'Beach'], ['heritage', 'Heritage'], ['spiritual', 'Spiritual'], ['nature', 'Nature'], ['hidden_gem', 'Hidden gem'], ['stay', 'Where to stay'], ['experience', 'Experiences']]
   const stores = [['food', 'Food & eateries'], ['market', 'Markets & stores']]
   return (
     <div className="absolute right-2 top-2 z-[450]">

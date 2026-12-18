@@ -12,7 +12,7 @@ import { useApp } from '../state/AppContext.jsx'
 import { formatWalk } from '../utils/geo.js'
 import { placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard } from '../utils/needs.js'
-import { CATEGORY_LABEL, spendLabel, WebsiteLink, AddressLine, SourceInfo } from './ui.jsx'
+import { CATEGORY_LABEL, spendLabel, PlaceNotes, WebsiteLink, AddressLine, SourceInfo } from './ui.jsx'
 import { CATEGORY_ICON, CardBack, useReportHistory } from './SwipeCard.jsx'
 import StoryPlayer from './StoryPlayer.jsx'
 import { usePlacePhoto } from '../api/photos.js'
@@ -58,7 +58,7 @@ function tagsFor(place) {
   const out = []
   if (place.is_hidden_gem) out.push({ Icon: Gem, text: 'Hidden gem' })
   if (place.tags?.includes('family-run')) out.push({ Icon: Users, text: 'Family-run' })
-  if (a.wheelchair === 'yes') out.push({ Icon: Accessibility, text: 'Wheelchair OK' })
+  if (a.wheelchair === 'yes') out.push({ Icon: Accessibility, text: 'Wheelchair: reported OK' })
   else if (a.step_free_entry) out.push({ Icon: Accessibility, text: 'Step-free' })
   if (a.shade) out.push({ Icon: Sun, text: 'Shade' })
   if (a.seating) out.push({ Icon: Armchair, text: 'Seating' })
@@ -148,7 +148,7 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
           {/* top chips */}
           <div className="pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-md">
-              {isStore ? <Store size={13} aria-hidden /> : <Icon size={13} aria-hidden />} {CATEGORY_LABEL[place.category]}
+              {isStore ? <Store size={13} aria-hidden /> : <Icon size={13} aria-hidden />} {place.stay_type || place.collections?.[0] || CATEGORY_LABEL[place.category]}
             </span>
             {place.data_status !== 'demo' && isTop && (
               <SourceInfo status={place.data_status} sourceLabel={place.source_label} updatedAt={place.updated_at} glass
@@ -186,6 +186,7 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
               {place.data_status === 'verified' && <BadgeCheck size={22} className="self-center text-sky-400" aria-label="Verified" />}
             </h2>
             {isTop && <AddressLine place={place} glass className="mt-1.5" />}
+            {isTop && <PlaceNotes place={place} glass className="mt-1.5" />}
             {place.website && isTop && <WebsiteLink place={place} glass className="mt-2" />}
 
             {capped ? (

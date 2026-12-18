@@ -11,6 +11,7 @@ import {
 import BusDetails from './BusDetails.jsx'
 import { cityHHMM } from '../state/clock.js'
 import BusBooking from './BusBooking.jsx'
+import { MenuButton } from './MenuSheet.jsx'
 import { getSession } from '../api/auth.js'
 import { SectionTitle, DataBadge, inr, ErrorState, LoadingState, errorText } from './ui.jsx'
 import LocationPicker from './LocationPicker.jsx'
@@ -294,7 +295,7 @@ function StopCard({ i, stop, me, people, budget, data, last, onChange, onRemove 
                   <p className="text-xs text-slate-600">{r.cuisine}{r.veg ? ' · Veg' : ''} · {r.km} km away</p>
                   <p className="mt-1 text-sm text-slate-700">Known for: {r.known_for}</p>
                   <p className="mt-1 text-sm"><b className="text-brand-800">{range(r.price_inr)}</b> <span className="text-slate-600">per person</span>{people > 1 && <span className="text-slate-600"> · {range({ min: r.price_inr.min * people, max: r.price_inr.max * people })} for {people}</span>}</p>
-                  <div className="mt-1.5"><DataBadge status={r.data_status} sourceLabel={r.source_label} updatedAt={r.updated_at} compact /></div>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2"><DataBadge status={r.data_status} sourceLabel={r.source_label} updatedAt={r.updated_at} compact /><MenuButton restaurant={r} className="ml-auto" /></div>
                 </li>
               ))}
             </ul>

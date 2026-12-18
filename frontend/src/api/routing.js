@@ -119,7 +119,7 @@ async function orsWheelchair(from, to) {
     distance_m: Math.round(f.properties.summary.distance),
     seconds: Math.round(f.properties.summary.duration || 0),
     steps: (f.properties.segments?.[0]?.steps || []).map((s) => ({ text: s.instruction, distance_m: Math.round(s.distance) })),
-    provider: 'OpenRouteService · wheelchair (step-free)',
+    provider: 'OpenRouteService · wheelchair profile (advisory)',
   }
 }
 
@@ -189,8 +189,9 @@ export async function getWalkingRoute(from, to, profile = []) {
     ...r,
     approximate: false,
     note: wheel && !r.provider.includes('wheelchair')
-      ? 'Walking route. It may include steps. The step-free wheelchair service did not answer.'
-      : wheel ? 'Step-free route where OpenStreetMap has the data. Kerbs and slopes can still vary.' : null,
+      ? 'Walking route. It may include steps. The wheelchair routing service did not answer.'
+      : wheel ? 'Advisory route, not verified. It avoids steps where OpenStreetMap has data, but kerbs, slopes, surfaces and blocked paths are not checked.' : 'Advisory route, not checked on the ground.',
+    advisory: true,
   }
   // Don't keep a non-step-free fallback for days: try the wheelchair service again next session.
   if (wheel && !r.provider.includes('wheelchair')) mem.set(key, route)

@@ -263,7 +263,7 @@ export function createPulsePinScene(canvas, container, { onReady } = {}) {
   resize()
 
   /* ---------------- motion ---------------- */
-  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('yp-reduce-motion')
   let drag = 0
   let lean = 0
   let hop = 0

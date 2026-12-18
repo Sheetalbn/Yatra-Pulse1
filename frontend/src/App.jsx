@@ -7,8 +7,11 @@ import SwipeDeck from './components/SwipeDeck.jsx'
 import ReportModal from './components/ReportModal.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import LiveClock from './components/LiveClock.jsx'
+import OfflineBanner from './components/OfflineBanner.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { useSession } from './api/auth.js'
+import { MotionConfig } from 'framer-motion'
+import { useA11yPrefs } from './state/a11yPrefs.js'
 
 // Heavier tabs load on demand (the map pulls in Leaflet).
 const SavedItinerary = lazy(() => import('./components/SavedItinerary.jsx'))
@@ -61,6 +64,7 @@ function Shell() {
             <LiveClock dark={darkPage} className="ml-auto max-md:hidden" />
           </div>
         </div>
+        <div className={immersive ? 'max-md:hidden' : ''}><OfflineBanner /></div>
 
         <main id="main" className="mx-auto max-w-6xl px-3 pb-28 pt-4 md:px-8 md:pb-10 md:pt-6">
           <Suspense fallback={<Loader2 className="animate-spin text-brand-700" size={32} aria-label="Loading" />}>
@@ -89,9 +93,12 @@ function Gate() {
 }
 
 export default function App() {
+  const { reduceMotion } = useA11yPrefs()
   return (
-    <AppProvider>
-      <Gate />
-    </AppProvider>
+    <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
+      <AppProvider>
+        <Gate />
+      </AppProvider>
+    </MotionConfig>
   )
 }

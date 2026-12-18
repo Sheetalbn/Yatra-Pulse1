@@ -137,6 +137,8 @@ html.hc { font-size: 112.5%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+/* Same, when chosen in Profile > Accessibility (works even if the system setting is off) */
+html.yp-reduce-motion *, html.yp-reduce-motion *::before, html.yp-reduce-motion *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 
 /* Film grain for card art (no image download: inline SVG noise) */
 .yp-grain {

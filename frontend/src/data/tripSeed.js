@@ -124,7 +124,6 @@ export const restaurants = [
   { id: 'r-baker-street', name: 'Baker Street (Rue de Bussy)', tier: 'budget', cuisine: 'French bakery', lat: 11.9322, lng: 79.8336, price_inr: { min: 200, max: 450 }, known_for: 'Croissants, quiche, éclairs', veg: false, ...unverified() },
   { id: 'r-le-cafe', name: 'Le Café (Beach Road)', tier: 'budget', cuisine: 'Café', lat: 11.9318, lng: 79.8365, price_inr: { min: 200, max: 450 }, known_for: 'Sea-view coffee and crêpes', veg: false, ...unverified() },
   { id: 'r-xtasi', name: 'Café Xtasi', tier: 'budget', cuisine: 'Pizza', lat: 11.9346, lng: 79.8328, price_inr: { min: 300, max: 550 }, known_for: 'Wood-fired pizza', veg: false, ...unverified() },
-  { id: 'r-kasha', name: 'Kasha Ki Aasha (Rue Suffren)', tier: 'budget', cuisine: 'Café', lat: 11.9325, lng: 79.8343, price_inr: { min: 300, max: 550 }, known_for: 'Rooftop café, pancakes', veg: true, ...unverified() },
   { id: 'r-auroville-bakery', name: 'Auroville Bakery', tier: 'budget', cuisine: 'Bakery', lat: 12.0045, lng: 79.8102, price_inr: { min: 150, max: 350 }, known_for: 'Breads, cakes, cheese', veg: true, ...unverified() },
   { id: 'r-serenity-cafe', name: 'Surf cafés, Serenity Beach', tier: 'budget', cuisine: 'Café', lat: 11.9655, lng: 79.8405, price_inr: { min: 250, max: 500 }, known_for: 'Smoothie bowls, wraps', veg: true, ...unverified() },
 

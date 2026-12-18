@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Mail, Lock, User, Eye, EyeOff, Loader2, ArrowRight, Compass } from 'lucide-react'
 import { signIn, signUp, forgotPassword, socialSignIn, continueAsGuest, validate } from '../api/auth.js'
-import { prepareGoogle, prepareFacebook } from '../api/social.js'
+import { prepareGoogle } from '../api/social.js'
 import { errorText } from './ui.jsx'
 import { DEMO_MODE } from '../config/env.js'
 
@@ -15,8 +15,8 @@ export default function LoginPage({ onDone }) {
   const [mode, setMode] = useState('signin') // 'signin' | 'signup'
   const signup = mode === 'signup'
   const guest = () => { continueAsGuest(); onDone?.() }
-  // Load the Google / Facebook SDKs now, so their pop-up opens straight from the click.
-  useEffect(() => { prepareGoogle().catch(() => {}); prepareFacebook().catch(() => {}) }, [])
+  // Load Google's sign-in script now, so its pop-up opens straight from the click.
+  useEffect(() => { prepareGoogle().catch(() => {}) }, [])
 
   return (
     <div className="relative grid min-h-screen place-items-center overflow-hidden bg-brand-900 px-4 py-8 font-display">
@@ -148,16 +148,17 @@ function GoogleMark() {
   )
 }
 
-function FacebookMark() {
+/** "Sign in with Google" button. Runs Google's pop-up straight from the click. (Facebook sign-in is
+ * still in src/api/social.js but not shown: the team has no Facebook App ID.) */
+/** "or" divider between the email form and Google sign-in. */
+function OrLine() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
-      <path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z" />
-      <path fill="#fff" d="m16.7 15.5.5-3.5h-3.4V9.8c0-1 .5-1.9 2-1.9h1.5v-3s-1.4-.2-2.7-.2c-2.7 0-4.5 1.7-4.5 4.7V12h-3v3.5h3v8.4a12 12 0 0 0 3.7 0v-8.4z" />
-    </svg>
+    <div className="flex items-center gap-3 py-1 text-xs text-slate-500" aria-hidden>
+      <span className="h-px flex-1 bg-slate-300" /> or <span className="h-px flex-1 bg-slate-300" />
+    </div>
   )
 }
 
-/** Google / Facebook buttons. Runs the provider's pop-up straight from the click. */
 export function Social({ onMessage, onDone }) {
   const [busy, setBusy] = useState('')
   const go = async (provider) => {
@@ -173,14 +174,11 @@ export function Social({ onMessage, onDone }) {
       setBusy('')
     }
   }
-  const btn = 'flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800 transition hover:border-gold-500 hover:bg-gold-100 disabled:opacity-60'
+  const btn = 'flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:border-gold-500 hover:bg-gold-100 disabled:opacity-60'
   return (
-    <div className="mt-4 flex gap-2.5">
+    <div className="flex">
       <button type="button" className={btn} onClick={() => go('google')} disabled={Boolean(busy)}>
-        {busy === 'google' ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <GoogleMark />} Google
-      </button>
-      <button type="button" className={btn} onClick={() => go('facebook')} disabled={Boolean(busy)}>
-        {busy === 'facebook' ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <FacebookMark />} Facebook
+        {busy === 'google' ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <GoogleMark />} Continue with Google
       </button>
     </div>
   )
@@ -244,8 +242,6 @@ function SignInForm({ onDone, compact = false }) {
   return (
     <form onSubmit={submit} noValidate className="space-y-3 text-center" aria-label="Sign in">
       {!compact && <h1 className="font-serif text-[34px] text-brand-900">Sign in</h1>}
-      <Social onDone={onDone} onMessage={(e, m) => { setError(e); setInfo(m) }} />
-      <p className="pb-1 text-xs text-slate-500">or use your email and password</p>
       <Field id={`${p}-in-email`} label="Email" icon={Mail} type="email" value={email} onChange={setEmail} autoComplete="email" />
       <PasswordField id={`${p}-in-password`} value={password} onChange={setPassword} autoComplete="current-password" />
       <button type="button" onClick={forgot} className="min-h-9 text-sm font-semibold text-brand-700 hover:underline">Forgot password?</button>
@@ -253,6 +249,8 @@ function SignInForm({ onDone, compact = false }) {
       <button type="submit" disabled={busy} className={submitBtn}>
         {busy && <Loader2 size={16} className="animate-spin" aria-hidden />} Sign in
       </button>
+      <OrLine />
+      <Social onDone={onDone} onMessage={(e, m) => { setError(e); setInfo(m) }} />
     </form>
   )
 }
@@ -278,8 +276,6 @@ function SignUpForm({ onDone, compact = false }) {
   return (
     <form onSubmit={submit} noValidate className="space-y-3 text-center" aria-label="Create account">
       {!compact && <h1 className="font-serif text-[34px] text-brand-900">Create account</h1>}
-      <Social onDone={onDone} onMessage={(e, m) => { setError(e); setInfo(m) }} />
-      <p className="pb-1 text-xs text-slate-500">or register with your email</p>
       <Field id={`${p}-up-name`} label="Your name" icon={User} value={name} onChange={setName} autoComplete="name" />
       <Field id={`${p}-up-email`} label="Email" icon={Mail} type="email" value={email} onChange={setEmail} autoComplete="email" />
       <PasswordField id={`${p}-up-password`} value={password} onChange={setPassword} autoComplete="new-password" label="Password (8+ characters)" />
@@ -287,6 +283,8 @@ function SignUpForm({ onDone, compact = false }) {
       <button type="submit" disabled={busy} className={`${submitBtn} mt-3`}>
         {busy && <Loader2 size={16} className="animate-spin" aria-hidden />} Create account
       </button>
+      <OrLine />
+      <Social onDone={onDone} onMessage={(e, m) => { setError(e); setInfo(m) }} />
     </form>
   )
 }

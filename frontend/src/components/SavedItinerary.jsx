@@ -5,7 +5,7 @@ import { getSavedPlaces, getFacilities } from '../api/client.js'
 import { comfortScore, placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard, hasNeed } from '../utils/needs.js'
 import { walkDistance, formatWalk } from '../utils/geo.js'
-import { SectionTitle, DataBadge, inr, spendLabel, CATEGORY_LABEL, ErrorState, LoadingState, errorText, EmeraldPanel } from './ui.jsx'
+import { SectionTitle, DataBadge, inr, placeSpend, CATEGORY_LABEL, ErrorState, LoadingState, errorText, EmeraldPanel } from './ui.jsx'
 import { CATEGORY_ICON } from './SwipeCard.jsx'
 import ReportHistory from './ReportHistory.jsx'
 import { History } from 'lucide-react'
@@ -121,7 +121,7 @@ function TripView() {
                   <h3 className="font-bold text-slate-900">{p.name}</h3>
                   <DataBadge status={p.data_status} compact />
                 </div>
-                <p className="text-sm text-slate-600">{CATEGORY_LABEL[p.category]} · {spendLabel(p.est_spend_inr)} · {formatWalk(walkDistance(userLocation, p), profile)} from you</p>
+                <p className="text-sm text-slate-600">{p.stay_type || p.collections?.[0] || CATEGORY_LABEL[p.category]} · {placeSpend(p)} · {formatWalk(walkDistance(userLocation, p), profile)} from you</p>
                 {p.community_closed && <p className="mt-1 text-sm font-semibold text-rose-700">⚠ Reported closed by the community</p>}
                 {p.report_count > 0 && !p.community_closed && <p className="mt-1 text-xs text-slate-600">{p.report_count} community report{p.report_count === 1 ? '' : 's'} pending</p>}
                 {!isStandard(profile) && !fit.ok && <p className="mt-1 text-sm font-medium text-rose-700">⚠ {fit.reason}</p>}
