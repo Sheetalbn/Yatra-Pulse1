@@ -3,13 +3,22 @@ import { MapContainer, TileLayer, Marker, Polyline, Circle, Tooltip, useMap, use
 import L from 'leaflet'
 import {
   Accessibility, Toilet, Droplets, Hospital, ParkingCircle, Armchair, Baby, Bus, TrendingUp, MapPin, X, Flag, Navigation, AlertTriangle,
-  ShieldCheck, Clock, Store, Landmark, Layers, Loader2, Heart,
+  ShieldCheck, Clock, Store, Landmark, Layers, Loader2, Heart, PencilLine, ListChecks, BellRing,
 } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { getNearbyFacilities, getAllPlaces, getRoute, getRecentReports } from '../api/client.js'
 import { FACILITY_TYPES, recommendedAlternative, placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard } from '../utils/needs.js'
-import { walkDistance, formatWalk, formatDistance } from '../utils/geo.js'
+import { walkDistance, formatWalk, formatDistance, clusterScreenPoints, CLUSTER_BELOW_ZOOM, haversine, DETOUR_FACTOR, WALK_M_PER_MIN, SENIOR_WALK_M_PER_MIN } from '../utils/geo.js'
+import { placeFacts, matchRequirements, NEED_REQUIREMENTS } from '../utils/accessFacts.js'
+import { useObservations, useRequirements } from '../state/accessStore.js'
+import { useA11yPrefs } from '../state/a11yPrefs.js'
+import { useBarriers, addBarrier } from '../state/routeStore.js'
+import { BARRIER_TYPES, barriersOnRoute, routeVerdict, pointAlong } from '../utils/routeRules.js'
+import { rememberPlace, suggestCorrection, CORRECTION_FIELDS } from '../state/placeMemory.js'
+import { findPlace } from '../utils/placeIdentity.js'
+import { useSession } from '../api/auth.js'
+import { toNeeds } from '../utils/needs.js'
 import { effectiveReliability } from '../utils/trustRules.js'
 import { CITY, GEOAPIFY_TILES_KEY } from '../config/env.js'
 import { SectionTitle, Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, formatDate, CATEGORY_LABEL, ErrorState, LoadingState, errorText, AddressLine } from './ui.jsx'
@@ -23,7 +32,7 @@ const FAC_ICON = {
   rest_area: Armchair, baby_care: Baby, bus_stop: Bus, ramp: TrendingUp,
 }
 
-import { facilityIcon, placeIcon, userIcon, routeStartIcon, routeEndIcon, PLACE_COLOR, isStore } from './mapMarkers.js'
+import { facilityIcon, placeIcon, userIcon, routeStartIcon, routeEndIcon, PLACE_COLOR, isStore, clusterIcon, barrierIcon } from './mapMarkers.js'
 
 /* ---------------- custom L.divIcon markers (never default PNGs) ---------------- */
 
@@ -42,6 +51,24 @@ const NO_TILES = import.meta.env.VITE_HOSTED_PREVIEW === 'true'
 export const MAP_CREDIT = GEO_TILES
   ? 'Powered by Geoapify · © OpenMapTiles · © OpenStreetMap contributors · Routes: Geoapify, OpenRouteService'
   : 'Map data © OpenStreetMap contributors · Map style © CARTO · Routes: Geoapify, OpenRouteService, OSRM'
+
+/* ---------------- geofenced reconfirm prompt: dismissals ---------------- */
+const NEARBY_M = 75
+const DISMISS_KEY = 'yp:nearby-dismissed'
+const today = () => new Date().toISOString().slice(0, 10)
+function readDismissed() {
+  try {
+    const v = JSON.parse(localStorage.getItem(DISMISS_KEY) || '{}')
+    return v.day === today() && Array.isArray(v.ids) ? v.ids : []
+  } catch {
+    return []
+  }
+}
+function writeDismissed(id) {
+  const ids = [...new Set([...readDismissed(), id])]
+  try { localStorage.setItem(DISMISS_KEY, JSON.stringify({ day: today(), ids })) } catch { /* ignore */ }
+  return ids
+}
 
 /** Tracks the zoom level so place names can show permanently once zoomed in. */
 function ZoomWatch({ onZoom }) {
@@ -70,7 +97,13 @@ function FitTo({ points, nonce }) {
 /* ================================ Component ================================ */
 
 export default function AccessMap() {
-  const { profile, userLocation, mapFocus, openReport, reportsVersion, dataVersion, savedIds, toggleSave, announce } = useApp()
+  const { profile, userLocation, mapFocus, openReport, reportsVersion, dataVersion, savedIds, toggleSave, announce, gpsStatus } = useApp()
+  const observations = useObservations()
+  const savedReqs = useRequirements()
+  const prefs = useA11yPrefs()
+  const barriers = useBarriers()
+  const [fitsOnly, setFitsOnly] = useState(false)
+  const [nearbyDismissed, setNearbyDismissed] = useState(() => readDismissed())
   const [loadError, setLoadError] = useState(null)
   const [tries, setTries] = useState(0)
   const [facilities, setFacilities] = useState(null)
@@ -85,6 +118,7 @@ export default function AccessMap() {
   const handledFocus = useRef(null)
   const [listTab, setListTab] = useState('facilities')
   const [flyTarget, setFlyTarget] = useState(null)
+  const [flyBounds, setFlyBounds] = useState(null)
   const listRef = useRef(null)
 
   const [recent, setRecent] = useState([])
@@ -104,7 +138,7 @@ export default function AccessMap() {
   useEffect(() => {
     if (!mapFocus || !facilities || handledFocus.current === mapFocus.nonce) return
     const f = facilities.find((x) => x.id === mapFocus.id)
-    const p = places.find((x) => x.id === mapFocus.id)
+    const p = findPlace(places, mapFocus.id) // also finds a place merged from another source
     if (!f && !p) return // data not loaded yet, try again when it is
     handledFocus.current = mapFocus.nonce // act once; later data reloads must not re-select or re-route
     if (f) select({ kind: 'facility', id: f.id }, f)
@@ -124,20 +158,64 @@ export default function AccessMap() {
     () => (facilities || []).filter((f) => (!types.length || types.includes(f.type)) && (!openOnly || f.is_open)),
     [facilities, types, openOnly],
   )
+  // The traveller's requirements: the saved accessibility profile, else the quick need chips.
+  const requirements = useMemo(() => savedReqs ?? [...new Set(toNeeds(profile).flatMap((n) => NEED_REQUIREMENTS[n] || []))], [savedReqs, profile])
+  const factsById = useMemo(() => Object.fromEntries(places.map((p) => [p.id, placeFacts(p, observations)])), [places, observations])
   const visiblePlaces = useMemo(
     () =>
       places
         .filter((p) => (isStore(p) ? layers.stores : layers.tourist))
-        .map((p) => ({ ...p, distance_m: walkDistance(userLocation, p) }))
+        .map((p) => ({ ...p, distance_m: walkDistance(userLocation, p), fit: requirements.length ? matchRequirements(factsById[p.id], requirements) : null }))
+        // "Fits my needs" hides places where one of your needs is known NOT to be met. Not known stays visible, and is said.
+        .filter((p) => !fitsOnly || !p.fit || p.fit.notMet.length === 0)
         .sort((a, b) => a.distance_m - b.distance_m),
-    [places, layers, userLocation],
+    [places, layers, userLocation, requirements, factsById, fitsOnly],
   )
+
+  // Map clustering (§4.2): below CLUSTER_BELOW_ZOOM, pins closer than ~46 px become one numbered disc.
+  // Positions are projected at the current zoom, so panning does not change the groups.
+  const clusters = useMemo(() => {
+    if (zoom >= CLUSTER_BELOW_ZOOM) return []
+    const pts = visiblePlaces.filter((p) => p.id !== selected?.id && Number.isFinite(p.lat)).map((p) => {
+      const pt = L.CRS.EPSG3857.latLngToPoint(L.latLng(p.lat, p.lng), zoom)
+      return { id: p.id, x: pt.x, y: pt.y }
+    })
+    const byId = Object.fromEntries(visiblePlaces.map((p) => [p.id, p]))
+    return clusterScreenPoints(pts, 46).filter((g) => g.ids.length > 1).map((g) => {
+      const members = g.ids.map((id) => byId[id])
+      return { key: g.ids.join('|'), ids: g.ids, members, lat: members.reduce((a, m) => a + m.lat, 0) / members.length, lng: members.reduce((a, m) => a + m.lng, 0) / members.length }
+    })
+  }, [visiblePlaces, zoom, selected?.id])
+  const clustered = useMemo(() => new Set(clusters.flatMap((c) => c.ids)), [clusters])
+
+  // Barriers reported on the current route (§4.1).
+  const routeBarriers = useMemo(() => (route?.coords ? barriersOnRoute(route.coords, barriers) : []), [route, barriers])
+
+  // Geofenced reconfirm prompt (§4.2): only if the traveller turned it on AND is sharing location.
+  // Position is compared on this device; nothing is stored or sent.
+  const nearbyAsk = useMemo(() => {
+    if (!prefs.nearbyPrompts || gpsStatus !== 'on' || !userLocation.accuracy || userLocation.accuracy > 100) return null
+    let best = null
+    for (const p of places) {
+      const d = haversine(userLocation, p)
+      if (d > NEARBY_M || nearbyDismissed.includes(p.id)) continue
+      const stale = (factsById[p.id] || []).filter((f) => f.value !== 'unknown' && (f.status === 'needs_reconfirmation' || f.status === 'outdated'))
+      if (stale.length && (!best || d < best.d)) best = { p, d, stale }
+    }
+    return best
+  }, [prefs.nearbyPrompts, gpsStatus, userLocation, places, factsById, nearbyDismissed])
+  const dismissNearby = (id) => setNearbyDismissed(writeDismissed(id))
 
   const selFacility = selected?.kind === 'facility' ? facilities?.find((f) => f.id === selected.id) : null
   const selPlace = selected?.kind === 'place' ? visiblePlaces.find((p) => p.id === selected.id) || places.find((p) => p.id === selected.id) : null
   const needsAlternative = selFacility && (!selFacility.is_open || !selFacility.meets_profile)
   const alternative = needsAlternative ? recommendedAlternative(selFacility, facilities || []) : null
   const presetLabel = needsLabel(profile)
+
+  // Recently viewed, with the facts as shown, so they open offline (§4.2).
+  useEffect(() => {
+    if (selPlace) rememberPlace(selPlace, factsById[selPlace.id] || [])
+  }, [selPlace?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const routeTo = async (target) => {
     const req = ++routeReq.current
@@ -163,6 +241,10 @@ export default function AccessMap() {
         <Chip active={layers.facilities} onClick={() => setLayers((l) => ({ ...l, facilities: !l.facilities }))}><span className="inline-flex items-center gap-1.5"><Layers size={16} aria-hidden />Facilities</span></Chip>
         <span className="mx-1 w-px shrink-0 bg-slate-300" aria-hidden />
         <Chip active={openOnly} onClick={() => setOpenOnly((o) => !o)}>Open only</Chip>
+        <Chip active={fitsOnly} onClick={() => setFitsOnly((o) => !o)} disabled={!requirements.length}
+          title={requirements.length ? 'Hide places where one of your needs is known not to be met' : 'Choose your needs in Profile › Accessibility first'}>
+          <span className="inline-flex items-center gap-1.5"><ListChecks size={16} aria-hidden />Fits my needs{requirements.length ? ` (${requirements.length})` : ''}</span>
+        </Chip>
       </div>
       {layers.facilities && (
         <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-3">
@@ -219,7 +301,13 @@ export default function AccessMap() {
             {userLocation.accuracy && <Circle center={[userLocation.lat, userLocation.lng]} radius={userLocation.accuracy} pathOptions={{ color: '#0a5c48', weight: 1, fillOpacity: 0.08 }} />}
             <Marker position={[userLocation.lat, userLocation.lng]} icon={userIcon} keyboard={false} title="You are here" zIndexOffset={1000} />
 
-            {visiblePlaces.map((p) => (
+            {clusters.map((c) => (
+              <Marker key={c.key} position={[c.lat, c.lng]} icon={clusterIcon(c.ids.length)} alt={`${c.ids.length} places here. Zoom in to see them.`} zIndexOffset={50}
+                eventHandlers={{ click: () => setFlyBounds({ points: c.members.map((m) => [m.lat, m.lng]), nonce: Date.now() }) }}>
+                <Tooltip direction="top" className="yp-tip">{c.ids.length} places: {c.members.slice(0, 3).map((m) => m.name).join(', ')}{c.ids.length > 3 ? '…' : ''}</Tooltip>
+              </Marker>
+            ))}
+            {visiblePlaces.filter((p) => !clustered.has(p.id)).map((p) => (
               <Marker key={p.id} position={[p.lat, p.lng]} icon={placeIcon(p, selected?.id === p.id)} alt={p.name}
                 eventHandlers={{ click: () => select({ kind: 'place', id: p.id }, p) }} zIndexOffset={selected?.id === p.id ? 900 : 0}>
                 {selected?.id === p.id
@@ -240,6 +328,12 @@ export default function AccessMap() {
               </Marker>
             ))}
 
+            {routeBarriers.map((b) => (
+              <Marker key={b.id} position={[b.lat, b.lng]} icon={barrierIcon(b)} alt={`Barrier: ${BARRIER_TYPES[b.type]?.label}`} zIndexOffset={1050}>
+                <Tooltip direction="top" className="yp-tip">{b.sample ? 'Sample · ' : ''}{BARRIER_TYPES[b.type]?.label}{b.stale ? ' · old report' : ''}</Tooltip>
+              </Marker>
+            ))}
+            {flyBounds && <FitTo points={flyBounds.points} nonce={flyBounds.nonce} />}
             {route?.coords && (
               <>
                 {/* glow: wide faint layers under a bright core (canvas has no CSS blur) */}
@@ -259,12 +353,23 @@ export default function AccessMap() {
           )}
           <MapLegend facilitiesOn={layers.facilities} />
 
-          {route && <RouteHud route={route} profile={profile} onClear={() => setRoute(null)} />}
+          {route && <RouteHud route={route} profile={profile} barriers={routeBarriers} onClear={() => setRoute(null)} />}
         </div>
 
         {/* Side: selected details + synced list */}
         <div className="min-w-0 space-y-3">
-          {route && !route.loading && <RouteSteps route={route} />}
+          {nearbyAsk && !route && (
+            <section className="rounded-3xl bg-gold-100 p-4 ring-1 ring-gold-300" aria-label="Reconfirm a place near you" data-testid="nearby-prompt">
+              <p className="flex items-center gap-2 font-bold text-brand-900"><BellRing size={18} aria-hidden /> You're next to {nearbyAsk.p.name}</p>
+              <p className="mt-1 text-sm text-slate-800">{nearbyAsk.stale.length} fact{nearbyAsk.stale.length > 1 ? 's' : ''} here need{nearbyAsk.stale.length > 1 ? '' : 's'} reconfirming ({nearbyAsk.stale.slice(0, 3).map((f) => f.label.toLowerCase()).join(', ')}). Can you check?</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button type="button" onClick={() => select({ kind: 'place', id: nearbyAsk.p.id }, nearbyAsk.p)} className="min-h-12 rounded-xl bg-brand-800 px-4 text-sm font-bold text-gold-100">Check the facts</button>
+                <button type="button" onClick={() => dismissNearby(nearbyAsk.p.id)} className="min-h-12 rounded-xl px-4 text-sm font-semibold text-brand-800 ring-1 ring-gold-400">Not now</button>
+              </div>
+              <p className="mt-2 text-xs text-slate-600">You turned this on in Profile › Accessibility. Your position is not saved.</p>
+            </section>
+          )}
+          {route && !route.loading && <RouteSteps route={route} profile={profile} barriers={routeBarriers} />}
           {selFacility && <FacilityCard f={selFacility} profile={profile} onClose={() => setSelected(null)} onRoute={() => routeTo(selFacility)} onReport={() => openReport({ target_type: 'facility', target_id: selFacility.id, name: selFacility.name })} />}
           {selPlace && (
             <PlaceCard p={selPlace} profile={profile} saved={savedIds.includes(selPlace.id)} onSave={() => toggleSave(selPlace.id)} onClose={() => setSelected(null)}
@@ -280,6 +385,10 @@ export default function AccessMap() {
             </button>
           </div>
 
+          <p className="text-xs text-slate-600" data-testid="estimate-note">
+            Walk times are estimates: straight-line distance × {DETOUR_FACTOR} at {WALK_M_PER_MIN} m a minute ({SENIOR_WALK_M_PER_MIN} with Senior assist). They don't know about steps, crossings, crowds or heat.
+            {fitsOnly && requirements.length ? ' "Fits my needs" hides only places where a need is known not to be met; "not known" places stay.' : ''}
+          </p>
           <ul ref={listRef} className="max-h-[52vh] space-y-2 overflow-y-auto pr-1">
             {loadError ? (
               <li><ErrorState title="Couldn't load the map data" message={errorText(loadError)} onRetry={() => setTries((t) => t + 1)} /></li>
@@ -373,6 +482,7 @@ function PlaceRow({ p, profile, active, onClick }) {
             {p.tags?.includes('family-run') && <Tag cls="bg-rose-100 text-rose-800">Family-run</Tag>}
             {p.community_closed && <Tag cls="bg-rose-100 text-rose-800">Reported closed</Tag>}
             {p.report_count > 0 && <Tag cls="bg-brand-100 text-brand-800">{p.report_count} report{p.report_count === 1 ? '' : 's'}</Tag>}
+            {p.fit && <Tag cls={p.fit.notMet.length ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-700'}>{p.fit.met.length} of {p.fit.total} needs met{p.fit.notMet.length ? ` · ${p.fit.notMet.length} not met` : ''}{p.fit.unknown.length ? ` · ${p.fit.unknown.length} not known` : ''}</Tag>}
           </span>
         </span>
       </button>
@@ -431,6 +541,7 @@ function PlaceCard({ p, profile, saved, onSave, onClose, onRoute, onReport }) {
       <div className="mt-2"><AccessBadges accessibility={p.accessibility} small /></div>
       <AccessFacts place={p} className="mt-3" />
       <div className="mt-3"><ReportStatus targetId={p.id} targetType="place" targetName={p.name} compact /></div>
+      <PlaceSources p={p} />
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={onRoute} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-brand-700 px-4 text-sm font-bold text-white"><Navigation size={16} aria-hidden />Route here</button>
         <button type="button" onClick={onSave} aria-pressed={saved} className={`inline-flex min-h-12 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold ring-1 ${saved ? 'bg-emerald-50 text-emerald-800 ring-emerald-300' : 'text-slate-800 ring-slate-300'}`}>
@@ -445,7 +556,7 @@ function PlaceCard({ p, profile, saved, onSave, onClose, onRoute, onReport }) {
 /* ---------------- turn-by-turn panel ---------------- */
 
 /* ---------------- route HUD: time · type · distance · arrival ---------------- */
-function RouteHud({ route, profile, onClear }) {
+function RouteHud({ route, profile, barriers = [], onClear }) {
   const now = new Date()
   const arrive = route.loading ? null : new Date(now.getTime() + (route.duration_min || 0) * 60000)
   const hhmm = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -473,6 +584,11 @@ function RouteHud({ route, profile, onClear }) {
           <p className="max-w-[280px] rounded-lg bg-[#0b1512]/80 px-2.5 py-1 text-xs text-gold-100/85 backdrop-blur-md">
             To <b className="text-white">{route.to.name}</b>{route.approximate ? ' · straight line, not a real path' : ''}
           </p>
+          {barriers.length > 0 && (
+            <p className="max-w-[280px] rounded-lg bg-[#7c2d12]/90 px-2.5 py-1 text-xs font-semibold text-orange-50 backdrop-blur-md">
+              ⚠ {barriers.length} reported barrier{barriers.length > 1 ? 's' : ''} on the way
+            </p>
+          )}
         </>
       )}
       <button type="button" onClick={onClear} aria-label="Clear route"
@@ -483,7 +599,8 @@ function RouteHud({ route, profile, onClear }) {
   )
 }
 
-function RouteSteps({ route }) {
+function RouteSteps({ route, profile, barriers = [] }) {
+  const verdict = routeVerdict(barriers, { wheelchair: profile.includes('wheelchair') })
   const osm = `https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${route.from.lat.toFixed(5)}%2C${route.from.lng.toFixed(5)}%3B${route.to.lat.toFixed(5)}%2C${route.to.lng.toFixed(5)}`
   return (
     <section className="card-surface rounded-3xl bg-white p-4 ring-1 ring-slate-200" aria-label="Directions">
@@ -491,6 +608,24 @@ function RouteSteps({ route }) {
       <p className="mt-1 text-sm text-slate-700">≈ {route.duration_min} min · {formatDistance(route.distance_m)} · {route.provider}</p>
       {route.note && <p className="mt-2 rounded-xl bg-amber-50 p-2.5 text-sm text-amber-950 ring-1 ring-amber-200">{route.note}</p>}
       <p className="mt-2 text-xs text-slate-600">The route and the destination are rated separately: the place's own accessibility facts do not tell you about the street on the way.</p>
+      <div className="mt-3 rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200" data-testid="route-barriers">
+        <h3 className="text-sm font-bold text-slate-900">On the way: reported barriers ({barriers.length})</h3>
+        <p className={`mt-1 text-sm ${verdict.level === 'warn' ? 'font-semibold text-rose-800' : 'text-slate-700'}`}>{verdict.text}</p>
+        {barriers.length > 0 && (
+          <ul className="mt-2 space-y-1.5 text-sm">
+            {barriers.map((b) => (
+              <li key={b.id} className="rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200">
+                <span className="font-semibold text-slate-900">{BARRIER_TYPES[b.type]?.label}</span>
+                <span className="text-slate-500"> · {Math.round(b.along * 100)}% of the way{b.stale ? ' · old report, may have changed' : ''}</span>
+                {b.sample && <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900">Sample</span>}
+                {b.moderation === 'pending' && <span className="ml-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">Your report · not reviewed</span>}
+                {b.note && <span className="block text-xs text-slate-600">{b.note}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+        <BarrierForm route={route} />
+      </div>
       {route.steps?.length > 0 && (
         <details className="mt-2" open={route.steps.length <= 6}>
           <summary className="flex min-h-12 cursor-pointer items-center text-sm font-semibold text-brand-800">{route.steps.length} steps</summary>
@@ -506,6 +641,114 @@ function RouteSteps({ route }) {
       )}
       <a href={osm} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-12 items-center text-sm font-semibold text-brand-800 underline">Open in OpenStreetMap</a>
     </section>
+  )
+}
+
+/** Report a barrier somewhere along the current route (§4.1). Needs sign-in, like other reports. */
+function BarrierForm({ route }) {
+  const session = useSession()
+  const signedIn = session?.kind === 'user'
+  const [open, setOpen] = useState(false)
+  const [type, setType] = useState('')
+  const [along, setAlong] = useState(50)
+  const [note, setNote] = useState('')
+  const [msg, setMsg] = useState('')
+  if (!route?.coords?.length) return null
+  if (!signedIn) return <p className="mt-2 text-xs text-slate-600">Sign in to report a barrier on this route.</p>
+  if (!open) {
+    return (
+      <button type="button" onClick={() => { setOpen(true); setMsg('') }} className="mt-2 inline-flex min-h-12 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-brand-800 ring-1 ring-slate-300 hover:bg-white">
+        <AlertTriangle size={16} aria-hidden /> Report a barrier on this route
+      </button>
+    )
+  }
+  const submit = (e) => {
+    e.preventDefault()
+    const pt = pointAlong(route.coords, along / 100)
+    const b = addBarrier({ type, lat: pt?.lat, lng: pt?.lng, note, reporterId: String(session.user?.id || session.user?.email || 'user') })
+    if (!b) return setMsg('Choose what the barrier is.')
+    setOpen(false)
+    setType('')
+    setNote('')
+    setMsg('Thanks. Saved and queued for review; it shows on this route now.')
+  }
+  return (
+    <form onSubmit={submit} className="mt-2 space-y-2" aria-label="Report a barrier">
+      <label className="block text-sm font-semibold text-slate-800">What is it?
+        <select required value={type} onChange={(e) => setType(e.target.value)} className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base">
+          <option value="" disabled>Choose…</option>
+          {Object.entries(BARRIER_TYPES).map(([k, t]) => <option key={k} value={k}>{t.label}</option>)}
+        </select>
+      </label>
+      <label className="block text-sm font-semibold text-slate-800">Where on the route? <span className="font-normal text-slate-600">{along}% of the way from the start</span>
+        <input type="range" min="0" max="100" step="5" value={along} onChange={(e) => setAlong(Number(e.target.value))} className="mt-1 h-12 w-full accent-[#0f3d33]" />
+      </label>
+      <label className="block text-sm font-semibold text-slate-800">Note <span className="font-normal text-slate-500">(optional)</span>
+        <input value={note} maxLength={280} onChange={(e) => setNote(e.target.value)} placeholder="e.g. 3 steps at the temple gate" className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 px-3 text-base" />
+      </label>
+      <div className="flex gap-2">
+        <button type="submit" className="min-h-12 rounded-xl bg-brand-800 px-4 text-sm font-bold text-gold-100">Save barrier</button>
+        <button type="button" onClick={() => setOpen(false)} className="min-h-12 rounded-xl px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-300">Cancel</button>
+      </div>
+      {msg && <p role="status" className="text-sm font-semibold text-brand-700">{msg}</p>}
+    </form>
+  )
+}
+
+const PROVIDER_LABEL = { yatra: 'Yatra Pulse team list', menu: 'Team menu dataset', osm: 'OpenStreetMap', geoapify: 'Geoapify', backend: 'Team backend' }
+
+/** Where this place's record came from (§4.3), and a way to suggest a correction. */
+function PlaceSources({ p }) {
+  const session = useSession()
+  const signedIn = session?.kind === 'user'
+  const [open, setOpen] = useState(false)
+  const [field, setField] = useState('')
+  const [value, setValue] = useState('')
+  const [note, setNote] = useState('')
+  const [msg, setMsg] = useState('')
+  const sources = p.sources?.length ? p.sources : [{ provider: 'yatra', id: p.id }]
+  const needsValue = ['name', 'address', 'hours', 'category', 'duplicate'].includes(field)
+  const submit = (e) => {
+    e.preventDefault()
+    const fix = suggestCorrection({ placeId: p.id, placeName: p.name, field, value, note, reporterId: signedIn ? String(session.user?.id || session.user?.email || 'user') : null })
+    if (!fix) return setMsg(needsValue ? 'Add the correct value.' : 'Choose what is wrong.')
+    setOpen(false)
+    setField('')
+    setValue('')
+    setNote('')
+    setMsg('Thanks. A moderator will check it; the place does not change until then.')
+  }
+  return (
+    <div className="mt-3 rounded-2xl bg-slate-50 p-3 text-sm ring-1 ring-slate-200" data-testid="place-sources">
+      <p className="text-slate-700"><strong className="text-slate-900">Sources:</strong> {sources.map((s) => `${PROVIDER_LABEL[s.provider] || s.provider}${s.name && s.name !== p.name ? ` (as “${s.name}”)` : ''}`).join(' · ')}</p>
+      {!open ? (
+        <button type="button" onClick={() => { setOpen(true); setMsg('') }} className="mt-1 inline-flex min-h-12 items-center gap-1.5 font-semibold text-brand-800 underline">
+          <PencilLine size={15} aria-hidden /> Suggest a correction
+        </button>
+      ) : (
+        <form onSubmit={submit} className="mt-2 space-y-2" aria-label={`Suggest a correction for ${p.name}`}>
+          <label className="block font-semibold text-slate-800">What is wrong?
+            <select required value={field} onChange={(e) => setField(e.target.value)} className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base">
+              <option value="" disabled>Choose…</option>
+              {Object.entries(CORRECTION_FIELDS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+            </select>
+          </label>
+          {field && field !== 'closed' && field !== 'location' && (
+            <label className="block font-semibold text-slate-800">{field === 'duplicate' ? 'Name of the other listing' : 'Correct value'}
+              <input required={needsValue} value={value} maxLength={200} onChange={(e) => setValue(e.target.value)} className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 px-3 text-base" />
+            </label>
+          )}
+          <label className="block font-semibold text-slate-800">Note <span className="font-normal text-slate-500">(optional{field === 'location' ? ', e.g. "it is across the road, next to the bakery"' : ''})</span>
+            <input value={note} maxLength={280} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 px-3 text-base" />
+          </label>
+          <div className="flex gap-2">
+            <button type="submit" className="min-h-12 rounded-xl bg-brand-800 px-4 font-bold text-gold-100">Send suggestion</button>
+            <button type="button" onClick={() => setOpen(false)} className="min-h-12 rounded-xl px-4 font-semibold text-slate-700 ring-1 ring-slate-300">Cancel</button>
+          </div>
+        </form>
+      )}
+      {msg && <p role="status" className="mt-1 font-semibold text-brand-700">{msg}</p>}
+    </div>
   )
 }
 

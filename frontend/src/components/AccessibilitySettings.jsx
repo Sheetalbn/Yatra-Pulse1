@@ -9,6 +9,8 @@ import { useA11yPrefs, setA11yPref, TEXT_SIZES } from '../state/a11yPrefs.js'
 import { useOutbox, flush, pendingCount } from '../state/outbox.js'
 import { useApp } from '../state/AppContext.jsx'
 import { toNeeds } from '../utils/needs.js'
+import { clearBarriers, useBarriers } from '../state/routeStore.js'
+import { clearRecent, clearCorrections, useRecentPlaces, useCorrections } from '../state/placeMemory.js'
 
 const card = 'card-surface rounded-3xl bg-white p-5 sm:p-6'
 const quiet = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-brand-800 ring-1 ring-gold-300 hover:bg-gold-100 disabled:opacity-50'
@@ -85,6 +87,8 @@ function DisplaySettings() {
       </fieldset>
       <Toggle id="pref-motion" label="Reduce motion" hint="Stops card flings, the spinning pin and other animation." checked={p.reduceMotion} onChange={(v) => setA11yPref('reduceMotion', v)} />
       <Toggle id="pref-list" label="Show Discover as a list" hint="Browse and save places with buttons instead of swiping." checked={p.listView} onChange={(v) => setA11yPref('listView', v)} />
+      <Toggle id="pref-nearby" label="Ask me to reconfirm places I'm next to" hint="Off by default. Only works while you share your location on the map. Your position is checked on this device and never saved or sent."
+        checked={p.nearbyPrompts} onChange={(v) => setA11yPref('nearbyPrompts', v)} />
     </Section>
   )
 }
@@ -134,6 +138,15 @@ function YourData() {
   const waiting = pendingCount(outbox)
   const deviceOnly = outbox.filter((i) => i.status === 'device_only').length
   const sent = outbox.filter((i) => i.status === 'sent').length
+  const recent = useRecentPlaces()
+  const myRouteReports = useBarriers().filter((b) => !b.sample).length
+  const fixes = useCorrections()
+  const clearHistory = () => {
+    clearRecent()
+    clearBarriers()
+    clearCorrections()
+    setMsg('Deleted recently viewed places, your route barrier reports and your suggested corrections from this device.')
+  }
 
   const download = () => {
     const blob = new Blob([JSON.stringify(collectMyData(), null, 2)], { type: 'application/json' })
@@ -156,6 +169,8 @@ function YourData() {
         <li><strong>{deviceOnly}</strong> kept on this device only (the server can't take them yet)</li>
         <li><strong>{sent}</strong> sent</li>
         <li><strong>{observations.length}</strong> accessibility confirmations or changes by you</li>
+        <li><strong>{myRouteReports}</strong> route barriers and <strong>{fixes.length}</strong> corrections reported by you</li>
+        <li><strong>{recent.length}</strong> recently viewed places saved for offline use</li>
         {rep && <li data-testid="reputation">Reputation: <strong>{rep.level}</strong> ({rep.count} report{rep.count === 1 ? '' : 's'}, {rep.confirms} confirmation{rep.confirms === 1 ? '' : 's'}). Useful, honest reports raise it.</li>}
       </ul>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -164,6 +179,9 @@ function YourData() {
         </button>
         <button type="button" className={quiet} onClick={download}>
           <Download size={16} aria-hidden /> Export my data
+        </button>
+        <button type="button" className={quiet} onClick={clearHistory}>
+          <Trash2 size={16} aria-hidden /> Delete history and route reports
         </button>
       </div>
       <p className="mt-3 text-xs text-slate-600">Precise location is only used when you allow it, to sort nearby places. You can always pick an area by hand instead.</p>

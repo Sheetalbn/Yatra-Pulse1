@@ -12,6 +12,7 @@ import { buildFeed } from '../utils/feedRules.js'
 import { haversine } from '../utils/geo.js'
 import { rankFacilities } from '../utils/mobilityRules.js'
 import { evaluateFairPrice, explainBill as explainBillRule } from '../utils/priceRules.js'
+import { dedupePlaces, findPlace } from '../utils/placeIdentity.js'
 import { firstRoute, scanReceipt, withMenuPrices, popularDishBenchmarks, menuBenchmark, menuBenchmarksForLines, teamRestaurants, teamEateries, bundledRestaurants, bundledEateries } from './team.js'
 import { applyReportsToFacilities, applyReportsToPlaces, summarizeReports, reportStatusFor, verifyProgress, DEFAULT_REPORTER_TRUST } from '../utils/trustRules.js'
 import { getWalkingRoute, getDrivingDistance, geocode } from './routing.js'
@@ -103,11 +104,12 @@ export function persistSavedIds(ids) {
 
 export async function getSavedPlaces(ids = loadSavedIds()) {
   if (!ids.length) return []
-  const order = (list) => ids.map((id) => list.find((p) => p.id === id)).filter(Boolean)
+  const order = (list) => [...new Map(ids.map((id) => findPlace(list, id)).filter(Boolean).map((p) => [p.id, p])).values()]
   return withFallback(
     'places',
     async () => order(N.asArray(await http(`/places?ids=${encodeURIComponent(ids.join(','))}`)).map(N.place)),
-    async () => order(demoPlaces()),
+    // Offline or no backend: the bundled places AND bundled restaurants, so every saved stop still opens.
+    async () => order(dedupePlaces(withRestaurants(demoPlaces(), bundledEateries))),
   )
 }
 
@@ -129,10 +131,11 @@ function withRestaurants(list, bundled, norm = N.place) {
 export async function getAllPlaces() {
   // Team backend: our place list plus the real restaurants from its menu dataset.
   // The 31 menu restaurants are always added (bundled menus); a backend's own copy of one wins.
-  return withFallback('places', async () => withRestaurants(await firstRoute(
+  // Duplicates from different sources become one canonical place that keeps every source (§4.3).
+  return withFallback('places', async () => dedupePlaces(withRestaurants(await firstRoute(
     async () => N.asArray(await http('/places')).map(N.place),
     async () => [...demoPlaces(), ...(await teamEateries()).map(N.place)],
-  ), bundledEateries), async () => withRestaurants(demoPlaces(), bundledEateries))
+  ), bundledEateries)), async () => dedupePlaces(withRestaurants(demoPlaces(), bundledEateries)))
 }
 
 /* ================================ PRICES ================================ */

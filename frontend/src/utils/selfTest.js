@@ -10,6 +10,9 @@ import { placeMeetsProfile } from './mobilityRules.js'
 import { legOptions, recommendMode, compareRideApps, foodCost, restaurantsNear, areaFor, planTotals, tierForAmount, busPlan, busTiming, toMinutes } from './tripRules.js'
 import { areas, restaurants, busRoutes } from '../data/tripSeed.js'
 import { cityParts, cityHHMM, cityTime } from '../state/clock.js'
+import { dedupePlaces, nameSimilarity, samePlace } from './placeIdentity.js'
+import { barriersOnRoute, routeVerdict, pointAlong, distanceToRoute } from './routeRules.js'
+import { clusterScreenPoints, haversine } from './geo.js'
 import { placeFacts, freshness, confidence, matchRequirements, makeObservation, lastConfirmed, reportAllowed, detailText } from './accessFacts.js'
 
 const PROMENADE = { lat: 11.9338, lng: 79.8342 }
@@ -162,6 +165,31 @@ export function runSelfTest() {
   check('Few prices: result is labelled indicative and shows the median', few.indicative === true && few.median_inr === 120)
   check('Under 3 prices: no verdict at all', evaluateFairPrice('x', 300, {}, [{ item_key: 'x', min_inr: 100, max_inr: 150, sample_size: 2 }]).verdict === 'Insufficient Data')
   check('Advice never accuses the business', !/overcharg|cheat|scam|rip.?off/i.test(few.advice), few.advice)
+
+  // §4.3 place identity
+  const dupA = { id: 'a1', name: 'Café des Arts', lat: 11.93525, lng: 79.83310, address: '' }
+  const dupB = { id: 'menu-7', name: 'Cafe Des Arts (White Town)', lat: 11.93535, lng: 79.83318, source_label: 'Menu dataset', hours: '8 AM – 10 PM' }
+  const other = { id: 'b2', name: 'Le Club', lat: 11.93530, lng: 79.83315 }
+  const merged = dedupePlaces([dupA, dupB, other])
+  check('Dedupe: spelling and "(White Town)" variants 15 m apart become one place with both sources', merged.length === 2 && merged[0].sources.length === 2 && merged[0].merged_ids.includes('menu-7') && merged[0].hours === '8 AM – 10 PM')
+  check('Dedupe: a different name at the same spot stays separate', !samePlace(dupA, other) && nameSimilarity('Le Café', 'Le Club') < 0.85)
+  check('Dedupe: same name 5 km apart stays separate', !samePlace(dupA, { ...dupA, id: 'far', lat: 11.98 }))
+  check('Dedupe: the bundled places have no accidental merges', dedupePlaces(places).length === places.length)
+
+  // §4.1 route-level information
+  const line = [[11.9300, 79.8300], [11.9300, 79.8400]] // ~1.09 km east-west
+  const onIt = { id: 'x1', type: 'steps', lat: 11.93008, lng: 79.8350, observed_at: new Date().toISOString() }
+  const offIt = { id: 'x2', type: 'steps', lat: 11.9306, lng: 79.8350, observed_at: new Date().toISOString() }
+  const found = barriersOnRoute(line, [onIt, offIt])
+  check('Route: a barrier 9 m from the line counts, one 67 m away does not', found.length === 1 && found[0].id === 'x1' && Math.abs(found[0].along - 0.5) < 0.02)
+  check('Route: point halfway along is in the middle', Math.abs(haversine(pointAlong(line, 0.5), { lat: 11.93, lng: 79.835 })) < 5 && distanceToRoute({ lat: 11.93, lng: 79.835 }, line).distance_m < 1)
+  const v0 = routeVerdict([], { wheelchair: true })
+  const v1 = routeVerdict(found, { wheelchair: true })
+  check('Route: never called "accessible"; no reports says "not surveyed"', !/accessible/i.test(v0.text + v1.text) && /not been surveyed/.test(v0.text) && v1.level === 'warn')
+
+  // §4.2 clustering
+  const cl = clusterScreenPoints([{ id: 1, x: 0, y: 0 }, { id: 2, x: 20, y: 10 }, { id: 3, x: 300, y: 0 }], 46)
+  check('Clustering: two close pins group, a far one stays alone', cl.length === 2 && cl[0].ids.length === 2 && cl[1].ids.length === 1)
 
   const failed = results.filter((r) => !r.pass).length
   console.log(`\n${results.length - failed}/${results.length} checks passed`)

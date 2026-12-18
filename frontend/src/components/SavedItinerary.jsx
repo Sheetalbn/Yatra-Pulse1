@@ -8,7 +8,9 @@ import { walkDistance, formatWalk } from '../utils/geo.js'
 import { SectionTitle, DataBadge, inr, placeSpend, CATEGORY_LABEL, ErrorState, LoadingState, errorText, EmeraldPanel } from './ui.jsx'
 import { CATEGORY_ICON } from './SwipeCard.jsx'
 import ReportHistory from './ReportHistory.jsx'
-import { History } from 'lucide-react'
+import { History, Clock3, WifiOff } from 'lucide-react'
+import { useRecentPlaces, clearRecent } from '../state/placeMemory.js'
+import { VALUE_LABEL, FRESHNESS } from '../utils/accessFacts.js'
 import { usePlacePhoto } from '../api/photos.js'
 
 function ScoreRing({ score }) {
@@ -157,8 +159,8 @@ export default function SavedItinerary() {
   const { savedView, setSavedView } = useApp()
   return (
     <div>
-      <div role="tablist" aria-label="Saved" className="mb-4 grid max-w-md grid-cols-2 gap-1 rounded-2xl bg-slate-200/70 p-1">
-        {[{ id: 'trip', label: 'My trip', Icon: Heart }, { id: 'history', label: 'Report history', Icon: History }].map(({ id, label, Icon }) => (
+      <div role="tablist" aria-label="Saved" className="mb-4 grid max-w-xl grid-cols-3 gap-1 rounded-2xl bg-slate-200/70 p-1">
+        {[{ id: 'trip', label: 'My trip', Icon: Heart }, { id: 'recent', label: 'Recently viewed', Icon: Clock3 }, { id: 'history', label: 'Report history', Icon: History }].map(({ id, label, Icon }) => (
           <button key={id} role="tab" type="button" aria-selected={savedView === id} onClick={() => setSavedView(id)}
             className={`flex min-h-12 items-center justify-center gap-2 rounded-xl text-sm font-bold ${savedView === id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`}>
             <Icon size={18} aria-hidden /> {label}
@@ -170,7 +172,7 @@ export default function SavedItinerary() {
           <SectionTitle icon={History} title="Report history" />
           <ReportHistory />
         </>
-      ) : <TripView />}
+      ) : savedView === 'recent' ? <RecentView /> : <TripView />}
     </div>
   )
 }
@@ -187,6 +189,50 @@ function SavedThumb({ place, Icon, n }) {
         <Icon size={15} aria-label={CATEGORY_LABEL[place.category]} />
       </span>
       <span className="absolute bottom-1.5 left-1.5 grid h-6 min-w-6 place-items-center rounded-full bg-gold-500 px-1.5 text-[11px] font-bold text-brand-900" aria-label={`Stop ${n}`}>{n}</span>
+    </div>
+  )
+}
+
+/** Places opened on the map, with the accessibility facts as they were then. Works offline (§4.2). */
+function RecentView() {
+  const recent = useRecentPlaces()
+  const { focusFacilityOnMap } = useApp()
+  return (
+    <div>
+      <SectionTitle icon={Clock3} title="Recently viewed" subtitle="The last 20 places you opened on the map. Saved on this device, so they open without a connection." />
+      {!recent.length ? (
+        <p className="rounded-3xl bg-white p-6 text-slate-700 ring-1 ring-slate-200">Nothing yet. Open a place on the Yatra Access map and it appears here.</p>
+      ) : (
+        <>
+          <ul className="space-y-2.5" data-testid="recent-places">
+            {recent.map((r) => {
+              const known = r.facts.filter((f) => f.value !== 'unknown')
+              return (
+                <li key={r.id} className="card-surface rounded-3xl bg-white p-4 ring-1 ring-slate-200">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-slate-900">{r.name}</h3>
+                      {r.address && <p className="text-sm text-slate-600">{r.address}{r.location_approx ? ' (approximate)' : ''}</p>}
+                      <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500"><WifiOff size={12} aria-hidden /> Facts as of {new Date(r.viewed_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
+                    </div>
+                    <button type="button" onClick={() => focusFacilityOnMap(r.id)} className="inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-brand-800 ring-1 ring-slate-300"><MapPin size={16} aria-hidden /> Map</button>
+                  </div>
+                  {known.length ? (
+                    <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
+                      {known.map((f) => (
+                        <li key={f.key} className={`rounded-full px-2 py-0.5 font-semibold ${f.value === 'yes' ? 'bg-emerald-50 text-emerald-800' : f.value === 'no' ? 'bg-rose-50 text-rose-800' : 'bg-amber-50 text-amber-900'}`}>
+                          {f.label}: {VALUE_LABEL[f.value]}{f.status && f.status !== 'current' ? ` (${FRESHNESS[f.status]?.label.toLowerCase()})` : ''}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : <p className="mt-2 text-sm text-slate-600">No accessibility facts were known for this place.</p>}
+                </li>
+              )
+            })}
+          </ul>
+          <button type="button" onClick={clearRecent} className="mt-3 inline-flex min-h-12 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-300"><Trash2 size={16} aria-hidden /> Clear this list</button>
+        </>
+      )}
     </div>
   )
 }

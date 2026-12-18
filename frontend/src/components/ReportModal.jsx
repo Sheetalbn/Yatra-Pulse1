@@ -20,7 +20,7 @@ const ISSUES_FOR = {
 }
 
 export default function ReportModal() {
-  const { reportTarget, closeReport, userLocation, profile, announce, bumpReports, openHistory } = useApp()
+  const { reportTarget, closeReport, userLocation, profile, announce, bumpReports, openHistory, gpsStatus } = useApp()
   const [target, setTarget] = useState(reportTarget?.target_id ? reportTarget : null)
   const [options, setOptions] = useState([])
   const [step, setStep] = useState(reportTarget?.issue ? 2 : 1)
@@ -28,7 +28,9 @@ export default function ReportModal() {
   const [note, setNote] = useState('')
   const [paid, setPaid] = useState('')
   const [photo, setPhoto] = useState(null)
-  const [gps, setGps] = useState({ status: 'locating' })
+  // Precise location only with permission (plan §3.2): reuse it if the traveller already shared it on
+  // the map, otherwise ask with a button. Without it, the map location is used.
+  const [gps, setGps] = useState(() => (gpsStatus === 'on' && userLocation.accuracy ? { status: 'on', lat: userLocation.lat, lng: userLocation.lng, accuracy: Math.round(userLocation.accuracy) } : { status: 'ask' }))
   const [busy, setBusy] = useState(false)
   const [submitError, setSubmitError] = useState(null)
   const [optionsLoaded, setOptionsLoaded] = useState(false)
@@ -44,15 +46,15 @@ export default function ReportModal() {
     return () => window.removeEventListener('keydown', onKey)
   }, [closeReport])
 
-  // GPS accuracy for the report
-  useEffect(() => {
+  const askGps = () => {
     if (!('geolocation' in navigator)) return setGps({ status: 'off' })
+    setGps({ status: 'locating' })
     navigator.geolocation.getCurrentPosition(
       (p) => setGps({ status: 'on', lat: p.coords.latitude, lng: p.coords.longitude, accuracy: Math.round(p.coords.accuracy) }),
       () => setGps({ status: 'off' }),
       { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 },
     )
-  }, [])
+  }
 
   // No target given (from the Report button): offer nearby facilities and places
   useEffect(() => {
@@ -90,8 +92,9 @@ export default function ReportModal() {
       reported_inr: issue === 'wrong_price' ? Number(paid) : null,
       note: note.trim(),
       photo_preview_url: photo,
-      lat: loc.lat,
-      lng: loc.lng,
+      // Rounded to about 11 m: enough to check the reporter was there, not a precise trace.
+      lat: Math.round(loc.lat * 1e4) / 1e4,
+      lng: Math.round(loc.lng * 1e4) / 1e4,
       gps_accuracy_m: gps.status === 'on' ? gps.accuracy : null,
       })
     } catch (e) {
@@ -223,10 +226,18 @@ export default function ReportModal() {
               {note && <li><strong>Note:</strong> {note}</li>}
               <li><strong>Photo:</strong> {photo ? 'Attached (EXIF stripped)' : 'None'}</li>
             </ul>
-            <p className="flex items-center gap-2 text-sm text-slate-700">
-              <LocateFixed size={16} aria-hidden />
-              {gps.status === 'locating' ? 'Getting GPS accuracy…' : gps.status === 'on' ? `GPS accuracy ± ${gps.accuracy} m` : 'GPS unavailable, using the map location'}
-            </p>
+            <div className="rounded-2xl bg-slate-50 p-3 text-sm text-slate-700" data-testid="report-location">
+              <p className="flex items-center gap-2">
+                <LocateFixed size={16} aria-hidden />
+                {gps.status === 'locating' ? 'Getting your location…' : gps.status === 'on' ? `Your location is added (± ${gps.accuracy} m)` : gps.status === 'off' ? 'Location not available. The map location is used.' : 'Location not added. The map location is used.'}
+              </p>
+              {gps.status === 'ask' && (
+                <button type="button" onClick={askGps} className="mt-2 inline-flex min-h-12 items-center gap-1.5 rounded-xl px-3 font-semibold text-brand-800 ring-1 ring-slate-300 hover:bg-white">
+                  <LocateFixed size={16} aria-hidden /> Add my location
+                </button>
+              )}
+              <p className="mt-1 text-xs text-slate-600">Optional. It helps others trust the report. It is rounded to about 10 m and never shown to other travellers.</p>
+            </div>
             <button type="button" onClick={submit} disabled={busy} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#8c2f39] font-bold text-white hover:bg-[#74242e] disabled:opacity-50">
               {busy && <Loader2 size={18} className="animate-spin" aria-hidden />} Submit report
             </button>

@@ -3,8 +3,9 @@
 // There are deliberately NO private messages: everything stays public.
 import { useEffect, useMemo, useState } from 'react'
 import {
-  MessagesSquare, ArrowBigUp, ArrowBigDown, MessageCircle, Search, Plus, ArrowLeft, Flag, Trash2, MapPin, Loader2, CornerDownRight, ShieldCheck,
+  MessagesSquare, ArrowBigUp, ArrowBigDown, MessageCircle, Search, Plus, ArrowLeft, Flag, Trash2, MapPin, Loader2, CornerDownRight, ShieldCheck, EyeOff,
 } from 'lucide-react'
+import { useBlocked, isBlocked, blockAuthor, unblockAuthor } from '../state/blockList.js'
 import { listQuestions, getQuestion, askQuestion, answer, vote, reportPost, deletePost, TOPICS, contactProblem, myId } from '../api/ask.js'
 import { getAllPlaces } from '../api/client.js'
 import { useSession, signOut } from '../api/auth.js'
@@ -69,6 +70,7 @@ const Author = ({ a }) => (
 
 function Board({ onOpen }) {
   const session = useSession()
+  const blocked = useBlocked()
   const [sort, setSort] = useState('hot')
   const [topic, setTopic] = useState('')
   const [q, setQ] = useState('')
@@ -127,7 +129,7 @@ function Board({ onOpen }) {
               <p className="rounded-3xl bg-white p-6 text-center text-slate-700 ring-1 ring-slate-200">No questions yet{term ? ` for “${term}”` : ''}. Be the first to ask!</p>
             ) : (
               <ul className="space-y-2.5" aria-label="Questions">
-                {state.list.map((item) => (
+                {state.list.filter((item) => !isBlocked(item.author, blocked)).map((item) => (
                   <li key={item.id}>
                     <article className="card-surface flex cursor-pointer gap-3 rounded-3xl bg-white p-3 ring-1 ring-slate-200 transition hover:ring-gold-400 sm:p-4"
                       onClick={() => onOpen(item.id)}>
@@ -152,6 +154,19 @@ function Board({ onOpen }) {
                 ))}
               </ul>
             )}
+          {blocked.length > 0 && (
+            <details className="rounded-2xl bg-white p-3 text-sm ring-1 ring-slate-200" data-testid="hidden-people">
+              <summary className="flex min-h-10 cursor-pointer items-center font-semibold text-slate-700">People you hid ({blocked.length})</summary>
+              <ul className="mt-1 space-y-1">
+                {blocked.map((b) => (
+                  <li key={b.id} className="flex items-center justify-between gap-2">
+                    <span className="text-slate-800">{b.name}</span>
+                    <button type="button" onClick={() => unblockAuthor(b.id)} className="min-h-10 rounded-lg px-3 text-xs font-bold text-brand-800 ring-1 ring-slate-300">Show again</button>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
         <Rules />
       </div>
@@ -256,6 +271,8 @@ function Thread({ id, onBack }) {
     ...s,
     data: { ...s.data, answers: s.data.answers.map((x) => (x.id === a.id ? { ...x, ...a } : { ...x, replies: (x.replies || []).map((r) => (r.id === a.id ? { ...r, ...a } : r)) })) },
   }))
+  const blocked = useBlocked()
+  const hidePerson = (author) => { blockAuthor(author); setFlash(`Hidden: posts from ${author?.name || 'this person'} won't show on this device. Undo in the question list.`) }
   const report = async (kind, itemId) => { await reportPost(kind, itemId, 'reported by a reader').catch(() => {}); setFlash('Thanks, our team will review it.') }
   const remove = async (kind, itemId) => {
     try { await deletePost(kind, itemId, id); if (kind === 'question') onBack(); else refresh() } catch (e) { setFlash(errorText(e)) }
@@ -270,6 +287,7 @@ function Thread({ id, onBack }) {
   const Actions = ({ kind, item }) => (
     <span className="inline-flex items-center gap-1">
       <button type="button" onClick={() => report(kind, item.id)} className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-slate-500 hover:bg-slate-100"><Flag size={12} aria-hidden /> Report</button>
+      {item.author?.id && item.author.id !== me && <button type="button" onClick={() => hidePerson(item.author)} className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-slate-500 hover:bg-slate-100"><EyeOff size={12} aria-hidden /> Hide this person</button>}
       {me && item.author?.id === me && <button type="button" onClick={() => remove(kind, item.id)} className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-[#8c2f39] hover:bg-rose-50"><Trash2 size={12} aria-hidden /> Delete</button>}
     </span>
   )
@@ -293,7 +311,7 @@ function Thread({ id, onBack }) {
 
       <h2 className="mt-6 text-xl text-slate-900">{answers.length} {answers.length === 1 ? 'answer' : 'answers'}</h2>
       <ol className="mt-3 space-y-3" aria-label="Answers">
-        {answers.map((a) => (
+        {answers.filter((a) => !isBlocked(a.author, blocked)).map((a) => (
           <li key={a.id} className="rounded-3xl bg-white p-3 ring-1 ring-slate-200 sm:p-4">
             <div className="flex gap-3">
               <Votes kind="answer" item={a} onChange={patchAnswer} />
@@ -306,7 +324,7 @@ function Thread({ id, onBack }) {
                 </p>
                 {(a.replies || []).length > 0 && (
                   <ul className="mt-2 space-y-2 border-l-2 border-gold-300 pl-3" aria-label="Replies">
-                    {a.replies.map((r) => (
+                    {a.replies.filter((r) => !isBlocked(r.author, blocked)).map((r) => (
                       <li key={r.id} className="flex gap-2">
                         <Votes kind="answer" item={r} onChange={patchAnswer} vertical={false} />
                         <div className="min-w-0 flex-1">

@@ -8,7 +8,9 @@ export const TEXT_SIZES = [
   { id: 'large', label: 'Large', scale: '115%' },
   { id: 'larger', label: 'Larger', scale: '130%' },
 ]
-const DEFAULTS = { textSize: 'normal', reduceMotion: false, listView: false }
+// nearbyPrompts: off by default. When on, and only while the traveller has shared their location,
+// the map asks them to reconfirm facts at a place they are standing next to (plan §4.2).
+const DEFAULTS = { textSize: 'normal', reduceMotion: false, listView: false, nearbyPrompts: false }
 
 function read() {
   try {

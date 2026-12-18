@@ -66,6 +66,33 @@ create table place_sources (
   unique (provider, provider_ref)
 );
 
+-- Suggested corrections (name, address, pin, hours, duplicate). Applied only by a moderator.
+create table place_corrections (
+  id              uuid primary key,                 -- = client idempotency key
+  place_id        uuid not null references places(id) on delete cascade,
+  reporter_id     uuid references users(id) on delete set null,
+  field           text not null check (field in ('name','address','location','hours','category','closed','duplicate')),
+  value           text check (length(value) <= 200),
+  note            text check (length(note) <= 280),
+  moderation      text not null default 'pending' check (moderation in ('pending','accepted','rejected')),
+  created_at      timestamptz not null default now()
+);
+create index pc_pending_idx on place_corrections (created_at) where moderation = 'pending';
+
+-- Barriers seen on walking routes (§4.1). Separate from place facts: a place's access says nothing about the street.
+create table route_observations (
+  id              uuid primary key,                 -- = client idempotency key
+  reporter_id     uuid references users(id) on delete set null,
+  type            text not null check (type in ('steps','no_kerb_ramp','blocked_footpath','narrow','broken_surface','steep','flooding','no_footpath')),
+  geom            geography(Point, 4326) not null,  -- rounded to ~11 m by the client
+  note            text check (length(note) <= 280),
+  observed_at     timestamptz not null,
+  moderation      text not null default 'pending' check (moderation in ('pending','accepted','rejected')),
+  created_at      timestamptz not null default now()
+);
+create index ro_geom_gix on route_observations using gist (geom);
+create index ro_observed_idx on route_observations (observed_at desc);
+
 -- 3. Accessibility facts, reports, votes, moderation -------------------------------------
 -- One row per place + attribute: the CURRENT published fact.
 create table place_accessibility_attributes (
@@ -222,6 +249,8 @@ create table notifications (
 | Accessibility reports (accepted) | While the place exists | Reporter id set to null on account deletion. |
 | User profile, accessibility profile, connections, posts | Until the account is deleted | Deleted (`cascade`) within 30 days of the request. |
 | Notifications | 90 days | Deleted. |
+| Route observations | 1 year, or until a newer report at the same spot | Reporter id set to null on account deletion. |
+| Place corrections | 1 year after review | Deleted, keeping the `moderation_actions` row. |
 | Request logs | 30 days, no tokens, no passwords, IPs truncated | Deleted. |
 | Price observations | Indefinitely (no personal data) | — |
 

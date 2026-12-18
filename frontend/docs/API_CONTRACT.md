@@ -364,3 +364,31 @@ A `change` must not overwrite the published fact; it adds a dispute until modera
 ### `POST /reports` (existing)
 
 Now also sent with `Idempotency-Key`; the body `id` is the key.
+
+## Routes, place identity and corrections (v1.23.0, proposed)
+
+All three POSTs use the same idempotency key rule as accessibility reports. Until the backend has
+them, the app keeps the items on the device (outbox status `device_only`). Each needs a signed-in user;
+the server sets `reporter_id` from the token and ignores any value in the body.
+
+### `POST /route-observations`
+A barrier seen on a walking route. Never changes a place's facts.
+```json
+{ "id": "uuid (idempotency key)", "type": "steps|no_kerb_ramp|blocked_footpath|narrow|broken_surface|steep|flooding|no_footpath",
+  "lat": 11.9335, "lng": 79.8338, "note": "≤ 280 chars", "observed_at": "ISO-8601" }
+```
+`lat`/`lng` are rounded to 4 decimals (~11 m) by the app. → `201 { "id", "moderation": "pending" }`
+
+### `GET /route-observations?bbox=minLng,minLat,maxLng,maxLat`
+Accepted barriers in the box, newest first: `[{ id, type, lat, lng, note, observed_at }]`. No reporter ids.
+
+### `POST /places/{place_id}/corrections`
+```json
+{ "id": "uuid", "field": "name|address|location|hours|category|closed|duplicate", "value": "≤ 200 chars", "note": "≤ 280 chars" }
+```
+Goes to the moderation queue; the place changes only after a moderator accepts it. → `201 { "id", "moderation": "pending" }`
+
+### Place objects: optional `sources`
+`"sources": [{ "provider": "osm|geoapify|menu|yatra|user", "id": "provider's id", "name": "name in that source", "label": "attribution text" }]`.
+The app shows them under "Sources" and also merges duplicates itself (`src/utils/placeIdentity.js`); a backend
+that already returns one canonical place per real place with all its sources is preferred.

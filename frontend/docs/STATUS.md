@@ -1,5 +1,32 @@
 # Yatra Pulse frontend — status (v1.22.0, 18 Dec 2026)
 
+## v1.23.0 (Dec 18): plan sections 3 and 4
+
+Already in place before this version: route vs place shown separately, wheelchair routing labelled advisory,
+nearby sorting, needs-aware facility ranking, distance labelled "≈", EXIF stripping, export/delete, optional
+accessibility profile, threat model.
+
+New:
+- **Place identity (§4.3):** `src/utils/placeIdentity.js` merges duplicates across sources (provider id, or close
+  position + matching name after normalising spelling, "(White Town)", "Café"/"Cafe"). The canonical place keeps every
+  source with its id and label; "Sources" shows on the map card. "Suggest a correction" (name, address, pin, hours,
+  type, closed, duplicate) goes to a moderator queue (`POST /places/{id}/corrections`, proposed).
+- **Route information (§4.1):** reported barriers near the route line (25 m) are listed in walking order and drawn on
+  the map; the route panel never says "accessible", only "no barriers reported yet, not surveyed". Signed-in
+  travellers can report a barrier along the route (`POST /route-observations`, proposed). 4 sample barriers, labelled Sample.
+- **Geospatial (§4.2):** "Fits my needs" filter (hides only places with a need known NOT met; shows met / not met /
+  not known per place); map clustering below zoom 16; walk-time limitation note; opt-in "reconfirm places I'm next to"
+  prompt (off by default, position never stored); Saved › Recently viewed keeps the last 20 places with their facts
+  for offline use; saved places now open offline including restaurants; built app shell cached by the service worker.
+- **Privacy (§3.2):** report form no longer asks for GPS by itself: "Add my location" button, rounded to ~11 m.
+- **Social safety (§3.3):** Ask away "Hide this person" + list of hidden people.
+- **Docs:** new `SECURITY.md` (every §3 item with state and backend to-do), `THREAT_MODEL.md` rows 13–15,
+  `API_CONTRACT.md` and `DATA_MODEL.md` (route_observations, place_corrections; schema re-checked in PostgreSQL 16).
+- Self-test 76/76 (8 new checks); e2e matrix all passed; new features checked in the browser.
+
+Backend still to do for §3 (Sheetal): roles, server-side authorisation and row-level security, short-lived tokens,
+MFA, rate limits, upload checks and malware scan, signed URLs, security logs. Details in `SECURITY.md`.
+
 ## Plan section 2 (Dec 18): architecture docs, no app changes
 
 - New `docs/ARCHITECTURE.md`: current stack vs the plan's MVP stack, what each gap needs and who owns it, the 7 backend modules mapped to today's routes, tables and frontend files.
