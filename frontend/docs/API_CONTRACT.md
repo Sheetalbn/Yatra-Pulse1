@@ -407,3 +407,14 @@ Implemented in the team backend; full rules in the repo `README.md`.
   → `{published, needs_review, rejected, items: [NormalizedMenuItem]}`. 10 per hour per IP.
 - `POST /api/menus/{place_id}/corrections` `{id, issue, item_name?, correct_price_inr?, note?, reporter_role}` → 201 `{id, review_status, duplicate}`. 20 per day per IP.
 - `POST /api/access/summary` `{place_id, attributes?, reports[]}` → `{summary, sentences[{text, report_ids, citations[{report_id, observed_at}]}], facts[], insufficient, method}`.
+
+## Rate limits (improvement 1, behind flags)
+
+Any endpoint may answer **429 Too Many Requests** when `RATE_LIMITS_ENABLED` is on (and the v1.24 per-route limits
+always): headers `Retry-After` (seconds), `X-RateLimit-Limit`, `X-RateLimit-Remaining`; body
+`{"detail": "...", "retry_after": 42, "limit": "3 per minute"}`. CORS must expose `Retry-After`.
+Successful answers carry `X-RateLimit-Limit` / `X-RateLimit-Remaining` when global limits are on.
+`GET /health/limits` → `{"global_limits": bool, "storage": "memory" | "redis"}`.
+
+App side (`VITE_FEATURE_RATE_LIMIT_UI=true`): one calm banner with a countdown, Try again held until the wait ends,
+reads never swap in sample data on a 429, reports made while limited are kept and sent by the outbox after `Retry-After`.

@@ -45,7 +45,15 @@ stub PORT=8000 STUB_MISSING=feed,bill/scan,places/reports,rides/quote STUB_BROKE
 run "auto, partial backend → mixed" python3 tests/e2e/smoke.py --url http://127.0.0.1:4302 --expect mixed $CHROME_ARG --shots test-results
 kill $STUB 2>/dev/null
 
-rm -rf dist-test-mock dist-test-auto dist-test-live
+# Improvement 1: friendly 429 state, with the flag on and off (stub answers 429 on feed + reports)
+VITE_FEATURE_RATE_LIMIT_UI=true build auto dist-test-rl
+serve dist-test-rl 4304
+stub PORT=8000 STUB_LIMITED=feed,reports STUB_RETRY_AFTER=4
+run "rate limited (429), flag on" python3 tests/e2e/ratelimit.py --url http://127.0.0.1:4304 --flag on $CHROME_ARG
+run "rate limited (429), flag off" python3 tests/e2e/ratelimit.py --url http://127.0.0.1:4302 --flag off $CHROME_ARG
+kill $STUB 2>/dev/null
+
+rm -rf dist-test-mock dist-test-auto dist-test-live dist-test-rl
 echo
 if [ "$FAILED" -eq 0 ]; then echo "ALL TEST RUNS PASSED"; else echo "$FAILED TEST RUN(S) FAILED"; fi
 exit "$FAILED"

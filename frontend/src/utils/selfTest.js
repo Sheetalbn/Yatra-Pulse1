@@ -14,6 +14,8 @@ import { dedupePlaces, nameSimilarity, samePlace } from './placeIdentity.js'
 import { barriersOnRoute, routeVerdict, pointAlong, distanceToRoute } from './routeRules.js'
 import { clusterScreenPoints, haversine } from './geo.js'
 import { summarizeObservations } from './accessFacts.js'
+import { parseRetryAfter, waitText } from '../state/rateLimit.js'
+import { isDue } from '../state/outbox.js'
 import { placeFacts, freshness, confidence, matchRequirements, makeObservation, lastConfirmed, reportAllowed, detailText } from './accessFacts.js'
 
 const PROMENADE = { lat: 11.9338, lng: 79.8342 }
@@ -204,6 +206,12 @@ export function runSelfTest() {
   check('Report summary: cites ids and dates, one report per person, other places left out', sumS.count === 2 && sumS.sentences.every((x) => x.citations.length && x.citations.every((c) => c.observed_at)) && !JSON.stringify(sumS).includes('o4'))
   const clashS = summarizeObservations('pX', [...obsS, { id: 'o5', place_id: 'pX', attribute: 'ramp', value: 'no', kind: 'change', observed_at: '2026-12-17T10:00:00Z', reporter_id: 'u9' }], nowS)
   check('Report summary: disagreeing reports say so, never a guess', clashS.sentences.find((x) => x.key === 'ramp').conflict === true && summarizeObservations('none', obsS, nowS).insufficient)
+
+  // Improvement 1: friendly 429 handling
+  const t0 = Date.parse('2026-12-21T10:00:00Z')
+  check('Retry-After: seconds, HTTP date, missing and nonsense all give a sane wait', parseRetryAfter('45', t0) === 45 && parseRetryAfter('Mon, 21 Dec 2026 10:02:00 GMT', t0) === 120 && parseRetryAfter(null, t0) === 30 && parseRetryAfter('soon', t0) === 30 && parseRetryAfter('0', t0) === 1 && parseRetryAfter('999999', t0) === 3600)
+  check('Wait text reads naturally', waitText(1) === '1 second' && waitText(45) === '45 seconds' && waitText(60) === '1 minute' && waitText(61) === '2 minutes')
+  check('Outbox holds an item until the server says it may retry', isDue({}, t0) && !isDue({ next_try_at: '2026-12-21T10:01:00Z' }, t0) && isDue({ next_try_at: '2026-12-21T09:59:00Z' }, t0))
 
   const failed = results.filter((r) => !r.pass).length
   console.log(`\n${results.length - failed}/${results.length} checks passed`)

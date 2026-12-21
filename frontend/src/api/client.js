@@ -2,6 +2,7 @@
 // Each function asks the FastAPI backend first and falls back to the built-in
 // sample data (seed + localStorage) only for endpoints that are not ready or
 // when the server is unreachable — see api/http.js and docs/API_CONTRACT.md.
+import { FEATURES } from '../config/env.js'
 import { enqueue } from '../state/outbox.js'
 import { http, withFallback } from './http.js'
 import * as N from './normalize.js'
@@ -375,7 +376,15 @@ export async function submitReport(report) {
     LS.set('reports', all.slice(-300))
     return all
   }
-  return withFallback(
+  const queueIt = async () => {
+    const all = keepLocal({ synced: false })
+    // Offline or backend down: queue it with its id as the idempotency key; sent when back online.
+    enqueue({ id: full.id, path: '/reports', body: { ...full, photo_preview_url: null, has_photo: Boolean(full.photo_preview_url) }, label: `Report: ${full.issue} at ${full.target_name || full.target_id}` })
+    await delay(300)
+    const summary = summarizeReports(all, full.target_id, full.issue)
+    return { ok: true, report: stored, summary: { ...summary, progress: verifyProgress(summary) } }
+  }
+  const sendReport = () => withFallback(
     'reports',
     async () => {
       // The blob: preview URL is useless to the server; photo upload is a later step.
@@ -383,15 +392,15 @@ export async function submitReport(report) {
       keepLocal({ synced: true, id: r?.report?.id || full.id }) // so history still shows it if a later call falls back
       return { ok: true, report: r?.report || stored, summary: N.reportSummary(r?.summary) }
     },
-    async () => {
-      const all = keepLocal({ synced: false })
-      // Offline or backend down: queue it with its id as the idempotency key; sent when back online.
-      enqueue({ id: full.id, path: '/reports', body: { ...full, photo_preview_url: null, has_photo: Boolean(full.photo_preview_url) }, label: `Report: ${full.issue} at ${full.target_name || full.target_id}` })
-      await delay(300)
-      const summary = summarizeReports(all, full.target_id, full.issue)
-      return { ok: true, report: stored, summary: { ...summary, progress: verifyProgress(summary) } }
-    },
+    queueIt,
   )
+  try {
+    return await sendReport()
+  } catch (e) {
+    // Improvement 1: rate limited → keep the report and let the outbox send it after the wait.
+    if (FEATURES.rateLimitUi && e?.status === 429) return queueIt()
+    throw e
+  }
 }
 
 /** Community-report status for one facility, place or price item. */

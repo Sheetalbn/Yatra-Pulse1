@@ -1,6 +1,11 @@
 ﻿from typing import Callable
 from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, UploadFile
 
+from pathlib import Path
+
+from backend.app.config import menu_dataset_path
+from backend.app.services import cache
+
 from .reference_loader import build_reference_lookup
 from .schemas import ReferencePriceRecord, ScanAndPayResponse
 from .service import MAX_IMAGE_BYTES, ModelBusyError, process_scan_and_pay
@@ -9,7 +14,17 @@ router = APIRouter(prefix="/api/scan-pay", tags=["Scan and Pay"])
 
 
 def get_reference_lookup() -> Callable[[list[str]], dict[str, ReferencePriceRecord]]:
-    return build_reference_lookup()  # MENU_DATASET_PATH, default puducherry_city_menus.json
+    # With BENCHMARK_CACHE_ENABLED the benchmark table is built once per menu-file version
+    # instead of on every scan.
+    if not cache.enabled():
+        return build_reference_lookup()  # MENU_DATASET_PATH, default puducherry_city_menus.json
+    path = Path(menu_dataset_path())
+    key = (str(path.resolve()), path.stat().st_mtime if path.exists() else 0)
+    found = cache.reference_tables.get(key)
+    if found is None:
+        found = build_reference_lookup()
+        cache.reference_tables.set(key, found)
+    return found
 
 
 @router.get("/health")

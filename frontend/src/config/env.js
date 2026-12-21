@@ -32,6 +32,12 @@ export const FACEBOOK_APP_ID = HOSTED_PREVIEW ? '' : raw.VITE_FACEBOOK_APP_ID ||
 export const FACEBOOK_API_VERSION = raw.VITE_FACEBOOK_API_VERSION || 'v23.0'
 export const SUPABASE_ENABLED = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
 
+// Feature flags for the improvement items. All default OFF; turn one on with VITE_FEATURE_<NAME>=true.
+const flag = (name) => ['1', 'true', 'yes', 'on'].includes(String(raw[name] ?? '').toLowerCase())
+export const FEATURES = {
+  rateLimitUi: flag('VITE_FEATURE_RATE_LIMIT_UI'), // 1: friendly 429 banner, countdown, outbox back-off
+}
+
 // Pilot city
 export const CITY = {
   name: 'Puducherry',

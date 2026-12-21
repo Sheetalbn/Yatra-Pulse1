@@ -1,5 +1,18 @@
 # Yatra Pulse frontend — status (v1.22.0, 18 Dec 2026)
 
+## Improvement 1 (Dec 21): rate limiting and benchmark caching (branch `feature/rate-limiting`, all behind flags)
+
+Backend (`backend/app/services/ratelimit.py`, `cache.py`):
+- `RATE_LIMITS_ENABLED` (off): limit on every endpoint per client IP; stricter tiers for bill scan and summaries;
+  Redis (`REDIS_URL`) with automatic memory fallback; 429 with `Retry-After`; CORS exposes the headers; `/health/limits`.
+- `BENCHMARK_CACHE_ENABLED` (off): benchmarks and the scan's benchmark table cached per menu-file version; `Cache-Control` on `/api/pricing/benchmark`.
+- Per-route limits from v1.24 now also send `Retry-After`. Tests: 14 new (38 passed, 1 skipped).
+
+Frontend (`VITE_FEATURE_RATE_LIMIT_UI`, off): `src/state/rateLimit.js`, `RateLimitBanner.jsx`; calm banner with countdown
+(screen readers hear one sentence, not the ticking), Try again held until the wait ends, 429 never replaced by sample data
+and never shown as "Server problem", reports made while limited are queued and the outbox waits for `Retry-After`.
+Tests: 3 new rule checks (81/81), new browser test `tests/e2e/ratelimit.py` (flag on 9/9, flag off 3/3), full matrix passed.
+
 ## v1.24.0 (Dec 18): plan sections 5 and 6 (frontend + team backend)
 
 Already in place: frontend price rules (min 3 prices, indicative under 10, fair max = min(max, 1.5 × median), no

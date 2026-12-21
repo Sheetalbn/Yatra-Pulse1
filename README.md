@@ -60,3 +60,28 @@ Add real anonymised bills to the cases before deciding.
 
 ### Tests
 `python -m pytest -q`: 24 tests, including `tests/test_plan_5_6.py`.
+
+## Rate limits and caching (improvement 1, added 21 Dec 2026)
+
+Both are **off by default**; nothing changes until you turn them on in `.env`.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `RATE_LIMITS_ENABLED` | off | A limit on every endpoint, per client IP. |
+| `RATE_LIMIT_DEFAULT` | `120/60` | General limit: 120 requests a minute. |
+| `RATE_LIMIT_SCAN` | `3/60,10/3600` | Bill scan: 3 a minute and 10 an hour (it calls Gemini). |
+| `RATE_LIMIT_SUMMARY` | `10/60,30/3600` | Accessibility summaries. |
+| `RATE_LIMIT_INGEST` | `10/3600` | Menu uploads. |
+| `REDIS_URL` | empty | e.g. `redis://localhost:6379/0`. Shared counters for several workers or servers. Empty or unreachable: counts in memory, and the API keeps working if Redis goes down. |
+| `TRUST_PROXY_HEADERS` | off | Turn on only behind a proxy (Render, Nginx) so the real visitor IP from `X-Forwarded-For` is used. Never on a server reachable directly. |
+| `BENCHMARK_CACHE_ENABLED` | off | Caches price benchmarks and the scan's benchmark table per menu-file version (the daily update clears it). Adds `Cache-Control: public, max-age=300` to `/api/pricing/benchmark`. |
+| `BENCHMARK_CACHE_TTL` | `600` | Seconds a cached benchmark is kept at most. |
+
+Always on (from v1.24): corrections 20 a day, menu uploads 10 an hour, summaries 60 an hour per IP.
+Exempt: `/health`, `/health/limits`, `/api/scan-pay/health`, API docs and CORS preflight.
+
+A limited request gets **429** with `Retry-After` (seconds), `X-RateLimit-Limit`, `X-RateLimit-Remaining` and
+`{"detail": "...", "retry_after": N, "limit": "3 per minute"}`. CORS exposes these headers so the app can show a countdown.
+`GET /health/limits` says whether global limits are on and which storage is used.
+
+Tests: `pip install -r requirements-dev.txt` then `python -m pytest -q` (tests use a fixed menu snapshot in `tests/fixtures`).

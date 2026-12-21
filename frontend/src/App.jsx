@@ -8,6 +8,7 @@ import ReportModal from './components/ReportModal.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import LiveClock from './components/LiveClock.jsx'
 import OfflineBanner from './components/OfflineBanner.jsx'
+import RateLimitBanner from './components/RateLimitBanner.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { useSession } from './api/auth.js'
 import { MotionConfig } from 'framer-motion'
@@ -64,7 +65,7 @@ function Shell() {
             <LiveClock dark={darkPage} className="ml-auto max-md:hidden" />
           </div>
         </div>
-        <div className={immersive ? 'max-md:hidden' : ''}><OfflineBanner /></div>
+        <div className={immersive ? 'max-md:hidden' : ''}><OfflineBanner /><RateLimitBanner /></div>
 
         <main id="main" className="mx-auto max-w-6xl px-3 pb-28 pt-4 md:px-8 md:pb-10 md:pt-6">
           <Suspense fallback={<Loader2 className="animate-spin text-brand-700" size={32} aria-label="Loading" />}>

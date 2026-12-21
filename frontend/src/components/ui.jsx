@@ -3,6 +3,8 @@ import { AlertCircle, RefreshCw, Loader2, BadgeCheck, Users, FlaskConical, Acces
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { usePlaceAddress } from '../api/address.js'
+import { FEATURES } from '../config/env.js'
+import { useRateLimitWait, waitText } from '../state/rateLimit.js'
 
 const STATUS = {
   verified: { label: 'Verified', cls: 'bg-emerald-100 text-emerald-800 ring-emerald-300', Icon: BadgeCheck },
@@ -203,14 +205,17 @@ export const CATEGORY_LABEL = {
 
 /** Standard error block with a Retry button. */
 export function ErrorState({ title = 'Something went wrong', message, onRetry, dark = false, compact = false }) {
+  const wait = useRateLimitWait()
+  const holding = FEATURES.rateLimitUi && wait > 0
+  if (holding && title === 'Something went wrong') title = 'Please wait a moment'
   return (
     <div role="alert" className={`rounded-2xl p-4 text-sm ring-1 ${dark ? 'bg-rose-500/10 text-rose-100 ring-rose-400/30' : 'bg-rose-50 text-rose-900 ring-rose-200'} ${compact ? '' : 'text-center'}`}>
       <p className={`flex items-center gap-1.5 font-bold ${compact ? '' : 'justify-center'}`}><AlertCircle size={16} aria-hidden /> {title}</p>
       {message && <p className="mt-1 opacity-90">{message}</p>}
       {onRetry && (
-        <button type="button" onClick={onRetry}
-          className={`mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 font-semibold ${dark ? 'bg-white text-slate-900' : 'bg-[#8c2f39] text-white hover:bg-[#74242e]'}`}>
-          <RefreshCw size={15} aria-hidden /> Try again
+        <button type="button" onClick={onRetry} disabled={holding}
+          className={`mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${dark ? 'bg-white text-slate-900' : 'bg-[#8c2f39] text-white hover:bg-[#74242e]'}`}>
+          <RefreshCw size={15} aria-hidden /> {holding ? `Try again in ${waitText(wait)}` : 'Try again'}
         </button>
       )}
     </div>

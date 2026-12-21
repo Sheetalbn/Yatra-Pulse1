@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from backend.app.config import menu_dataset_path
+from backend.app.services import cache
 from backend.app.services.normalize import (
     MIN_SAMPLES, family_match, normalize_item_name, portion_of, stats,
 )
@@ -27,10 +28,10 @@ def load_menu_rows(dataset_path: Path = _DEFAULT_DATASET) -> list[dict]:
     if not path.exists():
         return []
     mtime = path.stat().st_mtime
-    if _CACHE["mtime"] != mtime:
+    if _CACHE["mtime"] != (str(path), mtime):
         with path.open("r", encoding="utf-8") as f:
             _CACHE["rows"] = json.load(f)
-        _CACHE["mtime"] = mtime
+        _CACHE["mtime"] = (str(path), mtime)
         _CACHE["file_date"] = datetime.fromtimestamp(mtime, tz=timezone.utc).date().isoformat()
     return _CACHE["rows"]
 
@@ -88,7 +89,28 @@ def _observed_at(row: dict) -> str:
     return str(meta.get("collected_at") or row.get("observed_at") or _CACHE.get("file_date") or "")[:10]
 
 
+def dataset_version() -> tuple:
+    """(path, modification time) of the menu file in use: part of every cache key."""
+    load_menu_rows()
+    return _CACHE["mtime"]
+
+
 def benchmark_item(item_query: str, portion: str | None = None) -> dict:
+    """Cached wrapper (BENCHMARK_CACHE_ENABLED): same answer as _benchmark_item, computed once per
+    dish, portion and menu-file version."""
+    if not cache.enabled():
+        return _benchmark_item(item_query, portion)
+    p = portion if portion is not None else portion_of(item_query)
+    key = (dataset_version(), normalize_item_name(item_query), p)
+    found = cache.benchmarks.get(key)
+    if found is None:
+        found = _benchmark_item(item_query, portion)
+        cache.benchmarks.set(key, found)
+    found["item_name"] = item_query
+    return found
+
+
+def _benchmark_item(item_query: str, portion: str | None = None) -> dict:
     """Price range for one dish from the menus (plan §5.3).
 
     Same dish first: rows whose normalised name equals the query's. Only when those are fewer than

@@ -18,6 +18,9 @@ import { applyReportsToFacilities, applyReportsToPlaces, summarizeReports, repor
 const PORT = Number(process.env.PORT || 8000)
 const MISSING = new Set((process.env.STUB_MISSING || '').split(',').filter(Boolean))
 const BROKEN = new Set((process.env.STUB_BROKEN || '').split(',').filter(Boolean))
+// Improvement 1 test: these endpoints answer 429 with Retry-After (seconds from STUB_RETRY_AFTER, default 3).
+const LIMITED = new Set((process.env.STUB_LIMITED || '').split(',').filter(Boolean))
+const RETRY_AFTER = String(process.env.STUB_RETRY_AFTER || '3')
 const reports = []
 const log = []
 
@@ -166,6 +169,10 @@ http.createServer(async (req, res) => {
     if (name !== '__log') log.push(`${req.method} ${url.pathname}`)
     if (MISSING.has(name)) return json(res, 404, { detail: 'Not Found' })
     if (BROKEN.has(name)) return json(res, 500, { detail: 'Internal Server Error' })
+    if (LIMITED.has(name)) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Access-Control-Expose-Headers': 'Retry-After', 'Retry-After': RETRY_AFTER })
+      return res.end(JSON.stringify({ detail: 'Too many requests', retry_after: Number(RETRY_AFTER) }))
+    }
     const out = fn(m, url.searchParams, body, raw, req)
     return Array.isArray(out) && typeof out[0] === 'number' ? json(res, out[0], out[1]) : json(res, 200, out)
   }

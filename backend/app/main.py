@@ -2,9 +2,15 @@
 from fastapi.middleware.cors import CORSMiddleware
 from backend.app.config import APP_NAME
 from backend.app.routes import access, menus, places, pricing, reports
+from backend.app.services import ratelimit
 from scan_pay.router import router as scan_pay_router
 
 app = FastAPI(title=APP_NAME)
+
+# Improvement 1: a limit on every endpoint, behind RATE_LIMITS_ENABLED (default off).
+# Added before CORS so CORS stays outermost and 429 answers still carry CORS headers.
+if ratelimit.enabled():
+    app.add_middleware(ratelimit.RateLimitMiddleware)
 
 app.add_middleware(
     CORSMiddleware,
@@ -12,6 +18,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=ratelimit.EXPOSED_HEADERS,  # lets the app read Retry-After on a 429
 )
 
 app.include_router(places.router, prefix="/api/places", tags=["places"])
@@ -25,3 +32,9 @@ app.include_router(scan_pay_router)
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "yatra-pulse"}
+
+
+@app.get("/health/limits")
+def health_limits():
+    """Which rate-limit storage is in use (memory or redis) and whether the global limits are on."""
+    return {"global_limits": ratelimit.enabled(), "storage": ratelimit.backend_name()}
