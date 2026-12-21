@@ -427,6 +427,22 @@ function BillResults({ lines, source, explained, updateLine, setLines, openRepor
         </p>
       )}
 
+      {source?.review && (
+        <div className="rounded-2xl bg-amber-50 p-3 text-sm text-amber-950 ring-1 ring-amber-200" data-testid="scan-review">
+          <p className="font-bold">Please check this reading</p>
+          <p className="mt-0.5">{source.review.reasons.length ? `The reader noticed: ${source.review.reasons.join('; ')}.` : 'Some lines may be wrong.'} Fix any line below. It has also gone to our team for a second look.</p>
+        </div>
+      )}
+      {source?.charges && (source.charges.tax_inr || source.charges.service_charge_inr) && (
+        <p className="text-sm text-slate-600">Printed on the bill: {source.charges.tax_inr ? `tax ${inr(source.charges.tax_inr)}` : ''}{source.charges.tax_inr && source.charges.service_charge_inr ? ' · ' : ''}{source.charges.service_charge_inr ? `service charge ${inr(source.charges.service_charge_inr)}` : ''}. Dishes are compared before tax.</p>
+      )}
+      {source?.currency && source.currency !== 'INR' && (
+        <p className="rounded-2xl bg-slate-50 p-3 text-sm text-slate-700 ring-1 ring-slate-200">This bill is in {source.currency}. Local prices are in rupees, so the lines are not compared.</p>
+      )}
+      {source?.extraction && (
+        <p className="text-[11px] text-slate-500" data-testid="scan-provenance">Read by {source.extraction.model} · {source.extraction.version}. Prices are compared with plain rules, not by the AI.</p>
+      )}
+
       {explained && (
         <div className="card-surface flex flex-wrap items-end justify-between gap-x-6 gap-y-2 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
           <div>

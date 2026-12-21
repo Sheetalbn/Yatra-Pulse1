@@ -4,7 +4,7 @@
 // the earlier value and every report stay in the history.
 import { useMemo, useState } from 'react'
 import { Check, X as XIcon, CircleHelp, CircleDot, ChevronDown, History, ShieldAlert, Loader2, Camera, RefreshCw } from 'lucide-react'
-import { placeFacts, lastConfirmed, matchRequirements, VALUE_LABEL, FRESHNESS, SOURCE_LABEL, ATTRIBUTE_GROUPS, NEED_REQUIREMENTS, DETAIL_FIELDS, detailText, SAFETY_CRITICAL } from '../utils/accessFacts.js'
+import { placeFacts, lastConfirmed, matchRequirements, VALUE_LABEL, FRESHNESS, SOURCE_LABEL, ATTRIBUTE_GROUPS, NEED_REQUIREMENTS, DETAIL_FIELDS, detailText, SAFETY_CRITICAL, summarizeObservations } from '../utils/accessFacts.js'
 import { useSession, signOut } from '../api/auth.js'
 import { stripExif } from '../utils/image.js'
 import { useObservations, useRequirements, addObservation } from '../state/accessStore.js'
@@ -53,6 +53,7 @@ export default function AccessFacts({ place, className = '' }) {
   const last = lastConfirmed(facts)
   const match = matchRequirements(facts, requirements)
   const known = facts.filter((f) => f.value !== 'unknown').length
+  const reported = useMemo(() => summarizeObservations(place.id, observations), [place.id, observations])
 
   // Your requirements first, then anything known; the rest only on "Show all".
   const visible = showAll ? facts : facts.filter((f) => requirements.includes(f.key) || f.value !== 'unknown')
@@ -83,6 +84,24 @@ export default function AccessFacts({ place, className = '' }) {
         <p className="mt-2 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-800" data-testid="access-match">
           <strong>For your needs:</strong> {match.met.length} met · {match.partly.length} partly · {match.notMet.length} not met · {match.unknown.length} not known
         </p>
+      )}
+
+      {reported.count > 0 && (
+        <div className="mt-2 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-800" data-testid="report-summary">
+          <p className="font-bold">What travellers reported</p>
+          {reported.insufficient && <p className="mt-0.5 font-semibold text-amber-900">Insufficient information: the reports disagree.</p>}
+          <ul className="mt-1 space-y-1">
+            {reported.sentences.map((s) => (
+              <li key={s.key}>
+                {s.text}{' '}
+                <span className="text-xs text-slate-500">
+                  {s.citations.map((c, i) => <span key={c.id}>{i ? ', ' : ''}report {c.id.slice(-6)} · {formatDate(c.observed_at)}{c.photo ? ' · photo' : ''}</span>)}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-xs text-slate-500">Summarised by fixed rules from the reports listed, not by AI. The facts below are what counts.</p>
+        </div>
       )}
 
       {ATTRIBUTE_GROUPS.map((group) => {

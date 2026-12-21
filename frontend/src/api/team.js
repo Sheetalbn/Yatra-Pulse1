@@ -49,6 +49,11 @@ export async function scanReceipt(file, { isPeakOrPremium = false } = {}) {
     title: r?.merchant_name ? `Read from your photo (${r.merchant_name}). Check each line` : 'Read from your photo. Check each line',
     confidence: typeof r?.overall_readability === 'number' ? r.overall_readability : null,
     checked: items, // the backend's own verdict for each line, kept for reference
+    // Plan §5.2: what the backend says about this reading (review queue, charges, where it came from).
+    review: r?.review_status === 'needs_review' ? { reasons: Array.isArray(r.review_reasons) ? r.review_reasons.map(String).slice(0, 6) : [] } : null,
+    charges: r?.charges || null,
+    currency: r?.currency || 'INR',
+    extraction: r?.extraction ? { version: String(r.extraction.extraction_version || ''), model: String(r.extraction.model || ''), at: String(r.extraction.extracted_at || '') } : null,
   }
 }
 
@@ -64,8 +69,10 @@ export async function menuBenchmark(dish) {
   if (q.length < 2) return null
   const r = await http(`/api/pricing/benchmark?item=${encodeURIComponent(q)}`)
   const n = Number(r?.sample_count) || 0
-  if (n < MIN_SAMPLES || r.min_fair_inr == null) return null
+  if (n < MIN_SAMPLES || r.min_fair_inr == null || r.sufficient === false) return null
   const max = Math.min(Number(r.max_fair_inr), Math.round(Number(r.median_fair_inr) * 1.5))
+  // "family" = similar dishes (every word of the name matches), never the exact dish: always indicative.
+  const similar = r.match_type === 'family'
   return {
     item_key: `menu_${slug(q)}`,
     item_name: q,
@@ -75,10 +82,13 @@ export async function menuBenchmark(dish) {
     max_inr: Math.max(Number(r.min_fair_inr), max),
     median_inr: Number.isFinite(Number(r.median_fair_inr)) ? Number(r.median_fair_inr) : null,
     sample_size: n,
+    indicative: similar || r.indicative === true || n < 10,
+    match_type: r.match_type || null,
+    portion: r.portion || null,
     aliases: [q.toLowerCase()],
     data_status: 'community',
-    source_label: `${MENU_SOURCE} · ${n} prices`,
-    updated_at: today(),
+    source_label: `${MENU_SOURCE} · ${n} prices${similar ? ' of similar dishes' : ''}`,
+    updated_at: r.observed_to || today(),
     offers: Array.isArray(r.offers) ? r.offers : [],
   }
 }

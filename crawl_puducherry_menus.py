@@ -1,10 +1,21 @@
-﻿from collections import deque
-from datetime import date
+﻿"""Menu collector for Puducherry (plan §5.1).
+
+Before running it on a schedule, a person must check the source's terms of use allow this
+(record the answer in SOURCE_TERMS below). The script itself:
+  • reads robots.txt for every host and skips pages it disallows, honouring Crawl-delay;
+  • identifies itself honestly (no browser disguise);
+  • uses plain HTTP + HTML parsing (no Playwright: these pages do not need a browser);
+  • records the source URL, collection time, location and usage rights on every row;
+  • never overwrites the dataset with an empty or much smaller result.
+"""
+from collections import deque
+from datetime import date, datetime, timezone
 import json
 import os
 import re
 import time
 from urllib.parse import urlparse
+from urllib.robotparser import RobotFileParser
 
 from bs4 import BeautifulSoup
 from fpdf import FPDF
@@ -22,12 +33,38 @@ SEED_URLS = [
     "https://magicpin.in/Puducherry/Mudaliarpet/Restaurant/Atherai-Veg-Restaurant/store/67c7a5/menu",
 ]
 
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-    )
-}
+BOT_NAME = "YatraPulseMenuBot"
+HEADERS = {"User-Agent": f"{BOT_NAME}/1.1 (+https://github.com/Sheetalbn/Yatra-Pulse1; hackathon research, low rate)"}
+EXTRACTION_VERSION = "crawler-2026.12.18"
+# Fill in after a person has read the source's terms: "permitted", "not_permitted" or "unverified".
+SOURCE_TERMS = {"magicpin.in": "unverified"}
+MIN_KEEP_RATIO = 0.5  # refuse to replace the dataset with less than half of its rows
+
+_robots: dict = {}
+
+
+def robots_allows(url: str) -> tuple[bool, float]:
+    """(allowed, crawl_delay_seconds) for this URL, from the host's robots.txt (cached per host).
+    If robots.txt cannot be read, be conservative and skip the host."""
+    host = urlparse(url).netloc
+    if host not in _robots:
+        rp = RobotFileParser()
+        try:
+            r = requests.get(f"https://{host}/robots.txt", headers=HEADERS, timeout=10)
+            if r.status_code == 404:
+                rp.parse([])            # no robots.txt: everything allowed
+            elif r.status_code == 200:
+                rp.parse(r.text.splitlines())
+            else:
+                rp = None
+        except Exception:
+            rp = None
+        _robots[host] = rp
+    rp = _robots[host]
+    if rp is None:
+        return False, 0.0
+    delay = rp.crawl_delay(HEADERS["User-Agent"]) or rp.crawl_delay("*") or 0
+    return rp.can_fetch(HEADERS["User-Agent"], url), float(delay)
 
 STORE_LINK_RE = re.compile(r"^/Puducherry/([^/]+)/Restaurant/([^/]+)/store/([a-zA-Z0-9]+)")
 STANDALONE_PRICE_RE = re.compile(r"^(?:₹|Rs\.?)?\s*(\d{2,4})(?:\.\d{1,2})?$", re.IGNORECASE)
@@ -210,6 +247,11 @@ def main():
         url, zone, shop_name = queue.popleft()
         print(f"[{saved_shops + 1}/{MAX_SHOPS}] Crawling {shop_name} ({zone})...")
 
+        allowed, delay = robots_allows(url)
+        if not allowed:
+            print("  Skipped: robots.txt does not allow this page (or could not be read).")
+            continue
+
         try:
             resp = requests.get(url, headers=HEADERS, timeout=15)
             if resp.status_code != 200:
@@ -218,6 +260,7 @@ def main():
             print(f"  Skipped ({err})")
             continue
 
+        collected_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         items, new_links = extract_menu_and_links(resp.text)
 
         for link_tuple in new_links:
@@ -251,13 +294,30 @@ def main():
                         "source_url": url,
                         "effective_year": 2026,
                         "data_status": "community",
+                        # provenance (plan §5.1)
+                        "collected_at": collected_at,
+                        "collector": BOT_NAME,
+                        "extraction_version": EXTRACTION_VERSION,
+                        "robots_allowed": True,
+                        "usage_rights": SOURCE_TERMS.get(urlparse(url).netloc.removeprefix("www."), "unverified"),
+                        "location": f"{zone}, Puducherry",
                     },
                 }
             )
 
         print(f"  Saved {len(items)} items -> {slug}.pdf (Queue: {len(queue)})")
-        time.sleep(1.2)
+        time.sleep(max(1.2, delay))
 
+    previous = 0
+    if os.path.exists(OUTPUT_JSON_FILE):
+        try:
+            with open(OUTPUT_JSON_FILE, encoding="utf-8") as f:
+                previous = len(json.load(f))
+        except Exception:
+            previous = 0
+    if not all_rag_records or len(all_rag_records) < previous * MIN_KEEP_RATIO:
+        print(f"\nNot saving: collected {len(all_rag_records)} rows, the current dataset has {previous}. Kept the old file.")
+        return
     with open(OUTPUT_JSON_FILE, "w", encoding="utf-8") as f:
         json.dump(all_rag_records, f, indent=2, ensure_ascii=False)
 

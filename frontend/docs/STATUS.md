@@ -1,5 +1,32 @@
 # Yatra Pulse frontend — status (v1.22.0, 18 Dec 2026)
 
+## v1.24.0 (Dec 18): plan sections 5 and 6 (frontend + team backend)
+
+Already in place: frontend price rules (min 3 prices, indicative under 10, fair max = min(max, 1.5 × median), no
+accusing wording), EXIF stripping, bill scan schema output, image checks in scan-pay.
+
+Backend (`backend/`, `scan_pay/`, crawler; details in the repo README):
+- Comparisons: same dish + same portion only (old substring match removed), 3-price minimum, indicative under 10,
+  median, observation dates, `match_type` exact/family; other currencies not compared; tax/service read separately and the
+  total checked with plain arithmetic.
+- Bill scan: separate system instruction treating the image as untrusted, schema + rule checks on the answer, timeout,
+  concurrency limit, pinned model, provenance (`extraction`), `review_status` and a review queue.
+- New `POST /api/menus/ingest` (staged pipeline: PDF/text/photo → strict schema → review or publish) and
+  `POST /api/menus/{place_id}/corrections`; both rate-limited.
+- Crawler: robots.txt + Crawl-delay, honest bot name, provenance on every row, never overwrites the dataset with a small result.
+  Source terms still need a person's check (Sanjay).
+- AI: one guarded model service (`llm.py`, off by default), grounded `POST /api/access/summary` with cited report ids and dates,
+  "insufficient information" on missing/contradictory evidence; model evaluation kit (`backend/eval`).
+- Tests: 24 backend tests pass (`python -m pytest -q`); 2 old scan tests updated because they relied on 1–2-price comparisons.
+
+Frontend:
+- Bill results show "Please check this reading" when the backend queued it for review, printed tax/service charge, other
+  currency, and which reader/version read it.
+- Menu sheet: "Report a problem with this menu" (traveller or business) → corrections endpoint through the offline outbox.
+- Menu benchmarks keep the backend's `match_type`: similar-dish ranges are labelled and always indicative; dates come from the data.
+- Place facts: "What travellers reported", a rule-based summary that cites report ids and dates and says when reports disagree.
+- Self-test 78/78; e2e matrix all passed; checked live against the updated backend (benchmarks, menu correction stored).
+
 ## v1.23.0 (Dec 18): plan sections 3 and 4
 
 Already in place before this version: route vs place shown separately, wheelchair routing labelled advisory,

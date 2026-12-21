@@ -392,3 +392,18 @@ Goes to the moderation queue; the place changes only after a moderator accepts i
 `"sources": [{ "provider": "osm|geoapify|menu|yatra|user", "id": "provider's id", "name": "name in that source", "label": "attribution text" }]`.
 The app shows them under "Sources" and also merges duplicates itself (`src/utils/placeIdentity.js`); a backend
 that already returns one canonical place per real place with all its sources is preferred.
+
+## Menus, prices and AI (v1.24.0, team backend, live)
+
+Implemented in the team backend; full rules in the repo `README.md`.
+
+- `GET /api/pricing/benchmark?item=` adds `match_type` (`exact` | `family`), `sufficient`, `indicative`, `portion`,
+  `observed_from`, `observed_to`, `min_observed_inr`, `max_observed_inr`, `fair_max_inr`, `note`. `min_fair_inr`/`max_fair_inr`
+  are null below 3 comparable prices.
+- `POST /api/scan-pay/analyze` adds `currency`, `charges {items_total_inr, tax_inr, service_charge_inr, grand_total_inr, adds_up}`,
+  `review_status` (`auto_checked` | `needs_review`), `review_reasons[]`, `extraction {upload_id, extraction_version, prompt_version, model, extracted_at}`;
+  each item adds `sample_size`, `median_inr`, `indicative`, `portion`. 503 when the reader is busy.
+- `POST /api/menus/ingest` multipart `file` (PDF, JPEG, PNG, WebP, text), `place_id`, `source_type`, `usage_rights`, `source_url?`
+  → `{published, needs_review, rejected, items: [NormalizedMenuItem]}`. 10 per hour per IP.
+- `POST /api/menus/{place_id}/corrections` `{id, issue, item_name?, correct_price_inr?, note?, reporter_role}` → 201 `{id, review_status, duplicate}`. 20 per day per IP.
+- `POST /api/access/summary` `{place_id, attributes?, reports[]}` → `{summary, sentences[{text, report_ids, citations[{report_id, observed_at}]}], facts[], insufficient, method}`.

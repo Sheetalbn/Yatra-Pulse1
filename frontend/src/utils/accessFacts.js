@@ -260,3 +260,37 @@ export const NEED_REQUIREMENTS = {
   senior_visual: ['seating', 'visual_support', 'shade'],
   parent: ['step_free_entrance', 'circulation', 'shade'],
 }
+
+/**
+ * What travellers reported about one place, summarised by fixed rules (plan §6.2). Same rules as the
+ * backend's /api/access/summary: this place only, not rejected, within the freshness window, one report
+ * per person and fact, newest and photo-backed first. Every sentence cites report ids and dates.
+ * Disagreeing reports give "reports disagree", never a guess.
+ */
+export function summarizeObservations(placeId, observations = [], now = Date.now()) {
+  const windowDays = (key) => (ATTRIBUTE_BY_KEY[key]?.temporary ? FRESH_DAYS.temporary : FRESH_DAYS.permanent)
+  const seen = new Set()
+  const evidence = observations
+    .filter((o) => o.place_id === placeId && o.moderation !== 'rejected' && ATTRIBUTE_BY_KEY[o.attribute])
+    .filter((o) => now - Date.parse(o.observed_at) <= windowDays(o.attribute) * DAY && Date.parse(o.observed_at) <= now + 300000)
+    .sort((a, b) => Number(Boolean(b.has_photo)) - Number(Boolean(a.has_photo)) || b.observed_at.localeCompare(a.observed_at))
+    .filter((o) => {
+      const k = `${o.reporter_id || o.id}|${o.attribute}`
+      if (seen.has(k)) return false
+      seen.add(k)
+      return true
+    })
+    .slice(0, 12)
+  if (!evidence.length) return { insufficient: true, sentences: [], count: 0 }
+  const byAttr = {}
+  for (const o of evidence) (byAttr[o.attribute] ||= []).push(o)
+  const sentences = Object.entries(byAttr).map(([key, list]) => {
+    const values = new Set(list.map((o) => o.value))
+    const label = ATTRIBUTE_BY_KEY[key].label
+    const citations = list.map((o) => ({ id: o.id, observed_at: o.observed_at.slice(0, 10), photo: Boolean(o.has_photo) }))
+    if (values.size > 1) return { key, conflict: true, text: `${label}: reports disagree. Check before you go.`, citations }
+    const v = list[0].value
+    return { key, conflict: false, text: `${label}: ${VALUE_LABEL[v].toLowerCase()} (${list.length} report${list.length > 1 ? 's' : ''}${list.some((o) => o.moderation === 'pending') ? ', not reviewed yet' : ''}).`, citations }
+  })
+  return { insufficient: sentences.every((s) => s.conflict), sentences, count: evidence.length }
+}

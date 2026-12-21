@@ -28,15 +28,15 @@ Threats and tests: `THREAT_MODEL.md`. Tables and retention: `DATA_MODEL.md`.
 | Ask before precise location; manual option | ✅ | GPS only after "Use my GPS" or "Add my location" (report form; v1.23 no longer asks automatically). Area picker and default Promenade otherwise. The nearby reconfirm prompt is off by default and checks position on the device only. |
 | Strip EXIF from uploads | ✅ | All photo inputs re-encode in the browser (`src/utils/image.js`). **Backend:** strip again on the server; never trust the client. |
 | Retention, export, deletion | 🟡 | Export my data (no tokens), delete accessibility data, delete history/route reports, delete account — all in Profile. Retention table in `DATA_MODEL.md`. **Backend:** retention jobs and server-side export/delete. |
-| No personal data to an external LLM | 🟡 | Ask away sends only the question text, topic and place, never the profile or location. Bill scan sends only the bill photo (EXIF stripped). **Backend (Sanjay):** keep it that way; log nothing personal from model calls. |
+| No personal data to an external LLM | 🟡 | v1.24: one guarded model service (`backend/app/services/llm.py`, off by default) sends only the minimum report fields, marked untrusted, and logs no content. Ask away sends only the question text, topic and place, never the profile or location. Bill scan sends only the bill photo (EXIF stripped). **Backend (Sanjay):** keep it that way; log nothing personal from model calls. |
 
 ## 3.3 Defend APIs and uploads
 
 | Item | State | Where / what to do |
 |---|---|---|
 | Validate and normalise input on the server | 🟡 | Frontend normalises every response (`normalize.js`) and caps lengths. **Backend:** Pydantic models with `max_length`, enums and ranges on every route; reject unknown fields. |
-| Per-user and per-IP rate limits | 🟡 | Frontend: 1 report per fact per person per day, 20 a day. **Backend:** `slowapi` or Redis: sign-in 5/min per IP+account, reports 20/day per user, `/places` 60/min per IP. |
-| Request size, file type, malware scan | ⬜ | **Backend:** body limit 1 MB (8 MB for image routes); accept only JPEG/PNG/WebP by magic bytes, not by extension; re-encode with Pillow; ClamAV scan before storing. Never accept SVG. |
+| Per-user and per-IP rate limits | 🟡 | Frontend: 1 report per fact per person per day, 20 a day. Backend (v1.24): in-memory per-IP limits on menu upload, corrections and access summary (one process only; move to Redis with more workers). **Backend:** `slowapi` or Redis: sign-in 5/min per IP+account, reports 20/day per user, `/places` 60/min per IP. |
+| Request size, file type, malware scan | 🟡 | Done for bill scan and menu upload (v1.24): size read-limited, type checked by bytes, images re-encoded, SVG refused, PDFs text-only. Still to do: ClamAV scan, and the same for evidence photos once stored. Plan: **Backend:** body limit 1 MB (8 MB for image routes); accept only JPEG/PNG/WebP by magic bytes, not by extension; re-encode with Pillow; ClamAV scan before storing. Never accept SVG. |
 | Signed, time-limited URLs for private files | ⬜ | **Backend:** evidence photos in a private bucket; signed URLs valid 10 min, only for moderators and the reporter. |
 | No SQL injection | 🟡 | **Backend:** SQLAlchemy / parameterised queries only; no string-built SQL (today: MongoDB — no `$where`, no raw operators from user input). |
 | XSS, CSRF, SSRF, IDOR | 🟡 | XSS: React escapes text; no `dangerouslySetInnerHTML` on user content. CSRF: bearer tokens are not sent automatically; if cookies are adopted, use `SameSite` + a CSRF token. SSRF: **Backend** must not fetch URLs given by users (menu crawler: allow-list of hosts). IDOR: see 3.1. Add a Content-Security-Policy header at the host (after testing map, Google sign-in and photo hosts). |
@@ -49,3 +49,10 @@ Threats and tests: `THREAT_MODEL.md`. Tables and retention: `DATA_MODEL.md`.
 - Ask away: "Hide this person" and a list of hidden people with "Show again".
 - Profile: delete recently viewed places, route reports and corrections; counts shown under "Your data".
 - Nearby reconfirm prompt: off by default, explained, position never stored or sent.
+
+## §6.4 Prompt injection (v1.24)
+
+Bill photos, menus, scraped pages and user notes are treated as data. The scan-pay reader and `llm.py` keep system
+instructions separate, tell the model to ignore instructions inside the data, give it no tools or links, validate every
+answer against a schema and then with plain code, and fall back to rules. Tested: a bill line with a URL is dropped, an
+"ignore your rules" merchant name has no effect, a summary citing an unknown report id is discarded.

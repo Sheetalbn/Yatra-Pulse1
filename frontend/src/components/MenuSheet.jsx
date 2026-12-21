@@ -10,6 +10,7 @@ import { menuFor } from '../api/team.js'
 import { MENUS_SOURCE } from '../data/restaurantMenus.js'
 import { useDishPhoto } from '../api/photos.js'
 import { inr, AddressLine } from './ui.jsx'
+import { enqueue } from '../state/outbox.js'
 
 /** Small button that opens the menu, shown wherever a restaurant with a menu appears. */
 export function MenuButton({ restaurant, className = '' }) {
@@ -97,6 +98,7 @@ export default function MenuSheet({ menu, onClose }) {
           {!dishes.length && <li className="py-8 text-center text-sm text-slate-500">No dishes match.</li>}
         </ul>
 
+        <MenuProblem menu={menu} />
         <footer className="border-t border-slate-100 px-5 py-3 text-[11px] leading-snug text-slate-500">
           Prices: {MENUS_SOURCE}. Dine-in prices and what&apos;s available can differ.
           Photos show a similar dish from Wikimedia Commons, not this restaurant&apos;s food.
@@ -152,5 +154,71 @@ function VegMark({ veg }) {
       className={`mt-1 grid h-3.5 w-3.5 shrink-0 place-items-center rounded-[3px] border-[1.5px] ${veg ? 'border-emerald-600' : 'border-[#8b3a1a]'}`}>
       {veg ? <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" /> : <span className="h-0 w-0 border-x-[3.5px] border-b-[6px] border-x-transparent border-b-[#8b3a1a]" />}
     </span>
+  )
+}
+
+const MENU_ISSUES = [
+  ['menu_outdated', 'Prices or dishes are out of date'],
+  ['wrong_price', 'A price is wrong'],
+  ['not_on_menu', 'A dish is not served here'],
+  ['wrong_name', 'A dish name is wrong'],
+  ['other', 'Something else'],
+]
+
+/** "This menu is wrong" from a traveller or the restaurant itself (plan §5.3). Reviewed before any change. */
+function MenuProblem({ menu }) {
+  const [open, setOpen] = useState(false)
+  const [issue, setIssue] = useState('menu_outdated')
+  const [item, setItem] = useState('')
+  const [price, setPrice] = useState('')
+  const [note, setNote] = useState('')
+  const [business, setBusiness] = useState(false)
+  const [done, setDone] = useState('')
+  const placeId = menu.place_id || menu.backend_place_id || menu.id || menu.name
+  const send = (e) => {
+    e.preventDefault()
+    const id = globalThis.crypto?.randomUUID ? crypto.randomUUID() : `fix-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+    const body = { id, issue, item_name: item.trim() || null, correct_price_inr: Number(price) > 0 ? Number(price) : null, note: note.trim().slice(0, 280), reporter_role: business ? 'business' : 'traveller' }
+    enqueue({ id, path: `/api/menus/${encodeURIComponent(placeId)}/corrections`, body, label: `Menu problem: ${menu.name}` })
+    setOpen(false)
+    setDone('Thanks. Our team checks it before anything changes. Saved on this device if you are offline.')
+  }
+  return (
+    <div className="border-t border-slate-100 px-5 py-2 text-sm" data-testid="menu-problem">
+      {!open ? (
+        <button type="button" onClick={() => { setOpen(true); setDone('') }} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-800 underline">
+          <Flag size={14} aria-hidden /> Report a problem with this menu
+        </button>
+      ) : (
+        <form onSubmit={send} className="space-y-2 py-1" aria-label={`Report a problem with the ${menu.name} menu`}>
+          <label className="block font-semibold text-slate-800">What is wrong?
+            <select value={issue} onChange={(e) => setIssue(e.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base">
+              {MENU_ISSUES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+            </select>
+          </label>
+          {issue !== 'menu_outdated' && issue !== 'other' && (
+            <label className="block font-semibold text-slate-800">Dish
+              <input value={item} maxLength={120} onChange={(e) => setItem(e.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-base" />
+            </label>
+          )}
+          {issue === 'wrong_price' && (
+            <label className="block font-semibold text-slate-800">Correct price (₹)
+              <input type="number" min="1" max="100000" value={price} onChange={(e) => setPrice(e.target.value)} className="mt-1 min-h-11 w-32 rounded-xl border border-slate-300 px-3 text-base" />
+            </label>
+          )}
+          <label className="block font-semibold text-slate-800">Note <span className="font-normal text-slate-500">(optional)</span>
+            <input value={note} maxLength={280} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-base" />
+          </label>
+          <label className="flex min-h-11 items-center gap-2 text-slate-800">
+            <input type="checkbox" checked={business} onChange={(e) => setBusiness(e.target.checked)} className="h-5 w-5 accent-[#0f3d33]" /> I run this restaurant
+          </label>
+          <div className="flex gap-2">
+            <button type="submit" className="min-h-11 rounded-xl bg-brand-800 px-4 font-bold text-gold-100">Send</button>
+            <button type="button" onClick={() => setOpen(false)} className="min-h-11 rounded-xl px-4 font-semibold text-slate-700 ring-1 ring-slate-300">Cancel</button>
+          </div>
+        </form>
+      )}
+      {done && <p role="status" className="py-1 font-semibold text-brand-700">{done}</p>}
+    </div>
   )
 }

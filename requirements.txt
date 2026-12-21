@@ -9,3 +9,4 @@ uvicorn
 python-multipart
 pillow
 google-genai
+pypdf

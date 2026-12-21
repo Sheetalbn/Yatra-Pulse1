@@ -13,6 +13,7 @@ import { cityParts, cityHHMM, cityTime } from '../state/clock.js'
 import { dedupePlaces, nameSimilarity, samePlace } from './placeIdentity.js'
 import { barriersOnRoute, routeVerdict, pointAlong, distanceToRoute } from './routeRules.js'
 import { clusterScreenPoints, haversine } from './geo.js'
+import { summarizeObservations } from './accessFacts.js'
 import { placeFacts, freshness, confidence, matchRequirements, makeObservation, lastConfirmed, reportAllowed, detailText } from './accessFacts.js'
 
 const PROMENADE = { lat: 11.9338, lng: 79.8342 }
@@ -190,6 +191,19 @@ export function runSelfTest() {
   // §4.2 clustering
   const cl = clusterScreenPoints([{ id: 1, x: 0, y: 0 }, { id: 2, x: 20, y: 10 }, { id: 3, x: 300, y: 0 }], 46)
   check('Clustering: two close pins group, a far one stays alone', cl.length === 2 && cl[0].ids.length === 2 && cl[1].ids.length === 1)
+
+  // §6.2 cited, rule-based report summary
+  const nowS = Date.parse('2026-12-18T12:00:00Z')
+  const obsS = [
+    { id: 'o1', place_id: 'pX', attribute: 'ramp', value: 'yes', kind: 'confirm', observed_at: '2026-12-15T10:00:00Z', reporter_id: 'u1', has_photo: true },
+    { id: 'o2', place_id: 'pX', attribute: 'ramp', value: 'yes', kind: 'confirm', observed_at: '2026-12-16T10:00:00Z', reporter_id: 'u1' },
+    { id: 'o3', place_id: 'pX', attribute: 'seating', value: 'partial', kind: 'change', observed_at: '2026-12-01T10:00:00Z', reporter_id: 'u2' },
+    { id: 'o4', place_id: 'pY', attribute: 'ramp', value: 'no', kind: 'change', observed_at: '2026-12-16T10:00:00Z', reporter_id: 'u3' },
+  ]
+  const sumS = summarizeObservations('pX', obsS, nowS)
+  check('Report summary: cites ids and dates, one report per person, other places left out', sumS.count === 2 && sumS.sentences.every((x) => x.citations.length && x.citations.every((c) => c.observed_at)) && !JSON.stringify(sumS).includes('o4'))
+  const clashS = summarizeObservations('pX', [...obsS, { id: 'o5', place_id: 'pX', attribute: 'ramp', value: 'no', kind: 'change', observed_at: '2026-12-17T10:00:00Z', reporter_id: 'u9' }], nowS)
+  check('Report summary: disagreeing reports say so, never a guess', clashS.sentences.find((x) => x.key === 'ramp').conflict === true && summarizeObservations('none', obsS, nowS).insufficient)
 
   const failed = results.filter((r) => !r.pass).length
   console.log(`\n${results.length - failed}/${results.length} checks passed`)

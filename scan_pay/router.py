@@ -3,13 +3,13 @@ from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Uplo
 
 from .reference_loader import build_reference_lookup
 from .schemas import ReferencePriceRecord, ScanAndPayResponse
-from .service import process_scan_and_pay
+from .service import MAX_IMAGE_BYTES, ModelBusyError, process_scan_and_pay
 
 router = APIRouter(prefix="/api/scan-pay", tags=["Scan and Pay"])
 
 
 def get_reference_lookup() -> Callable[[list[str]], dict[str, ReferencePriceRecord]]:
-    return build_reference_lookup("puducherry_city_menus.json")
+    return build_reference_lookup()  # MENU_DATASET_PATH, default puducherry_city_menus.json
 
 
 @router.get("/health")
@@ -23,7 +23,7 @@ async def analyze_receipt(
     is_peak_or_premium: bool = Form(default=False),
     ref_lookup: Callable[[list[str]], dict[str, ReferencePriceRecord]] = Depends(get_reference_lookup),
 ) -> ScanAndPayResponse:
-    raw_bytes = await file.read()
+    raw_bytes = await file.read(MAX_IMAGE_BYTES + 1)  # never read more than the limit into memory
     try:
         return process_scan_and_pay(
             image_bytes=raw_bytes,
@@ -33,8 +33,11 @@ async def analyze_receipt(
         )
     except ValueError as val_err:
         raise HTTPException(status_code=400, detail=str(val_err)) from val_err
+    except ModelBusyError as busy:
+        raise HTTPException(status_code=503, detail=str(busy)) from busy
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Receipt analysis failed: {exc}") from exc
+        # No internal details (keys, URLs, stack) in the answer; the app offers manual entry instead.
+        raise HTTPException(status_code=502, detail="The bill could not be read right now. Type the lines in instead.") from exc
 
 
 standalone_app = FastAPI(title="Yatra Pulse - Scan and Pay")
