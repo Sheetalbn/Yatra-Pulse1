@@ -1,7 +1,8 @@
 // One-time step after sign-in (or "Continue as guest"): where is the traveller from?
 // Skippable; editable later in Profile settings. Used as the default "From" of every new trip.
 import { useState } from 'react'
-import { Compass, Home, ArrowRight, Loader2 } from 'lucide-react'
+import BrandMark from './BrandMark.jsx'
+import { Home, ArrowRight, Loader2 } from 'lucide-react'
 import { setHomeTown, skipHomeTown, getHomeTown, TOWNS } from '../state/trip.js'
 
 export default function HomeTownStep() {
@@ -19,7 +20,7 @@ export default function HomeTownStep() {
     <div className="relative grid min-h-screen place-items-center overflow-hidden bg-brand-900 px-4 py-8 font-display">
       <div className="relative z-10 w-full max-w-md">
         <div className="mb-5 flex items-center justify-center gap-2 text-gold-100">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold-500 text-brand-900"><Compass size={22} aria-hidden /></span>
+          <BrandMark className="h-10 w-10" />
           <span className="font-serif text-2xl text-white">Yatra Pulse</span>
         </div>
         <form onSubmit={save} noValidate aria-label="Your home town" className="overflow-hidden rounded-[26px] bg-white shadow-[0_24px_60px_rgba(0,0,0,.45)]">

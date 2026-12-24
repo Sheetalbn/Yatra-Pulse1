@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { History, Compass, IndianRupee, MapPinned, Heart, Flag, LocateFixed, Loader2, Activity, MapPin, Route, Map as MapIcon, UtensilsCrossed } from 'lucide-react'
+import { History, Compass, IndianRupee, MapPinned, Heart, Flag, LocateFixed, Loader2, MapPin, Route, Map as MapIcon, UtensilsCrossed } from 'lucide-react'
+import BrandMark from './BrandMark.jsx'
 import { FEATURES } from '../config/env.js'
 import { useRegion } from '../regions/current.js'
 import { regionLabel } from '../regions/registry.js'
@@ -23,9 +24,7 @@ export const TABS = [
 function Logo({ small = false }) {
   return (
     <div className="flex shrink-0 items-center gap-2">
-      <span className={`grid place-items-center rounded-xl bg-gold-500 text-brand-900 ring-1 ring-gold-200/60 ${small ? 'h-9 w-9' : 'h-11 w-11'}`}>
-        <Activity size={small ? 20 : 24} strokeWidth={2.6} aria-hidden />
-      </span>
+      <BrandMark className={small ? 'h-9 w-9' : 'h-11 w-11'} />
       <div className="leading-tight">
         <div className={`whitespace-nowrap font-serif-display tracking-tight text-gold-100 ${small ? 'text-lg max-[389px]:sr-only' : 'text-[22px]'}`}>Yatra Pulse</div>
       </div>

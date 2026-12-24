@@ -1,7 +1,8 @@
 // "Where's this trip?" — the first page after login (flag VITE_FEATURE_DEST_PICKER). One tile per place in the app
 // (photo square + name, as in the team's sketch). Choosing one switches the whole app to that place, so Discover and
 // the trip suggestions are about it. Places without surveyed data say so; nothing is borrowed from another place.
-import { Compass, MapPin, ArrowRight, Check } from 'lucide-react'
+import { MapPin, ArrowRight, Check } from 'lucide-react'
+import BrandMark from './BrandMark.jsx'
 import { allPacks, isLive } from '../regions/registry.js'
 import { regionCoverage } from '../regions/data.js'
 import { setRegion, useRegion } from '../regions/current.js'
@@ -19,7 +20,7 @@ export default function DestinationPicker() {
     <div className="min-h-screen bg-brand-900 px-4 py-8 font-display sm:py-12" data-testid="destination-picker">
       <div className="mx-auto w-full max-w-4xl">
         <div className="flex items-center justify-center gap-2 text-gold-100">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold-500 text-brand-900"><Compass size={22} aria-hidden /></span>
+          <BrandMark className="h-10 w-10" />
           <span className="font-serif text-2xl text-white">Yatra Pulse</span>
         </div>
         <h1 className="mt-6 text-center font-serif text-[34px] leading-tight text-white sm:text-5xl">Where&apos;s this trip?</h1>

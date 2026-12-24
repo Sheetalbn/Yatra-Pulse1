@@ -1,8 +1,9 @@
 // Sign in (no account creation in the app: team decision, 24 Dec 2026), in Yatra Pulse's emerald + #F8C42E.
 // Desktop: sign-in form beside an emerald panel. Phone: one card. Guests can always continue without an account.
 import { useEffect, useState } from 'react'
+import BrandMark from './BrandMark.jsx'
 import { motion } from 'motion/react'
-import { Mail, Lock, Eye, EyeOff, Loader2, ArrowRight, Compass } from 'lucide-react'
+import { Mail, Lock, Eye, EyeOff, Loader2, ArrowRight } from 'lucide-react'
 import { signIn, forgotPassword, socialSignIn, continueAsGuest, validate } from '../api/auth.js'
 import { prepareGoogle } from '../api/social.js'
 import { errorText } from './ui.jsx'
@@ -18,7 +19,7 @@ export default function LoginPage({ onDone }) {
       <BackdropCompass />
       <div className="relative z-10 w-full max-w-[940px]">
         <div className="mb-5 flex items-center justify-center gap-2 text-gold-100">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold-500 text-brand-900"><Compass size={22} aria-hidden /></span>
+          <BrandMark className="h-10 w-10" />
           <span className="font-serif text-2xl text-white">Yatra Pulse</span>
         </div>
 
