@@ -1,0 +1,409 @@
+{
+ "places": [
+  {
+   "key": "Q7095463",
+   "name": "Ooty Lake",
+   "lat": 11.405,
+   "lng": 76.688888888,
+   "wiki_title": "Ooty Lake",
+   "wd_desc": "lake in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q7095463",
+   "extract": "Ooty lake is an artificial lake near Ooty in the Nilgiris district of Tamil Nadu, India. It covers an area of 26 hectares (64 acres).",
+   "wiki": "https://en.wikipedia.org/wiki/Ooty_Lake",
+   "file": "Ooty Lake in Tamil Nadu 01.jpg"
+  },
+  {
+   "key": "Q976405",
+   "name": "Government Botanical Garden",
+   "lat": 11.418752,
+   "lng": 76.711038,
+   "wiki_title": "Government Botanical Garden",
+   "wd_desc": "botanical garden in Ooty, South India",
+   "loc_src": "https://www.wikidata.org/wiki/Q976405",
+   "extract": "The Government Botanical Garden is a botanical garden in Udhagamandalam, near Coimbatore (Ooty), Tamil Nadu state, India laid out in 1848. The gardens, divided into several sections, cover an area of around 22 hectares (54 acres), and lie on the lower slopes of Doddabetta peak.",
+   "wiki": "https://en.wikipedia.org/wiki/Government_Botanical_Garden",
+   "file": "Botanical Gardens - Ootacamund (Ooty) - India 03.JPG"
+  },
+  {
+   "key": "Q5589082",
+   "name": "Government Rose Garden",
+   "lat": 11.406111111,
+   "lng": 76.708611111,
+   "wiki_title": "Government Rose Garden",
+   "wd_desc": "rose garden in Ooty, Tamil Nadu, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q5589082",
+   "extract": "The Government Rose Garden (formerly known as the Jayalalithaa Rose Garden, Centenary Rose Park and Nootrandu Roja Poonga) is situated on the slopes of Elk Hill in Vijayanagaram of Ooty town in Tamil Nadu, India at an altitude of 2200 meters.",
+   "wiki": "https://en.wikipedia.org/wiki/Government_Rose_Garden",
+   "file": "Papagena rose ooty gardens.jpg"
+  },
+  {
+   "key": "Q336749",
+   "name": "Doddabetta",
+   "lat": 11.402416666,
+   "lng": 76.736722222,
+   "wiki_title": "Doddabetta",
+   "wd_desc": "Highest mountain in the Nilgiri Hills, at 2637 metres (8650 feet)",
+   "loc_src": "https://www.wikidata.org/wiki/Q336749",
+   "extract": "Doddabetta (IPA: [d̪oɖːɐbeʈːɐ]) is the highest mountain in the Nilgiri Mountains at 2,637 metres (8,652 ft). There is a reserved forest area around the peak.",
+   "wiki": "https://en.wikipedia.org/wiki/Doddabetta",
+   "file": null
+  },
+  {
+   "key": "Q7591741",
+   "name": "St. Stephen's Church, Udhagamandalam",
+   "lat": 11.414687,
+   "lng": 76.702056,
+   "wiki_title": "St. Stephen's Church, Udhagamandalam",
+   "wd_desc": "church in Tamil Nadu, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q7591741",
+   "extract": "St. Stephen's Church is located on the road to Mysore in Ooty, in the state of Tamil Nadu, India.",
+   "wiki": "https://en.wikipedia.org/wiki/St._Stephen%27s_Church,_Udhagamandalam",
+   "file": "Front Right Stephens Church Ooty Jun22 A7C 02028.jpg"
+  },
+  {
+   "key": "Q7733682",
+   "name": "The Fernhills Palace, Ooty",
+   "lat": 11.3970473,
+   "lng": 76.6835775,
+   "wiki_title": "Fernhills Palace",
+   "wd_desc": "building in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q7733682",
+   "extract": "Fernhill Palace was the erstwhile summer residence of the Maharaja of Mysore. The first Fernhills bungalow was built in 1851 as a private residence in the hill station Ooty in the Indian state of Tamil Nadu.",
+   "wiki": "https://en.wikipedia.org/wiki/Fernhills_Palace",
+   "file": "Fernhills Palace, Ooty.JPG"
+  },
+  {
+   "key": "Q7618957",
+   "name": "Stone House, Ooty",
+   "lat": 11.412142,
+   "lng": 76.712728,
+   "wiki_title": "Stone House, Ooty",
+   "wd_desc": "structure in Ooty, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q7618957",
+   "extract": "Stone House was the first bungalow constructed in Ooty, India.  It was built by John Sullivan and was called Kal Bangala by the tribals (Kal means stone in Tamil).",
+   "wiki": "https://en.wikipedia.org/wiki/Stone_House,_Ooty",
+   "file": "Ooty, Front of Stonehouse, 1905.gif"
+  },
+  {
+   "key": "Q6355953",
+   "name": "Kamaraj Sagar Dam",
+   "lat": 11.444166666,
+   "lng": 76.651944444,
+   "wiki_title": "Kamaraj Sagar Dam",
+   "wd_desc": "dam in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q6355953",
+   "extract": "The Kamaraj Sagar Dam (also known as Sandynalla reservoir) is in the Nilgiris district of Tamil Nadu state in India. It is located at a distance of 10 km from the Ooty bus stand.",
+   "wiki": "https://en.wikipedia.org/wiki/Kamaraj_Sagar_Dam",
+   "file": "Kamaraj Sagar Dam.jpg"
+  },
+  {
+   "key": "Q6352357",
+   "name": "Kalhatty Falls",
+   "lat": 11.479166666,
+   "lng": 76.679444444,
+   "wiki_title": "Kalhatti Falls (Ooty)",
+   "wd_desc": "waterfalls in Tamil Nadu, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q6352357",
+   "extract": "Kalhatti Falls also called as Bird Watcher's Falls is a tourist spot near Ooty, The Nilgiris, Tamil Nadu. These falls are about 13 km (8.1 mi) from Ooty, on the Ooty to Mysore Road or Sigur Ghat Road, It is situated at an elevation of about 1,600 m (5,200 ft) in the Sigur Plateau.",
+   "wiki": "https://en.wikipedia.org/wiki/Kalhatti_Falls_(Ooty)",
+   "file": null
+  },
+  {
+   "key": "Q38198",
+   "name": "Pykara",
+   "lat": 11.45472222,
+   "lng": 76.59722222,
+   "wiki_title": "Pykara",
+   "wd_desc": "village and river in Tamil Nadu, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q38198",
+   "extract": "The Pykara is a river 19 kilometres (12 mi) from Ooty in the Indian State of Tamil Nadu with a village by the same name nearby. The Pykara River is considered very sacred by the Todas.",
+   "wiki": "https://en.wikipedia.org/wiki/Pykara",
+   "file": "View of Pykara lake from a boat.jpg"
+  },
+  {
+   "key": "Q5370458",
+   "name": "Emerald Lake, Ooty",
+   "lat": 11.328,
+   "lng": 76.619,
+   "wiki_title": "Emerald Lake (Ooty)",
+   "wd_desc": "lake in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q5370458",
+   "extract": "Emerald Lake is located near Emerald village in the Nilgiris district in Tamil Nadu, India. It is located in a region called the silent valley, about 25 kilometers from the Ooty town.",
+   "wiki": "https://en.wikipedia.org/wiki/Emerald_Lake_(Ooty)",
+   "file": "Ooty Emerald Lake.jpg"
+  },
+  {
+   "key": "Q4827484",
+   "name": "Avalanche Lake, Nilgiris",
+   "lat": 11.322,
+   "lng": 76.611,
+   "wiki_title": "Avalanche Lake, Nilgiris",
+   "wd_desc": "lake in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q4827484",
+   "extract": "Avalanche Lake (Avalanchi lake) is located 28 kilometers from Ooty in the Nilgiris district in Tamil Nadu.",
+   "wiki": "https://en.wikipedia.org/wiki/Avalanche_Lake,_Nilgiris",
+   "file": "Avalanche lake ooty 1.jpg"
+  },
+  {
+   "key": "Q463735",
+   "name": "Nilgiri Mountain Railway",
+   "lat": 11.344316666,
+   "lng": 76.791944444,
+   "wiki_title": "Nilgiri Mountain Railway",
+   "wd_desc": "Heritage rail line in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q463735",
+   "extract": "The Nilgiri Mountain Railway (NMR), colloquially called the \"Toy Train\" by locals, is a 1,000 mm (3 ft 3+3⁄8 in) metre gauge railway in Nilgiris district, Tamil Nadu, India, built by the British in 1908. The railway is operated by the Southern Railway and is the only rack railway in India.",
+   "wiki": "https://en.wikipedia.org/wiki/Nilgiri_Mountain_Railway",
+   "file": "NMR up train at Kateri Road 05-02-28 04.jpeg"
+  },
+  {
+   "key": "Q7517208",
+   "name": "Sim's Park, Coonoor",
+   "lat": 11.355361,
+   "lng": 76.800556,
+   "wiki_title": "Sim's Park, Coonoor",
+   "wd_desc": "botanical garden in Tamil Nadu, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q7517208",
+   "extract": "Sim's Park is in Coonoor, The Nilgiris, Tamil Nadu. It is an important tourist place to visit in Coonoor, at a height of 1780 meters above mean sea level.",
+   "wiki": "https://en.wikipedia.org/wiki/Sim%27s_Park,_Coonoor",
+   "file": null
+  },
+  {
+   "key": "Q17051964",
+   "name": "Dolphin's Nose, Coonoor",
+   "lat": 11.369016,
+   "lng": 76.859241,
+   "wiki_title": "Dolphin's Nose, Coonoor",
+   "wd_desc": "tourist spot in Coonoor, The Nilgiris District, Tamil Nadu",
+   "loc_src": "https://www.wikidata.org/wiki/Q17051964",
+   "extract": "Dolphin's Nose  viewpoint is a tourist spot in Coonoor, Nilgiris District, in the Indian state of Tamil Nadu.",
+   "wiki": "https://en.wikipedia.org/wiki/Dolphin%27s_Nose,_Coonoor",
+   "file": "View from the Dolphin Peak in Ooty,Tamil Nadu.JPG"
+  },
+  {
+   "key": "Q6481003",
+   "name": "Lamb's Rock",
+   "lat": 11.352052777,
+   "lng": 76.838508333,
+   "wiki_title": "Lamb's Rock",
+   "wd_desc": "tourist spot in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q6481003",
+   "extract": "Lamb's Rock is a tourist spot in Coonoor, Tamil Nadu, India, on the slopes of the Nilgiri Hills. It is located at a distance of 8 kilometers from Coonoor.",
+   "wiki": "https://en.wikipedia.org/wiki/Lamb%27s_Rock",
+   "file": null
+  },
+  {
+   "key": "Q5052661",
+   "name": "Catherine Falls",
+   "lat": 11.384636111,
+   "lng": 76.854763888,
+   "wiki_title": "Catherine Falls",
+   "wd_desc": "waterfall in Tamil Nadu, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q5052661",
+   "extract": "Catherine Falls is a double-cascaded waterfall located in Kotagiri, The Nilgiris District, in the Indian state of Tamil Nadu. It is a major tourist spot, located on the Mettupalayam road branching off at Aravenu.",
+   "wiki": "https://en.wikipedia.org/wiki/Catherine_Falls",
+   "file": "St Catherine Falls.jpg"
+  },
+  {
+   "key": "Q6986589",
+   "name": "Needle Rock View Point",
+   "lat": 11.499166666,
+   "lng": 76.521388888,
+   "wiki_title": "Needle Rock View Point",
+   "wd_desc": "A scenic view point in the Nilgiris in south India",
+   "loc_src": "https://www.wikidata.org/wiki/Q6986589",
+   "extract": "Needle Rock View Point is a tourist spot in Gudalur, The Nilgiris, Tamil Nadu. Where Gudalur is located 51 km (32 mi) on the west of Ooty and the Needle Rock viewpoint is about 8 km (5.0 mi) from Gudalur on the way from Ooty on  National Highway 181.",
+   "wiki": "https://en.wikipedia.org/wiki/Needle_Rock_View_Point",
+   "file": "Needle Rock View Point IMG 20250630 153259487.jpg"
+  },
+  {
+   "key": "Q2985390",
+   "name": "Mukurthi National Park",
+   "lat": 11.266666666,
+   "lng": 76.475,
+   "wiki_title": "Mukurthi National Park",
+   "wd_desc": "national park in Tamil Nadu, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q2985390",
+   "extract": "Mukurthi National Park is a 78.46 km2 (30.29 sq mi) national park in the western Nilgiris mountains of Tamil Nadu in South India. It was created to protect its keystone species, the Nilgiri tahr.",
+   "wiki": "https://en.wikipedia.org/wiki/Mukurthi_National_Park",
+   "file": "Niltahr.jpg"
+  },
+  {
+   "key": "Q2372700",
+   "name": "Mudumalai National Park",
+   "lat": 11.6,
+   "lng": 76.5,
+   "wiki_title": "Mudumalai National Park",
+   "wd_desc": "national park in Tamil Nadu, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q2372700",
+   "extract": "Mudumalai National Park is a national park in the Nilgiri Mountains in Tamil Nadu in southern India. It covers 321 km2 (124 sq mi) at an elevation range of 850–1,250 m (2,790–4,100 ft) in the Nilgiri District and shares boundaries with the states of Karnataka and Kerala.",
+   "wiki": "https://en.wikipedia.org/wiki/Mudumalai_National_Park",
+   "file": "Elephant Female and Calf Mudumalai Mar21 DSC01384.jpg"
+  },
+  {
+   "key": "node/4934871031",
+   "name": "Pine Forest",
+   "lat": 11.43985,
+   "lng": 76.66001,
+   "wiki_title": null,
+   "wd_desc": "",
+   "loc_src": "https://www.openstreetmap.org/node/4934871031",
+   "file": null
+  },
+  {
+   "key": "node/14310408838",
+   "name": "Tea Museum",
+   "lat": 11.41174,
+   "lng": 76.72079,
+   "wiki_title": null,
+   "wd_desc": "",
+   "loc_src": "https://www.openstreetmap.org/node/14310408838",
+   "file": null
+  },
+  {
+   "key": "node/1166262780",
+   "name": "Thread Garden",
+   "lat": 11.40678,
+   "lng": 76.68798,
+   "wiki_title": null,
+   "wd_desc": "",
+   "loc_src": "https://www.openstreetmap.org/node/1166262780",
+   "file": "நூல் பூங்கா 01.jpg"
+  }
+ ],
+ "files": {
+  "Avalanche lake ooty 1.jpg": {
+   "licence": "CC BY 2.0",
+   "artist": "stonethestone",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Avalanche_lake_ooty_1.jpg/1280px-Avalanche_lake_ooty_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Avalanche_lake_ooty_1.jpg",
+   "local": "kk_img/Avalanche_lake_ooty_1.jpg"
+  },
+  "Botanical Gardens - Ootacamund (Ooty) - India 03.JPG": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Adam Jones Adam63",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Botanical_Gardens_-_Ootacamund_%28Ooty%29_-_India_03.JPG/1280px-Botanical_Gardens_-_Ootacamund_%28Ooty%29_-_India_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Botanical_Gardens_-_Ootacamund_(Ooty)_-_India_03.JPG",
+   "local": "kk_img/Botanical_Gardens_Ootacamund_Ooty_India_03.JPG"
+  },
+  "Elephant Female and Calf Mudumalai Mar21 DSC01384.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Timothy A. Gonsalves",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Elephant_Female_and_Calf_Mudumalai_Mar21_DSC01384.jpg/1280px-Elephant_Female_and_Calf_Mudumalai_Mar21_DSC01384.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Elephant_Female_and_Calf_Mudumalai_Mar21_DSC01384.jpg",
+   "local": "kk_img/Elephant_Female_and_Calf_Mudumalai_Mar21_DSC01384.jpg"
+  },
+  "Fernhills Palace, Ooty.JPG": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Ascidian",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Fernhills_Palace%2C_Ooty.JPG/1280px-Fernhills_Palace%2C_Ooty.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Fernhills_Palace,_Ooty.JPG",
+   "local": "kk_img/Fernhills_Palace_Ooty.JPG"
+  },
+  "Front Right Stephens Church Ooty Jun22 A7C 02028.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Timothy A. Gonsalves",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Front_Right_Stephens_Church_Ooty_Jun22_A7C_02028.jpg/1280px-Front_Right_Stephens_Church_Ooty_Jun22_A7C_02028.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Front_Right_Stephens_Church_Ooty_Jun22_A7C_02028.jpg",
+   "local": "kk_img/Front_Right_Stephens_Church_Ooty_Jun22_A7C_02028.jpg"
+  },
+  "NMR up train at Kateri Road 05-02-28 04.jpeg": {
+   "licence": "CC BY 2.5",
+   "artist": "AHEMSLTD",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/NMR_up_train_at_Kateri_Road_05-02-28_04.jpeg/1280px-NMR_up_train_at_Kateri_Road_05-02-28_04.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:NMR_up_train_at_Kateri_Road_05-02-28_04.jpeg",
+   "local": "kk_img/NMR_up_train_at_Kateri_Road_05_02_28_04.jpeg"
+  },
+  "Needle Rock View Point IMG 20250630 153259487.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ranjithsiji",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Needle_Rock_View_Point_IMG_20250630_153259487.jpg/1280px-Needle_Rock_View_Point_IMG_20250630_153259487.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Needle_Rock_View_Point_IMG_20250630_153259487.jpg",
+   "local": "kk_img/Needle_Rock_View_Point_IMG_20250630_153259487.jpg"
+  },
+  "Niltahr.jpg": {
+   "licence": "Public domain",
+   "artist": "Rajeshdxb at English Wikipedia",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Niltahr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Niltahr.jpg",
+   "local": "kk_img/Niltahr.jpg"
+  },
+  "Ooty, Front of Stonehouse, 1905.gif": {
+   "licence": "Public domain",
+   "artist": "A.T.W. Penn",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Ooty%2C_Front_of_Stonehouse%2C_1905.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Ooty,_Front_of_Stonehouse,_1905.gif",
+   "local": "kk_img/Ooty_Front_of_Stonehouse_1905.gif"
+  },
+  "Ooty Town East Nilgiris Aug21 R16 04849dt.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Timothy A. Gonsalves",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Ooty_Town_East_Nilgiris_Aug21_R16_04849dt.jpg/1280px-Ooty_Town_East_Nilgiris_Aug21_R16_04849dt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ooty_Town_East_Nilgiris_Aug21_R16_04849dt.jpg",
+   "local": "kk_img/Ooty_Town_East_Nilgiris_Aug21_R16_04849dt.jpg"
+  },
+  "Papagena rose ooty gardens.jpg": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Challiyan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Papagena_rose_ooty_gardens.jpg/1280px-Papagena_rose_ooty_gardens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Papagena_rose_ooty_gardens.jpg",
+   "local": "kk_img/Papagena_rose_ooty_gardens.jpg"
+  },
+  "St Catherine Falls.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Raghavan G",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/St_Catherine_Falls.jpg/1280px-St_Catherine_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:St_Catherine_Falls.jpg",
+   "local": "kk_img/St_Catherine_Falls.jpg"
+  },
+  "View from the Dolphin Peak in Ooty,Tamil Nadu.JPG": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "KARTY JazZ",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/View_from_the_Dolphin_Peak_in_Ooty%2CTamil_Nadu.JPG/1280px-View_from_the_Dolphin_Peak_in_Ooty%2CTamil_Nadu.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:View_from_the_Dolphin_Peak_in_Ooty,Tamil_Nadu.JPG",
+   "local": "kk_img/View_from_the_Dolphin_Peak_in_Ooty_Tamil_Nadu.JPG"
+  },
+  "View of Pykara lake from a boat.jpg": {
+   "licence": "CC0",
+   "artist": "Netha Hussain",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/View_of_Pykara_lake_from_a_boat.jpg/1280px-View_of_Pykara_lake_from_a_boat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:View_of_Pykara_lake_from_a_boat.jpg",
+   "local": "kk_img/View_of_Pykara_lake_from_a_boat.jpg"
+  },
+  "Kamaraj Sagar Dam.jpg": {
+   "licence": "Public domain",
+   "artist": "Challiyan at Malayalam Wikipedia",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/15/Kamaraj_Sagar_Dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Kamaraj_Sagar_Dam.jpg",
+   "local": "kk_img/Kamaraj_Sagar_Dam.jpg"
+  },
+  "Ooty Emerald Lake.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Jioganeshjio",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/55/Ooty_Emerald_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Ooty_Emerald_Lake.jpg",
+   "local": "kk_img/Ooty_Emerald_Lake.jpg"
+  },
+  "Ooty Lake in Tamil Nadu 01.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Pinakpani",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ooty_Lake_in_Tamil_Nadu_01.jpg/1280px-Ooty_Lake_in_Tamil_Nadu_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ooty_Lake_in_Tamil_Nadu_01.jpg",
+   "local": "kk_img/Ooty_Lake_in_Tamil_Nadu_01.jpg"
+  },
+  "நூல் பூங்கா 01.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Neyakkoo",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D_%E0%AE%AA%E0%AF%82%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BE_01.jpg/1280px-%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D_%E0%AE%AA%E0%AF%82%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BE_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D_%E0%AE%AA%E0%AF%82%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BE_01.jpg",
+   "local": "kk_img/thread_garden_01.jpg"
+  },
+  "நூல் பூங்கா 02.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Neyakkoo",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D_%E0%AE%AA%E0%AF%82%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BE_02.jpg/1280px-%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D_%E0%AE%AA%E0%AF%82%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BE_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D_%E0%AE%AA%E0%AF%82%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BE_02.jpg",
+   "local": "kk_img/thread_garden_02.jpg"
+  }
+ }
+}

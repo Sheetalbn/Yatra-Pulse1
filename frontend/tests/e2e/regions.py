@@ -69,11 +69,12 @@ async def run():
                     await expect(root.get_by_role("button", name=f"Explore {n}")).to_be_visible()
                 await expect(root.get_by_text("You're exploring Puducherry")).to_be_visible()
                 await expect(root.get_by_text("18 of 75 places")).to_be_visible()
-                assert await root.get_by_text("Not surveyed").count() >= 14
+                assert await root.get_by_text("Not surveyed").count() >= 12
                 await expect(root.get_by_text("53 places", exact=True)).to_be_visible()  # Mahabalipuram (live)
                 await expect(root.get_by_text("27 places", exact=True)).to_be_visible()  # Madurai (live)
                 await expect(root.get_by_text("17 places", exact=True)).to_be_visible()  # Rameswaram (live)
                 await expect(root.get_by_text("21 places", exact=True)).to_be_visible()  # Kanyakumari (live)
+                await expect(root.get_by_text("23 places", exact=True)).to_be_visible()  # Ooty (live)
                 assert await root.get_by_text(re.compile("coming soon|· pack ", re.I)).count() == 0, "coming soon / map pack line still shown"
             await step("Explore lists 12 regions, Puducherry live with its counts", explore())
 
@@ -124,7 +125,7 @@ async def run():
                 for tab in ("explore",):
                     await page.goto(A.url + f"/#{tab}"); await page.wait_for_timeout(800)
                     assert not await page.evaluate("document.documentElement.scrollWidth > innerWidth")
-                await page.get_by_role("button", name="Explore Ooty").click()
+                await page.get_by_role("button", name="Explore Kodaikanal").click()
                 await expect(page.get_by_test_id("region-coming-soon")).to_be_visible()
                 assert not await page.evaluate("document.documentElement.scrollWidth > innerWidth")
                 await page.get_by_role("button", name="Back to Puducherry").click()

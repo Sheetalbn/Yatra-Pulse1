@@ -54,8 +54,8 @@
     {
       "id": "ooty",
       "name": "Ooty",
-      "status": "planned",
-      "pack_version": "2026.12.21",
+      "status": "live",
+      "pack_version": "2026.12.25",
       "district": "Nilgiris district",
       "state": "Tamil Nadu"
     },
