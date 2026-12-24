@@ -18,6 +18,7 @@ import { getEatGuide, foodSpotsFor } from '../eat/eatData.js'
 import { spotPrice } from '../data/ootyFoodSpots.js'
 import { bundledDishPhoto, dishCredits } from '../eat/dishPhotos.js'
 import OrderSheet from './OrderSheet.jsx'
+import SwiggyOrder from './SwiggyOrder.jsx'
 import { FEATURES } from '../config/env.js'
 import { signatureDishes, menuChapters, chapterLabel, tableTicket, moods, dishOffers, MIN_FOR_TYPICAL } from '../eat/eatModel.js'
 
@@ -749,6 +750,7 @@ export default function EatGuide() {
       <h1 className="sr-only">Eat in {cityName}: restaurants and menus</h1>
       {picks.length >= 3 && <SpinningTable picks={picks} cityName={cityName} count={restaurants.length} onOpenMenu={openMenu} onAddToTable={addToTable} />}
       <SetYourTable restaurants={restaurants} tableId={tableId || restaurants[0].id} setTableId={setTableId} order={order} setOrder={setOrder} goPrice={() => setActiveTab('price')} />
+      {FEATURES.swiggy && <SwiggyOrder />}
       <DiningStrips restaurants={restaurants} cityName={cityName} onMenu={openMenu} />
       {spots && <FoodSpots data={spots} cityName={cityName} />}
       <MenuBook restaurants={restaurants} bookId={bookId || restaurants[0].id} setBookId={setBookId} />

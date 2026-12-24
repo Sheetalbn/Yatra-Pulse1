@@ -12,6 +12,8 @@ import { History, Clock3, WifiOff } from 'lucide-react'
 import { useRecentPlaces, clearRecent } from '../state/placeMemory.js'
 import { VALUE_LABEL, FRESHNESS } from '../utils/accessFacts.js'
 import { usePlacePhoto } from '../api/photos.js'
+import DayPlanner from './DayPlanner.jsx'
+import { FEATURES } from '../config/env.js'
 
 function ScoreRing({ score }) {
   const r = 42
@@ -109,6 +111,8 @@ function TripView() {
           </ul>
         </section>
       )}
+
+      {FEATURES.dayPlan && <DayPlanner places={places} />}
 
       <ol className="mt-4 space-y-3">
         {places.map((p, i) => {

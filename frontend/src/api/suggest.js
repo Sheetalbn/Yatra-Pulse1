@@ -67,3 +67,30 @@ export async function explainSuggestions(items, context) {
     return rules
   }
 }
+
+/**
+ * Hourly forecast for a whole day, for "Plan my day". → { hours: [{ h, temp, rain }], source, fetched_at }
+ * or { unknown: true, reason } (too far ahead, in the past, or the service could not be reached).
+ */
+export async function getDayForecast({ lat, lng, date, timezone = 'Asia/Kolkata' }) {
+  const d = daysAhead(date)
+  if (d < 0) return { unknown: true, reason: 'That date has passed.' }
+  if (d > DAYS_AHEAD) return { unknown: true, reason: 'Forecasts reach only about 15 days ahead.' }
+  const url = `${FORECAST}?latitude=${lat}&longitude=${lng}&hourly=temperature_2m,precipitation_probability`
+    + `&timezone=${encodeURIComponent(timezone)}&start_date=${date}&end_date=${date}`
+  try {
+    const ctl = new AbortController()
+    const t = setTimeout(() => ctl.abort(), 8000)
+    const res = await fetch(url, { signal: ctl.signal })
+    clearTimeout(t)
+    if (!res.ok) throw new Error(String(res.status))
+    const body = await res.json()
+    const temps = body?.hourly?.temperature_2m || []
+    const rains = body?.hourly?.precipitation_probability || []
+    const hours = temps.map((temp, h) => ({ h, temp, rain: Math.round(rains[h]) })).filter((x) => Number.isFinite(x.temp) && Number.isFinite(x.rain))
+    if (hours.length < 12) throw new Error('no data')
+    return { hours, source: 'Open-Meteo', fetched_at: new Date().toISOString() }
+  } catch {
+    return { unknown: true, reason: 'The weather service could not be reached.' }
+  }
+}

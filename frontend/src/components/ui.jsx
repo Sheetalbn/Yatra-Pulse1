@@ -118,7 +118,8 @@ export function EntranceLine({ place, glass = false, detail = false, small = fal
   const e = entranceFor(place)
   if (!e) return null
   const tone = glass
-    ? (e.free ? 'bg-emerald-400/20 text-emerald-50 ring-emerald-200/40' : e.known ? 'bg-gold-300/20 text-gold-100 ring-gold-200/40' : 'bg-white/10 text-white/80 ring-white/25')
+    ? (small ? (e.free ? 'bg-[#0F3D33]/85 text-emerald-50 ring-emerald-200/50' : e.known ? 'bg-[#0F3D33]/85 text-[#F3C75F] ring-[#F3C75F]/50' : 'bg-black/60 text-white/90 ring-white/30')
+      : e.free ? 'bg-emerald-400/20 text-emerald-50 ring-emerald-200/40' : e.known ? 'bg-gold-300/20 text-gold-100 ring-gold-200/40' : 'bg-white/10 text-white/80 ring-white/25')
     : (e.free ? 'bg-emerald-50 text-emerald-800 ring-emerald-200' : e.known ? 'bg-gold-100 text-brand-900 ring-gold-300' : 'bg-slate-100 text-slate-600 ring-slate-200')
   return (
     <div className={className} data-testid="entrance">
@@ -156,6 +157,7 @@ export function spendLabel(est) {
   if (!est) return 'Not known'
   if (est.max === 0) return 'Free'
   if (est.min === 0) return `Free to ${inr(est.max)}`
+  if (est.min === est.max) return inr(est.min)
   return `${inr(est.min)} to ${inr(est.max)}`
 }
 

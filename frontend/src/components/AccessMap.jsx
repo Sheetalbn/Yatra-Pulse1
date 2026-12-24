@@ -391,7 +391,7 @@ export default function AccessMap() {
             </p>
           )}
           {walkOn && (
-            <p className="absolute bottom-3 right-3 z-[500] max-w-[62%] rounded-2xl bg-brand-900/90 px-3 py-2 text-[11px] font-medium text-gold-100 ring-1 ring-gold-400/40 backdrop-blur" data-testid="walk-note">
+            <p className="absolute inset-x-3 top-14 z-[500] rounded-2xl bg-brand-900/90 sm:inset-x-auto sm:bottom-3 sm:right-3 sm:top-auto sm:max-w-[62%] px-3 py-2 text-[11px] font-medium text-gold-100 ring-1 ring-gold-400/40 backdrop-blur" data-testid="walk-note">
               <span className="font-bold text-gold-300">Golden line:</span> a suggested walk through {walkStops.length} town spots from the team&apos;s map, starting at the Shore Temple (about {Math.round(routeLengthM(walkStops) / 100) / 10} km in straight lines, not street directions). Tap a stop, then Route here.
             </p>
           )}

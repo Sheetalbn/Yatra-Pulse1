@@ -8,6 +8,7 @@ import { motion } from 'motion/react'
 import { X, Bike, ShoppingBag, UtensilsCrossed, ArrowUpRight, Copy, Check, ChevronLeft } from 'lucide-react'
 import { tableTicket } from '../eat/eatModel.js'
 import { orderModes, appsFor, orderText } from '../eat/orderApps.js'
+import { FEATURES } from '../config/env.js'
 
 const MODE_ICON = { delivery: Bike, takeaway: ShoppingBag, dine_in: UtensilsCrossed }
 const rupees = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`
@@ -77,6 +78,14 @@ export default function OrderSheet({ restaurant: r, order, onClose }) {
             </ul>
           )}
 
+          {step === 2 && FEATURES.swiggy && mode === 'delivery' && (
+            <button type="button" data-testid="order-in-app"
+              onClick={() => { window.dispatchEvent(new CustomEvent('yp:swiggy-search', { detail: { query: ticket.lines[0]?.dish.name || r.name } })); onClose() }}
+              className="mb-3 flex min-h-16 w-full items-center justify-between gap-3 rounded-2xl bg-[#0F3D33] p-4 text-left text-[#F3C75F]">
+              <span className="font-bold">Order with Swiggy inside Yatra Pulse</span>
+              <span className="text-sm text-white/80">Search Swiggy for {ticket.lines[0]?.dish.name || 'this'}</span>
+            </button>
+          )}
           {step === 2 && (apps.length ? (
             <ul className="grid gap-3">
               {apps.map((a) => (
