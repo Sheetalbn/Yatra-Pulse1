@@ -11,13 +11,11 @@ const WHAT = {
   price: (n) => `There are no checked local prices for ${n} yet.`,
 }
 
-const fmtDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
 export default function RegionComingSoon({ screen = 'discover' }) {
   const region = useRegion()
   const { setActiveTab } = useApp()
   if (!region) return null
-  const prov = region.map?.provenance
   const rows = [
     { Icon: MapPin, label: 'Places', value: 'Not surveyed' },
     { Icon: Accessibility, label: 'Accessibility', value: 'Not surveyed' },
@@ -31,8 +29,7 @@ export default function RegionComingSoon({ screen = 'discover' }) {
           <span className="grid h-14 w-14 place-items-center rounded-full bg-gold-500 text-brand-900 shadow-[0_10px_30px_-8px_rgba(248,196,46,.6)]">
             <MapPinned size={26} strokeWidth={1.8} aria-hidden />
           </span>
-          <p className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-gold-300">Coming soon</p>
-          <h1 id="rcs-title" className="mt-1 font-serif-display text-3xl leading-tight text-gold-100 sm:text-4xl">{region.name} is on its way</h1>
+          <h1 id="rcs-title" className="mt-5 font-serif-display text-3xl leading-tight text-gold-100 sm:text-4xl">{region.name}: not surveyed yet</h1>
           <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-gold-100/80">
             {(WHAT[screen] || WHAT.discover)(region.name)} Our team hasn't surveyed it yet, and until places, prices and
             access are checked we show nothing rather than guesses.
@@ -55,12 +52,6 @@ export default function RegionComingSoon({ screen = 'discover' }) {
               <Compass size={18} aria-hidden /> Explore other regions
             </button>
           </div>
-          {prov && (
-            <p className="mt-6 text-xs text-gold-100/55">
-              Map centre from {prov.source_url ? <a className="underline" href={prov.source_url} target="_blank" rel="noopener noreferrer">{prov.source}</a> : prov.source}
-              {prov.licence ? ` (${prov.licence})` : ''}, {fmtDate(prov.as_of)} · region pack {region.pack_version}
-            </p>
-          )}
         </div>
       </div>
     </section>

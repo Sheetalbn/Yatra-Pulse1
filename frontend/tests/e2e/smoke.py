@@ -140,8 +140,10 @@ async def run():
         await step("hero + deck render", expect(page.get_by_role("button", name="Start swiping")).to_be_visible())
         await step("a place card is shown", expect(page.locator("article").first).to_be_visible(timeout=8000))
         await step("card links to the official website", expect(page.get_by_role("link", name=re.compile("Official site")).first).to_have_attribute("href", re.compile("^https://")))
-        await step("place card shows a real photo with its credit", expect(page.get_by_text("Photo: E2E Photographer · CC BY 4.0").first).to_be_visible(timeout=8000))
+        await step("place card shows a real photo with its credit", expect(page.get_by_text(re.compile(r"^Photo: .+ · (CC0|CC BY|Photo shared)")).first).to_be_visible(timeout=8000))
         await step("sight card shows its entrance fee (₹, Free or Not known)", expect(page.get_by_test_id("entrance").first).to_contain_text(re.compile("Free entrance|Entrance ₹\\d+|Entrance fee not known"), timeout=8000))
+        await step("top bar: Senior citizens, no Parents + Baby", expect(page.get_by_role("group", name="Access needs (choose any)").get_by_role("button", name=re.compile("Parents"))).to_have_count(0))
+        await step("bundled place photos show on cards (no outside lookup needed)", expect(page.locator("article img[src*='/assets/']").first).to_be_attached(timeout=8000))
         await step("top bar has no Wheelchair button", expect(page.get_by_role("group", name="Access needs (choose any)").get_by_role("button", name="Wheelchair")).to_have_count(0))
         await shot(page, "discover")
         clock = page.get_by_role("timer").first
@@ -241,7 +243,7 @@ async def run():
         await page.get_by_role("tab", name="My trip").click()
         await page.wait_for_timeout(1200)
         await step("saved trip shows Comfort Score", expect(page.get_by_text("Comfort Score")).to_be_visible(timeout=8000))
-        await step("saved places show a photo with the category symbol", expect(page.locator("li img[src*='upload.wikimedia.org']").first).to_be_visible(timeout=8000))
+        await step("saved places show a photo with the category symbol", expect(page.locator("li img[src*='/assets/'], li img[src*='upload.wikimedia.org']").first).to_be_visible(timeout=8000))
 
         # ---------- 2. Scan Before You Pay ----------
         await goto_tab(page, "Fair Price")
@@ -409,7 +411,7 @@ async def run():
         await page.get_by_role("button", name="Save (right arrow)").click()
         await page.wait_for_timeout(900)
         await page.get_by_role("button", name="Filters and access needs").click()
-        await page.get_by_role("button", name="Senior & Visual Assist").click()
+        await page.get_by_role("button", name="Senior citizens").click()
         await page.get_by_role("button", name="Show places").click()
         await page.wait_for_timeout(1200)
         await step("phone: filters sheet applies needs", expect(page.get_by_text(re.compile("Works for|tiring|not wheelchair|hard going")).first).to_be_visible(timeout=8000))

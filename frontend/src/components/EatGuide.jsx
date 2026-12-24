@@ -116,7 +116,7 @@ function SpinningTable({ picks, cityName, count, onOpenMenu, onAddToTable }) {
 
   return (
     <section data-eat-hero data-testid="eat-hero" aria-label={`Dishes from ${cityName} menus`}
-      className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_80%_30%,#a3193f,var(--eat-crimson)_35%,var(--eat-deep)_70%,var(--eat-night))] text-white md:rounded-[2.5rem]">
+      className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_80%_30%,#2a8670,var(--eat-crimson)_35%,var(--eat-deep)_70%,var(--eat-night))] text-white md:rounded-[2.5rem]">
       <div className="grid items-center gap-4 px-5 pb-6 pt-7 md:grid-cols-[1fr_auto] md:gap-8 md:px-12 md:py-14">
         <div className="relative z-10 min-w-0 md:max-w-[34rem]">
           <Eyebrow light>Eat in {cityName} · {count} kitchens with menus</Eyebrow>
@@ -193,7 +193,7 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
   const list = chapters.find((c) => c.id === tab)?.dishes || []
 
   return (
-    <section id="eat-table" data-testid="eat-table" aria-labelledby="eat-table-h" className="rounded-[2rem] bg-white px-5 py-8 shadow-[0_30px_60px_-40px_rgba(58,7,22,.45)] ring-1 ring-[var(--eat-linen)] md:px-10 md:py-12">
+    <section id="eat-table" data-testid="eat-table" aria-labelledby="eat-table-h" className="rounded-[2rem] bg-white px-5 py-8 shadow-[0_30px_60px_-40px_rgba(6,32,26,.45)] ring-1 ring-[var(--eat-linen)] md:px-10 md:py-12">
       <Eyebrow>Plan a meal, see the bill first</Eyebrow>
       <h2 id="eat-table-h" className="eat-wide mt-2 text-3xl uppercase text-[var(--eat-deep)] md:text-5xl">Set your own table</h2>
       <label className="mt-5 block max-w-md text-sm font-semibold text-[var(--eat-deep)]">Restaurant
@@ -204,7 +204,7 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
       </label>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)_17rem]">
-        <div className="eat-linen relative mx-auto aspect-square w-full max-w-[22rem] rounded-full shadow-[inset_0_0_0_10px_rgba(255,255,255,.5),0_25px_50px_-30px_rgba(58,7,22,.6)]" aria-hidden>
+        <div className="eat-linen relative mx-auto aspect-square w-full max-w-[22rem] rounded-full shadow-[inset_0_0_0_10px_rgba(255,255,255,.5),0_25px_50px_-30px_rgba(6,32,26,.6)]" aria-hidden>
           {placed.map((l, i) => {
             const a = (i / Math.max(placed.length, 1)) * 2 * Math.PI - Math.PI / 2
             const rr = placed.length === 1 ? 0 : 31
@@ -405,9 +405,9 @@ function MenuBook({ restaurants, bookId, setBookId }) {
       <div className="eat-book relative mx-auto mt-6" style={{ maxWidth: wide ? 920 : 420 }}>
         <div className={`relative grid ${wide ? 'grid-cols-2' : 'grid-cols-1'} h-[30rem] transition-transform duration-700 md:h-[34rem]`} aria-live="polite"
           style={wide && spread === 0 && !leaf ? { transform: 'translateX(-25%)' } : undefined}>
-          {wide && <div className={`relative overflow-hidden rounded-l-2xl ${spread === 0 ? '' : 'shadow-[-20px_25px_40px_-25px_rgba(58,7,22,.55)]'}`}>{left(spread)}</div>}
-          <div className={`relative overflow-hidden ${wide ? 'rounded-r-2xl' : 'rounded-2xl'} shadow-[20px_25px_40px_-25px_rgba(58,7,22,.55)]`}>{wide ? right(spread) : single(spread)}</div>
-          {wide && spread > 0 && <div className="pointer-events-none absolute inset-y-0 left-1/2 w-10 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgba(58,7,22,.16),transparent)]" aria-hidden />}
+          {wide && <div className={`relative overflow-hidden rounded-l-2xl ${spread === 0 ? '' : 'shadow-[-20px_25px_40px_-25px_rgba(6,32,26,.55)]'}`}>{left(spread)}</div>}
+          <div className={`relative overflow-hidden ${wide ? 'rounded-r-2xl' : 'rounded-2xl'} shadow-[20px_25px_40px_-25px_rgba(6,32,26,.55)]`}>{wide ? right(spread) : single(spread)}</div>
+          {wide && spread > 0 && <div className="pointer-events-none absolute inset-y-0 left-1/2 w-10 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgba(6,32,26,.16),transparent)]" aria-hidden />}
           {leaf && leaf.rid === r.id && (
             <TurningLeaf key={leaf.key} wide={wide} dir={leaf.dir} onDone={() => setLeaf(null)}
               front={wide ? (leaf.dir > 0 ? right(leaf.from) : left(leaf.from)) : single(leaf.from)}
@@ -609,7 +609,7 @@ function FoodSpots({ data, cityName }) {
   const [list, setList] = useState('all')
   const shown = data.spots.filter((s) => list === 'all' || s.list === list)
   return (
-    <section aria-labelledby="eat-spots-h" data-testid="eat-spots" className="rounded-[2rem] bg-[radial-gradient(circle_at_85%_10%,#a3193f,var(--eat-crimson)_40%,var(--eat-deep))] px-5 py-8 text-white md:rounded-[2.5rem] md:px-10 md:py-12">
+    <section aria-labelledby="eat-spots-h" data-testid="eat-spots" className="rounded-[2rem] bg-[radial-gradient(circle_at_85%_10%,#2a8670,var(--eat-crimson)_40%,var(--eat-deep))] px-5 py-8 text-white md:rounded-[2.5rem] md:px-10 md:py-12">
       <Eyebrow light>Where to eat in {cityName}</Eyebrow>
       <h2 id="eat-spots-h" className="eat-wide mt-2 text-3xl uppercase md:text-5xl">Food spots</h2>
       <p className="mt-2 max-w-2xl text-sm text-white/80">What each place is known for and its usual price. No full menus yet, so these are not in the menu book or the table.</p>

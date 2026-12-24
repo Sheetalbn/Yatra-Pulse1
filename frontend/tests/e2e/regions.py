@@ -4,12 +4,12 @@
 
 Runs against the contract stub (full backend).
 flag on : Explore lists 12 regions with Puducherry live; picking Chennai shows honest
-          "coming soon" / "not surveyed" states on Discover, Plan, Price and the map, sends
+          "not surveyed yet" states on Discover, Plan, Price and the map, sends
           no data requests for it, survives a reload, and Back to Puducherry restores everything.
           Phone width 360 px has no sideways scroll.
 flag off: no region chip, no Explore screen, Puducherry exactly as before.
 """
-import argparse, asyncio, sys
+import argparse, asyncio, re, sys
 from playwright.async_api import async_playwright, expect
 
 P = argparse.ArgumentParser()
@@ -70,6 +70,7 @@ async def run():
                 await expect(root.get_by_text("You're exploring Puducherry")).to_be_visible()
                 await expect(root.get_by_text("18 of 75 places")).to_be_visible()
                 assert await root.get_by_text("Not surveyed").count() >= 22
+                assert await root.get_by_text(re.compile("coming soon|· pack ", re.I)).count() == 0, "coming soon / map pack line still shown"
             await step("Explore lists 12 regions, Puducherry live with its counts", explore())
 
             async def pick():
@@ -77,16 +78,16 @@ async def run():
                 await page.get_by_role("button", name="Explore Chennai").click()
                 cs = page.get_by_test_id("region-coming-soon")
                 await expect(cs).to_be_visible()
-                await expect(cs.get_by_role("heading", name="Chennai is on its way")).to_be_visible()
+                await expect(cs.get_by_role("heading", name="Chennai: not surveyed yet")).to_be_visible()
                 await expect(cs.get_by_text("Not known")).to_be_visible()
                 await expect(page.get_by_role("heading", name="Discover Puducherry")).to_have_count(0)
-            await step("Chennai on Discover: coming soon, no Puducherry cards", pick())
+            await step("Chennai on Discover: not surveyed yet, no Puducherry cards", pick())
 
             async def plan_price():
                 for tab in ("plan", "price"):
                     await page.goto(A.url + f"/#{tab}"); await page.wait_for_timeout(700)
                     await expect(page.get_by_test_id("region-coming-soon")).to_be_visible()
-            await step("Chennai on Plan and Price: coming soon", plan_price())
+            await step("Chennai on Plan and Price: not surveyed yet", plan_price())
 
             async def map_overlay():
                 await page.goto(A.url + "/#access"); await page.wait_for_timeout(1200)

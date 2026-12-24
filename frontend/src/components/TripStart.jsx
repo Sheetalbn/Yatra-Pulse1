@@ -56,7 +56,7 @@ function TripForm({ initial, onDone }) {
         <label className="block text-sm font-semibold text-brand-900">To
           <select aria-label="To" value={t.to || ''} onChange={set('to')} className={`${field} mt-1 font-normal`}>
             {!t.to && <option value="">Choose a destination</option>}
-            {choosable.map((p) => <option key={p.id} value={p.id}>{p.name}{isLive(p) ? '' : ' (suggestions coming soon)'}</option>)}
+            {choosable.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </label>
         <label className="block text-sm font-semibold text-brand-900">Date

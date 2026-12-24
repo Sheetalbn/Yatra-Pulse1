@@ -27,6 +27,7 @@ import { fillOrDrop, fromBundled, withMenus, hasMenu, normDish, chapterOf, dishO
 import { restaurantMenus as eatMenus } from '../data/restaurantMenus.js'
 import { ootyFoodSpots, spotPrice } from '../data/ootyFoodSpots.js'
 import dishPhotoCredits from '../data/img/dishes/credits.json' with { type: 'json' }
+import placePhotoCreditsJson from '../data/img/places/credits.json' with { type: 'json' }
 import { ENTRANCE, entranceFor } from '../data/entranceFees.js'
 import { suggestPlaces, slotOf, exposure } from './suggest.js'
 
@@ -108,9 +109,9 @@ export function runSelfTest() {
   const cab = evaluateFairPrice('cab', 400, { km: 6 }, benchmarks)
   check('Cab ₹400 for 6 km is significantly above', cab.verdict === 'Significantly Above Local Rates', cab.fair_max)
   check('Legacy presets map to the merged need', toNeeds(['senior', 'visual', 'none']).join() === 'senior_visual')
-  check('Several needs combine', needsLabel(['wheelchair', 'parent']) === 'Wheelchair + Parents + Baby')
+  check('Several needs combine', needsLabel(['wheelchair', 'senior_visual']) === 'Wheelchair + Senior citizens')
   const goubert = places.find((p) => p.id === 'goubert-market')
-  check('Multi-need place check lists every reason', placeMeetsProfile(goubert, ['wheelchair', 'parent']).reason.split(';').length === 2)
+  check('Multi-need place check lists every reason', placeMeetsProfile(goubert, ['wheelchair', 'senior_visual']).reason.split(';').length === 2)
 
   // ---- Trip planner ----
   const opts = (n, needs = []) => legOptions({ km: 6, driveMinutes: 18, people: n, needs, benchmarks })
@@ -315,6 +316,9 @@ export function runSelfTest() {
   check('Suggest: same input → same list (no randomness); every pick has a reason', ids(again).join() === ids(dryEarly).join() && dryEarly.suggestions.every((x) => x.facts.length > 0))
   check('Suggest: nothing saved → still suggests, weather unknown is fine', suggestPlaces({ places, likedIds: [], startHour: 10, weather: null }).suggestions.length > 0)
   check('Suggest: start time → part of day', slotOf(6) === 'early' && slotOf(9) === 'morning' && slotOf(13) === 'midday' && slotOf(18) === 'evening' && slotOf(22) === 'night')
+  check('Place photos: every bundled one credited with a free licence and its Commons page', Object.values(placePhotoCreditsJson).length >= 40
+    && Object.values(placePhotoCreditsJson).every((c) => /· (CC0|CC BY(-SA)? [\d.]+|Public domain)$/i.test(c.credit) && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(c.link)))
+  check('Needs: Parents + Baby removed, Senior citizens label, old saved value dropped', needsLabel(['senior_visual']) === 'Senior citizens' && needsLabel(['parent']) === 'Standard')
   const failed = results.filter((r) => !r.pass).length
   console.log(`\n${results.length - failed}/${results.length} checks passed`)
   return { passed: results.length - failed, failed }

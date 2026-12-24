@@ -8,7 +8,6 @@ import { regionData } from '../regions/data.js'
 import { placeFacts } from '../utils/accessFacts.js'
 import { useApp } from '../state/AppContext.jsx'
 
-const fmtDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
 function coverage(pack) {
   const d = regionData(pack.id)
@@ -28,7 +27,6 @@ function Row({ Icon, label, value, muted }) {
 function RegionCard({ pack, current, onPick }) {
   const c = useMemo(() => coverage(pack), [pack])
   const live = pack.status === 'live'
-  const prov = pack.map.provenance
   return (
     <li className={`flex flex-col overflow-hidden rounded-3xl bg-white ring-1 transition ${current ? 'ring-2 ring-gold-500' : 'ring-gold-200 hover:ring-gold-400'}`}>
       <div className="relative bg-linear-to-br from-brand-700 to-brand-900 px-5 pb-4 pt-5 text-gold-100">
@@ -38,9 +36,7 @@ function RegionCard({ pack, current, onPick }) {
             <h2 className="truncate font-serif-display text-2xl leading-tight">{pack.name}</h2>
             <p className="mt-0.5 truncate text-xs text-gold-100/70">{pack.district} · {pack.state}</p>
           </div>
-          <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ${live ? 'bg-gold-500 text-brand-900' : 'bg-white/10 text-gold-100 ring-1 ring-gold-200/25'}`}>
-            {live ? 'Live' : 'Coming soon'}
-          </span>
+          {live && <span className="shrink-0 rounded-full bg-gold-500 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-900">Live</span>}
         </div>
       </div>
       <dl className="flex-1 divide-y divide-slate-100 px-5 py-2">
@@ -58,9 +54,6 @@ function RegionCard({ pack, current, onPick }) {
             <Compass size={18} aria-hidden /> Explore {pack.name}
           </button>
         )}
-        <p className="mt-2 truncate text-center text-[11px] text-slate-500">
-          Map: {prov.source_url ? <a href={prov.source_url} target="_blank" rel="noopener noreferrer" className="underline">{prov.source}</a> : prov.source} · {fmtDate(prov.as_of)} · pack {pack.pack_version}
-        </p>
       </div>
     </li>
   )
@@ -75,7 +68,7 @@ export default function ExploreRegions() {
   const pick = (id) => {
     if (setRegion(id)) {
       const p = packs.find((x) => x.id === id)
-      announce(`Now exploring ${p.name}${p.status === 'live' ? '' : '. Coming soon: not surveyed yet'}`)
+      announce(`Now exploring ${p.name}${p.status === 'live' ? '' : '. Not surveyed yet'}`)
       setActiveTab('discover')
     }
   }
@@ -95,7 +88,7 @@ export default function ExploreRegions() {
         {live.map((p) => <RegionCard key={p.id} pack={p} current={p.id === region.id} onPick={pick} />)}
       </ul>
 
-      <h2 className="mt-10 text-sm font-bold uppercase tracking-wide text-slate-600">Coming soon <span className="font-semibold normal-case text-slate-500">· {soon.length} regions</span></h2>
+      <h2 className="mt-10 text-sm font-bold uppercase tracking-wide text-slate-600">More regions <span className="font-semibold normal-case text-slate-500">· {soon.length}</span></h2>
       <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {soon.map((p) => <RegionCard key={p.id} pack={p} current={p.id === region.id} onPick={pick} />)}
       </ul>

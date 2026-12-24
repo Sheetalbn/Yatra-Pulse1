@@ -9,6 +9,7 @@
 // gradient artwork — nothing breaks offline.
 import { useEffect, useState } from 'react'
 import { bundledDishPhoto } from '../eat/dishPhotos.js'
+import { bundledPlacePhoto } from '../data/placePhotos.js'
 
 const WIKI_API = 'https://en.wikipedia.org/w/api.php'
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php'
@@ -109,6 +110,8 @@ async function fromCommonsSearch(query, match) {
 export async function getPlacePhoto(place) {
   if (!place) return null
   if (place.image_url) return { url: place.image_url, credit: place.image_credit || '', link: place.image_link || '', source: 'Yatra Pulse' }
+  const bundled = bundledPlacePhoto(place.id)
+  if (bundled) return bundled
   const cfg = place.photo
   if (!cfg || import.meta.env.VITE_HOSTED_PREVIEW === 'true') return null // hosted preview: outside requests are blocked
   const cached = cacheGet(`${place.id}:${cfg.file || ''}`)
@@ -135,7 +138,7 @@ export async function getPlacePhoto(place) {
 /** React hook: the place's photo once it has loaded (null while loading or if none). */
 export function usePlacePhoto(place, enabled = true) {
   const key = place?.id
-  const [photo, setPhoto] = useState(() => (place?.image_url ? { url: place.image_url, credit: place.image_credit || '' } : place?.photo ? cacheGet(`${key}:${place.photo.file || ''}`) || null : null))
+  const [photo, setPhoto] = useState(() => (place?.image_url ? { url: place.image_url, credit: place.image_credit || '' } : bundledPlacePhoto(key) || (place?.photo ? cacheGet(`${key}:${place.photo.file || ''}`) || null : null)))
   useEffect(() => {
     if (!enabled || !place) return undefined
     let alive = true

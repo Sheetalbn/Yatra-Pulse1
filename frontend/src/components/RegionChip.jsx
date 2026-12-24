@@ -21,7 +21,7 @@ export default function RegionChip({ variant = 'bar', dark = false, className = 
       type="button"
       onClick={() => setActiveTab('explore')}
       aria-current={activeTab === 'explore' ? 'page' : undefined}
-      aria-label={`Region: ${region.name}${soon ? ', coming soon' : ''}. Change region`}
+      aria-label={`Region: ${region.name}${soon ? ', not surveyed yet' : ''}. Change region`}
       data-testid={`region-chip-${variant}`}
       className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ring-1 transition ${variant === 'glass' ? 'min-h-9 py-1 text-xs' : ''} ${variant === 'sidebar' ? 'justify-between rounded-xl' : ''} ${styles[variant]} ${className}`}
     >

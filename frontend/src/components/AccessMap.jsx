@@ -294,7 +294,7 @@ export default function AccessMap() {
           {region?.status !== 'live' && (
             // Planned region: the map opens on it, but nothing is listed until it is surveyed.
             <div className="absolute inset-x-2 top-2 z-[500] rounded-2xl bg-brand-900/95 p-3 text-gold-100 shadow-lg ring-1 ring-gold-500/30 backdrop-blur" role="status" data-testid="region-not-surveyed">
-              <p className="text-sm font-bold">{region?.name} · Coming soon</p>
+              <p className="text-sm font-bold">{region?.name} · Not surveyed yet</p>
               <p className="mt-0.5 text-sm text-gold-100/80">0 places surveyed. Accessibility: Not surveyed. Missing data never means a place is accessible.</p>
             </div>
           )}
