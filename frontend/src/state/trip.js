@@ -59,3 +59,26 @@ export const hourOf = (time) => {
 export const TOWNS = ['Chennai', 'Bengaluru', 'Hyderabad', 'Mumbai', 'Delhi', 'Kolkata', 'Pune', 'Coimbatore', 'Madurai',
   'Tiruchirappalli', 'Salem', 'Vellore', 'Villupuram', 'Cuddalore', 'Kanchipuram', 'Thanjavur', 'Tirunelveli', 'Erode',
   'Tiruppur', 'Kochi', 'Thiruvananthapuram', 'Mysuru', 'Puducherry', 'Ahmedabad', 'Jaipur', 'Lucknow', 'Visakhapatnam', 'Tirupati']
+
+/* ---- Destination page after login (flag VITE_FEATURE_DEST_PICKER) ----
+ * Asked once per sign-in (kept in sessionStorage, cleared when the traveller signs out). */
+const DEST_KEY = 'yp:dest_chosen'
+export function destinationChosen() {
+  try { return sessionStorage.getItem(DEST_KEY) === '1' } catch { return true }
+}
+/** Pick where this trip goes: the whole app switches to that place, and a trip starts today from the home town. */
+export function chooseDestination(id, setRegion) {
+  setRegion(id)
+  const prev = getTrip()
+  saveTrip({ from: prev?.from || getHomeTown(), to: id, date: prev?.date && prev.date >= todayIso() ? prev.date : todayIso(), time: prev?.time || nextHour(), started: true })
+  try { sessionStorage.setItem(DEST_KEY, '1') } catch { /* private mode: the page shows once per load */ }
+  bump()
+}
+/** Show the destination page again (Trip Plan's "Change place"). */
+export function reopenDestination() {
+  try { sessionStorage.removeItem(DEST_KEY) } catch { /* ignore */ }
+  bump()
+}
+export function forgetDestinationChoice() {
+  try { sessionStorage.removeItem(DEST_KEY) } catch { /* ignore */ }
+}

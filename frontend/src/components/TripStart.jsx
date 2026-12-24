@@ -11,7 +11,7 @@ import { getAllPlaces } from '../api/client.js'
 import { getForecast, explainSuggestions } from '../api/suggest.js'
 import { suggestPlaces, SLOT_LABEL, slotOf } from '../utils/suggest.js'
 import { usePlacePhoto } from '../api/photos.js'
-import { blankTrip, getTrip, saveTrip, clearTrip, hourOf, todayIso, useTripStore, getHomeTown, TOWNS } from '../state/trip.js'
+import { blankTrip, getTrip, saveTrip, clearTrip, hourOf, todayIso, useTripStore, getHomeTown, TOWNS, reopenDestination } from '../state/trip.js'
 import { CATEGORY_LABEL } from './ui.jsx'
 import { CATEGORY_ICON } from './SwipeCard.jsx'
 
@@ -24,6 +24,11 @@ export default function TripStart() {
   const region = useRegion()
   const trip = getTrip()
   const [editing, setEditing] = useState(!trip?.started)
+  if (FEATURES.destPicker) {
+    // The place is chosen on the page after login; Trip Plan only shows the trip and its suggestions.
+    const t = { ...(trip || blankTrip(region?.id)), to: region?.id || trip?.to, started: true }
+    return <TripSummary trip={t} onEdit={reopenDestination} picker />
+  }
   if (!trip?.started || editing) return <TripForm initial={trip?.started ? trip : blankTrip(region?.id)} onDone={() => setEditing(false)} />
   return <TripSummary trip={trip} onEdit={() => setEditing(true)} />
 }
@@ -74,26 +79,36 @@ function TripForm({ initial, onDone }) {
   )
 }
 
-function TripSummary({ trip, onEdit }) {
+function TripSummary({ trip, onEdit, picker = false }) {
   const pack = getPack(trip.to)
   const newTrip = () => { clearTrip() }
+  const setWhen = (k) => (e) => e.target.value && saveTrip({ ...trip, [k]: e.target.value })
   return (
     <section aria-label="Your trip" className="mb-5 space-y-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-3xl bg-brand-800 px-5 py-4 text-gold-100">
         <p className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 text-lg font-semibold text-white">
-          <MapPin size={18} className="text-gold-400" aria-hidden /> {trip.from} <ArrowRight size={16} className="text-gold-400" aria-label="to" /> {pack?.name || trip.to}
+          <MapPin size={18} className="text-gold-400" aria-hidden /> {trip.from ? <>{trip.from} <ArrowRight size={16} className="text-gold-400" aria-label="to" /> </> : 'Trip to '}{pack?.name || trip.to}
         </p>
+        {picker ? (
+          <p className="flex flex-wrap items-center gap-2 text-sm">
+            <label className="inline-flex items-center gap-1"><CalendarDays size={15} aria-hidden /><span className="sr-only">Trip date</span>
+              <input type="date" aria-label="Trip date" min={todayIso()} value={trip.date} onChange={setWhen('date')} className="min-h-10 rounded-full bg-white/10 px-3 text-white ring-1 ring-white/20 [color-scheme:dark]" /></label>
+            <label className="inline-flex items-center gap-1"><Clock size={15} aria-hidden /><span className="sr-only">Start sightseeing at</span>
+              <input type="time" aria-label="Start sightseeing at" value={trip.time} onChange={setWhen('time')} className="min-h-10 rounded-full bg-white/10 px-3 text-white ring-1 ring-white/20 [color-scheme:dark]" /></label>
+          </p>
+        ) : (
         <p className="flex items-center gap-3 text-sm">
           <span className="inline-flex items-center gap-1"><CalendarDays size={15} aria-hidden /> {fmtDate(trip.date)}</span>
           <span className="inline-flex items-center gap-1"><Clock size={15} aria-hidden /> {fmtTime(trip.time)}</span>
         </p>
+        )}
         <div className="flex gap-2">
-          <button type="button" onClick={onEdit} aria-label="Change trip" className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-semibold ring-1 ring-white/20 hover:bg-white/20"><Pencil size={14} aria-hidden /> Change</button>
-          <button type="button" onClick={newTrip} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-gold-500 px-4 text-sm font-bold text-brand-900 hover:bg-gold-400"><RotateCcw size={14} aria-hidden /> New trip</button>
+          <button type="button" onClick={onEdit} aria-label={picker ? 'Change place' : 'Change trip'} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-semibold ring-1 ring-white/20 hover:bg-white/20"><Pencil size={14} aria-hidden /> {picker ? 'Change place' : 'Change'}</button>
+          {!picker && <button type="button" onClick={newTrip} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-gold-500 px-4 text-sm font-bold text-brand-900 hover:bg-gold-400"><RotateCcw size={14} aria-hidden /> New trip</button>}
         </div>
       </div>
       {isLive(pack) ? <Suggestions trip={trip} pack={pack} /> : (
-        <p className="card-surface rounded-3xl bg-white p-5 text-sm text-slate-700">Suggestions for {pack?.name || 'this place'} come once its places are added. Puducherry has them today.</p>
+        <p className="card-surface rounded-3xl bg-white p-5 text-sm text-slate-700">Suggestions for {pack?.name || 'this place'} come once its places are added. Puducherry and Mahabalipuram have them today.</p>
       )}
     </section>
   )

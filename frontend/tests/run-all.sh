@@ -72,6 +72,9 @@ serve dist-test-eat 4306
 run "eat guide, flag on" python3 tests/e2e/eat.py --url http://127.0.0.1:4306 --flag on $CHROME_ARG
 VITE_FEATURE_EAT_GUIDE=true VITE_FEATURE_ORDER_APPS=true VITE_FEATURE_SWIGGY=true build mock dist-test-sw
 serve dist-test-sw 4309
+VITE_FEATURE_REGIONS=true VITE_FEATURE_TRIP_SUGGEST=true VITE_FEATURE_DEST_PICKER=true build mock dist-test-dest
+serve dist-test-dest 4311
+run "where's this trip page" python3 tests/e2e/destination.py --url http://127.0.0.1:4311 $CHROME_ARG
 run "swiggy ordering (demo)" python3 tests/e2e/swiggy.py --url http://127.0.0.1:4309 $CHROME_ARG
 run "eat guide, flag off" python3 tests/e2e/eat.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
 
@@ -81,7 +84,7 @@ serve dist-test-trip 4307
 run "trip suggestions, flag on" python3 tests/e2e/trip.py --url http://127.0.0.1:4307 --flag on $CHROME_ARG
 run "trip suggestions, flag off" python3 tests/e2e/trip.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
 
-rm -rf dist-test-sw dist-test-dp dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat dist-test-trip
+rm -rf dist-test-dest dist-test-sw dist-test-dp dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat dist-test-trip
 echo
 if [ "$FAILED" -eq 0 ]; then echo "ALL TEST RUNS PASSED"; else echo "$FAILED TEST RUN(S) FAILED"; fi
 exit "$FAILED"

@@ -7,7 +7,8 @@ import SwipeDeck from './components/SwipeDeck.jsx'
 import ReportModal from './components/ReportModal.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import HomeTownStep from './components/HomeTownStep.jsx'
-import { homeTownAsked, useTripStore } from './state/trip.js'
+import { homeTownAsked, useTripStore, destinationChosen, forgetDestinationChoice } from './state/trip.js'
+import DestinationPicker from './components/DestinationPicker.jsx'
 import LiveClock from './components/LiveClock.jsx'
 import OfflineBanner from './components/OfflineBanner.jsx'
 import RateLimitBanner from './components/RateLimitBanner.jsx'
@@ -103,8 +104,12 @@ function Shell() {
 function Gate() {
   const session = useSession()
   useTripStore()
-  if (!session) return <LoginPage onDone={() => window.scrollTo(0, 0)} />
+  if (!session) {
+    if (FEATURES.destPicker) forgetDestinationChoice() // signed out: ask again after the next sign-in
+    return <LoginPage onDone={() => window.scrollTo(0, 0)} />
+  }
   if (FEATURES.tripSuggest && !homeTownAsked()) return <HomeTownStep />
+  if (FEATURES.destPicker && FEATURES.regions && !destinationChosen()) return <DestinationPicker />
   return <Shell />
 }
 

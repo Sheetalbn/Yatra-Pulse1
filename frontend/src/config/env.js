@@ -39,6 +39,7 @@ export const FEATURES = {
   rateLimitUi: flag('VITE_FEATURE_RATE_LIMIT_UI'), // 1: friendly 429 banner, countdown, outbox back-off
   regions: flag('VITE_FEATURE_REGIONS'), // region packs: region picker + Explore Tamil Nadu & Puducherry
   eatGuide: flag('VITE_FEATURE_EAT_GUIDE'), // "Eat" screen: restaurants with menus, menu book, set your own table
+  destPicker: flag('VITE_FEATURE_DEST_PICKER'), // "Where's this trip?" page after login; removes the form from Trip Plan
   swiggy: flag('VITE_FEATURE_SWIGGY'), // Eat: AI-assisted Swiggy ordering (backend SWIGGY_MODE mock|live)
   dayPlan: flag('VITE_FEATURE_DAY_PLAN'), // Saved: "Plan my day" by part of day and weather, with packing tips
   tripSuggest: flag('VITE_FEATURE_TRIP_SUGGEST'), // home town step, From → To trip start, suggestions by likes, time and weather
