@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "pack_version": "2026.12.21",
+  "pack_version": "2026.12.25",
   "id": "kodaikanal",
   "name": "Kodaikanal",
-  "status": "planned",
+  "status": "live",
   "kind": "city",
   "state": "Tamil Nadu",
   "district": "Dindigul district",
@@ -33,19 +33,19 @@
     "zoom": 13,
     "bounds": [
       [
-        10.1333,
-        77.3833
+        10.12,
+        77.3
       ],
       [
-        10.3333,
-        77.5833
+        10.34,
+        77.6
       ]
     ],
     "search_rect": {
-      "west": 77.3833,
-      "south": 10.1333,
-      "east": 77.5833,
-      "north": 10.3333
+      "west": 77.3,
+      "south": 10.12,
+      "east": 77.6,
+      "north": 10.34
     },
     "provenance": {
       "source": "Wikidata",
@@ -53,22 +53,33 @@
       "as_of": "2026-12-21",
       "verification": "unverified",
       "licence": "CC0 1.0",
-      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window around it, not an official boundary."
+      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window over Kodaikanal town and the nearby hills out to Mannavanur, not an official boundary."
     }
   },
   "labels": {},
-  "transport": null,
+  "transport": {
+    "status": "not_known",
+    "provenance": {
+      "source": null,
+      "source_url": null,
+      "as_of": "2026-12-25",
+      "verification": "not_known",
+      "licence": null,
+      "note": "No ride, bus or taxi prices collected for Kodaikanal yet: the app shows no estimates."
+    }
+  },
   "booking": null,
   "datasets": {
     "places": {
-      "status": "not_known",
+      "status": "available",
+      "location": "frontend:src/data/kodaikanalPlaces.js#places",
       "provenance": {
-        "source": null,
-        "source_url": null,
-        "as_of": "2026-12-21",
-        "verification": "not_known",
-        "licence": null,
-        "note": "No places collected for this region yet."
+        "source": "Yatra Pulse team research sheet (places, notes, sources); Wikidata and OpenStreetMap (positions); Wikimedia Commons (photos)",
+        "source_url": "https://www.openstreetmap.org/copyright",
+        "as_of": "2026-12-25",
+        "verification": "unverified",
+        "licence": "Positions: CC0 (Wikidata), ODbL (OpenStreetMap); photos credited per file",
+        "note": "24 places: 23 from the team sheet (Kumbakarai Falls left out, outside Kodaikanal) and the Solar Observatory. Each place links its source. 1 pin is approximate. Spend, access and hours are not known."
       }
     },
     "facilities": {

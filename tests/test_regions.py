@@ -10,7 +10,7 @@ from backend.app.services import regions
 
 ROOT = Path(__file__).resolve().parents[1] / "regions"
 PLANNED = ["chennai",
-           "kodaikanal", "thanjavur", "coimbatore", "yercaud", "courtallam"]
+           "thanjavur", "coimbatore", "yercaud", "courtallam"]
 client = TestClient(app)
 
 
@@ -26,14 +26,14 @@ def test_index_lists_twelve_packs_with_puducherry_default():
     idx = regions.index()
     ids = [r["id"] for r in idx["regions"]]
     assert idx["default_region"] == "puducherry"
-    assert sorted(ids) == sorted(["puducherry", "mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", *PLANNED])
+    assert sorted(ids) == sorted(["puducherry", "mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", "kodaikanal", *PLANNED])
     assert len(ids) == 12
 
 
 def test_every_pack_matches_json_schema():
     jsonschema = pytest.importorskip("jsonschema")
     schema = json.loads((ROOT / "schema" / "region-pack.schema.json").read_text(encoding="utf-8"))
-    for rid in ["puducherry", "mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", *PLANNED]:
+    for rid in ["puducherry", "mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", "kodaikanal", *PLANNED]:
         pack = json.loads((ROOT / rid / "region.json").read_text(encoding="utf-8"))
         jsonschema.validate(pack, schema)
 
@@ -51,7 +51,7 @@ def test_only_puducherry_is_live_and_planned_packs_hold_no_data():
 import pytest
 
 
-@pytest.mark.parametrize("rid", ["mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty"])
+@pytest.mark.parametrize("rid", ["mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", "kodaikanal"])
 def test_places_only_regions_are_live(rid):
     pack = regions.get_pack(rid)
     assert pack["status"] == "live" and pack["datasets"]["places"]["status"] == "available"
@@ -63,7 +63,7 @@ def test_places_only_regions_are_live(rid):
 
 
 def test_every_record_has_source_date_and_verification():
-    for rid in ["puducherry", "mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", *PLANNED]:
+    for rid in ["puducherry", "mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", "kodaikanal", *PLANNED]:
         pack = regions.get_pack(rid)
         blocks = [pack["map"]["provenance"]] + [d["provenance"] for d in pack["datasets"].values()]
         for p in blocks:
