@@ -22,8 +22,8 @@
     {
       "id": "mahabalipuram",
       "name": "Mahabalipuram",
-      "status": "planned",
-      "pack_version": "2026.12.21",
+      "status": "live",
+      "pack_version": "2026.12.24",
       "district": "Kanchipuram district",
       "state": "Tamil Nadu"
     },

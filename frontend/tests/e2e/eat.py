@@ -84,6 +84,35 @@ async def run():
                 await expect(page.get_by_test_id("eat-total")).to_have_text("₹510")
             await step("set your own table: live total 2×160+350, then −160", table())
 
+            async def place_order():
+                await page.get_by_test_id("place-order").click()
+                sh = page.get_by_test_id("order-sheet")
+                await expect(sh.get_by_role("heading", name="How do you want it?")).to_be_visible()
+                for m in ("Delivery", "Takeaway", "Dine-in"):
+                    await expect(sh.get_by_role("button", name=re.compile("^" + m))).to_be_visible()
+                await sh.get_by_role("button", name=re.compile("^Delivery")).click()
+                await expect(sh.get_by_role("heading", name="Which app do you want to use?")).to_be_visible()
+                await sh.get_by_role("button", name=re.compile("^magicpin")).click()
+                await expect(sh.get_by_role("heading", name="Order on magicpin")).to_be_visible()
+                lines = sh.get_by_test_id("order-lines")
+                await expect(lines).to_contain_text("1 × Gobi 65")
+                await expect(lines).to_contain_text("1 × Guntur Prawns")
+                await expect(sh).to_contain_text("₹510")
+                go = sh.get_by_test_id("order-continue")
+                await expect(go).to_have_text(re.compile("Continue to magicpin to pay"))
+                href = await go.get_attribute("href")
+                assert href.startswith("https://magicpin.in/") and "/store/" in href, href
+                assert await go.get_attribute("target") == "_blank"
+                await sh.get_by_role("button", name="Back").click()
+                await expect(sh.get_by_role("heading", name="Which app do you want to use?")).to_be_visible()
+                await sh.get_by_role("button", name="Back").click()
+                await sh.get_by_role("button", name=re.compile("^Dine-in")).click()
+                await expect(sh.get_by_role("heading", name="Which app do you want to use?")).to_be_visible()
+                await page.keyboard.press("Escape")
+                await expect(page.get_by_test_id("order-sheet")).to_have_count(0)
+                await expect(page.get_by_test_id("eat-total")).to_have_text("₹510")  # the table is unchanged
+            await step("place order: mode → app → same dishes → continue to the app's own page to pay", place_order())
+
             async def book():
                 bk = page.get_by_test_id("eat-book")
                 await bk.get_by_role("combobox").select_option(label="#Dilliwaala6")

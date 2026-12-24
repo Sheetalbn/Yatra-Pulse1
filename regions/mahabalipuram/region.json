@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "pack_version": "2026.12.21",
+  "pack_version": "2026.12.24",
   "id": "mahabalipuram",
   "name": "Mahabalipuram",
-  "status": "planned",
+  "status": "live",
   "kind": "city",
   "state": "Tamil Nadu",
   "district": "Kanchipuram district",
@@ -57,18 +57,29 @@
     }
   },
   "labels": {},
-  "transport": null,
+  "transport": {
+    "status": "not_known",
+    "provenance": {
+      "source": null,
+      "source_url": null,
+      "as_of": "2026-12-24",
+      "verification": "not_known",
+      "licence": null,
+      "note": "No ride, bus or scooter prices collected for Mahabalipuram yet: the app shows no estimates."
+    }
+  },
   "booking": null,
   "datasets": {
     "places": {
-      "status": "not_known",
+      "status": "available",
+      "location": "frontend:src/data/mahabalipuramPlaces.js#places",
       "provenance": {
-        "source": null,
-        "source_url": null,
-        "as_of": "2026-12-21",
-        "verification": "not_known",
-        "licence": null,
-        "note": "No places collected for this region yet."
+        "source": "Yatra Pulse team list (spreadsheet); map positions from OpenStreetMap and Wikidata",
+        "source_url": "https://www.openstreetmap.org/copyright",
+        "as_of": "2026-12-24",
+        "verification": "unverified",
+        "licence": "Positions: ODbL (OpenStreetMap), CC0 (Wikidata)",
+        "note": "53 spots. Each place links its own source. 9 pins are approximate (no mapped point). Spend, access and hours are not known except the ASI ticket."
       }
     },
     "facilities": {

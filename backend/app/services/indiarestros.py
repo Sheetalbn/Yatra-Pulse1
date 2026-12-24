@@ -223,7 +223,39 @@ def parse_restaurant(obj: dict, city: str) -> dict | None:
         "cost_for_two": _price(_first(obj, "cost_for_two", "cost_for_two_inr", "price_for_two")),
         "source_label": SOURCE_LABEL, "source_url": url, "as_of": as_of,
         "verification": "unverified",
+        "order": order_info(obj),
     }
+
+
+ORDER_APPS = {"zomato": "zomato.com", "swiggy": "swiggy.com", "magicpin": "magicpin.in", "eatsure": "eatsure.com"}
+
+
+def order_info(obj: dict) -> dict:
+    """The restaurant's own pages on food apps (from its listing sources) and the services it offers.
+    Only https links on each app's own domain are kept; a service the listing doesn't state stays None."""
+    from urllib.parse import urlparse
+
+    links: dict[str, str] = {}
+    for src in obj.get("sources") or []:
+        if not isinstance(src, dict):
+            continue
+        app, url = _text(src.get("src")).lower(), _text(src.get("url"))
+        host = ORDER_APPS.get(app)
+        try:
+            u = urlparse(url)
+        except ValueError:
+            continue
+        if not host or u.scheme != "https" or not (u.hostname == host or (u.hostname or "").endswith("." + host)):
+            continue
+        if app == "swiggy" and u.path.rstrip("/").endswith("/dineout"):
+            links.setdefault("swiggy_dineout", url)
+            continue
+        links.setdefault(app, url)
+    if "swiggy" not in links and "swiggy_dineout" in links:
+        links["swiggy"] = links["swiggy_dineout"]
+    svc = obj.get("service") if isinstance(obj.get("service"), dict) else {}
+    service = {k: (svc.get(k) if isinstance(svc.get(k), bool) else None) for k in ("delivery", "takeaway", "dine_in")}
+    return {"links": links, "service": service}
 
 
 def menu_source(payload: Any) -> dict | None:

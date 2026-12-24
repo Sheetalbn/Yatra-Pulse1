@@ -69,7 +69,8 @@ async def run():
                     await expect(root.get_by_role("button", name=f"Explore {n}")).to_be_visible()
                 await expect(root.get_by_text("You're exploring Puducherry")).to_be_visible()
                 await expect(root.get_by_text("18 of 75 places")).to_be_visible()
-                assert await root.get_by_text("Not surveyed").count() >= 22
+                assert await root.get_by_text("Not surveyed").count() >= 20
+                await expect(root.get_by_text("53 places", exact=True)).to_be_visible()  # Mahabalipuram (live)
                 assert await root.get_by_text(re.compile("coming soon|· pack ", re.I)).count() == 0, "coming soon / map pack line still shown"
             await step("Explore lists 12 regions, Puducherry live with its counts", explore())
 

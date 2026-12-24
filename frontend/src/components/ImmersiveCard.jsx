@@ -153,6 +153,8 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
             <span className="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-md">
               {isStore ? <Store size={13} aria-hidden /> : <Icon size={13} aria-hidden />} {place.stay_type || place.collections?.[0] || CATEGORY_LABEL[place.category]}
             </span>
+            <span className="flex flex-col items-end gap-1.5">
+            {isTop && <EntranceLine place={place} glass small className="pointer-events-auto" />}
             {place.data_status !== 'demo' && isTop && (
               <SourceInfo status={place.data_status} sourceLabel={place.source_label} updatedAt={place.updated_at} glass
                 className={`pointer-events-auto inline-flex min-h-8 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ring-1 backdrop-blur-md ${
@@ -160,11 +162,12 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
                     : place.data_status === 'community' ? 'bg-amber-500/30 text-amber-50 ring-amber-300/40'
                       : 'bg-orange-500/30 text-orange-50 ring-orange-300/40'}`} />
             )}
+            </span>
           </div>
 
           {photo?.credit && (
             <a href={photo.link || undefined} target="_blank" rel="noopener noreferrer" tabIndex={isTop ? 0 : -1}
-              className="absolute right-4 top-[60px] max-w-[60%] truncate rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-white/75 backdrop-blur-md">
+              className="absolute left-4 top-[60px] max-w-[60%] truncate rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-white/75 backdrop-blur-md">
               Photo: {photo.credit}
             </a>
           )}
@@ -184,7 +187,6 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
               <p className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-white/85">
                 <MapPin size={14} className="shrink-0" aria-hidden /> <span className="truncate">{area} · {formatWalk(place.distance_m, profile)}</span>
               </p>
-              {isTop && <EntranceLine place={place} glass small className="shrink-0" />}
             </div>
             <h2 className="mt-1 flex flex-wrap items-baseline gap-x-2.5 text-[36px] leading-[1.02] text-[#fbf6ea]">
               <span>{place.name}</span>

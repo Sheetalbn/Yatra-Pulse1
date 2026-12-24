@@ -160,3 +160,18 @@ def test_bad_input_is_rejected(fake):
     assert client.get("/api/eat/restaurants", params={"city": "../etc"}).status_code == 422
     assert client.get("/api/eat/restaurants", params={"city": "puducherry", "limit": 500}).status_code == 422
     assert client.get("/api/eat/dishes", params={"q": "d", "city": "puducherry"}).status_code == 422
+
+
+def test_order_links_keep_only_app_pages_and_services():
+    obj = {"id": "IRR-T1", "name": "T", "city_slug": "puducherry",
+           "sources": [{"src": "google", "url": "https://www.google.com/maps?cid=1"},
+                       {"src": "zomato", "url": "https://www.zomato.com/puducherry/t-white-town"},
+                       {"src": "swiggy", "url": "https://www.swiggy.com/restaurants/pondicherry/white-town/t-314654/dineout"},
+                       {"src": "magicpin", "url": "http://magicpin.in/x"},
+                       {"src": "swiggy", "url": "https://swiggy.com.evil.example/x"}],
+           "service": {"dine_in": True, "takeaway": None, "delivery": True}}
+    o = ir.parse_restaurant(obj, "puducherry")["order"]
+    assert o["links"] == {"zomato": "https://www.zomato.com/puducherry/t-white-town",
+                          "swiggy_dineout": "https://www.swiggy.com/restaurants/pondicherry/white-town/t-314654/dineout",
+                          "swiggy": "https://www.swiggy.com/restaurants/pondicherry/white-town/t-314654/dineout"}
+    assert o["service"] == {"delivery": True, "takeaway": None, "dine_in": True}

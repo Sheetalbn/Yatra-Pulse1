@@ -9,7 +9,7 @@ from backend.app.main import app
 from backend.app.services import regions
 
 ROOT = Path(__file__).resolve().parents[1] / "regions"
-PLANNED = ["chennai", "mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty",
+PLANNED = ["chennai", "madurai", "rameswaram", "kanyakumari", "ooty",
            "kodaikanal", "thanjavur", "coimbatore", "yercaud", "courtallam"]
 client = TestClient(app)
 
@@ -26,14 +26,14 @@ def test_index_lists_twelve_packs_with_puducherry_default():
     idx = regions.index()
     ids = [r["id"] for r in idx["regions"]]
     assert idx["default_region"] == "puducherry"
-    assert ids == ["puducherry", *PLANNED] or sorted(ids) == sorted(["puducherry", *PLANNED])
+    assert sorted(ids) == sorted(["puducherry", "mahabalipuram", *PLANNED])
     assert len(ids) == 12
 
 
 def test_every_pack_matches_json_schema():
     jsonschema = pytest.importorskip("jsonschema")
     schema = json.loads((ROOT / "schema" / "region-pack.schema.json").read_text(encoding="utf-8"))
-    for rid in ["puducherry", *PLANNED]:
+    for rid in ["puducherry", "mahabalipuram", *PLANNED]:
         pack = json.loads((ROOT / rid / "region.json").read_text(encoding="utf-8"))
         jsonschema.validate(pack, schema)
 
@@ -48,8 +48,18 @@ def test_only_puducherry_is_live_and_planned_packs_hold_no_data():
     assert regions.get_pack("puducherry")["status"] == "live"
 
 
+def test_mahabalipuram_is_live_with_places_only():
+    pack = regions.get_pack("mahabalipuram")
+    assert pack["status"] == "live" and pack["datasets"]["places"]["status"] == "available"
+    assert pack["datasets"]["places"]["provenance"]["source"]
+    for name in regions.DATASETS:
+        if name != "places":
+            assert pack["datasets"][name]["provenance"]["verification"] == "not_known", name
+    assert pack["transport"]["status"] == "not_known"
+
+
 def test_every_record_has_source_date_and_verification():
-    for rid in ["puducherry", *PLANNED]:
+    for rid in ["puducherry", "mahabalipuram", *PLANNED]:
         pack = regions.get_pack(rid)
         blocks = [pack["map"]["provenance"]] + [d["provenance"] for d in pack["datasets"].values()]
         for p in blocks:

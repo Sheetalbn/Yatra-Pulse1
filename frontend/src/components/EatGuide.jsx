@@ -10,13 +10,15 @@ import '@fontsource/anton/latin-400.css'
 import '@fontsource-variable/archivo/wdth.css'
 import '../eat/eat.css'
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react'
-import { ChevronLeft, ChevronRight, Plus, Minus, UtensilsCrossed, ArrowUpRight, Search, BookOpen, Receipt, X, Loader2, MapPin, BadgeCheck } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Plus, Minus, UtensilsCrossed, ArrowUpRight, Search, BookOpen, Receipt, X, Loader2, MapPin, BadgeCheck, ShoppingBag } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { useRegion, setRegion } from '../regions/current.js'
 import { useDishPhoto } from '../api/photos.js'
 import { getEatGuide, foodSpotsFor } from '../eat/eatData.js'
 import { spotPrice } from '../data/ootyFoodSpots.js'
 import { bundledDishPhoto, dishCredits } from '../eat/dishPhotos.js'
+import OrderSheet from './OrderSheet.jsx'
+import { FEATURES } from '../config/env.js'
 import { signatureDishes, menuChapters, chapterLabel, tableTicket, moods, dishOffers, MIN_FOR_TYPICAL } from '../eat/eatModel.js'
 
 const rupees = (n) => (n == null ? 'Not known' : `₹${Number(n).toLocaleString('en-IN')}`)
@@ -190,6 +192,7 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
     return next
   })
   const placed = ticket.lines.slice().sort((a, b) => a.at - b.at).slice(0, 8)
+  const [ordering, setOrdering] = useState(false)
   const list = chapters.find((c) => c.id === tab)?.dishes || []
 
   return (
@@ -268,9 +271,15 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
           {ticket.estimated && <p className="mt-1 text-xs text-white/70">Includes estimated prices (≈), worked out from this restaurant&apos;s own menu.</p>}
           {ticket.unpriced.length > 0 && <p className="mt-1 text-xs text-white/70">Not counted (price not known): {ticket.unpriced.join(', ')}.</p>}
           <p className="mt-2 text-[11px] leading-snug text-white/60">Tax, service charge and dine-in prices can differ.</p>
-          <button type="button" onClick={goPrice} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--eat-sun)] px-4 font-bold text-[var(--eat-night)] hover:bg-[var(--eat-sun-2)]">
+          {FEATURES.orderApps && ticket.lines.length > 0 && (
+            <button type="button" onClick={() => setOrdering(true)} data-testid="place-order" className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--eat-sun)] px-4 font-bold text-[var(--eat-night)] hover:bg-[var(--eat-sun-2)]">
+              <ShoppingBag size={17} aria-hidden /> Place order
+            </button>
+          )}
+          <button type="button" onClick={goPrice} className={`mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 font-bold ${FEATURES.orderApps && ticket.lines.length > 0 ? 'text-[var(--eat-sun)] ring-1 ring-[var(--eat-sun)]/50 hover:bg-white/5' : 'mt-4 bg-[var(--eat-sun)] text-[var(--eat-night)] hover:bg-[var(--eat-sun-2)]'}`}>
             <Receipt size={17} aria-hidden /> Check the real bill later
           </button>
+          {ordering && <OrderSheet restaurant={r} order={order} onClose={() => setOrdering(false)} />}
         </aside>
       </div>
     </section>

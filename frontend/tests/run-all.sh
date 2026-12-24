@@ -59,10 +59,11 @@ serve dist-test-rg 4305
 stub PORT=8000
 run "regions, flag on" python3 tests/e2e/regions.py --url http://127.0.0.1:4305 --flag on $CHROME_ARG
 run "regions, flag off" python3 tests/e2e/regions.py --url http://127.0.0.1:4302 --flag off $CHROME_ARG
+run "mahabalipuram region" python3 tests/e2e/mahabalipuram.py --url http://127.0.0.1:4305 $CHROME_ARG
 kill $STUB 2>/dev/null
 
 # Eat guide: restaurants with menus (offline build, with regions on for the Chennai check), flag on and off
-VITE_FEATURE_EAT_GUIDE=true VITE_FEATURE_REGIONS=true build mock dist-test-eat
+VITE_FEATURE_EAT_GUIDE=true VITE_FEATURE_REGIONS=true VITE_FEATURE_ORDER_APPS=true build mock dist-test-eat
 serve dist-test-eat 4306
 run "eat guide, flag on" python3 tests/e2e/eat.py --url http://127.0.0.1:4306 --flag on $CHROME_ARG
 run "eat guide, flag off" python3 tests/e2e/eat.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG

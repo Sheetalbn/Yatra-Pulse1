@@ -4,6 +4,7 @@ import L from 'leaflet'
 import {
   Accessibility, MapPinned, Toilet, Droplets, Hospital, ParkingCircle, Armchair, Baby, Bus, TrendingUp, MapPin, X, Flag, Navigation, AlertTriangle,
   ShieldCheck, Clock, Store, Landmark, Layers, Loader2, Heart, PencilLine, ListChecks, BellRing,
+  Route as RouteIcon,
 } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { getNearbyFacilities, getAllPlaces, getRoute, getRecentReports } from '../api/client.js'
@@ -33,7 +34,8 @@ const FAC_ICON = {
   rest_area: Armchair, baby_care: Baby, bus_stop: Bus, ramp: TrendingUp,
 }
 
-import { facilityIcon, placeIcon, userIcon, routeStartIcon, routeEndIcon, PLACE_COLOR, isStore, clusterIcon, barrierIcon } from './mapMarkers.js'
+import { walkOrder, routeLengthM } from '../utils/walkRoute.js'
+import { facilityIcon, placeIcon, userIcon, routeStartIcon, routeEndIcon, PLACE_COLOR, isStore, clusterIcon, barrierIcon, walkStopIcon } from './mapMarkers.js'
 
 /* ---------------- custom L.divIcon markers (never default PNGs) ---------------- */
 
@@ -115,7 +117,7 @@ export default function AccessMap() {
   const view = region?.map || CITY
   const [zoom, setZoom] = useState(view.zoom)
   const [openOnly, setOpenOnly] = useState(false)
-  const [layers, setLayers] = useState({ facilities: true, tourist: true, stores: true })
+  const [layers, setLayers] = useState({ facilities: true, tourist: true, stores: true, walk: true })
   const [selected, setSelected] = useState(null) // { kind: 'facility'|'place', id }
   const [route, setRoute] = useState(null) // { from, to, nonce, loading, coords, distance_m, duration_min, steps, provider, approximate, note }
   const routeReq = useRef(0)
@@ -165,6 +167,15 @@ export default function AccessMap() {
   // The traveller's requirements: the saved accessibility profile, else the quick need chips.
   const requirements = useMemo(() => savedReqs ?? [...new Set(toNeeds(profile).flatMap((n) => NEED_REQUIREMENTS[n] || []))], [savedReqs, profile])
   const factsById = useMemo(() => Object.fromEntries(places.map((p) => [p.id, placeFacts(p, observations)])), [places, observations])
+  // The team's numbered walk (Mahabalipuram map numbers 1–28): drawn as a golden line between the stops, in order.
+  // Stops whose pin is only the town centre stay off the line (they would bend it to a point that isn't theirs).
+  const walkStops = useMemo(() => walkOrder(places.filter((p) => p.walk_order != null && Number.isFinite(p.lat) && !p.location_approx)
+    .sort((a, b) => a.walk_order - b.walk_order)).map((p, i) => ({ ...p, stop: i + 1 })), [places])
+  const walkOn = layers.walk && layers.tourist && walkStops.length > 1
+  const walkIds = useMemo(() => new Set(walkOn ? walkStops.map((p) => p.id) : []), [walkOn, walkStops])
+  useEffect(() => {
+    if (walkStops.length > 1) setFlyBounds({ points: walkStops.map((p) => [p.lat, p.lng]), nonce: Date.now() })
+  }, [walkStops])
   const visiblePlaces = useMemo(
     () =>
       places
@@ -180,7 +191,7 @@ export default function AccessMap() {
   // Positions are projected at the current zoom, so panning does not change the groups.
   const clusters = useMemo(() => {
     if (zoom >= CLUSTER_BELOW_ZOOM) return []
-    const pts = visiblePlaces.filter((p) => p.id !== selected?.id && Number.isFinite(p.lat)).map((p) => {
+    const pts = visiblePlaces.filter((p) => p.id !== selected?.id && !walkIds.has(p.id) && Number.isFinite(p.lat)).map((p) => {
       const pt = L.CRS.EPSG3857.latLngToPoint(L.latLng(p.lat, p.lng), zoom)
       return { id: p.id, x: pt.x, y: pt.y }
     })
@@ -189,7 +200,7 @@ export default function AccessMap() {
       const members = g.ids.map((id) => byId[id])
       return { key: g.ids.join('|'), ids: g.ids, members, lat: members.reduce((a, m) => a + m.lat, 0) / members.length, lng: members.reduce((a, m) => a + m.lng, 0) / members.length }
     })
-  }, [visiblePlaces, zoom, selected?.id])
+  }, [visiblePlaces, zoom, selected?.id, walkIds])
   const clustered = useMemo(() => new Set(clusters.flatMap((c) => c.ids)), [clusters])
 
   // Barriers reported on the current route (§4.1).
@@ -244,6 +255,9 @@ export default function AccessMap() {
       <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
         <Chip active={layers.tourist} onClick={() => setLayers((l) => ({ ...l, tourist: !l.tourist }))}><span className="inline-flex items-center gap-1.5"><Landmark size={16} aria-hidden />Tourist spots</span></Chip>
         <Chip active={layers.stores} onClick={() => setLayers((l) => ({ ...l, stores: !l.stores }))}><span className="inline-flex items-center gap-1.5"><Store size={16} aria-hidden />Stores & eateries</span></Chip>
+        {walkStops.length > 1 && (
+          <Chip active={layers.walk} onClick={() => setLayers((l) => ({ ...l, walk: !l.walk }))}><span className="inline-flex items-center gap-1.5" data-testid="walk-chip"><RouteIcon size={16} aria-hidden />Heritage walk · {walkStops.length} stops</span></Chip>
+        )}
         <Chip active={layers.facilities} onClick={() => setLayers((l) => ({ ...l, facilities: !l.facilities }))}><span className="inline-flex items-center gap-1.5"><Layers size={16} aria-hidden />Facilities</span></Chip>
         <span className="mx-1 w-px shrink-0 bg-slate-300" aria-hidden />
         <Chip active={openOnly} onClick={() => setOpenOnly((o) => !o)}>Open only</Chip>
@@ -320,7 +334,7 @@ export default function AccessMap() {
                 <Tooltip direction="top" className="yp-tip">{c.ids.length} places: {c.members.slice(0, 3).map((m) => m.name).join(', ')}{c.ids.length > 3 ? '…' : ''}</Tooltip>
               </Marker>
             ))}
-            {visiblePlaces.filter((p) => !clustered.has(p.id)).map((p) => (
+            {visiblePlaces.filter((p) => !clustered.has(p.id) && !walkIds.has(p.id)).map((p) => (
               <Marker key={p.id} position={[p.lat, p.lng]} icon={placeIcon(p, selected?.id === p.id)} alt={p.name}
                 eventHandlers={{ click: () => select({ kind: 'place', id: p.id }, p) }} zIndexOffset={selected?.id === p.id ? 900 : 0}>
                 {selected?.id === p.id
@@ -341,6 +355,18 @@ export default function AccessMap() {
               </Marker>
             ))}
 
+            {walkOn && (
+              <>
+                <Polyline positions={walkStops.map((p) => [p.lat, p.lng])} interactive={false} pathOptions={{ color: '#0F3D33', weight: 9, opacity: 0.55, lineCap: 'round', lineJoin: 'round' }} />
+                <Polyline positions={walkStops.map((p) => [p.lat, p.lng])} interactive={false} pathOptions={{ color: '#F3C75F', weight: 5, opacity: 1, lineCap: 'round', lineJoin: 'round' }} />
+                {walkStops.map((p) => (
+                  <Marker key={`walk-${p.id}`} position={[p.lat, p.lng]} icon={walkStopIcon(p.stop, selected?.id === p.id)} alt={`Stop ${p.stop}: ${p.name}`}
+                    eventHandlers={{ click: () => select({ kind: 'place', id: p.id }, p) }} zIndexOffset={selected?.id === p.id ? 950 : 600}>
+                    <Tooltip direction="top" className="yp-tip" permanent={selected?.id === p.id}>{p.stop}. {p.name}</Tooltip>
+                  </Marker>
+                ))}
+              </>
+            )}
             {routeBarriers.map((b) => (
               <Marker key={b.id} position={[b.lat, b.lng]} icon={barrierIcon(b)} alt={`Barrier: ${BARRIER_TYPES[b.type]?.label}`} zIndexOffset={1050}>
                 <Tooltip direction="top" className="yp-tip">{b.sample ? 'Sample · ' : ''}{BARRIER_TYPES[b.type]?.label}{b.stale ? ' · old report' : ''}</Tooltip>
@@ -362,6 +388,11 @@ export default function AccessMap() {
           {NO_TILES && (
             <p className="pointer-events-none absolute bottom-3 left-3 z-[500] max-w-[70%] rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-medium text-gold-100/90 ring-1 ring-white/10 backdrop-blur">
               Preview copy: the street map background is off here. Pins, names and routes still work.
+            </p>
+          )}
+          {walkOn && (
+            <p className="absolute bottom-3 right-3 z-[500] max-w-[62%] rounded-2xl bg-brand-900/90 px-3 py-2 text-[11px] font-medium text-gold-100 ring-1 ring-gold-400/40 backdrop-blur" data-testid="walk-note">
+              <span className="font-bold text-gold-300">Golden line:</span> a suggested walk through {walkStops.length} town spots from the team&apos;s map, starting at the Shore Temple (about {Math.round(routeLengthM(walkStops) / 100) / 10} km in straight lines, not street directions). Tap a stop, then Route here.
             </p>
           )}
           <MapLegend facilitiesOn={layers.facilities} />

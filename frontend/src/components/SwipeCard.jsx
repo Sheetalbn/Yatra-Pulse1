@@ -191,7 +191,12 @@ const SwipeCard = forwardRef(function SwipeCard(
               </>
             )}
           </button>
-          {place.data_status !== 'demo' && isTop && <span className="absolute right-3 top-6 z-[2]"><DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} compact /></span>}
+          {isTop && (
+            <span className="absolute right-3 top-6 z-[2] flex flex-col items-end gap-1.5">
+              <EntranceLine place={place} small className="shadow-sm" />
+              {place.data_status !== 'demo' && <DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} compact />}
+            </span>
+          )}
 
           <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
             {capped ? (
@@ -203,10 +208,7 @@ const SwipeCard = forwardRef(function SwipeCard(
               </div>
             ) : (
               <>
-                <div className="flex items-start justify-between gap-2">
-                  <p className="text-[15px] leading-snug text-slate-700">{place.short_desc}</p>
-                  <EntranceLine place={place} small className="shrink-0" />
-                </div>
+                <p className="text-[15px] leading-snug text-slate-700">{place.short_desc}</p>
                 <PlaceNotes place={place} />
                 <AddressLine place={place} />
                 {place.website && <WebsiteLink place={place} className="self-start" />}

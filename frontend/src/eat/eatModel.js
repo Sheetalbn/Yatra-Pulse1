@@ -1,3 +1,4 @@
+import { ORDER_LINKS } from '../data/orderLinks.js'
 // "Eat" guide data model (flag VITE_FEATURE_EAT_GUIDE). Plain, deterministic code: no AI, no guessing.
 //
 // Every source (the bundled Puducherry menus, or IndiaRestros through our backend) is turned into one shape:
@@ -58,6 +59,13 @@ export function normDish(d) {
   return { name, price: price(d?.price ?? d?.price_inr), veg: veg(d?.veg ?? d?.is_veg ?? d?.diet), category, chapter: chapterOf(category, name) }
 }
 
+/** App pages for a bundled restaurant: its magicpin store page from our menu data, plus any matched listing. */
+function bundledOrder(r) {
+  const extra = ORDER_LINKS[r.place_id] || {}
+  const mp = /^https:\/\/magicpin\.in\/.+\/store\/[^/]+/.exec(r.source_url || '')?.[0] || null
+  return { links: { ...(mp ? { magicpin: mp } : {}), ...(extra.links || {}) }, service: extra.service || {} }
+}
+
 /** The bundled Puducherry menu file → common shape. */
 export function fromBundled(r, { sourceLabel, asOf } = {}) {
   const seen = new Set()
@@ -67,6 +75,7 @@ export function fromBundled(r, { sourceLabel, asOf } = {}) {
     lat: r.lat ?? null, lng: r.lng ?? null, cuisines: (r.cuisines || []).filter(Boolean),
     cost_for_two: price(r.cost_for_two), source_label: sourceLabel || 'Public online menu',
     source_url: r.source_url || null, as_of: asOf || null, dishes,
+    order: bundledOrder(r),
   }
 }
 

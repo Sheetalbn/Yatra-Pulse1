@@ -13,10 +13,26 @@ const S = {
   indianoEden: { label: 'Indiano Travel', url: 'https://indiano.travel/?p=8189' },
   skyscannerAuroville: { label: 'Skyscanner', url: 'https://www.skyscanner.co.in/destinations/advice/sri-aurobindo-ashram-in-india' },
   trawellPichavaram: { label: 'Trawell', url: 'https://trawell.in/tamilnadu/chidambaram/pichavaram' },
+  wayToIndiaMamallapuram: { label: 'WayToIndia', url: 'https://www.waytoindia.com/travel-guide/tamil-nadu/mahabalipuram' },
+  asiMamallapuram: { label: 'Archaeological Survey of India', url: 'https://asi.nic.in/pages/WorldHeritageMahabalipuram' },
   revolvingPromenade: { label: 'Revolving Compass', url: 'https://revolvingcompass.com/5-best-beaches-in-pondicherry/' },
 }
 
 export const ENTRANCE = {
+  // Mahabalipuram (checked 24 Dec 2026). Other Mahabalipuram spots: Not known.
+  'mb-shore-temple': { free: false, adult: 40, note: 'One ASI ticket covers the Shore Temple and Pancha Rathas on the same day. ₹35 online. Foreign visitors ₹600. Free under 15.', source: S.wayToIndiaMamallapuram },
+  'mb-pancha-rathas': { free: false, adult: 40, note: 'One ASI ticket covers the Shore Temple and Pancha Rathas on the same day. ₹35 online. Foreign visitors ₹600. Free under 15.', source: S.wayToIndiaMamallapuram },
+  'mb-arjunas-penance': { free: true, note: 'Open monument, no ticket.', source: S.wayToIndiaMamallapuram },
+  'mb-krishnas-butterball': { free: true, note: 'Open monument, no ticket.', source: S.wayToIndiaMamallapuram },
+  'mb-krishna-mandapam': { free: true, note: 'Open monument, no ticket.', source: S.wayToIndiaMamallapuram },
+  'mb-varaha-cave-temple': { free: true, note: 'Open monument, no ticket.', source: S.wayToIndiaMamallapuram },
+  'mb-mahishasuramardini-cave': { free: true, note: 'Open monument, no ticket.', source: S.wayToIndiaMamallapuram },
+  'mb-ramanuja-mandapam': { free: true, note: 'Open monument, no ticket.', source: S.wayToIndiaMamallapuram },
+  'mb-dharmaraja-mandapam': { free: true, note: 'Open monument, no ticket.', source: S.wayToIndiaMamallapuram },
+  'mb-trimurti-cave': { free: true, note: 'Open monument, no ticket.', source: S.wayToIndiaMamallapuram },
+  'mb-kodikkal-mandapam': { free: true, note: 'Open monument, no ticket.', source: S.wayToIndiaMamallapuram },
+  'mb-koneri-cave-temple': { free: true, note: 'Open monument, no ticket.', source: S.wayToIndiaMamallapuram },
+  'mb-monkey-group-sculpture': { free: true, note: 'Open monument, no ticket.', source: S.wayToIndiaMamallapuram },
   // Checked against public guides
   'botanical-garden': { free: false, adult: 20, child: 10, note: 'Free under 5. Toy train and aquarium cost extra.', source: S.doorways('?p=67') },
   'ousteri-lake': { free: true, note: 'Boating costs extra.', source: S.yappeOusteri },

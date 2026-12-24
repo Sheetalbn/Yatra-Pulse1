@@ -110,7 +110,7 @@ export const inr = (n) => (n == null || Number.isNaN(n) ? 'N/A' : `₹${Math.rou
 /** Spend with its unit when known: "₹200 to ₹500 per person", "₹1,000 to ₹2,000 a night". */
 export function placeSpend(p) {
   const base = spendLabel(p?.est_spend_inr)
-  return p?.budget_note && base !== 'Free' && base !== 'N/A' ? `${base} ${p.budget_note}` : base
+  return p?.budget_note && base !== 'Free' && base !== 'Not known' ? `${base} ${p.budget_note}` : base
 }
 
 /** "Free entrance" / "Entrance ₹20" for sights; nothing for restaurants, shops, stays and paid activities. */
@@ -153,7 +153,7 @@ export function PlaceNotes({ place: p, glass = false, className = '' }) {
 }
 
 export function spendLabel(est) {
-  if (!est) return 'N/A'
+  if (!est) return 'Not known'
   if (est.max === 0) return 'Free'
   if (est.min === 0) return `Free to ${inr(est.max)}`
   return `${inr(est.min)} to ${inr(est.max)}`
@@ -291,7 +291,7 @@ export function WebsiteLink({ place, glass = false, className = '' }) {
       title={place.website_label || 'Official website'}
       className={`inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full px-3 text-xs font-semibold ${glass ? 'bg-black/30 text-white ring-1 ring-white/25 backdrop-blur-md hover:bg-black/45' : 'bg-white text-brand-800 ring-1 ring-gold-300 hover:bg-gold-100'} ${className}`}>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
-      <span className="truncate">Official site · {host}</span>
+      <span className="truncate">{place.website_kind === 'source' ? 'Read more' : 'Official site'} · {host}</span>
     </a>
   )
 }

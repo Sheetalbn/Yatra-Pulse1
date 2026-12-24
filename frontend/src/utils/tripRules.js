@@ -36,7 +36,7 @@ export const fallbackDriveMinutes = (km) => Math.max(3, Math.round((km / 20) * 6
 // with their source and verification. Puducherry's values are exactly the ones used before (team estimates,
 // verification "unverified"). A region without transport data gets no estimates at all: never another
 // region's numbers.
-const transport = () => currentRegion()?.transport || null
+const transport = () => { const t = currentRegion()?.transport; return t && t.status !== 'not_known' ? t : null }
 export const RIDE_APPS = defaultPack().transport.ride_apps
 
 export const APP_LINK = {
@@ -100,7 +100,7 @@ const SCOOTER_FUEL_PER_KM = 3
  */
 export function legOptions({ km, driveMinutes, people = 1, needs = [], benchmarks = [], bus = null }) {
   const t = transport()
-  if (!t) return [] // no transport data for this region: Not known
+  if (!t || t.status === 'not_known') return [] // no transport data for this region: Not known
   const n = Math.max(1, people)
   const drive = driveMinutes ?? fallbackDriveMinutes(km)
   const wheelchair = needs.includes('wheelchair')

@@ -1,186 +1,318 @@
 {
-  "promenade-beach": {
-    "credit": "Karthik Easvur · CC BY-SA 3.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Pondicherry-Rock_beach_aerial_view.jpg"
-  },
-  "white-town": {
-    "credit": "Flickr user Melanie-m · CC BY 2.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Puducherry_EFEO.jpg"
-  },
-  "sacred-heart": {
-    "credit": "BishkekRocks · CC BY-SA 3.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Puducherry_Sacred_Heart_Cathedral_2.JPG"
-  },
-  "arikamedu": {
-    "credit": "PHGCOM · CC BY-SA 3.0",
-    "link": "https://commons.wikimedia.org/wiki/File:ChildWithBirdVirampatnamArikamedu1-2Century.jpg"
-  },
-  "ousteri-lake": {
-    "credit": "Aleksandr Zykov from Russia · CC BY-SA 2.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Usteri_Lake,_Pondicherry,_India_(21013490160).jpg"
-  },
-  "villianur-temple": {
-    "credit": "Ssriram mt · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Kameeswarar_temple_(8).jpg"
-  },
-  "mangrove-forest-boating": {
-    "credit": "Yercaud-elango · CC BY 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Mangrove_Forest-1-arikamedu-pondicherry-India.jpg"
-  },
-  "eden-beach": {
-    "credit": "Similar scene · Karthik Easvur · CC BY-SA 3.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Veerampattinam_fishing.jpg"
-  },
-  "cafe-hopping-white-town": {
-    "credit": "Mohan Babu V · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Chetty%27s_Cafe,_Pondicherry.jpg"
-  },
-  "auroville-matrimandir": {
-    "credit": "Jugraj Singh Sehri · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Matrimandir,_Auroville_01.jpg"
-  },
-  "sea-boating": {
-    "credit": "Similar scene · Soham Banerjee · CC BY 2.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Boat_on_quiet_sea....jpg"
-  },
-  "night-street-walk": {
-    "credit": "Rainer Halama · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Pondicherry-Gandhi_Monument-IMG_20250222_205032-Verbessert-RR.jpg"
-  },
-  "chettiar-heritage-stay": {
-    "credit": "Similar scene · Flickr user Melanie-m · CC BY 2.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Puducherry_Franco-Tamil_house.jpg"
-  },
-  "cycle-white-town": {
-    "credit": "BishkekRocks · CC BY-SA 3.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Puducherry_Dumas_Street.JPG"
-  },
-  "maison-perumal-meal": {
-    "credit": "Similar scene · KARTY JazZ · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Veg_Full_Meals_in_Tamil_Nadu.JPG"
-  },
-  "gmt-gelato": {
-    "credit": "Similar scene · AlphaLemur · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Ice_cream_in_cones.jpg"
-  },
-  "souvenir-shopping": {
-    "credit": "Similar scene · CraftArtisansofIndia · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Craft_Artisans_of_India_02.jpg"
-  },
-  "cluny-embroidery": {
-    "credit": "Similar scene · iMahesh · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Doors_of_Pondicherry_-_Reu_Romain_Rolland_(Closeup).jpg"
-  },
-  "art-craft-village": {
-    "credit": "Similar scene · Keshuseeker · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Earthen_Jugs_getting_baked_in_sun_at_Auroville.jpg"
-  },
-  "bay-of-buddha": {
-    "credit": "Similar scene · CommonsNomad · CC BY-SA 3.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Old_Lighthouse,_Rock_Beach,_Pondicherry_(Puducherry),_India.jpg"
-  },
-  "le-dupleix": {
-    "credit": "Niral.dmello · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Le_Dupleix_Hotel.jpg"
-  },
-  "notre-dame-des-anges": {
-    "credit": "Aravindaraja · CC BY-SA 3.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Eglise_de_Notre_Dame_des_Anges_-_our_Lady_of_Holy_Angels_-_Pondicherry.JPG"
-  },
-  "varadaraja-perumal-temple": {
-    "credit": "Ssriram mt · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Varadharajaperumal_temple,_Puducherry_(1).jpg"
-  },
-  "old-lighthouse": {
-    "credit": "Ramya Srivastav · CC0",
-    "link": "https://commons.wikimedia.org/wiki/File:OLD_LIGHT_HOUSE,PONDICHERRY.jpg"
-  },
-  "seagulls": {
-    "credit": "Similar scene · Vincent Paul · CC BY-SA 3.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Pondicherry_With_Tales_From_France_9_(129565707).jpeg"
-  },
-  "blueline-promenade": {
-    "credit": "Similar scene · Dey.sandip · CC BY 3.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Beach_Promenade,_Pondicherry,_India.jpg"
-  },
-  "cafe-des-arts": {
-    "credit": "Similar scene · Vyacheslav Argenberg · CC BY 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Pondicherry,_Cafe,_India.jpg"
-  },
-  "bread-and-chocolate": {
-    "credit": "Similar scene · Dr. Chinchu C. · CC BY 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Apple_Pie_Pondicherry.jpg"
-  },
-  "kamatchi-white-town": {
-    "credit": "Similar scene · Dr. Chinchu C. · CC BY 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Tamilnadu_Chicken_Biryani.jpg"
-  },
-  "auroville-bakery": {
-    "credit": "PJeganathan · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Auroville_cafe_and_bakery_20250426_1.jpg"
-  },
-  "tanto-auroville": {
-    "credit": "Rizthefiz · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Tantos_Pizzeria,_Auroville_Pondicherry_.jpeg"
-  },
-  "pottery-workshop": {
-    "credit": "Similar scene · Gannu03 · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Potter_shaping_clay_on_a_traditional_manual_potter%E2%80%99s_wheel_in_India_01.jpg"
-  },
-  "bamboo-workshop": {
-    "credit": "Similar scene · TAPAS KUMAR HALDER · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Bamboo_Basket_Maker.jpg"
-  },
-  "pichavaram-mangroves": {
-    "credit": "Satdeep Gill · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Inside_Pichavaram_Mangrove_Forest.jpg"
-  },
-  "beach-sunrise-date": {
-    "credit": "Contributers2020 · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:View_of_Rock_Beach_(Puducherry_Beach)_3.jpg"
-  },
-  "paradise-beach": {
-    "credit": "Ehteshaam Khatri · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Paradise_beach_in_pondicherry.jpg"
-  },
-  "aurobindo-ashram": {
-    "credit": "Pinakpani · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Sri_Aurobindo_Ashram,_a_spiritual_ashram_of_Sri_Aurobindo_in_Pondicherry_05.jpg"
-  },
-  "serenity-beach": {
-    "credit": "Pinakpani · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Serenity_Beach_at_Kottakuppam,_Tamil_Nadu_near_Pondicherry_21.jpg"
-  },
-  "coffee-croissants-promenade": {
-    "credit": "Similar scene · Kurt Kaiser · CC0",
-    "link": "https://commons.wikimedia.org/wiki/File:Coffee,_breakfast,_croissant.jpg"
-  },
-  "the-spot-villa-shanti": {
-    "credit": "Similar scene · Yercaud-elango · CC BY 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Pondicherry_Municipality-2-white_town-pondicherry-India.jpg"
-  },
-  "live-art-museum": {
-    "credit": "Similar scene · Yercaud-elango · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Wax_statue-39-mothers_wax_museum-kolkata-India.jpg"
-  },
-  "sunset-yacht-sailing": {
-    "credit": "Similar scene · Liridon · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Sailing_boat_at_sunset,_Ionian_Sea,_Albania.jpg"
-  },
-  "surfing-serenity": {
-    "credit": "Similar scene · VinodJ · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Kovalam_Beach_-_Surf.jpg"
-  },
-  "scuba-diving": {
-    "credit": "Similar scene · Shagil Kannur · CC BY-SA 3.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Diving_cylinders_of_Scuba_set.jpg"
-  },
-  "botanical-garden": {
-    "credit": "Debaditya 1 · CC BY-SA 4.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Water_Lilly_at_Botanical_Garden,_Pondicherry,_India.jpg"
-  },
-  "filter-coffee-kiosk": {
-    "credit": "Similar scene · Unknown author · CC BY-SA 3.0",
-    "link": "https://commons.wikimedia.org/wiki/File:Indian_filter_coffee_in_Dabarah.jpg"
-  }
+ "promenade-beach": {
+  "credit": "Karthik Easvur · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Pondicherry-Rock_beach_aerial_view.jpg"
+ },
+ "white-town": {
+  "credit": "Flickr user Melanie-m · CC BY 2.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Puducherry_EFEO.jpg"
+ },
+ "sacred-heart": {
+  "credit": "BishkekRocks · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Puducherry_Sacred_Heart_Cathedral_2.JPG"
+ },
+ "arikamedu": {
+  "credit": "PHGCOM · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:ChildWithBirdVirampatnamArikamedu1-2Century.jpg"
+ },
+ "ousteri-lake": {
+  "credit": "Aleksandr Zykov from Russia · CC BY-SA 2.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Usteri_Lake,_Pondicherry,_India_(21013490160).jpg"
+ },
+ "villianur-temple": {
+  "credit": "Ssriram mt · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Kameeswarar_temple_(8).jpg"
+ },
+ "mangrove-forest-boating": {
+  "credit": "Yercaud-elango · CC BY 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Mangrove_Forest-1-arikamedu-pondicherry-India.jpg"
+ },
+ "eden-beach": {
+  "credit": "Similar scene · Karthik Easvur · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Veerampattinam_fishing.jpg"
+ },
+ "cafe-hopping-white-town": {
+  "credit": "Mohan Babu V · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Chetty%27s_Cafe,_Pondicherry.jpg"
+ },
+ "auroville-matrimandir": {
+  "credit": "Jugraj Singh Sehri · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Matrimandir,_Auroville_01.jpg"
+ },
+ "sea-boating": {
+  "credit": "Similar scene · Soham Banerjee · CC BY 2.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Boat_on_quiet_sea....jpg"
+ },
+ "night-street-walk": {
+  "credit": "Rainer Halama · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Pondicherry-Gandhi_Monument-IMG_20250222_205032-Verbessert-RR.jpg"
+ },
+ "chettiar-heritage-stay": {
+  "credit": "Similar scene · Flickr user Melanie-m · CC BY 2.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Puducherry_Franco-Tamil_house.jpg"
+ },
+ "cycle-white-town": {
+  "credit": "BishkekRocks · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Puducherry_Dumas_Street.JPG"
+ },
+ "maison-perumal-meal": {
+  "credit": "Similar scene · KARTY JazZ · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Veg_Full_Meals_in_Tamil_Nadu.JPG"
+ },
+ "gmt-gelato": {
+  "credit": "Similar scene · AlphaLemur · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Ice_cream_in_cones.jpg"
+ },
+ "souvenir-shopping": {
+  "credit": "Similar scene · CraftArtisansofIndia · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Craft_Artisans_of_India_02.jpg"
+ },
+ "cluny-embroidery": {
+  "credit": "Similar scene · iMahesh · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Doors_of_Pondicherry_-_Reu_Romain_Rolland_(Closeup).jpg"
+ },
+ "art-craft-village": {
+  "credit": "Similar scene · Keshuseeker · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Earthen_Jugs_getting_baked_in_sun_at_Auroville.jpg"
+ },
+ "bay-of-buddha": {
+  "credit": "Similar scene · CommonsNomad · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Old_Lighthouse,_Rock_Beach,_Pondicherry_(Puducherry),_India.jpg"
+ },
+ "le-dupleix": {
+  "credit": "Niral.dmello · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Le_Dupleix_Hotel.jpg"
+ },
+ "notre-dame-des-anges": {
+  "credit": "Aravindaraja · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Eglise_de_Notre_Dame_des_Anges_-_our_Lady_of_Holy_Angels_-_Pondicherry.JPG"
+ },
+ "varadaraja-perumal-temple": {
+  "credit": "Ssriram mt · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Varadharajaperumal_temple,_Puducherry_(1).jpg"
+ },
+ "old-lighthouse": {
+  "credit": "Ramya Srivastav · CC0",
+  "link": "https://commons.wikimedia.org/wiki/File:OLD_LIGHT_HOUSE,PONDICHERRY.jpg"
+ },
+ "seagulls": {
+  "credit": "Similar scene · Vincent Paul · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Pondicherry_With_Tales_From_France_9_(129565707).jpeg"
+ },
+ "blueline-promenade": {
+  "credit": "Similar scene · Dey.sandip · CC BY 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Beach_Promenade,_Pondicherry,_India.jpg"
+ },
+ "cafe-des-arts": {
+  "credit": "Similar scene · Vyacheslav Argenberg · CC BY 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Pondicherry,_Cafe,_India.jpg"
+ },
+ "bread-and-chocolate": {
+  "credit": "Similar scene · Dr. Chinchu C. · CC BY 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Apple_Pie_Pondicherry.jpg"
+ },
+ "kamatchi-white-town": {
+  "credit": "Similar scene · Dr. Chinchu C. · CC BY 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Tamilnadu_Chicken_Biryani.jpg"
+ },
+ "auroville-bakery": {
+  "credit": "PJeganathan · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Auroville_cafe_and_bakery_20250426_1.jpg"
+ },
+ "tanto-auroville": {
+  "credit": "Rizthefiz · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Tantos_Pizzeria,_Auroville_Pondicherry_.jpeg"
+ },
+ "pottery-workshop": {
+  "credit": "Similar scene · Gannu03 · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Potter_shaping_clay_on_a_traditional_manual_potter%E2%80%99s_wheel_in_India_01.jpg"
+ },
+ "bamboo-workshop": {
+  "credit": "Similar scene · TAPAS KUMAR HALDER · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Bamboo_Basket_Maker.jpg"
+ },
+ "pichavaram-mangroves": {
+  "credit": "Satdeep Gill · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Inside_Pichavaram_Mangrove_Forest.jpg"
+ },
+ "beach-sunrise-date": {
+  "credit": "Contributers2020 · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:View_of_Rock_Beach_(Puducherry_Beach)_3.jpg"
+ },
+ "paradise-beach": {
+  "credit": "Ehteshaam Khatri · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Paradise_beach_in_pondicherry.jpg"
+ },
+ "aurobindo-ashram": {
+  "credit": "Pinakpani · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Sri_Aurobindo_Ashram,_a_spiritual_ashram_of_Sri_Aurobindo_in_Pondicherry_05.jpg"
+ },
+ "serenity-beach": {
+  "credit": "Pinakpani · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Serenity_Beach_at_Kottakuppam,_Tamil_Nadu_near_Pondicherry_21.jpg"
+ },
+ "coffee-croissants-promenade": {
+  "credit": "Similar scene · Kurt Kaiser · CC0",
+  "link": "https://commons.wikimedia.org/wiki/File:Coffee,_breakfast,_croissant.jpg"
+ },
+ "the-spot-villa-shanti": {
+  "credit": "Similar scene · Yercaud-elango · CC BY 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Pondicherry_Municipality-2-white_town-pondicherry-India.jpg"
+ },
+ "live-art-museum": {
+  "credit": "Similar scene · Yercaud-elango · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Wax_statue-39-mothers_wax_museum-kolkata-India.jpg"
+ },
+ "sunset-yacht-sailing": {
+  "credit": "Similar scene · Liridon · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Sailing_boat_at_sunset,_Ionian_Sea,_Albania.jpg"
+ },
+ "surfing-serenity": {
+  "credit": "Similar scene · VinodJ · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Kovalam_Beach_-_Surf.jpg"
+ },
+ "scuba-diving": {
+  "credit": "Similar scene · Shagil Kannur · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Diving_cylinders_of_Scuba_set.jpg"
+ },
+ "botanical-garden": {
+  "credit": "Debaditya 1 · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Water_Lilly_at_Botanical_Garden,_Pondicherry,_India.jpg"
+ },
+ "filter-coffee-kiosk": {
+  "credit": "Similar scene · Unknown author · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Indian_filter_coffee_in_Dabarah.jpg"
+ },
+ "mb-shore-temple": {
+  "credit": "mckaysavage · CC BY 2.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Mamallapuram.jpg"
+ },
+ "mb-pancha-rathas": {
+  "credit": "BluesyPete · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:CinqRathaGeneral_(7).jpg"
+ },
+ "mb-arjunas-penance": {
+  "credit": "Bernard Gagnon · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Descent_of_the_Ganges_01.jpg"
+ },
+ "mb-krishnas-butterball": {
+  "credit": "This Photo was taken by Timothy A. Gon… · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Krishna_Butterball_Below_Mahabalipuram_Sep22_A7C_02490.jpg"
+ },
+ "mb-krishna-mandapam": {
+  "credit": "This Photo was taken by Timothy A. Gon… · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Krishna_Mandapa_Exterior_NE_Mahabalipuram_Sep22_A7C_02520.jpg"
+ },
+ "mb-varaha-cave-temple": {
+  "credit": "Similar scene · McKay Savage from London, UK · CC BY 2.0",
+  "link": "https://commons.wikimedia.org/wiki/File:India_-_Mamallapuram_-_022_-_Cave_pillars_(4333675697).jpg"
+ },
+ "mb-mahishasuramardini-cave": {
+  "credit": "R.K.Lakshmi · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:N-TN-C47_Mahishasuramardini_rock.jpg"
+ },
+ "mb-lighthouse": {
+  "credit": "Vyacheslav Argenberg · CC BY 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Mahabalipuram_Lighthouse,_India.jpg"
+ },
+ "mb-mahabalipuram-beach": {
+  "credit": "Similar scene · This Photo was taken by Timothy A. Gon… · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Ideal_Beach_Coconuts_Mahabalipuram_Sep22_R16_06301.jpg"
+ },
+ "mb-ganesha-ratha": {
+  "credit": "This Photo was taken by Timothy A. Gon… · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Ganesha_Ratha_Mahabalipuram_Sep22_A7C_02582.jpg"
+ },
+ "mb-pidari-rathas": {
+  "credit": "Rainer Halama · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Mahabalipuram-Pidari_Rathas-WUS02000.jpg"
+ },
+ "mb-iswara-temple-hillock": {
+  "credit": "Freakyyash · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Olakkanesvara_Temple.jpg"
+ },
+ "mb-tiger-cave": {
+  "credit": "Sichu7 · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Tiger-Headed_Rock_Cut_Temple_(2).jpg"
+ },
+ "mb-atiranachanda-cave-temple": {
+  "credit": "Gautamoncloud9 · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Rock_Cut_Shiva_Temple_with_Three_Linga%27s.JPG"
+ },
+ "mb-sadras-dutch-fort": {
+  "credit": "Arjun Duvvuru · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Dutch_Fort_Sadras.JPG"
+ },
+ "mb-alamparai-fort": {
+  "credit": "Djoemanoj · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Brick_work_of_Alampara_fort_ruins.jpg"
+ },
+ "mb-covelong-kovalam-beach": {
+  "credit": "Kmanoj · CC BY 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Covelong_beach.jpg"
+ },
+ "mb-sthala-sayana-perumal-temple": {
+  "credit": "Ssriram mt · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Sthalasayanaperumal_kovil.jpg"
+ },
+ "mb-draupadis-bath": {
+  "credit": "Nandhinikandhasamy · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Draupathi%27s_bath.jpg"
+ },
+ "mb-dharmarajas-throne": {
+  "credit": "Nandhinikandhasamy · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Dharmaraja%E2%80%99s_Rock-cut_Throne_03.jpg"
+ },
+ "mb-rayar-gopuram": {
+  "credit": "Samrajclicks · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Rayagopuram_(Unfinished)_-_1.jpg"
+ },
+ "mb-dolotsava-mandapam": {
+  "credit": "Oleg Yunakov · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Dolotsava_Mantapa.jpg"
+ },
+ "mb-seven-pidaris-images": {
+  "credit": "R.K.Lakshmi · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:N-TN-C40_Seven_Pidaris.jpg"
+ },
+ "mb-thirukazhukundram-temple": {
+  "credit": "Simply CVR · CC BY 2.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Vedhagireeswarar_temple_with_the_tank.jpg"
+ },
+ "mb-nithya-kalyana-perumal-temple-thiruvidandai": {
+  "credit": "Ssriram mt · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Thiruvidanthai8.JPG"
+ },
+ "mb-thiruporur-murugan-temple": {
+  "credit": "Ravindraboopathi · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Flag_pole_of_Thiruporur_murugan_temple.jpeg"
+ },
+ "mb-muttukadu-backwaters": {
+  "credit": "This Photo was taken by Timothy A. Gon… · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Muttukadu_Boat_House_Tamilnadu_Aug21_D72_20693-94.jpg"
+ },
+ "mb-vedanthangal-bird-sanctuary": {
+  "credit": "Phoenix bangalore · Public domain",
+  "link": "https://commons.wikimedia.org/wiki/File:Vedanthangal_Lake.JPG"
+ },
+ "mb-eri-katha-ramar-temple": {
+  "credit": "Ssriram mt at English Wikipedia · Public domain",
+  "link": "https://commons.wikimedia.org/wiki/File:Madhuranthakan2.jpg"
+ },
+ "mb-kanchipuram": {
+  "credit": "Ssriram mt · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Kailasanathar_temple_Kanchipuram_(16).jpg"
+ },
+ "mb-ramanuja-mandapam": {
+  "credit": "Destination8infinity · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Ramanuja-Mandapam-Mahabalipuram-1.JPG"
+ },
+ "mb-valayankuttai-ratha": {
+  "credit": "Rainer Halama · CC BY-SA 4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Mahabalipuram-Valayankuttai_Ratha-WUS02005.jpg"
+ },
+ "mb-dharmaraja-mandapam": {
+  "credit": "Thamizhpparithi Maari · CC BY-SA 3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Dharmaraja_mandapam,_Mahabalipuram.jpg"
+ }
 }

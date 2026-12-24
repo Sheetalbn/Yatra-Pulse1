@@ -138,3 +138,14 @@ export function barrierIcon(b) {
   cache.set(key, icon)
   return icon
 }
+
+/** Numbered stop on the golden heritage walk (gold disc, dark number). */
+export function walkStopIcon(n, selected) {
+  const key = `w|${n}|${selected}`
+  if (cache.has(key)) return cache.get(key)
+  const size = selected ? 34 : 28
+  const html = `<div style="width:${size}px;height:${size}px;border-radius:50%;background:#F3C75F;border:3px solid #0F3D33;display:grid;place-items:center;font:800 ${selected ? 15 : 13}px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#0F3D33;box-shadow:${selected ? SELECT_GLOW + ', ' : ''}0 3px 8px rgba(0,0,0,.35)">${n}</div>`
+  const icon = L.divIcon({ className: 'yp-marker', html, iconSize: [size, size], iconAnchor: [size / 2, size / 2], tooltipAnchor: [0, -size / 2] })
+  cache.set(key, icon)
+  return icon
+}
