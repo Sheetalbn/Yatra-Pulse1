@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { History, Compass, IndianRupee, Accessibility, Heart, Flag, LocateFixed, Loader2, Activity, MapPin, Route, MessagesSquare, Map as MapIcon, UtensilsCrossed } from 'lucide-react'
+import { History, Compass, IndianRupee, MapPinned, Heart, Flag, LocateFixed, Loader2, Activity, MapPin, Route, Map as MapIcon, UtensilsCrossed } from 'lucide-react'
 import { FEATURES } from '../config/env.js'
 import { useRegion } from '../regions/current.js'
 import { regionLabel } from '../regions/registry.js'
@@ -13,11 +13,10 @@ import LiveClock from './LiveClock.jsx'
 export const TABS = [
   // Mobility Intelligence is the core product (plan §1.1): Yatra Access sits next to Discover.
   { id: 'discover', label: 'Discover', Icon: Compass },
-  { id: 'access', label: 'Yatra Access', Icon: Accessibility },
+  { id: 'access', label: 'Yatra Access', Icon: MapPinned },
   { id: 'plan', label: 'Trip Plan', Icon: Route },
   ...(FEATURES.eatGuide ? [{ id: 'eat', label: 'Eat', Icon: UtensilsCrossed }] : []),
   { id: 'price', label: 'Fair Price', Icon: IndianRupee, beta: true },
-  { id: 'ask', label: 'Ask away', Icon: MessagesSquare, beta: true },
   { id: 'saved', label: 'Saved', Icon: Heart },
 ]
 

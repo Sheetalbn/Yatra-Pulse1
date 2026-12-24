@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { MapContainer, TileLayer, Marker, Polyline, Circle, Tooltip, useMap, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
 import {
-  Accessibility, Toilet, Droplets, Hospital, ParkingCircle, Armchair, Baby, Bus, TrendingUp, MapPin, X, Flag, Navigation, AlertTriangle,
+  Accessibility, MapPinned, Toilet, Droplets, Hospital, ParkingCircle, Armchair, Baby, Bus, TrendingUp, MapPin, X, Flag, Navigation, AlertTriangle,
   ShieldCheck, Clock, Store, Landmark, Layers, Loader2, Heart, PencilLine, ListChecks, BellRing,
 } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
@@ -236,7 +236,7 @@ export default function AccessMap() {
 
   return (
     <div>
-      <SectionTitle icon={Accessibility} title="Yatra Access" subtitle={region?.status === 'live' && region.id === 'puducherry'
+      <SectionTitle icon={MapPinned} title="Yatra Access" subtitle={region?.status === 'live' && region.id === 'puducherry'
         ? 'Pilot city Puducherry. Wheelchair access first; other needs through your accessibility profile.'
         : `${region?.name}. Wheelchair access first; other needs through your accessibility profile.`} />
 

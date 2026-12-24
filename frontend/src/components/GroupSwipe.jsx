@@ -199,7 +199,7 @@ function GroupSession({ places, group, setGroup, announce }) {
         <div className="relative h-[520px]">
           {top ? (
             queue.slice(0, 3).map((p, i) => (
-              <SwipeCard key={p.id} ref={i === 0 ? topRef : null} place={p} mode="popular" profile={me.needs ?? me.preset} isTop={i === 0} stackIndex={i} onSwiped={handleSwiped} showStory={false} />
+              <SwipeCard key={p.id} ref={i === 0 ? topRef : null} place={p} mode="popular" profile={me.needs ?? me.preset} isTop={i === 0} stackIndex={i} onSwiped={handleSwiped} />
             )).reverse()
           ) : (
             <div className="card-surface grid h-full place-items-center rounded-3xl bg-white p-6 text-center ring-1 ring-slate-200">

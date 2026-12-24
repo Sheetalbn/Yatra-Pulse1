@@ -16,7 +16,6 @@ import { placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard } from '../utils/needs.js'
 import { CATEGORY_LABEL, spendLabel, PlaceNotes, WebsiteLink, AddressLine, SourceInfo } from './ui.jsx'
 import { CATEGORY_ICON, CardBack, useReportHistory } from './SwipeCard.jsx'
-import StoryPlayer from './StoryPlayer.jsx'
 import { usePlacePhoto } from '../api/photos.js'
 
 const SWIPE_THRESHOLD = 100
@@ -212,7 +211,6 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
                   {tagsFor(place).map((t) => <Tag key={t.text} Icon={t.Icon}>{t.text}</Tag>)}
                   {place.accessibility?.effort === 'tiring' && <Tag Icon={Footprints}>Tiring</Tag>}
                 </div>
-                {isTop && place.story && <div className="mt-3"><StoryPlayer place={place} compact glass /></div>}
               </>
             )}
 

@@ -66,6 +66,14 @@ async def run():
                 await expect(h).to_contain_text("02 / 08")
             await step("spinning table: real dish and price, turns to the next", hero())
 
+            async def photos():
+                imgs = page.get_by_test_id("eat-table").locator("img")
+                await expect(imgs.first).to_be_visible()
+                srcs = await imgs.evaluate_all("els => els.map(e => e.getAttribute('src'))")
+                assert srcs and all("/assets/" in x or x.startswith("data:") for x in srcs), srcs[:3]
+                assert await page.get_by_test_id("eat-photo-credits").locator("li").count() >= 60
+            await step("menu dishes show bundled photos, all credited", photos())
+
             async def table():
                 t = page.get_by_test_id("eat-table")
                 await t.get_by_role("button", name="Add Gobi 65 to my table").click()

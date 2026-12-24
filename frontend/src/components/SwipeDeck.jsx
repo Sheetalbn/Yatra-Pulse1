@@ -8,7 +8,6 @@ import { FACILITY_TYPES } from '../utils/mobilityRules.js'
 import { formatWalk } from '../utils/geo.js'
 import SwipeCard, { SwipeButtons } from './SwipeCard.jsx'
 import GroupSwipe from './GroupSwipe.jsx'
-import StoryPlayer from './StoryPlayer.jsx'
 import { Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, CategoryTips, inr, ErrorState, errorText, EmeraldPanel, WebsiteLink, AddressLine } from './ui.jsx'
 import AccessFacts from './AccessFacts.jsx'
 import PlaceList from './PlaceList.jsx'
@@ -449,7 +448,6 @@ export function PlaceDetails({ place, compact = false }) {
 
       {!compact && <AccessBadges accessibility={place.accessibility} />}
       <AccessFacts place={place} />
-      {!compact && place.story && <StoryPlayer place={place} />}
 
       <section>
         <h4 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-600">Nearest essentials</h4>

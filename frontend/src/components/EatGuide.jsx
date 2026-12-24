@@ -16,6 +16,7 @@ import { useRegion, setRegion } from '../regions/current.js'
 import { useDishPhoto } from '../api/photos.js'
 import { getEatGuide, foodSpotsFor } from '../eat/eatData.js'
 import { spotPrice } from '../data/ootyFoodSpots.js'
+import { bundledDishPhoto, dishCredits } from '../eat/dishPhotos.js'
 import { signatureDishes, menuChapters, chapterLabel, tableTicket, moods, dishOffers, MIN_FOR_TYPICAL } from '../eat/eatModel.js'
 
 const rupees = (n) => (n == null ? 'Not known' : `₹${Number(n).toLocaleString('en-IN')}`)
@@ -51,7 +52,7 @@ function Plate({ name, size = 120, className = '', ring = false }) {
   return (
     <div className={`eat-plate relative shrink-0 ${ring ? 'ring-4 ring-[var(--eat-sun)]' : ''} ${className}`} style={{ width: size, height: size, padding: pad }}>
       {photo
-        ? <img src={photo.url} alt="" loading="lazy" draggable="false" className="h-full w-full object-cover" />
+        ? <img src={photo.url} alt="" title={photo.credit ? `Similar dish photo: ${photo.credit}` : undefined} loading="lazy" draggable="false" className="h-full w-full object-cover" />
         : <span className="grid h-full w-full place-items-center rounded-full bg-[var(--eat-linen)] text-[var(--eat-crimson)]" aria-hidden><UtensilsCrossed size={Math.round(size / 4)} /></span>}
     </div>
   )
@@ -338,7 +339,7 @@ function ChapterTitlePage({ r, chapter }) {
         <p className="eat-poster mt-3 text-5xl text-[var(--eat-deep)] md:text-6xl">{chapter.label}</p>
         <p className="mt-2 text-sm font-semibold text-[var(--eat-deep)]/70">{chapter.dishes.length} dish{chapter.dishes.length > 1 ? 'es' : ''}</p>
       </div>
-      <div className="mx-auto"><Plate name={chapter.dishes[0].name} size={180} /></div>
+      <div className="mx-auto"><Plate name={(chapter.dishes.find((d) => bundledDishPhoto(d.name)) || chapter.dishes[0]).name} size={180} /></div>
       <p className="text-[10px] text-[var(--eat-deep)]/55">Similar dish photo, Wikimedia Commons</p>
     </div>
   )
@@ -637,6 +638,26 @@ function FoodSpots({ data, cityName }) {
   )
 }
 
+/** Every bundled dish photo with its author and licence, as CC BY and CC BY-SA require. */
+function PhotoCredits() {
+  const list = dishCredits()
+  if (!list.length) return null
+  return (
+    <details className="mt-3" data-testid="eat-photo-credits">
+      <summary className="cursor-pointer font-semibold text-[var(--eat-sun)]">Photo credits ({list.length})</summary>
+      <ul className="mt-2 grid gap-1 text-xs text-white/75 sm:grid-cols-2">
+        {list.map((c) => (
+          <li key={c.kind} className="min-w-0 truncate">
+            <a href={c.source_url} target="_blank" rel="noopener noreferrer" className="underline">{c.file}</a>
+            {' · '}{c.author}{' · '}
+            {c.licence_url ? <a href={c.licence_url} target="_blank" rel="noopener noreferrer" className="underline">{c.licence}</a> : c.licence}
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
 /* =============================== Screen =============================== */
 
 export default function EatGuide() {
@@ -722,6 +743,7 @@ export default function EatGuide() {
         <p className="eat-wide text-lg uppercase text-[var(--eat-sun)]">Where this comes from</p>
         <p className="mt-2">Menus: {withDate(state.source_label, state.as_of)}. Only restaurants with a priced menu are shown ({restaurants.length} here). Prices are the restaurants&apos; own online prices; dine-in, tax and service charge can differ. A dish listed without a price gets an estimate (≈) worked out from the same restaurant&apos;s menu, or is left out; estimates are never used to compare restaurants.</p>
         <p className="mt-2">Dish photos show a similar dish from Wikimedia Commons, not the restaurant&apos;s food.</p>
+        <PhotoCredits />
         {state.source_url && <p className="mt-2"><a href={state.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--eat-sun)] underline">{state.source_label}</a></p>}
       </footer>
     </div>

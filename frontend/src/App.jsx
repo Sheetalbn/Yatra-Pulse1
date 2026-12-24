@@ -21,7 +21,6 @@ const SavedItinerary = lazy(() => import('./components/SavedItinerary.jsx'))
 const PriceScanner = lazy(() => import('./components/PriceScanner.jsx'))
 const TripPlanner = lazy(() => import('./components/TripPlanner.jsx'))
 const ProfileSettings = lazy(() => import('./components/ProfileSettings.jsx'))
-const AskAway = lazy(() => import('./components/AskAway.jsx'))
 const ExploreRegions = lazy(() => import('./components/ExploreRegions.jsx'))
 const EatGuide = lazy(() => import('./components/EatGuide.jsx'))
 const loadMap = () => import('./components/AccessMap.jsx')
@@ -46,7 +45,6 @@ const SCREENS = {
   access: AccessMap,
   saved: SavedItinerary,
   profile: ProfileSettings,
-  ask: AskAway,
   explore: ExploreRegions,
   eat: EatGuide,
 }

@@ -26,6 +26,7 @@ import { placeFacts, freshness, confidence, matchRequirements, makeObservation, 
 import { fillOrDrop, fromBundled, withMenus, hasMenu, normDish, chapterOf, dishOffers, signatureDishes, tableTicket, menuChapters, moods as eatMoods, MIN_PRICED_DISHES } from '../eat/eatModel.js'
 import { restaurantMenus as eatMenus } from '../data/restaurantMenus.js'
 import { ootyFoodSpots, spotPrice } from '../data/ootyFoodSpots.js'
+import dishPhotoCredits from '../data/img/dishes/credits.json' with { type: 'json' }
 
 const PROMENADE = { lat: 11.9338, lng: 79.8342 }
 
@@ -289,6 +290,10 @@ export function runSelfTest() {
   check('Eat: estimates never count as real prices', !hasMenu({ dishes: [{ price: 10 }, { price: 20 }, { price: 30, estimate: true }] })
     && dishOffers([{ id: '1', name: 'A', dishes: [{ name: 'Dosa', price: 90, estimate: true }] }], 'dosa').count === 0
     && tableTicket({ a: { dish: { name: 'a', price: 100, estimate: true }, qty: 1 } }).estimated === true)
+  const photoCredits = Object.entries(dishPhotoCredits)
+  check('Dish photos: every one credited, CC0 / public domain / CC BY / CC BY-SA only, with its Commons page', photoCredits.length >= 60
+    && photoCredits.every(([, c]) => /^(CC0|CC BY(-SA)?( [\d.]+)?|Public domain)$/i.test(c.licence) && !/\b(NC|ND)\b/.test(c.licence)
+      && c.author && c.file && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(c.source_url)))
   const failed = results.filter((r) => !r.pass).length
   console.log(`\n${results.length - failed}/${results.length} checks passed`)
   return { passed: results.length - failed, failed }

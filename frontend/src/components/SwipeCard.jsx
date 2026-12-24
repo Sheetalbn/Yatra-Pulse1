@@ -15,7 +15,6 @@ import { placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard } from '../utils/needs.js'
 import { useApp } from '../state/AppContext.jsx'
 import { getPlaceReportHistory } from '../api/client.js'
-import StoryPlayer from './StoryPlayer.jsx'
 import { usePlacePhoto } from '../api/photos.js'
 import { ISSUE_LABEL, timeAgo, VerifyBar } from './ReportStatus.jsx'
 
@@ -39,11 +38,11 @@ export function useReportHistory(place, enabled) {
 }
 
 /**
- * Props: place, mode, profile, isTop, onSwiped(dir), stackIndex, showStory, onDragX(v), onDetails()
+ * Props: place, mode, profile, isTop, onSwiped(dir), stackIndex, onDragX(v), onDetails()
  * Ref API: swipe('left' | 'right'), flip()
  */
 const SwipeCard = forwardRef(function SwipeCard(
-  { place, mode, profile, isTop, onSwiped, stackIndex = 0, showStory = true, onDragX, onDetails, onFlip },
+  { place, mode, profile, isTop, onSwiped, stackIndex = 0, onDragX, onDetails, onFlip },
   ref,
 ) {
   const { openReport } = useApp()
@@ -252,7 +251,6 @@ const SwipeCard = forwardRef(function SwipeCard(
                   </div>
                 )}
 
-                {showStory && place.story && isTop && <StoryPlayer place={place} compact />}
               </>
             )}
           </div>

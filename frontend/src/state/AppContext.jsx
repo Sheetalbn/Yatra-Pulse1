@@ -6,7 +6,7 @@ import { currentRegion, useRegion } from '../regions/current.js'
 
 const AppContext = createContext(null)
 // 'explore' (region picker) exists only with VITE_FEATURE_REGIONS on; 'eat' only with VITE_FEATURE_EAT_GUIDE on.
-const TABS = ['discover', 'price', 'plan', 'ask', 'access', 'saved', 'profile', ...(FEATURES.regions ? ['explore'] : []), ...(FEATURES.eatGuide ? ['eat'] : [])]
+const TABS = ['discover', 'price', 'plan', 'access', 'saved', 'profile', ...(FEATURES.regions ? ['explore'] : []), ...(FEATURES.eatGuide ? ['eat'] : [])]
 
 export function AppProvider({ children }) {
   /* ---------- section 8 contract ---------- */

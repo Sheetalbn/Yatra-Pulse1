@@ -1,6 +1,18 @@
 # Yatra Pulse frontend — status (v1.22.0, 18 Dec 2026)
 
-## Eat guide (Dec 24): restaurants with menus (flag `VITE_FEATURE_EAT_GUIDE` / `EAT_GUIDE_ENABLED`, default off)
+## Removed and changed (Dec 24, team decision)
+
+- Removed **Ask away** (public Q&A): screen, menu item, `#ask`, `src/api/ask.js`, `src/state/blockList.js`.
+- Removed the **read-aloud heritage stories with music-box melody**: `StoryPlayer.jsx`, `src/audio/melody.js`. The
+  story texts stay in the seed data, unused.
+- **Yatra Access** icon is now a map pin (lucide `MapPinned`) in the menu and on its page.
+- **Dish photos bundled with the app**: 62 openly licensed photos (CC0 / public domain / CC BY / CC BY-SA) from
+  Wikimedia Commons in `src/data/img/dishes/`, one per kind of dish, with `credits.json` (file, author, licence,
+  source page). `src/eat/dishPhotos.js` matches a dish by name only (252 of 273 Puducherry dishes); sides, branded
+  drinks and candy get no picture rather than a wrong one. `useDishPhoto` uses them first, so menus show photos
+  offline and in hosted previews. The Eat screen lists every credit ("Photo credits").
+
+: restaurants with menus (flag `VITE_FEATURE_EAT_GUIDE` / `EAT_GUIDE_ENABLED`, default off)
 
 New "Eat" tab in the style of the team's reference (alagappan567/restaurant-premium: crimson, sun yellow, cream; our own
 build, none of that site's name, logo, photos or code, which is private). Sections: spinning table of dishes (drag or

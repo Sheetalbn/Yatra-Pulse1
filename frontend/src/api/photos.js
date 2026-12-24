@@ -8,6 +8,7 @@
 // photo is looked up once per browser. If the lookup fails, cards keep the
 // gradient artwork — nothing breaks offline.
 import { useEffect, useState } from 'react'
+import { bundledDishPhoto } from '../eat/dishPhotos.js'
 
 const WIKI_API = 'https://en.wikipedia.org/w/api.php'
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php'
@@ -226,13 +227,24 @@ export async function getDishPhoto(name) {
   return job
 }
 
+/** A photo shipped with the app (src/data/img/dishes), in the same shape as a looked-up one. */
+function bundledPhoto(name) {
+  const b = name ? bundledDishPhoto(name) : null
+  if (!b) return null
+  const c = b.credit || {}
+  const author = c.author || 'Unknown'
+  return { url: b.url, credit: `${author.length > 40 ? `${author.slice(0, 38)}…` : author} · ${c.licence || ''}`, link: c.source_url || '', source: 'Wikimedia Commons', generic: true, bundled: true }
+}
+
+// Bundled photos come first: they work offline and in hosted previews that may not load outside pictures.
 export function useDishPhoto(name, enabled = true) {
+  const bundled = enabled ? bundledPhoto(name) : null
   const [photo, setPhoto] = useState(() => memory.get(`dish:${dishKind(name).type}:${dishKind(name).query}`) || null)
   useEffect(() => {
-    if (!enabled || !name || import.meta.env.VITE_HOSTED_PREVIEW === 'true') return undefined
+    if (bundled || !enabled || !name || import.meta.env.VITE_HOSTED_PREVIEW === 'true') return undefined
     let alive = true
     getDishPhoto(name).then((p) => { if (alive) setPhoto(p) })
     return () => { alive = false }
-  }, [name, enabled])
-  return photo
+  }, [name, enabled, bundled?.url])
+  return bundled || photo
 }
