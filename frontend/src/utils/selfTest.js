@@ -3,6 +3,7 @@
 import { places, facilities, benchmarks, sampleBills } from '../data/puducherrySeed.js'
 import { places as mbPlaces } from '../data/mahabalipuramPlaces.js'
 import { places as mdPlaces } from '../data/maduraiPlaces.js'
+import { places as rmPlaces } from '../data/rameswaramPlaces.js'
 import { evaluateFairPrice, explainBill } from './priceRules.js'
 import { rankFacilities, recommendedAlternative, comfortScore } from './mobilityRules.js'
 import { buildFeed, tipsFor } from './feedRules.js'
@@ -232,7 +233,7 @@ export function runSelfTest() {
   const packs = allPacks()
   const bad = packs.map((p) => [p.id, validatePack(p)]).filter(([, e]) => e.length)
   check('Region packs: all 12 listed and every pack passes the schema rules', packs.length === 12 && REGION_INDEX.regions.length === 12 && !bad.length, JSON.stringify(bad).slice(0, 200))
-  check('Region packs: Puducherry is the default; live regions are Puducherry, Mahabalipuram and Madurai', DEFAULT_REGION_ID === 'puducherry' && packs.filter((p) => p.status === 'live').map((p) => p.id).join() === 'puducherry,mahabalipuram,madurai')
+  check('Region packs: Puducherry is the default; live regions are Puducherry, Mahabalipuram, Madurai and Rameswaram', DEFAULT_REGION_ID === 'puducherry' && packs.filter((p) => p.status === 'live').map((p) => p.id).join() === 'puducherry,mahabalipuram,madurai,rameswaram')
   check('Region packs: planned regions hold no data at all (every dataset Not known)', packs.filter((p) => p.status === 'planned').every((p) => Object.values(p.datasets).every((d) => d.status === 'not_known' && d.provenance.verification === 'not_known') && !p.transport && !p.booking))
   check('Region packs: every planned map centre is sourced (Wikidata, CC0) and inside its bounds', packs.filter((p) => p.status === 'planned').every((p) => /wikidata\.org\/wiki\/Q\d+/.test(p.map.provenance.source_url) && p.map.provenance.licence === 'CC0 1.0' && !validatePack(p).length))
   const pud = getPack('puducherry')
@@ -309,6 +310,13 @@ export function runSelfTest() {
     mdPlaces.length === 27 && mdPlaces.every((p) => p.region === 'madurai' && p.lat > mdS && p.lat < mdN && p.lng > mdW && p.lng < mdE
       && /^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website) && p.est_spend_inr === null && !p.is_hidden_gem && p.short_desc)
     && new Set(mdPlaces.map((p) => p.id)).size === 27 && mdPlaces.filter((p) => p.photo.file).every((p) => placePhotoCreditsJson[p.id]))
+  const rmPack = getPack('rameswaram'), [[rmS, rmW], [rmN, rmE]] = rmPack.map.bounds
+  check('Rameswaram: 17 places inside the map bounds, each with a sourced position and link, no spend invented, Wikipedia or a marked note',
+    rmPlaces.length === 17 && new Set(rmPlaces.map((p) => p.id)).size === 17 && rmPlaces[0].id === 'rm-ramanathaswamy-temple'
+    && rmPlaces.every((p) => p.region === 'rameswaram' && p.lat > rmS && p.lat < rmN && p.lng > rmW && p.lng < rmE && p.est_spend_inr === null
+      && /^https:\/\/www\.(wikidata|openstreetmap)\.org\//.test(p.location_source)
+      && (/^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website) ? /Wikipedia/.test(p.source_label) : /OpenStreetMap/.test(p.source_label) && p.website === p.location_source))
+    && rmPlaces.filter((p) => p.photo.file).every((p) => placePhotoCreditsJson[p.id]))
   check('Entrance: every fee names a place that exists and a source', Object.entries(ENTRANCE).every(([id, e]) => (byId(id) || mbPlaces.some((p) => p.id === id)) && e.source?.label && (e.free || e.adult > 0)))
   const ids = (r) => r.suggestions.map((x) => x.place.id)
   const cat = (id) => places.find((p) => p.id === id)?.category

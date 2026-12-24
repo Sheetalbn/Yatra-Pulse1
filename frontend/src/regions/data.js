@@ -6,6 +6,7 @@ import * as tripSeed from '../data/tripSeed.js'
 import { restaurantMenus } from '../data/restaurantMenus.js'
 import { places as mahabalipuramPlaces } from '../data/mahabalipuramPlaces.js'
 import { places as maduraiPlaces } from '../data/maduraiPlaces.js'
+import { places as rameswaramPlaces } from '../data/rameswaramPlaces.js'
 import { currentRegionId } from './current.js'
 
 const EMPTY = Object.freeze({
@@ -35,6 +36,11 @@ const BUNDLED = {
   madurai: {
     ...EMPTY,
     places: maduraiPlaces,
+  },
+  // Places only (Wikidata, OpenStreetMap, Wikipedia, Commons; 25 Dec 2026). Facilities, menus, prices and buses are not surveyed yet.
+  rameswaram: {
+    ...EMPTY,
+    places: rameswaramPlaces,
   },
 }
 

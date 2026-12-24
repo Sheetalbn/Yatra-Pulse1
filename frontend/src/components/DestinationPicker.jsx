@@ -10,7 +10,7 @@ import { chooseDestination, getHomeTown } from '../state/trip.js'
 import { bundledPlacePhoto } from '../data/placePhotos.js'
 
 // A real photo of each place that has one bundled (Wikimedia Commons, credited on the place's card).
-const COVER = { puducherry: 'promenade-beach', mahabalipuram: 'mb-shore-temple', madurai: 'md-meenakshi-temple' }
+const COVER = { puducherry: 'promenade-beach', mahabalipuram: 'mb-shore-temple', madurai: 'md-meenakshi-temple', rameswaram: 'rm-ramanathaswamy-temple' }
 
 export default function DestinationPicker() {
   const current = useRegion()

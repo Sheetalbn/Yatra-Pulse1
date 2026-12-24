@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "pack_version": "2026.12.21",
+  "pack_version": "2026.12.25",
   "id": "rameswaram",
   "name": "Rameswaram",
-  "status": "planned",
+  "status": "live",
   "kind": "city",
   "state": "Tamil Nadu",
   "district": "Ramanathapuram district",
@@ -33,18 +33,18 @@
     "zoom": 13,
     "bounds": [
       [
-        9.16,
-        79.18
+        9.12,
+        79.15
       ],
       [
         9.4,
-        79.42
+        79.48
       ]
     ],
     "search_rect": {
-      "west": 79.18,
-      "south": 9.16,
-      "east": 79.42,
+      "west": 79.15,
+      "south": 9.12,
+      "east": 79.48,
       "north": 9.4
     },
     "provenance": {
@@ -53,22 +53,33 @@
       "as_of": "2026-12-21",
       "verification": "unverified",
       "licence": "CC0 1.0",
-      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window around it, not an official boundary."
+      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window around the island (Pamban Bridge to Arichal Munai), not an official boundary."
     }
   },
   "labels": {},
-  "transport": null,
+  "transport": {
+    "status": "not_known",
+    "provenance": {
+      "source": null,
+      "source_url": null,
+      "as_of": "2026-12-25",
+      "verification": "not_known",
+      "licence": null,
+      "note": "No ride, bus or auto prices collected for Rameswaram yet: the app shows no estimates."
+    }
+  },
   "booking": null,
   "datasets": {
     "places": {
-      "status": "not_known",
+      "status": "available",
+      "location": "frontend:src/data/rameswaramPlaces.js#places",
       "provenance": {
-        "source": null,
-        "source_url": null,
-        "as_of": "2026-12-21",
-        "verification": "not_known",
-        "licence": null,
-        "note": "No places collected for this region yet."
+        "source": "Wikidata and OpenStreetMap (positions); Wikipedia (descriptions); Wikimedia Commons (photos)",
+        "source_url": "https://www.wikidata.org/",
+        "as_of": "2026-12-25",
+        "verification": "unverified",
+        "licence": "Wikidata CC0; OpenStreetMap ODbL; Wikipedia text CC BY-SA 4.0; photos credited per file",
+        "note": "17 famous spots on the island. Each place links its source. 6 spots with no Wikipedia article carry a one-line note from the map name. Spend, access and hours are not known."
       }
     },
     "facilities": {
