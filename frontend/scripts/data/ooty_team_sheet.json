@@ -1,0 +1,294 @@
+{
+ "rows": [
+  {
+   "category": "Popular",
+   "place": "Government Botanical Garden",
+   "location": "Central Ooty",
+   "why": "Large terraced garden with lawns, rare trees, fern house and seasonal flower displays.",
+   "best_for": "Gardens, families, photography",
+   "notes": "Can be crowded during holidays and flower-show season.",
+   "source": "https://nilgiris.nic.in/tourism/places-of-interest/tourist-places-in-ooty/"
+  },
+  {
+   "category": "Popular",
+   "place": "Ooty Lake & Boat House",
+   "location": "West Mere, Ooty",
+   "why": "Artificial lake with boating and a busy lakeside tourist area.",
+   "best_for": "Boating, families, first-time visitors",
+   "notes": "Expect queues and crowds in peak season; check boat operations locally.",
+   "source": "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/ooty/nature.html"
+  },
+  {
+   "category": "Popular",
+   "place": "Doddabetta Peak",
+   "location": "About 10 km from Ooty town",
+   "why": "High-altitude viewpoint with wide views across the Nilgiris.",
+   "best_for": "Panoramic views, photography",
+   "notes": "Visibility depends on weather; can get congested.",
+   "source": "https://nilgiris.nic.in/tourism/places-of-interest/tourist-places-in-ooty/"
+  },
+  {
+   "category": "Popular",
+   "place": "Government Rose Garden",
+   "location": "Elk Hill, Ooty",
+   "why": "Terraced garden known for its extensive collection of rose varieties.",
+   "best_for": "Flowers, relaxed walks, photography",
+   "notes": "Best floral displays are seasonal; check current garden conditions.",
+   "source": "https://www.tnurbantree.tn.gov.in/nelliayalam/559-2/"
+  },
+  {
+   "category": "Popular",
+   "place": "Pykara Lake & Falls",
+   "location": "About 20–21 km from Ooty",
+   "why": "Forest-backed lake and waterfall cascades; boating is associated with Pykara Lake.",
+   "best_for": "Nature, boating, scenic drives",
+   "notes": "Water flow varies by season; follow local safety signs.",
+   "source": "https://www.tnurbantree.tn.gov.in/uthagamandalam/tourist-places/"
+  },
+  {
+   "category": "Popular",
+   "place": "Pine Forest",
+   "location": "Ooty–Pykara route",
+   "why": "Tall pine trees on a sloping landscape; a well-known photo stop.",
+   "best_for": "Photography, short nature stop",
+   "notes": "Uneven/sloping ground; take care on wet surfaces.",
+   "source": "https://www.ttdcbooking.com/destinations/ooty"
+  },
+  {
+   "category": "Popular",
+   "place": "Ketti Valley View Point",
+   "location": "Ooty–Coonoor stretch, Ketti",
+   "why": "Roadside viewpoint overlooking the broad Ketti Valley.",
+   "best_for": "Quick viewpoint stop, landscape photography",
+   "notes": "Views can be obscured by mist; stop only in safe designated areas.",
+   "source": "https://www.ttdcbooking.com/destinations/ooty"
+  },
+  {
+   "category": "Popular",
+   "place": "Wenlock Downs / 9th Mile Shooting Point",
+   "location": "Ooty–Gudalur road area",
+   "why": "Open rolling grasslands used as a scenic picnic and film-shooting landscape.",
+   "best_for": "Open landscapes, photography, picnic",
+   "notes": "Access/entry arrangements may change; confirm locally.",
+   "source": "https://www.tnurbantree.tn.gov.in/uthagamandalam/tourist-places/"
+  },
+  {
+   "category": "Popular",
+   "place": "Nilgiri Mountain Railway (Toy Train)",
+   "location": "Ooty–Lovedale–Coonoor route",
+   "why": "Heritage mountain railway journey through hills, valleys and tea country.",
+   "best_for": "Heritage experience, families, scenic ride",
+   "notes": "Tickets and operating schedules should be checked with the railway before travel.",
+   "source": "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/ooty.html"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Emerald Lake",
+   "location": "About 25 km from Ooty (approx.)",
+   "why": "Quiet lake landscape surrounded by tea estates and rolling hills.",
+   "best_for": "Peaceful scenery, birdwatching, photography",
+   "notes": "Facilities may be limited; respect local access and avoid littering.",
+   "source": "https://www.ttdcbooking.com/destinations/ooty"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Avalanche Lake",
+   "location": "About 28 km from Ooty",
+   "why": "Forest, reservoir and valley scenery; a nature-focused outing.",
+   "best_for": "Nature, birdwatching, scenic drive",
+   "notes": "Forest Department-controlled access may apply; confirm permits/vehicle rules before going.",
+   "source": "https://nilgiris.nic.in/tourism/places-of-interest/tourist-places-in-ooty/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Upper Bhavani Lake / Viewpoint",
+   "location": "Remote Nilgiris; beyond Avalanche area",
+   "why": "Remote reservoir and highland scenery, often described as peaceful.",
+   "best_for": "Quiet landscapes, photography",
+   "notes": "Access is regulated and may require forest vehicles/permission; verify current rules before setting out.",
+   "source": "https://www.ttdcbooking.com/destinations/ooty"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Glenmorgan",
+   "location": "About 35 km north-west of Ooty",
+   "why": "Tea-estate landscape and panoramic views towards the Moyar Valley and surrounding hills.",
+   "best_for": "Scenic drive, tea landscapes, photography",
+   "notes": "Road and viewpoint access can vary; check locally before travel.",
+   "source": "https://www.tnurbantree.tn.gov.in/uthagamandalam/tourist-places/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Tribal Research Centre & Tribal Museum",
+   "location": "M. Palada, about 10 km from Ooty",
+   "why": "Exhibits on tribal communities, crafts, tools, traditional homes and cultural heritage.",
+   "best_for": "Culture, learning, families",
+   "notes": "Check opening status and visiting hours before travelling.",
+   "source": "https://www.tnurbantree.tn.gov.in/uthagamandalam/tourist-places/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Toda Mund / Toda settlement heritage",
+   "location": "Near Botanical Garden area",
+   "why": "Opportunity to learn about Toda heritage and traditional community life.",
+   "best_for": "Culture, heritage, responsible learning",
+   "notes": "Be respectful: these are living communities; ask permission before photographing people or homes.",
+   "source": "https://www.travelandshop.in/coimbatore/wp-content/uploads/2026/04/For-Web_CBE_Apr_2026.pdf"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Kalhatti Falls",
+   "location": "Kalhatti area, Ooty–Mysore road",
+   "why": "Waterfall and surrounding natural landscape.",
+   "best_for": "Nature, short outing, photography",
+   "notes": "Water levels and safe access vary; avoid slippery rocks and follow local guidance.",
+   "source": "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/ooty.html"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Needle Rock View Point",
+   "location": "Ooty–Gudalur road, near Gudalur",
+   "why": "Distinctive rock formation and expansive valley and hill views.",
+   "best_for": "Road trip stop, photography",
+   "notes": "Keep well back from edges; do not climb barriers or attempt risky selfies.",
+   "source": "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/ooty.html"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Kinnakorai Village",
+   "location": "Remote Nilgiris; longer drive from Ooty",
+   "why": "Quiet Badaga village setting, tea landscapes and scenic approach roads.",
+   "best_for": "Offbeat road trip, village culture, nature",
+   "notes": "Not a developed tourist attraction; check road conditions and be respectful of residents.",
+   "source": "https://www.tamilnadutourism.com/blog/beautiful-off-beat-places-to-explore-in-tamil-nadu"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "St Stephen’s Church",
+   "location": "Central Ooty",
+   "why": "Historic church known for stained glass, timberwork and colonial-era heritage.",
+   "best_for": "Architecture, history, quiet visit",
+   "notes": "An active place of worship; avoid disrupting services.",
+   "source": "https://www.tnurbantree.tn.gov.in/uthagamandalam/places-of-interest/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Government Museum (Stone House area)",
+   "location": "Stone House area, Ooty",
+   "why": "Small museum covering Nilgiris natural and cultural history.",
+   "best_for": "History, culture, indoor stop",
+   "notes": "Check current opening days/hours before visiting.",
+   "source": "https://www.tnurbantree.tn.gov.in/uthagamandalam/places-of-interest/"
+  }
+ ],
+ "files": {
+  "002 Government Museum, Ooty 2022 june 29.jpg": {
+   "licence": "CC0",
+   "artist": "Info-farmer",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/002_Government_Museum%2C_Ooty_2022_june_29.jpg/1280px-002_Government_Museum%2C_Ooty_2022_june_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:002_Government_Museum,_Ooty_2022_june_29.jpg",
+   "local": "img/002_Government_Museum_Ooty_2022_june_29.jpg"
+  },
+  "003.0 Government Museum, Ooty 2022 june 29.jpg": {
+   "licence": "CC0",
+   "artist": "Info-farmer",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/003.0_Government_Museum%2C_Ooty_2022_june_29.jpg/1280px-003.0_Government_Museum%2C_Ooty_2022_june_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:003.0_Government_Museum,_Ooty_2022_june_29.jpg",
+   "local": "img/003.0_Government_Museum_Ooty_2022_june_29.jpg"
+  },
+  "Ketti valley,ooty,tamilnadu - panoramio.jpg": {
+   "licence": "CC BY 3.0",
+   "artist": "rajaraman sundaram",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Ketti_valley%2Cooty%2Ctamilnadu_-_panoramio.jpg/1280px-Ketti_valley%2Cooty%2Ctamilnadu_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ketti_valley,ooty,tamilnadu_-_panoramio.jpg",
+   "local": "img/Ketti_valley_ooty_tamilnadu_panoramio.jpg"
+  },
+  "SW Ketti Valley Nilgiris crop Jul25 A7CR 06125.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Timothy A. Gonsalves",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/SW_Ketti_Valley_Nilgiris_crop_Jul25_A7CR_06125.jpg/1280px-SW_Ketti_Valley_Nilgiris_crop_Jul25_A7CR_06125.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:SW_Ketti_Valley_Nilgiris_crop_Jul25_A7CR_06125.jpg",
+   "local": "img/SW_Ketti_Valley_Nilgiris_crop_Jul25_A7CR_06125.jpg"
+  },
+  "TodaMund.jpg": {
+   "licence": "Public domain",
+   "artist": "Edgar Thurston (1855-1935)",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/TodaMund.jpg/1280px-TodaMund.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:TodaMund.jpg",
+   "local": "img/TodaMund.jpg"
+  },
+  "Toda Hut, Ooty 06.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Rangan Datta Wiki",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Toda_Hut%2C_Ooty_06.jpg/1280px-Toda_Hut%2C_Ooty_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Toda_Hut,_Ooty_06.jpg",
+   "local": "img/Toda_Hut_Ooty_06.jpg"
+  }
+ },
+ "match": {
+  "Government Botanical Garden": "Government Botanical Garden",
+  "Ooty Lake & Boat House": "Ooty Lake",
+  "Doddabetta Peak": "Doddabetta",
+  "Government Rose Garden": "Government Rose Garden",
+  "Pykara Lake & Falls": "Pykara",
+  "Pine Forest": "Pine Forest",
+  "Nilgiri Mountain Railway (Toy Train)": "Nilgiri Mountain Railway",
+  "Emerald Lake": "Emerald Lake, Ooty",
+  "Avalanche Lake": "Avalanche Lake, Nilgiris",
+  "Kalhatti Falls": "Kalhatty Falls",
+  "Needle Rock View Point": "Needle Rock View Point",
+  "St Stephen’s Church": "St. Stephen's Church, Udhagamandalam"
+ },
+ "new": {
+  "Ketti Valley View Point": {
+   "lat": 11.38786,
+   "lng": 76.71516,
+   "loc_src": "https://www.openstreetmap.org/node/7816910484",
+   "cat": "nature",
+   "file": "SW Ketti Valley Nilgiris crop Jul25 A7CR 06125.jpg"
+  },
+  "Wenlock Downs / 9th Mile Shooting Point": {
+   "lat": 11.44268,
+   "lng": 76.62298,
+   "loc_src": "https://www.openstreetmap.org/way/338241977",
+   "cat": "nature"
+  },
+  "Upper Bhavani Lake / Viewpoint": {
+   "lat": 11.2297,
+   "lng": 76.5239,
+   "loc_src": "https://www.wikidata.org/wiki/Q130751198",
+   "cat": "nature"
+  },
+  "Glenmorgan": {
+   "lat": 11.49869,
+   "lng": 76.60804,
+   "loc_src": "https://www.openstreetmap.org/node/283593164",
+   "cat": "nature"
+  },
+  "Tribal Research Centre & Tribal Museum": {
+   "lat": 11.36732,
+   "lng": 76.66203,
+   "loc_src": "https://www.openstreetmap.org/node/11236031058",
+   "cat": "heritage"
+  },
+  "Toda Mund / Toda settlement heritage": {
+   "lat": 11.41694,
+   "lng": 76.69058,
+   "loc_src": "https://www.openstreetmap.org/way/28211105",
+   "cat": "heritage"
+  },
+  "Kinnakorai Village": {
+   "lat": 11.2228,
+   "lng": 76.66487,
+   "loc_src": "https://www.openstreetmap.org/node/7131556548",
+   "cat": "experience"
+  },
+  "Government Museum (Stone House area)": {
+   "lat": 11.41322,
+   "lng": 76.69143,
+   "loc_src": "https://www.openstreetmap.org/node/2376662703",
+   "cat": "heritage",
+   "file": "002 Government Museum, Ooty 2022 june 29.jpg"
+  }
+ }
+}

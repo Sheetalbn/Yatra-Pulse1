@@ -74,7 +74,7 @@ async def run():
                 await expect(root.get_by_text("27 places", exact=True)).to_be_visible()  # Madurai (live)
                 await expect(root.get_by_text("17 places", exact=True)).to_be_visible()  # Rameswaram (live)
                 await expect(root.get_by_text("21 places", exact=True)).to_be_visible()  # Kanyakumari (live)
-                await expect(root.get_by_text("23 places", exact=True)).to_be_visible()  # Ooty (live)
+                await expect(root.get_by_text("31 places", exact=True)).to_be_visible()  # Ooty (live)
                 assert await root.get_by_text(re.compile("coming soon|· pack ", re.I)).count() == 0, "coming soon / map pack line still shown"
             await step("Explore lists 12 regions, Puducherry live with its counts", explore())
 

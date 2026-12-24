@@ -3,6 +3,7 @@
 // (© OpenStreetMap contributors, ODbL), named per place in location_source. short_desc: the opening of the place's Wikipedia
 // article (CC BY-SA 4.0), or for spots with no article a plain note from the OpenStreetMap name (source_label says which).
 // Photos: Wikimedia Commons, credited in img/places/credits.json. Spend, access, hours: not known.
+// Team sheet (25 Dec 2026): 8 extra places, Popular / Underrated labels and practical notes ("Good to know").
 // The Botanical Garden first, then nearest-first; not a measured score.
 export const places = [
  {
@@ -23,7 +24,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -32,12 +35,12 @@ export const places = [
    "effort": null
   },
   "popularity_score": 80,
-  "peace_score": 5,
+  "peace_score": 4,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
   "is_hidden_gem": false,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "Can be crowded during holidays and flower-show season.",
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
@@ -50,6 +53,58 @@ export const places = [
     "Government Botanical Garden"
    ],
    "query": "Government Botanical Garden Ooty",
+   "match": [
+    "government"
+   ]
+  }
+ },
+ {
+  "id": "ot-government-museum-stone-house-area",
+  "name": "Government Museum (Stone House area)",
+  "region": "ooty",
+  "category": "heritage",
+  "collections": [
+   "heritage"
+  ],
+  "lat": 11.41322,
+  "lng": 76.69143,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/node/2376662703",
+  "address": "Ooty",
+  "short_desc": "Small museum covering Nilgiris natural and cultural history.",
+  "website": "https://www.tnurbantree.tn.gov.in/uthagamandalam/places-of-interest/",
+  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "hidden-gem"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 79,
+  "peace_score": 8,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": true,
+  "daily_exposure_cap": null,
+  "etiquette_note": "Check current opening days/hours before visiting.",
+  "story": null,
+  "header_gradient": "from-amber-300 to-rose-400",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "002 Government Museum, Ooty 2022 june 29.jpg",
+   "titles": [
+    "Government Museum (Stone House area)",
+    "Government Museum (Stone House area)"
+   ],
+   "query": "Government Museum (Stone House area) Ooty",
    "match": [
     "government"
    ]
@@ -73,7 +128,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -81,13 +138,13 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 79,
-  "peace_score": 5,
+  "popularity_score": 78,
+  "peace_score": 4,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
   "is_hidden_gem": false,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "Expect queues and crowds in peak season; check boat operations locally.",
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
@@ -131,7 +188,7 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 78,
+  "popularity_score": 77,
   "peace_score": 5,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
@@ -156,6 +213,57 @@ export const places = [
   }
  },
  {
+  "id": "ot-toda-mund-toda-settlement-heritage",
+  "name": "Toda Mund / Toda settlement heritage",
+  "region": "ooty",
+  "category": "heritage",
+  "collections": [
+   "heritage"
+  ],
+  "lat": 11.41694,
+  "lng": 76.69058,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/way/28211105",
+  "address": "Ooty",
+  "short_desc": "Opportunity to learn about Toda heritage and traditional community life.",
+  "website": "https://www.travelandshop.in/coimbatore/wp-content/uploads/2026/04/For-Web_CBE_Apr_2026.pdf",
+  "website_label": "Read more · travelandshop.in",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "hidden-gem"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 76,
+  "peace_score": 8,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": true,
+  "daily_exposure_cap": null,
+  "etiquette_note": "Be respectful: these are living communities; ask permission before photographing people or homes.",
+  "story": null,
+  "header_gradient": "from-amber-300 to-rose-400",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Toda Mund / Toda settlement heritage",
+    "Toda Mund / Toda settlement heritage"
+   ],
+   "query": "Toda Mund / Toda settlement heritage Ooty",
+   "match": [
+    "toda"
+   ]
+  }
+ },
+ {
   "id": "ot-st-stephens-church-udhagamandalam",
   "name": "St. Stephen's Church, Udhagamandalam",
   "region": "ooty",
@@ -173,7 +281,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "hidden-gem"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -181,13 +291,13 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 77,
-  "peace_score": 5,
+  "popularity_score": 75,
+  "peace_score": 8,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
-  "is_hidden_gem": false,
+  "is_hidden_gem": true,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "An active place of worship; avoid disrupting services.",
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
@@ -223,7 +333,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -231,13 +343,13 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 76,
-  "peace_score": 5,
+  "popularity_score": 74,
+  "peace_score": 4,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
   "is_hidden_gem": false,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "Best floral displays are seasonal; check current garden conditions.",
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
@@ -281,7 +393,7 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 75,
+  "popularity_score": 73,
   "peace_score": 5,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
@@ -331,7 +443,7 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 74,
+  "popularity_score": 72,
   "peace_score": 5,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
@@ -381,7 +493,7 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 73,
+  "popularity_score": 71,
   "peace_score": 5,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
@@ -405,6 +517,58 @@ export const places = [
   }
  },
  {
+  "id": "ot-ketti-valley-view-point",
+  "name": "Ketti Valley View Point",
+  "region": "ooty",
+  "category": "nature",
+  "collections": [
+   "nature"
+  ],
+  "lat": 11.38786,
+  "lng": 76.71516,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/node/7816910484",
+  "address": "Ooty",
+  "short_desc": "Roadside viewpoint overlooking the broad Ketti Valley.",
+  "website": "https://www.ttdcbooking.com/destinations/ooty",
+  "website_label": "Read more · ttdcbooking.com",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 70,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": "Views can be obscured by mist; stop only in safe designated areas.",
+  "story": null,
+  "header_gradient": "from-emerald-500 to-lime-300",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "SW Ketti Valley Nilgiris crop Jul25 A7CR 06125.jpg",
+   "titles": [
+    "Ketti Valley View Point",
+    "Ketti Valley View Point"
+   ],
+   "query": "Ketti Valley View Point Ooty",
+   "match": [
+    "ketti"
+   ]
+  }
+ },
+ {
   "id": "ot-doddabetta",
   "name": "Doddabetta",
   "region": "ooty",
@@ -422,7 +586,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -430,13 +596,13 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 72,
-  "peace_score": 5,
+  "popularity_score": 69,
+  "peace_score": 4,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
   "is_hidden_gem": false,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "Visibility depends on weather; can get congested.",
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
@@ -466,12 +632,14 @@ export const places = [
   "location_approx": false,
   "location_source": "https://www.openstreetmap.org/node/4934871031",
   "address": "About 5 km from Ooty",
-  "short_desc": "A pine forest on the Ooty–Gudalur road.",
-  "website": "https://www.openstreetmap.org/node/4934871031",
-  "website_label": "Map · openstreetmap.org",
+  "short_desc": "Tall pine trees on a sloping landscape; a well-known photo stop.",
+  "website": "https://www.ttdcbooking.com/destinations/ooty",
+  "website_label": "Read more · ttdcbooking.com",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -479,17 +647,17 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 71,
-  "peace_score": 5,
+  "popularity_score": 68,
+  "peace_score": 4,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
   "is_hidden_gem": false,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "Uneven/sloping ground; take care on wet surfaces.",
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "OpenStreetMap · Yatra Pulse note",
+  "source_label": "Yatra Pulse team list",
   "updated_at": "2026-12-25",
   "photo": {
    "titles": [
@@ -499,6 +667,57 @@ export const places = [
    "query": "Pine Forest Ooty",
    "match": [
     "pine"
+   ]
+  }
+ },
+ {
+  "id": "ot-tribal-research-centre-tribal-museum",
+  "name": "Tribal Research Centre & Tribal Museum",
+  "region": "ooty",
+  "category": "heritage",
+  "collections": [
+   "heritage"
+  ],
+  "lat": 11.36732,
+  "lng": 76.66203,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/node/11236031058",
+  "address": "About 6 km from Ooty",
+  "short_desc": "Exhibits on tribal communities, crafts, tools, traditional homes and cultural heritage.",
+  "website": "https://www.tnurbantree.tn.gov.in/uthagamandalam/tourist-places/",
+  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "hidden-gem"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 67,
+  "peace_score": 8,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": true,
+  "daily_exposure_cap": null,
+  "etiquette_note": "Check opening status and visiting hours before travelling.",
+  "story": null,
+  "header_gradient": "from-amber-300 to-rose-400",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Tribal Research Centre & Tribal Museum",
+    "Tribal Research Centre & Tribal Museum"
+   ],
+   "query": "Tribal Research Centre & Tribal Museum Ooty",
+   "match": [
+    "tribal"
    ]
   }
  },
@@ -528,7 +747,7 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 70,
+  "popularity_score": 66,
   "peace_score": 5,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
@@ -570,7 +789,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "hidden-gem"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -578,13 +799,13 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 69,
-  "peace_score": 5,
+  "popularity_score": 65,
+  "peace_score": 8,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
-  "is_hidden_gem": false,
+  "is_hidden_gem": true,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "Water levels and safe access vary; avoid slippery rocks and follow local guidance.",
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
@@ -598,6 +819,57 @@ export const places = [
    "query": "Kalhatty Falls Ooty",
    "match": [
     "kalhatty"
+   ]
+  }
+ },
+ {
+  "id": "ot-wenlock-downs-9th-mile-shooting-point",
+  "name": "Wenlock Downs / 9th Mile Shooting Point",
+  "region": "ooty",
+  "category": "nature",
+  "collections": [
+   "nature"
+  ],
+  "lat": 11.44268,
+  "lng": 76.62298,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/way/338241977",
+  "address": "About 9 km from Ooty",
+  "short_desc": "Open rolling grasslands used as a scenic picnic and film-shooting landscape.",
+  "website": "https://www.tnurbantree.tn.gov.in/uthagamandalam/tourist-places/",
+  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 64,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": "Access/entry arrangements may change; confirm locally.",
+  "story": null,
+  "header_gradient": "from-emerald-500 to-lime-300",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Wenlock Downs / 9th Mile Shooting Point",
+    "Wenlock Downs / 9th Mile Shooting Point"
+   ],
+   "query": "Wenlock Downs / 9th Mile Shooting Point Ooty",
+   "match": [
+    "wenlock"
    ]
   }
  },
@@ -619,7 +891,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -627,13 +901,13 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 68,
-  "peace_score": 5,
+  "popularity_score": 63,
+  "peace_score": 4,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
   "is_hidden_gem": false,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "Water flow varies by season; follow local safety signs.",
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
@@ -669,7 +943,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "hidden-gem"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -677,13 +953,13 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 67,
-  "peace_score": 5,
+  "popularity_score": 62,
+  "peace_score": 8,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
-  "is_hidden_gem": false,
+  "is_hidden_gem": true,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "Facilities may be limited; respect local access and avoid littering.",
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
@@ -719,7 +995,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -727,13 +1005,13 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 66,
-  "peace_score": 5,
+  "popularity_score": 61,
+  "peace_score": 4,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
   "is_hidden_gem": false,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "Tickets and operating schedules should be checked with the railway before travel.",
   "story": null,
   "header_gradient": "from-amber-300 to-rose-400",
   "data_status": "unverified",
@@ -777,7 +1055,7 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 65,
+  "popularity_score": 60,
   "peace_score": 5,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
@@ -818,7 +1096,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "hidden-gem"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -826,13 +1106,13 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 64,
-  "peace_score": 5,
+  "popularity_score": 59,
+  "peace_score": 8,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
-  "is_hidden_gem": false,
+  "is_hidden_gem": true,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "Forest Department-controlled access may apply; confirm permits/vehicle rules before going.",
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
@@ -847,6 +1127,57 @@ export const places = [
    "query": "Avalanche Lake, Nilgiris Ooty",
    "match": [
     "avalanche"
+   ]
+  }
+ },
+ {
+  "id": "ot-glenmorgan",
+  "name": "Glenmorgan",
+  "region": "ooty",
+  "category": "nature",
+  "collections": [
+   "nature"
+  ],
+  "lat": 11.49869,
+  "lng": 76.60804,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/node/283593164",
+  "address": "About 14 km from Ooty",
+  "short_desc": "Tea-estate landscape and panoramic views towards the Moyar Valley and surrounding hills.",
+  "website": "https://www.tnurbantree.tn.gov.in/uthagamandalam/tourist-places/",
+  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "hidden-gem"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 58,
+  "peace_score": 8,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": true,
+  "daily_exposure_cap": null,
+  "etiquette_note": "Road and viewpoint access can vary; check locally before travel.",
+  "story": null,
+  "header_gradient": "from-emerald-500 to-lime-300",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Glenmorgan",
+    "Glenmorgan"
+   ],
+   "query": "Glenmorgan Ooty",
+   "match": [
+    "glenmorgan"
    ]
   }
  },
@@ -876,7 +1207,7 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 63,
+  "popularity_score": 57,
   "peace_score": 5,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
@@ -925,7 +1256,7 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 62,
+  "popularity_score": 56,
   "peace_score": 5,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
@@ -975,7 +1306,7 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 61,
+  "popularity_score": 55,
   "peace_score": 5,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
@@ -1000,6 +1331,57 @@ export const places = [
   }
  },
  {
+  "id": "ot-kinnakorai-village",
+  "name": "Kinnakorai Village",
+  "region": "ooty",
+  "category": "experience",
+  "collections": [
+   "experience"
+  ],
+  "lat": 11.2228,
+  "lng": 76.66487,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/node/7131556548",
+  "address": "About 21 km from Ooty",
+  "short_desc": "Quiet Badaga village setting, tea landscapes and scenic approach roads.",
+  "website": "https://www.tamilnadutourism.com/blog/beautiful-off-beat-places-to-explore-in-tamil-nadu",
+  "website_label": "Read more · tamilnadutourism.com",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "hidden-gem"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 54,
+  "peace_score": 8,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": true,
+  "daily_exposure_cap": null,
+  "etiquette_note": "Not a developed tourist attraction; check road conditions and be respectful of residents.",
+  "story": null,
+  "header_gradient": "from-orange-600 to-amber-200",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Kinnakorai Village",
+    "Kinnakorai Village"
+   ],
+   "query": "Kinnakorai Village Ooty",
+   "match": [
+    "kinnakorai"
+   ]
+  }
+ },
+ {
   "id": "ot-needle-rock-view-point",
   "name": "Needle Rock View Point",
   "region": "ooty",
@@ -1017,7 +1399,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "hidden-gem"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -1025,13 +1409,13 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 60,
-  "peace_score": 5,
+  "popularity_score": 53,
+  "peace_score": 8,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
-  "is_hidden_gem": false,
+  "is_hidden_gem": true,
   "daily_exposure_cap": null,
-  "etiquette_note": null,
+  "etiquette_note": "Keep well back from edges; do not climb barriers or attempt risky selfies.",
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
@@ -1046,6 +1430,57 @@ export const places = [
    "query": "Needle Rock View Point Ooty",
    "match": [
     "needle"
+   ]
+  }
+ },
+ {
+  "id": "ot-upper-bhavani-lake-viewpoint",
+  "name": "Upper Bhavani Lake / Viewpoint",
+  "region": "ooty",
+  "category": "nature",
+  "collections": [
+   "nature"
+  ],
+  "lat": 11.2297,
+  "lng": 76.5239,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q130751198",
+  "address": "About 27 km from Ooty",
+  "short_desc": "Remote reservoir and highland scenery, often described as peaceful.",
+  "website": "https://www.ttdcbooking.com/destinations/ooty",
+  "website_label": "Read more · ttdcbooking.com",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "hidden-gem"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 52,
+  "peace_score": 8,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": true,
+  "daily_exposure_cap": null,
+  "etiquette_note": "Access is regulated and may require forest vehicles/permission; verify current rules before setting out.",
+  "story": null,
+  "header_gradient": "from-emerald-500 to-lime-300",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Upper Bhavani Lake / Viewpoint",
+    "Upper Bhavani Lake / Viewpoint"
+   ],
+   "query": "Upper Bhavani Lake / Viewpoint Ooty",
+   "match": [
+    "upper"
    ]
   }
  },
@@ -1075,7 +1510,7 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 59,
+  "popularity_score": 51,
   "peace_score": 5,
   "quiet_hours": "Not listed",
   "local_vouches": 0,
@@ -1125,7 +1560,7 @@ export const places = [
    "shade": null,
    "effort": null
   },
-  "popularity_score": 58,
+  "popularity_score": 50,
   "peace_score": 5,
   "quiet_hours": "Not listed",
   "local_vouches": 0,

@@ -327,11 +327,12 @@ export function runSelfTest() {
       && (/^Wikipedia/.test(p.source_label) ? /^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website) : /Yatra Pulse note/.test(p.source_label)))
     && kkPlaces.filter((p) => p.photo.file).every((p) => placePhotoCreditsJson[p.id]))
   const otPack = getPack('ooty'), [[otS, otW], [otN, otE]] = otPack.map.bounds
-  check('Ooty: 23 places inside the map bounds, each with a sourced position and link, no spend invented, Wikipedia or a marked note',
-    otPlaces.length === 23 && new Set(otPlaces.map((p) => p.id)).size === 23 && otPlaces[0].id === 'ot-government-botanical-garden'
+  check('Ooty: 31 places (8 from the team sheet) inside the map bounds, each with a sourced position and link, no spend invented, Wikipedia or a marked note',
+    otPlaces.length === 31 && new Set(otPlaces.map((p) => p.id)).size === 31 && otPlaces[0].id === 'ot-government-botanical-garden'
     && otPlaces.every((p) => p.region === 'ooty' && p.lat > otS && p.lat < otN && p.lng > otW && p.lng < otE && p.est_spend_inr === null
       && /^https:\/\/www\.(wikidata|openstreetmap)\.org\//.test(p.location_source)
-      && (/^Wikipedia/.test(p.source_label) ? /^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website) : /Yatra Pulse note/.test(p.source_label)))
+      && (/^Wikipedia/.test(p.source_label) ? /^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website) : /Yatra Pulse (note|team list)/.test(p.source_label)))
+    && otPlaces.filter((p) => p.source_label === 'Yatra Pulse team list').length === 9 && otPlaces.filter((p) => p.is_hidden_gem).length === 11
     && otPlaces.filter((p) => p.photo.file).every((p) => placePhotoCreditsJson[p.id]))
   check('Entrance: every fee names a place that exists and a source', Object.entries(ENTRANCE).every(([id, e]) => (byId(id) || mbPlaces.some((p) => p.id === id)) && e.source?.label && (e.free || e.adult > 0)))
   const ids = (r) => r.suggestions.map((x) => x.place.id)

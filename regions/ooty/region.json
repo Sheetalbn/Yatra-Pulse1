@@ -33,7 +33,7 @@
     "zoom": 13,
     "bounds": [
       [
-        11.25,
+        11.18,
         76.4
       ],
       [
@@ -43,7 +43,7 @@
     ],
     "search_rect": {
       "west": 76.4,
-      "south": 11.25,
+      "south": 11.18,
       "east": 76.95,
       "north": 11.7
     },
@@ -74,12 +74,12 @@
       "status": "available",
       "location": "frontend:src/data/ootyPlaces.js#places",
       "provenance": {
-        "source": "Wikidata and OpenStreetMap (positions); Wikipedia (descriptions); Wikimedia Commons (photos)",
+        "source": "Wikidata and OpenStreetMap (positions); Wikipedia (descriptions); Yatra Pulse team research sheet; Wikimedia Commons (photos)",
         "source_url": "https://www.wikidata.org/",
         "as_of": "2026-12-25",
         "verification": "unverified",
         "licence": "Wikidata CC0; OpenStreetMap ODbL; Wikipedia text CC BY-SA 4.0; photos credited per file",
-        "note": "23 famous spots in and around Ooty, Coonoor and the Nilgiris. Each place links its source. 3 spots with no Wikipedia article carry a one-line note from the map name. Spend, access and hours are not known."
+        "note": "31 spots in and around Ooty, Coonoor and the Nilgiris: 23 looked up, 8 more from the team sheet (25 Dec 2026), which also gives Popular / Underrated labels and practical notes for 20. Each place links its source. Spend, access and hours are not known."
       }
     },
     "facilities": {
