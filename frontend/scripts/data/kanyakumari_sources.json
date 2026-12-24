@@ -1,0 +1,389 @@
+{
+ "places": [
+  {
+   "key": "Q3344887",
+   "name": "Vivekananda Rock Memorial",
+   "lat": 8.078103966,
+   "lng": 77.55536602,
+   "wiki_title": "Vivekananda Rock Memorial",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Vivekananda%20rock%20kanyakumari%20251.jpg",
+   "wd_desc": "Monument in Vavathurai, Kanyakumari, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q3344887",
+   "extract": "Vivekananda Rock Memorial is a monument and popular tourist attraction in Kanyakumari, India's southernmost tip. The memorial stands on one of the two rocks located about 500 meters off mainland of Vavathurai, Tamil Nadu.",
+   "wiki": "https://en.wikipedia.org/wiki/Vivekananda_Rock_Memorial",
+   "file": "Vivekananda rock kanyakumari 251.jpg"
+  },
+  {
+   "key": "Q1146547",
+   "name": "Thiruvalluvar Statue",
+   "lat": 8.07777778,
+   "lng": 77.55388889,
+   "wiki_title": "Thiruvalluvar Statue",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Thiruvalluvar%20Statue%20at%20Kanyakumari%2002.jpg",
+   "wd_desc": "stone sculpture of the Tamil philosopher-poet Valluvar; in Kanyakumari, Tamil Nadu, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q1146547",
+   "extract": "The Thiruvalluvar Statue, or Valluvar Statue, is a 40.6-metre-tall (133 ft) stone sculpture of Tamil poet and philosopher Valluvar, known as Thiruvalluvar, the author of the Thirukkural, an ancient Tamil work on morality. It is atop a small island near the town of Kanniyakumari on the southernmost point of the Indian peninsula in the state of Tamil Nadu, India, where the Bay of Bengal, the Arabian Sea and the Indian Ocean meet.",
+   "wiki": "https://en.wikipedia.org/wiki/Thiruvalluvar_Statue",
+   "file": "Thiruvalluvar Statue at Kanyakumari 02.jpg"
+  },
+  {
+   "key": "Q7917189",
+   "name": "Vattakottai Fort",
+   "lat": 8.125672967,
+   "lng": 77.56490666,
+   "wiki_title": "Vattakottai Fort",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Vattakottai%20Fort%20kanyakumari%2011.jpg",
+   "wd_desc": "historic site in Kanyakumari, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q7917189",
+   "extract": "Vattakottai Fort (or 'Circular Fort') is a seaside fort near Kanyakumari, Tamil Nadu, at the southern tip of India. It was built in the 18th century as a coastal defence fortification and barracks in the former Travancore kingdom.",
+   "wiki": "https://en.wikipedia.org/wiki/Vattakottai_Fort",
+   "file": "Vattakottai Fort kanyakumari 11.jpg"
+  },
+  {
+   "key": "Q16900967",
+   "name": "Swamithope Pathi",
+   "lat": 8.11705,
+   "lng": 77.4913,
+   "wiki_title": "Swamithope Pathi",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Swamithope.jpg",
+   "wd_desc": "Hindu temple in Tamil Nadu, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q16900967",
+   "extract": "Swamithoppu Pathi (Tamil: சுவாமிதோப்பு பதி, Swamithoppu-pathi, Manavai-pathi, Detchana-pathi, or Thamarai-pathi) is the primary pathi of the Ayyavazhi and the sacred venue of the Tavam. Swamithope is considered primary among the Pancha pathi and the primary centre of the incarnational activities of Vaikundar.",
+   "wiki": "https://en.wikipedia.org/wiki/Swamithope_Pathi",
+   "file": "Swamithope.jpg"
+  },
+  {
+   "key": "Q7710646",
+   "name": "Thanumalayan Temple",
+   "lat": 8.1548,
+   "lng": 77.4651,
+   "wiki_title": "Thanumalayan Temple",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/SUCHINDAM%20%283%29.jpg",
+   "wd_desc": "Shri Brahma, Shri Vishnu, and Shri Shiva, the three Gods combination (Thanumalayan), in one temple",
+   "loc_src": "https://www.wikidata.org/wiki/Q7710646",
+   "extract": "The Thanumalayan Temple, also called Sthanumalayan Temple, is an important Hindu temple located in Suchindram in the Kanyakumari district of Tamil Nadu, India. The Thanumalayan Temple is of importance to both Shaivaite and Vaishnavite sects of Hinduism, as the name Stanumalaya denotes the Trimurti; \"Stanu\" means Shiva; \"Mal\" means Vishnu; and the \"Ayan\" means Brahma.",
+   "wiki": "https://en.wikipedia.org/wiki/Thanumalayan_Temple",
+   "file": "SUCHINDAM (3).jpg"
+  },
+  {
+   "key": "Q7592169",
+   "name": "St. Francis Xavier's Cathedral, Kottar",
+   "lat": 8.17481,
+   "lng": 77.43869,
+   "wiki_title": "St. Francis Xavier's Cathedral, Kottar",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/St.%20Xavier%27s%20Church%2C%20Kottar.JPG",
+   "wd_desc": "building in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q7592169",
+   "extract": "St. Francis Xavier's Cathedral, Kottar, also known as St.",
+   "wiki": "https://en.wikipedia.org/wiki/St._Francis_Xavier%27s_Cathedral,_Kottar",
+   "file": "St. Xavier's Church, Kottar.JPG"
+  },
+  {
+   "key": "Q6958528",
+   "name": "Nagaraja Temple, Nagercoil",
+   "lat": 8.187617,
+   "lng": 77.43313,
+   "wiki_title": "Nagaraja Temple, Nagercoil",
+   "image": null,
+   "wd_desc": "temple in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q6958528",
+   "extract": "Nagaraja Temple is an ancient large temple found in the city of Nagercoil (Nagarkōyil) near the southern tip of Tamil Nadu, India. Its dating is uncertain but likely pre-12th-century.",
+   "wiki": "https://en.wikipedia.org/wiki/Nagaraja_Temple,_Nagercoil"
+  },
+  {
+   "key": "Q37386",
+   "name": "Vattaparai Falls",
+   "lat": 8.265316666,
+   "lng": 77.451033333,
+   "wiki_title": "Vattaparai Falls",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Keeriparai%20-%20Vattaparai%20falls.JPG",
+   "wd_desc": "waterfall",
+   "loc_src": "https://www.wikidata.org/wiki/Q37386",
+   "extract": "Vattaparai Falls are located at: 8°15.919′N 77°27.062′E, elevation 40 m (130 ft), in the Keeriparai reserve forest near Bhoothapandi village (Pin:629852) (Met Sta #10145) on the Pazhayar River in Kanyakumari district, Tamil Nadu state, South India. It is 25 km (16 mi) N of Nagercoil) and 32 km (20 mi) NW of Kanyakumari.",
+   "wiki": "https://en.wikipedia.org/wiki/Vattaparai_Falls",
+   "file": "Keeriparai - Vattaparai falls.JPG"
+  },
+  {
+   "key": "Q3533901",
+   "name": "Udayagiri Fort",
+   "lat": 8.242333333,
+   "lng": 77.335083333,
+   "wiki_title": "Udayagiri Fort",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Udayagiri%20Fort%20inside.jpg",
+   "wd_desc": "fort in Tamil Nadu, India",
+   "loc_src": "https://www.wikidata.org/wiki/Q3533901",
+   "extract": "Udayakiri Fort is a fort in Tamil Nadu located 14 kilometres (8.7 mi) from Nagercoil in Thuckalay Town, Kanyakumari District on the Thiruvananthapuram-Nagercoil National highway at Puliyoorkurichi. This was the most important military barracks of the rulers, when Padmanabhapuram was their capital.",
+   "wiki": "https://en.wikipedia.org/wiki/Udayagiri_Fort",
+   "file": "Udayagiri Fort inside.jpg"
+  },
+  {
+   "key": "Q3534509",
+   "name": "Padmanabhapuram Palace",
+   "lat": 8.250916,
+   "lng": 77.326702,
+   "wiki_title": "Padmanabhapuram Palace",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Padmanabhapuram%20Clock%20Tower.jpg",
+   "wd_desc": "palace in Travancore",
+   "loc_src": "https://www.wikidata.org/wiki/Q3534509",
+   "extract": "Padmanabhapuram Palace, also known as Kalkulam Palace, is a Travancore-era palace located in Padmanabhapuram in the Kanyakumari district of the Indian state of Tamil Nadu. The palace is owned, controlled and maintained by the Kerala Government.",
+   "wiki": "https://en.wikipedia.org/wiki/Padmanabhapuram_Palace",
+   "file": "Padmanabhapuram Clock Tower.jpg"
+  },
+  {
+   "key": "Q3533947",
+   "name": "Mathur Aqueduct",
+   "lat": 8.33583333,
+   "lng": 77.29472222,
+   "wiki_title": "Mathur Aqueduct",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Mathur%20Hanging%20Trough%20Bridge.JPG",
+   "wd_desc": "Aqueduct and footbridge in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q3533947",
+   "extract": "Mathur Aqueduct is an aqueduct in Thiruvattar taluk of Kanniyakumari district of Indian state of Tamil Nadu. It was built in 1966 over the Pahrali River and takes its name from Mathoor, a hamlet near the aqueduct, which is about 3 km from Thiruvattar town and about 60 km from Kanniyakumari.",
+   "wiki": "https://en.wikipedia.org/wiki/Mathur_Aqueduct",
+   "file": "Mathur Hanging Trough Bridge.JPG"
+  },
+  {
+   "key": "Q12681046",
+   "name": "Chitharal Jain Monuments",
+   "lat": 8.3321348,
+   "lng": 77.2381845,
+   "wiki_title": "Chitharal Jain Monuments and Bhagavati Temple",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Chitharal%20Jain%20Monuments.jpg",
+   "wd_desc": "building in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q12681046",
+   "extract": "The Chitharal Jain Temple and Bhagavati Temple are located near Chitharal village in Kanyakumari district, Tamil Nadu, India. They consist of stone beds with inscriptions, and two monuments – one rock cut Jain temple with outer wall reliefs and one Hindu goddess temple next to it that is a combination of rock-cut and stone that was added during the reign of Vikramaditya Varaguna Pandya.",
+   "wiki": "https://en.wikipedia.org/wiki/Chitharal_Jain_Monuments_and_Bhagavati_Temple",
+   "file": "Chitharal Jain Monuments.jpg"
+  },
+  {
+   "key": "Q131394980",
+   "name": "Gandhi Mandapam",
+   "lat": 8.078,
+   "lng": 77.541,
+   "wiki_title": null,
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/GandhiMandapam%20Kanyakumari.jpg",
+   "wd_desc": "memorial to Mahatma Gandhi built in Kanniyakumai",
+   "loc_src": "https://www.wikidata.org/wiki/Q131394980",
+   "file": "GandhiMandapam Kanyakumari.jpg",
+   "wiki": null
+  },
+  {
+   "key": "Q24641208",
+   "name": "Kanyakumari Lighthouse",
+   "lat": 8.081353,
+   "lng": 77.5469712,
+   "wiki_title": null,
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Light%20House%20Kanyakumari%202.jpg",
+   "wd_desc": "lighthouse in India",
+   "loc_src": "https://www.wikidata.org/wiki/Q24641208",
+   "file": "Light House Kanyakumari 2.jpg",
+   "wiki": null
+  },
+  {
+   "key": "olr",
+   "name": "Our Lady of Ransom Church",
+   "lat": 8.085558,
+   "lng": 77.552356,
+   "wiki": "https://en.wikipedia.org/wiki/Our_Lady_of_Ransom_Church,_Kanyakumari",
+   "extract": "Our Lady of Ransom Church is a Catholic church located at Kanyakumari, Tamil Nadu, India.",
+   "file": "Our Lady of Ransom Church.jpg",
+   "loc_src": "https://en.wikipedia.org/wiki/Our_Lady_of_Ransom_Church,_Kanyakumari"
+  },
+  {
+   "key": "Q15708023",
+   "name": "Kumari Amman Temple",
+   "lat": 8.079586,
+   "lng": 77.550969,
+   "wiki": null,
+   "file": "Kanyakumari Bhagavathy Amman.jpg",
+   "loc_src": "https://www.wikidata.org/wiki/Q15708023"
+  },
+  {
+   "key": "way/253596095",
+   "name": "Kamarajar Mani Mandapam",
+   "lat": 8.078889,
+   "lng": 77.54913,
+   "wiki": null,
+   "file": "Kamarajar Memorial, Kanyakumari, Tamilnadu 01.jpg",
+   "loc_src": "https://www.openstreetmap.org/way/253596095"
+  },
+  {
+   "key": "way/104708237",
+   "name": "Triveni Sangam",
+   "lat": 8.077957,
+   "lng": 77.55045,
+   "wiki": null,
+   "file": "Kanyakumari beach 2020.jpg",
+   "loc_src": "https://www.openstreetmap.org/way/104708237"
+  },
+  {
+   "key": "node/1053621184",
+   "name": "Sunset Point",
+   "lat": 8.077813,
+   "lng": 77.55579,
+   "wiki": null,
+   "file": null,
+   "loc_src": "https://www.openstreetmap.org/node/1053621184"
+  },
+  {
+   "key": "way/546664036",
+   "name": "Sanguthurai Beach",
+   "lat": 8.100715,
+   "lng": 77.42226,
+   "wiki": null,
+   "file": null,
+   "loc_src": "https://www.openstreetmap.org/way/546664036"
+  },
+  {
+   "key": "node/4832179568",
+   "name": "Thirparappu Falls",
+   "lat": 8.391332,
+   "lng": 77.25939,
+   "wiki": null,
+   "file": null,
+   "loc_src": "https://www.openstreetmap.org/node/4832179568"
+  }
+ ],
+ "files": {
+  "Chitharal Jain Monuments.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Shagil Kannur",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Chitharal_Jain_Monuments.jpg/1280px-Chitharal_Jain_Monuments.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chitharal_Jain_Monuments.jpg",
+   "local": "kk_img/Chitharal_Jain_Monuments.jpg"
+  },
+  "Devi Kanyakumari - Laminated Poster.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ckvicky1992",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/79/Devi_Kanyakumari_-_Laminated_Poster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Devi_Kanyakumari_-_Laminated_Poster.jpg",
+   "local": "kk_img/Devi_Kanyakumari_Laminated_Poster.jpg"
+  },
+  "GandhiMandapam Kanyakumari.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Arunpnair 787",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/GandhiMandapam_Kanyakumari.jpg/1280px-GandhiMandapam_Kanyakumari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:GandhiMandapam_Kanyakumari.jpg",
+   "local": "kk_img/GandhiMandapam_Kanyakumari.jpg"
+  },
+  "Keeriparai - Vattaparai falls.JPG": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Infocaster at English Wikipedia",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Keeriparai_-_Vattaparai_falls.JPG/1280px-Keeriparai_-_Vattaparai_falls.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Keeriparai_-_Vattaparai_falls.JPG",
+   "local": "kk_img/Keeriparai_Vattaparai_falls.JPG"
+  },
+  "Light House Kanyakumari 2.jpg": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "PP Yoonus",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Light_House_Kanyakumari_2.jpg/1280px-Light_House_Kanyakumari_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Light_House_Kanyakumari_2.jpg",
+   "local": "kk_img/Light_House_Kanyakumari_2.jpg"
+  },
+  "Mathur Hanging Trough Bridge.JPG": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Infocaster at English Wikipedia",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Mathur_Hanging_Trough_Bridge.JPG/1280px-Mathur_Hanging_Trough_Bridge.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mathur_Hanging_Trough_Bridge.JPG",
+   "local": "kk_img/Mathur_Hanging_Trough_Bridge.JPG"
+  },
+  "Our Lady of Ransom Church.jpg": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Martintheterror",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Our_Lady_of_Ransom_Church.jpg/1280px-Our_Lady_of_Ransom_Church.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_Ransom_Church.jpg",
+   "local": "kk_img/Our_Lady_of_Ransom_Church.jpg"
+  },
+  "Padmanabhapuram Clock Tower.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Shishirdasika",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Padmanabhapuram_Clock_Tower.jpg/1280px-Padmanabhapuram_Clock_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Padmanabhapuram_Clock_Tower.jpg",
+   "local": "kk_img/Padmanabhapuram_Clock_Tower.jpg"
+  },
+  "SUCHINDAM (3).jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ssriram mt",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/SUCHINDAM_%283%29.jpg/1280px-SUCHINDAM_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:SUCHINDAM_(3).jpg",
+   "local": "kk_img/SUCHINDAM_3_.jpg"
+  },
+  "St. Xavier's Church, Kottar.JPG": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Infocaster at English Wikipedia",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/St._Xavier%27s_Church%2C_Kottar.JPG/1280px-St._Xavier%27s_Church%2C_Kottar.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:St._Xavier%27s_Church,_Kottar.JPG",
+   "local": "kk_img/St._Xavier_s_Church_Kottar.JPG"
+  },
+  "Swamithope.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Vaikunda Raja",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Swamithope.jpg/1280px-Swamithope.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Swamithope.jpg",
+   "local": "kk_img/Swamithope.jpg"
+  },
+  "Thiruvalluvar Statue at Kanyakumari 02.jpg": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Darisi sumanth",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Thiruvalluvar_Statue_at_Kanyakumari_02.jpg/1280px-Thiruvalluvar_Statue_at_Kanyakumari_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Thiruvalluvar_Statue_at_Kanyakumari_02.jpg",
+   "local": "kk_img/Thiruvalluvar_Statue_at_Kanyakumari_02.jpg"
+  },
+  "Udayagiri Fort inside.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Sugeesh",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Udayagiri_Fort_inside.jpg/1280px-Udayagiri_Fort_inside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Udayagiri_Fort_inside.jpg",
+   "local": "kk_img/Udayagiri_Fort_inside.jpg"
+  },
+  "Vattakottai Fort kanyakumari 11.jpg": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Rohith1729",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Vattakottai_Fort_kanyakumari_11.jpg/1280px-Vattakottai_Fort_kanyakumari_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vattakottai_Fort_kanyakumari_11.jpg",
+   "local": "kk_img/Vattakottai_Fort_kanyakumari_11.jpg"
+  },
+  "Vivekananda rock kanyakumari 251.jpg": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Sanchit",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Vivekananda_rock_kanyakumari_251.jpg/1280px-Vivekananda_rock_kanyakumari_251.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vivekananda_rock_kanyakumari_251.jpg",
+   "local": "kk_img/Vivekananda_rock_kanyakumari_251.jpg"
+  },
+  "Beach at kanniyakumari.jpg": {
+   "licence": "CC0",
+   "artist": "Shitansh.dr",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Beach_at_kanniyakumari.jpg/1280px-Beach_at_kanniyakumari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Beach_at_kanniyakumari.jpg",
+   "local": "kk_img/Beach_at_kanniyakumari.jpg"
+  },
+  "Kamarajar Memorial, Kanyakumari, Tamilnadu 01.jpg": {
+   "licence": "CC0",
+   "artist": "A.Murali",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Kamarajar_Memorial%2C_Kanyakumari%2C_Tamilnadu_01.jpg/1280px-Kamarajar_Memorial%2C_Kanyakumari%2C_Tamilnadu_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kamarajar_Memorial,_Kanyakumari,_Tamilnadu_01.jpg",
+   "local": "kk_img/Kamarajar_Memorial_Kanyakumari_Tamilnadu_01.jpg"
+  },
+  "Kamarajar Memorial, Kanyakumari, Tamilnadu 02.jpg": {
+   "licence": "CC0",
+   "artist": "A.Murali",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Kamarajar_Memorial%2C_Kanyakumari%2C_Tamilnadu_02.jpg/1280px-Kamarajar_Memorial%2C_Kanyakumari%2C_Tamilnadu_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kamarajar_Memorial,_Kanyakumari,_Tamilnadu_02.jpg",
+   "local": "kk_img/Kamarajar_Memorial_Kanyakumari_Tamilnadu_02.jpg"
+  },
+  "Kanyakumari Bhagavathy Amman.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Sujithshivam511",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Kanyakumari_Bhagavathy_Amman.jpg/1280px-Kanyakumari_Bhagavathy_Amman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kanyakumari_Bhagavathy_Amman.jpg",
+   "local": "kk_img/Kanyakumari_Bhagavathy_Amman.jpg"
+  },
+  "Kanyakumari beach 2020.jpg": {
+   "licence": "CC0",
+   "artist": "Casual clicks",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Kanyakumari_beach_2020.jpg/1280px-Kanyakumari_beach_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kanyakumari_beach_2020.jpg",
+   "local": "kk_img/Kanyakumari_beach_2020.jpg"
+  }
+ }
+}

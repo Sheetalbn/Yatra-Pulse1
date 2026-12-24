@@ -4,6 +4,7 @@ import { places, facilities, benchmarks, sampleBills } from '../data/puducherryS
 import { places as mbPlaces } from '../data/mahabalipuramPlaces.js'
 import { places as mdPlaces } from '../data/maduraiPlaces.js'
 import { places as rmPlaces } from '../data/rameswaramPlaces.js'
+import { places as kkPlaces } from '../data/kanyakumariPlaces.js'
 import { evaluateFairPrice, explainBill } from './priceRules.js'
 import { rankFacilities, recommendedAlternative, comfortScore } from './mobilityRules.js'
 import { buildFeed, tipsFor } from './feedRules.js'
@@ -233,7 +234,7 @@ export function runSelfTest() {
   const packs = allPacks()
   const bad = packs.map((p) => [p.id, validatePack(p)]).filter(([, e]) => e.length)
   check('Region packs: all 12 listed and every pack passes the schema rules', packs.length === 12 && REGION_INDEX.regions.length === 12 && !bad.length, JSON.stringify(bad).slice(0, 200))
-  check('Region packs: Puducherry is the default; live regions are Puducherry, Mahabalipuram, Madurai and Rameswaram', DEFAULT_REGION_ID === 'puducherry' && packs.filter((p) => p.status === 'live').map((p) => p.id).join() === 'puducherry,mahabalipuram,madurai,rameswaram')
+  check('Region packs: Puducherry is the default; live regions are Puducherry, Mahabalipuram, Madurai, Rameswaram and Kanyakumari', DEFAULT_REGION_ID === 'puducherry' && packs.filter((p) => p.status === 'live').map((p) => p.id).join() === 'puducherry,mahabalipuram,madurai,rameswaram,kanyakumari')
   check('Region packs: planned regions hold no data at all (every dataset Not known)', packs.filter((p) => p.status === 'planned').every((p) => Object.values(p.datasets).every((d) => d.status === 'not_known' && d.provenance.verification === 'not_known') && !p.transport && !p.booking))
   check('Region packs: every planned map centre is sourced (Wikidata, CC0) and inside its bounds', packs.filter((p) => p.status === 'planned').every((p) => /wikidata\.org\/wiki\/Q\d+/.test(p.map.provenance.source_url) && p.map.provenance.licence === 'CC0 1.0' && !validatePack(p).length))
   const pud = getPack('puducherry')
@@ -317,6 +318,13 @@ export function runSelfTest() {
       && /^https:\/\/www\.(wikidata|openstreetmap)\.org\//.test(p.location_source)
       && (/^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website) ? /Wikipedia/.test(p.source_label) : /OpenStreetMap/.test(p.source_label) && p.website === p.location_source))
     && rmPlaces.filter((p) => p.photo.file).every((p) => placePhotoCreditsJson[p.id]))
+  const kkPack = getPack('kanyakumari'), [[kkS, kkW], [kkN, kkE]] = kkPack.map.bounds
+  check('Kanyakumari: 21 places inside the map bounds, each with a sourced position and link, no spend invented, Wikipedia or a marked note',
+    kkPlaces.length === 21 && new Set(kkPlaces.map((p) => p.id)).size === 21 && kkPlaces[0].id === 'kk-vivekananda-rock-memorial'
+    && kkPlaces.every((p) => p.region === 'kanyakumari' && p.lat > kkS && p.lat < kkN && p.lng > kkW && p.lng < kkE && p.est_spend_inr === null
+      && /^https:\/\/(www\.wikidata\.org|www\.openstreetmap\.org|en\.wikipedia\.org)\//.test(p.location_source)
+      && (/^Wikipedia/.test(p.source_label) ? /^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website) : /Yatra Pulse note/.test(p.source_label)))
+    && kkPlaces.filter((p) => p.photo.file).every((p) => placePhotoCreditsJson[p.id]))
   check('Entrance: every fee names a place that exists and a source', Object.entries(ENTRANCE).every(([id, e]) => (byId(id) || mbPlaces.some((p) => p.id === id)) && e.source?.label && (e.free || e.adult > 0)))
   const ids = (r) => r.suggestions.map((x) => x.place.id)
   const cat = (id) => places.find((p) => p.id === id)?.category
