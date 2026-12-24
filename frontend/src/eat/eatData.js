@@ -24,6 +24,10 @@ export function fromApi(r) {
     id: r.id, name: r.name, area: r.area || null, address: r.address || null, lat: r.lat ?? null, lng: r.lng ?? null,
     cuisines: Array.isArray(r.cuisines) ? r.cuisines : [], cost_for_two: r.cost_for_two ?? null,
     source_label: r.source_label || 'IndiaRestros', source_url: r.source_url || null, as_of: r.as_of || null,
+    menu_source: r.menu_source && r.menu_source.label ? {
+      label: String(r.menu_source.label), as_of: r.menu_source.as_of || null,
+      url: /^https:\/\//.test(r.menu_source.url || '') ? r.menu_source.url : null,
+    } : null,
     dishes: (r.dishes || []).map(normDish).filter((d) => d.name),
   }
 }

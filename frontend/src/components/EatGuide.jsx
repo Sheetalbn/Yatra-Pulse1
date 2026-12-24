@@ -301,9 +301,26 @@ function Strip({ r, open, onOpen, onMenu, wide }) {
           <p className="mt-1 text-sm text-white/85">{r.cost_for_two != null ? `About ${rupees(r.cost_for_two)} for two · ` : ''}{priced.length} dishes priced</p>
           <button type="button" onClick={onMenu} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--eat-sun)] px-4 font-bold text-[var(--eat-night)]"><BookOpen size={16} aria-hidden /> Open the menu</button>
           {photo && <p className="mt-2 text-[10px] text-white/55">Photo: a similar {lead.name}, Wikimedia Commons</p>}
+          {r.menu_source && <SourceCredit r={r} />}
         </div>
       )}
     </li>
+  )
+}
+
+const shortDate = (iso) => { const d = iso ? new Date(`${iso}T00:00:00`) : null; return d && !Number.isNaN(+d) ? d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : null }
+
+/** IndiaRestros asks apps to credit the restaurant's page and the data source. */
+function SourceCredit({ r }) {
+  const src = r.menu_source
+  const when = shortDate(src.as_of)
+  const link = 'underline decoration-white/40 underline-offset-2 hover:text-white'
+  return (
+    <p className="mt-1.5 text-[10px] text-white/60" data-testid="eat-credit">
+      Menu: {src.url ? <a className={link} href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a> : src.label}{when ? `, ${when}` : ''}
+      {' · via '}{r.source_url ? <a className={link} href={r.source_url} target="_blank" rel="noopener noreferrer">IndiaRestros</a> : 'IndiaRestros'}
+      {' · prices may have changed'}
+    </p>
   )
 }
 

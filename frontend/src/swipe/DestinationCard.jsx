@@ -2,12 +2,14 @@
 // Drag follows the finger through Motion values (no React state per frame), so the deck never re-renders while dragging.
 import { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { motion, useMotionValue, useTransform, animate, useReducedMotion, useIsPresent } from 'motion/react'
-import { Heart, MapPin, Leaf, Flame, X, Ticket } from 'lucide-react'
+import { Heart, MapPin, Leaf, Flame, X, Ticket, Accessibility, AlertTriangle } from 'lucide-react'
 import { usePlacePhoto } from '../api/photos.js'
 import { PlaceArt } from '../components/ImmersiveCard.jsx'
 import { CATEGORY_LABEL } from '../components/ui.jsx'
 import { entranceFor } from '../data/entranceFees.js'
 import { formatWalk } from '../utils/geo.js'
+import { placeMeetsProfile } from '../utils/mobilityRules.js'
+import { needsLabel, isStandard } from '../utils/needs.js'
 import { PHYSICS, resolveRelease } from './engine.js'
 
 const distanceText = (m) => (m == null ? null : m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`)
@@ -51,6 +53,8 @@ function DestinationCardImpl({ place, isTop, stackIndex, mode, profile, returnFr
   const entrance = entranceFor(place)
   const dist = distanceText(place.distance_m)
   const cat = place.stay_type || CATEGORY_LABEL[place.category] || 'Place'
+  const fit = placeMeetsProfile(place, profile)
+  const capped = place.at_calm_limit
 
   return (
     <motion.article
@@ -105,10 +109,18 @@ function DestinationCardImpl({ place, isTop, stackIndex, mode, profile, returnFr
           <h2 className="font-serif text-[30px] leading-[1.05] tracking-[-0.01em] [text-wrap:balance]">{place.name}</h2>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] font-medium text-white/90">
             {quiet
-              ? <span className="inline-flex items-center gap-1"><Leaf size={15} aria-hidden /> {place.peace_score}/10 quiet</span>
+              ? <span className="inline-flex items-center gap-1"><Leaf size={15} aria-hidden /> Peace {place.peace_score}/10</span>
               : <span className="inline-flex items-center gap-1"><Flame size={15} aria-hidden /> {place.popularity_score} popularity</span>}
             {dist && <span className="inline-flex items-center gap-1"><MapPin size={15} aria-hidden /> {dist}<span className="sr-only">, {formatWalk(place.distance_m, profile)}</span></span>}
           </p>
+          {capped ? (
+            <p className="mt-2 flex items-start gap-1.5 text-[13px] text-teal-100"><Leaf size={14} className="mt-0.5 shrink-0" aria-hidden />At its calm limit today{place.calm_alternative ? `. Try ${place.calm_alternative.name}` : ''}.</p>
+          ) : !isStandard(profile) && (
+            <p className={`mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold backdrop-blur-md ${fit.ok ? 'bg-[#F3C75F]/25 text-[#FCEFC7] ring-1 ring-[#F3C75F]/40' : 'bg-[#EE725F]/30 text-white ring-1 ring-[#EE725F]/50'}`}>
+              {fit.ok ? <Accessibility size={13} aria-hidden /> : <AlertTriangle size={13} aria-hidden />}
+              {fit.ok ? `Works for ${needsLabel(profile, { short: true })}` : fit.reason}
+            </p>
+          )}
           <p className="mt-2 flex flex-wrap gap-1.5 text-[13px]">
             <span className="rounded-full bg-white/15 px-2.5 py-1 backdrop-blur-sm">{cat}</span>
             {entrance && <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 backdrop-blur-sm"><Ticket size={13} aria-hidden />{entrance.short}</span>}
@@ -116,14 +128,20 @@ function DestinationCardImpl({ place, isTop, stackIndex, mode, profile, returnFr
           {photo?.credit && <p className="mt-2 truncate text-[10px] text-white/55">Photo: {photo.credit}</p>}
         </div>
         {isTop && (
+          <div className="flex shrink-0 flex-col items-center gap-2.5">
+          <button type="button" aria-label={`Skip ${place.name}`} onPointerDownCapture={(e) => e.stopPropagation()}
+            onClick={(e) => { e.stopPropagation(); fling('left') }}
+            className="grid h-11 w-11 place-items-center rounded-full bg-black/35 text-white ring-1 ring-white/30 backdrop-blur-md transition active:scale-90">
+            <X size={20} aria-hidden />
+          </button>
           <button type="button" aria-label={`Save ${place.name}`} onPointerDownCapture={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); fling('right') }}
             className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white text-[#0F3D33] shadow-lg transition active:scale-90">
             <Heart size={24} aria-hidden />
           </button>
+          </div>
         )}
       </div>
-      {isTop && <span className="sr-only"><X /></span>}
     </motion.article>
   )
 }
