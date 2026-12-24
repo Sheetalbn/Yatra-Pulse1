@@ -1,12 +1,13 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue } from 'motion/react'
 import { Compass, Navigation, Heart, Info, Flame, Leaf, SlidersHorizontal, RotateCcw, Undo2, Users, X, MapPin, Droplets, Toilet, IndianRupee, Loader2, Map as MapIcon, Flag, List } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
-import { getDiscoveryFeed, recordSwipe, recordView, getNearbyFacilities, getBenchmarks } from '../api/client.js'
+import { getDiscoveryFeed, recordView, getNearbyFacilities, getBenchmarks } from '../api/client.js'
 import { CATEGORY_FILTERS, BUDGET_ANY, budgetText, tipsFor } from '../utils/feedRules.js'
 import { FACILITY_TYPES } from '../utils/mobilityRules.js'
 import { formatWalk } from '../utils/geo.js'
-import SwipeCard, { SwipeButtons } from './SwipeCard.jsx'
+import { SwipeButtons } from './SwipeCard.jsx'
+import SwipeStack from '../swipe/SwipeStack.jsx'
 import GroupSwipe from './GroupSwipe.jsx'
 import { Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, CategoryTips, inr, ErrorState, errorText, EmeraldPanel, WebsiteLink, AddressLine, EntranceLine } from './ui.jsx'
 import AccessFacts from './AccessFacts.jsx'
@@ -20,7 +21,6 @@ import MobileDiscover from './MobileDiscover.jsx'
 import { useMediaQuery, PHONE_QUERY } from '../utils/useMediaQuery.js'
 
 // Three.js is ~500 KB: load the Pulse Pin mascot separately so the cards appear first.
-const RobotStage = lazy(() => import('./RobotStage.jsx'))
 
 const RADII = [
   { id: null, label: 'Any distance' },
@@ -52,13 +52,6 @@ export default function SwipeDeck() {
     setDarkPage(!isPhone && !groupOpen && !listView && !comingSoon)
     return () => setDarkPage(false)
   }, [isPhone, groupOpen, listView, setDarkPage, comingSoon])
-  // One handle per card, keyed by place id. (A single shared ref broke after the
-  // first swipe: the departing card cleared it after the new top card had set it.)
-  const handles = useRef({})
-  const cardRef = (id) => (h) => { if (h) handles.current[id] = h; else if (handles.current[id]) delete handles.current[id] }
-  const topIdRef = useRef(null)
-  const topHandle = () => handles.current[topIdRef.current]
-  const robotRef = useRef(null)
   const deckRef = useRef(null)
   const dragX = useMotionValue(0) // shared with the buttons so they react to the drag
   const [burst, setBurst] = useState(null) // heart burst after a save
@@ -98,52 +91,32 @@ export default function SwipeDeck() {
   }, [reportsVersion]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const top = feed[index]
-  topIdRef.current = top?.id ?? null
-  const visible = feed.slice(index, index + 3)
 
   // Count a view when a capped hidden gem reaches the top of the deck.
   useEffect(() => {
     if (top?.daily_exposure_cap != null && !top.at_calm_limit) recordView(top.id)
   }, [top?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const handleSwiped = useCallback(
-    (dir) => {
-      const place = feed[index]
-      if (!place) return
-      recordSwipe(place.id, dir)
-      if (dir === 'right') saveOnly(place.id)
-      setHistory((h) => [...h, { id: place.id, dir }])
-      dragX.set(0)
-      robotRef.current?.setDrag(0)
-      robotRef.current?.react(dir === 'right' ? 'save' : 'skip')
-      if (dir === 'right') setBurst(Date.now())
-      setIndex((i) => i + 1)
-      announce(dir === 'right' ? `Saved ${place.name}` : `Skipped ${place.name}`)
-    },
-    [feed, index, saveOnly, announce],
-  )
+  // The new swipe engine (src/swipe) owns the deck; these mirror its progress for the bar and the empty state.
+  const stackApi = useRef(null)
+  const onProgress = useCallback((i, h) => { setIndex(i); setHistory(h) }, [])
+  const onDecision = useCallback((place, decision) => { if (decision === 'save') setBurst(Date.now()) }, [])
+  const swipe = useCallback((dir) => stackApi.current?.fling(dir), [])
+  const undo = () => stackApi.current?.undo()
 
-  const swipe = useCallback((dir) => topHandle()?.swipe(dir), []) // eslint-disable-line react-hooks/exhaustive-deps
-
-  // ← / → arrow keys
+  // keyboard: ← skip, → save, ↑ details, Backspace / Z undo
   useEffect(() => {
-    if (groupOpen) return
+    if (groupOpen) return undefined
     const onKey = (e) => {
-      if (detailsFor || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return
+      if (detailsFor || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) || e.target.isContentEditable) return
       if (e.key === 'ArrowRight') { e.preventDefault(); swipe('right') }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); swipe('left') }
-      if (e.key === 'ArrowUp') { e.preventDefault(); topHandle()?.flip() }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); swipe('left') }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); stackApi.current?.details() }
+      else if (e.key === 'Backspace' || e.key === 'z' || e.key === 'Z') { e.preventDefault(); undo() }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [swipe, detailsFor, groupOpen])
-
-  const undo = () => {
-    if (!history.length) return
-    setHistory((h) => h.slice(0, -1))
-    setIndex((i) => Math.max(0, i - 1))
-    announce('Brought back the last card')
-  }
 
   const toggleCategory = (id) => {
     if (id === 'all') return setCategories(['all'])
@@ -177,12 +150,11 @@ export default function SwipeDeck() {
     return (
       <>
         <MobileDiscover
-          feed={feed} index={index} visible={visible} top={top} loading={loading} loadError={loadError} load={load}
+          feed={feed} top={top} loading={loading} loadError={loadError} load={load}
           mode={mode} setMode={setMode} budgetMax={budgetMax} setBudgetMax={setBudgetMax} categories={categories}
-          toggleCategory={toggleCategory} radiusKm={radiusKm} setRadiusKm={setRadiusKm} cardRef={cardRef}
-          handleSwiped={handleSwiped} dragX={dragX} setDetailsFor={setDetailsFor} undo={undo} canUndo={history.length > 0}
+          toggleCategory={toggleCategory} radiusKm={radiusKm} setRadiusKm={setRadiusKm} stackApi={stackApi} onProgress={onProgress} onDecision={onDecision}
+          dragX={dragX} setDetailsFor={setDetailsFor} undo={undo} canUndo={history.length > 0}
           burst={burst} setBurst={setBurst} openGroup={() => setGroupOpen(true)} savedThisRound={savedThisRound}
-          robotRef={robotRef}
         />
         <AnimatePresence>
           {detailsFor && <DetailsDrawer place={detailsFor} onClose={() => setDetailsFor(null)} onSave={() => { setDetailsFor(null); swipe('right') }} />}
@@ -200,18 +172,15 @@ export default function SwipeDeck() {
     <>
     <div className="yp-stage relative -mx-3 -mt-4 overflow-hidden px-3 pb-8 font-display text-white md:-mx-8 md:-mt-6 md:px-8">
       {/* ================= Hero: copy + 3D guide ================= */}
-      <section className="yp-hero relative z-[2] mx-auto grid max-w-[1344px] items-center gap-2 pt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:pt-8" aria-label="Welcome">
-        <Suspense fallback={<div className="relative h-[280px] sm:h-[340px] md:order-2 md:h-[440px]"><div className="robot-loader absolute left-1/2 top-1/2" /></div>}>
-          <RobotStage ref={robotRef} className="h-[280px] sm:h-[340px] md:order-2 md:h-[440px]" />
-        </Suspense>
-        <div className="yp-copy mx-auto max-w-[600px] text-center md:order-1 md:mx-0 md:text-left">
+      <section className="yp-hero relative z-[2] mx-auto max-w-[1344px] pt-4 md:pt-8" aria-label="Welcome">
+        <div className="yp-copy mx-auto max-w-[720px] text-center">
           <h1 className="reveal d1 text-[clamp(36px,9.2vw,56px)] font-bold leading-[1.04] tracking-[-0.025em] md:text-[clamp(38px,3.6vw,56px)]">
             {(() => { const [first, ...rest] = regionLabel(region, 'discover_title').split(' '); return <>{first}<br />{rest.join(' ')}</> })()}
           </h1>
           <p className="reveal d2 mt-4 text-[clamp(17px,1.65vw,22px)] leading-[1.55] text-[#b7c6bd] md:mt-[26px]">
             Swipe right to save a place, left to skip it.
           </p>
-          <div className="reveal d3 mt-[26px] flex flex-wrap items-center justify-center gap-3 md:mt-9 md:justify-start">
+          <div className="reveal d3 mt-[26px] flex flex-wrap items-center justify-center gap-3 md:mt-9">
             <button type="button" onClick={startSwiping} className="btn-try">Start swiping</button>
             <button type="button" onClick={() => setGroupOpen(true)}
               className="inline-flex h-[54px] items-center gap-2 rounded-full px-6 text-base font-semibold text-[#e9e1cc] ring-1 ring-white/15 transition hover:bg-white/5 hover:text-white">
@@ -301,26 +270,22 @@ export default function SwipeDeck() {
               <div className="grid h-full place-items-center rounded-3xl bg-white/5 p-6">
                 <ErrorState dark title="Couldn't load places" message={errorText(loadError)} onRetry={load} />
               </div>
-            ) : top ? (
-              <AnimatePresence>
-                {visible
-                  .map((p, i) => (
-                    <SwipeCard
-                      key={p.id}
-                      ref={cardRef(p.id)}
-                      place={p}
-                      mode={mode}
-                      profile={profile}
-                      isTop={i === 0}
-                      stackIndex={i}
-                      onSwiped={handleSwiped}
-                      onDragX={(v) => { dragX.set(v); robotRef.current?.setDrag(v) }}
-                      onDetails={() => setDetailsFor(p)}
-                      onFlip={() => robotRef.current?.react('flip')}
-                    />
-                  ))
-                  .reverse()}
-              </AnimatePresence>
+            ) : feed.length ? (
+              <>
+                <SwipeStack feed={feed} mode={mode} profile={profile} apiRef={stackApi} dragX={dragX}
+                  onDetails={setDetailsFor} onProgress={onProgress} onDecision={onDecision} />
+                {!top && (
+                  <div className="absolute inset-0 grid place-items-center rounded-[30px] bg-white p-8 text-center ring-1 ring-slate-200">
+                    <div>
+                      <p className="text-lg font-bold text-slate-900">You&apos;ve seen every place here</p>
+                      <p className="mt-1 text-sm text-slate-600">You saved {savedThisRound} this round. Undo brings back the last card.</p>
+                      <button type="button" onClick={load} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand-700 px-5 text-sm font-bold text-white">
+                        <RotateCcw size={18} aria-hidden /> Start over
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
             ) : (
               <div className="card-surface grid h-full place-items-center rounded-3xl bg-white p-8 text-center ring-1 ring-slate-200">
                 <div>
@@ -337,7 +302,7 @@ export default function SwipeDeck() {
             )}
           </div>
 
-          <SwipeButtons dark dragX={dragX} disabled={!top || loading} onSkip={() => swipe('left')} onSave={() => swipe('right')} onFlip={() => topHandle()?.flip()} />
+          <SwipeButtons dark dragX={dragX} disabled={!top || loading} onSkip={() => swipe('left')} onSave={() => swipe('right')} onFlip={() => stackApi.current?.details()} />
           <div className="mt-3 flex items-center justify-center gap-4 text-sm text-[#b7c6bd]">
             {top && (
               <button type="button" onClick={() => setDetailsFor(top)} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl px-3 font-semibold text-[#e9e1cc] hover:bg-white/5 hover:text-white">

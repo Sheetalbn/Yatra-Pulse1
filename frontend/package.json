@@ -12,7 +12,8 @@
     "test:e2e": "bash tests/run-all.sh",
     "stub": "node tests/contract-stub/server.mjs",
     "build:preview": "vite build --mode preview --outDir dist-preview",
-    "test:unit": "vitest run src"
+    "test:unit": "vitest run src",
+    "lint:undef": "oxlint -D no-undef --env browser src"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
@@ -30,8 +31,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-leaflet": "^5.0.0",
-    "tailwindcss": "^4.3.5",
-    "three": "^0.169.0"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

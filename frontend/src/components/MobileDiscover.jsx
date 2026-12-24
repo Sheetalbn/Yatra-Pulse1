@@ -2,7 +2,7 @@
 // Top: glass buttons (group, undo, filters) and a Popular / Quiet pill.
 // Middle: ImmersiveCard stack. Bottom: the app's floating glass tab bar.
 // All state and handlers come from SwipeDeck, so behaviour is identical to desktop.
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import RegionChip from './RegionChip.jsx'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
@@ -11,15 +11,13 @@ import { setA11yPref } from '../state/a11yPrefs.js'
 import { useApp } from '../state/AppContext.jsx'
 import { CATEGORY_FILTERS, BUDGET_ANY, tipsFor } from '../utils/feedRules.js'
 import { NEEDS } from '../utils/needs.js'
-import ImmersiveCard, { PlaceArt } from './ImmersiveCard.jsx'
+import { PlaceArt } from './ImmersiveCard.jsx'
+import SwipeStack from '../swipe/SwipeStack.jsx'
 import { usePlacePhoto } from '../api/photos.js'
 import DataSourcePill from './DataSourcePill.jsx'
 import LiveClock from './LiveClock.jsx'
 import { ErrorState, errorText, inr, CategoryTips } from './ui.jsx'
-import { useMediaQuery } from '../utils/useMediaQuery.js'
 
-// The 3D guide loads separately (Three.js is large) so the cards show first.
-const RobotStage = lazy(() => import('./RobotStage.jsx'))
 
 const RADII = [
   { id: null, label: 'Any' },
@@ -39,15 +37,13 @@ function GlassBtn({ label, onClick, children, badge, disabled }) {
 }
 
 export default function MobileDiscover({
-  feed, index, visible, top, loading, loadError, load, mode, setMode,
+  feed, top, loading, loadError, load, mode, setMode,
   budgetMax, setBudgetMax, categories, toggleCategory, radiusKm, setRadiusKm,
-  cardRef, handleSwiped, dragX, setDetailsFor, undo, canUndo, burst, setBurst, openGroup, savedThisRound, robotRef,
+  stackApi, onProgress, onDecision, dragX, setDetailsFor, undo, canUndo, burst, setBurst, openGroup, savedThisRound,
 }) {
-  const { profile, setProfile, toggleNeed, focusFacilityOnMap, setImmersive } = useApp()
+  const { profile, setProfile, toggleNeed, setImmersive } = useApp()
   const [sheet, setSheet] = useState(false)
-  // Show the 3D guide above the card when the phone screen is tall enough.
-  const showRobot = useMediaQuery('(min-height: 700px)')
-  const deckTop = showRobot ? 'top-[calc(max(12px,env(safe-area-inset-top))+132px)]' : 'top-[calc(max(12px,env(safe-area-inset-top))+64px)]'
+  const deckTop = 'top-[calc(max(12px,env(safe-area-inset-top))+104px)]'
 
   // Hide the normal phone header and preset bar while this screen is up.
   useEffect(() => {
@@ -68,7 +64,6 @@ export default function MobileDiscover({
         )}
       </AnimatePresence>
       <div className="absolute inset-0 bg-linear-to-b from-black/40 via-transparent to-black/70" aria-hidden />
-      {showRobot && <div className="absolute inset-x-0 top-0 h-[300px] bg-linear-to-b from-[#06201a] via-[#06201a]/95 to-transparent" aria-hidden />}
 
       {/* top bar */}
       <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-4 pt-[max(12px,env(safe-area-inset-top))]">
@@ -93,15 +88,6 @@ export default function MobileDiscover({
         <RegionChip variant="glass" className="pointer-events-auto" />
       </div>
 
-      {/* 3D Pulse Pin: leans with your swipe and reacts to save/skip/flip */}
-      {showRobot && (
-        <div className="pointer-events-none absolute inset-x-0 z-[5] top-[calc(max(12px,env(safe-area-inset-top))+30px)] h-[112px]">
-          <Suspense fallback={null}>
-            <RobotStage ref={robotRef} className="mx-auto h-full w-[200px]" />
-          </Suspense>
-        </div>
-      )}
-
       {/* deck */}
       <div className={`absolute inset-x-3 z-10 ${deckTop} bottom-[calc(env(safe-area-inset-bottom)+92px)]`} style={{ perspective: 1400 }}>
         {loading ? (
@@ -112,25 +98,19 @@ export default function MobileDiscover({
           <div className="grid h-full place-items-center rounded-[34px] bg-white/5 p-6 ring-1 ring-white/10">
             <ErrorState dark title="Couldn't load places" message={errorText(loadError)} onRetry={load} />
           </div>
-        ) : top ? (
+        ) : feed.length ? (
           <>
-            {visible.map((p, i) => (
-              <ImmersiveCard
-                key={p.id}
-                ref={cardRef(p.id)}
-                place={p}
-                mode={mode}
-                profile={profile}
-                isTop={i === 0}
-                stackIndex={i}
-                onSwiped={handleSwiped}
-                onDragX={(v) => { dragX.set(v); robotRef?.current?.setDrag(v) }}
-                onFlip={() => robotRef?.current?.react('flip')}
-                onDetails={() => setDetailsFor(p)}
-                onRoute={() => focusFacilityOnMap(p.id, { route: true })}
-              />
-            )).reverse()}
-            <p className="sr-only" aria-live="polite">{`Card ${index + 1} of ${feed.length}`}</p>
+            <SwipeStack feed={feed} mode={mode} profile={profile} apiRef={stackApi} dragX={dragX}
+              onDetails={setDetailsFor} onProgress={onProgress} onDecision={onDecision} />
+            {!top && (
+              <div className="absolute inset-0 grid place-items-center rounded-[30px] bg-[#0b2a23] p-8 text-center ring-1 ring-white/10">
+                <div>
+                  <p className="text-2xl font-semibold">That&apos;s every place</p>
+                  <p className="mt-2 text-sm text-white/70">You saved {savedThisRound} this round. Undo brings back the last card.</p>
+                  <button type="button" onClick={load} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-gold-500 px-5 font-semibold text-brand-900"><RotateCcw size={17} aria-hidden />Start over</button>
+                </div>
+              </div>
+            )}
           </>
         ) : (
           <div className="grid h-full place-items-center rounded-[34px] bg-white/5 p-8 text-center ring-1 ring-white/10">
