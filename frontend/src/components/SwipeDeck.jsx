@@ -12,6 +12,9 @@ import StoryPlayer from './StoryPlayer.jsx'
 import { Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, CategoryTips, inr, ErrorState, errorText, EmeraldPanel, WebsiteLink, AddressLine } from './ui.jsx'
 import AccessFacts from './AccessFacts.jsx'
 import PlaceList from './PlaceList.jsx'
+import RegionComingSoon from './RegionComingSoon.jsx'
+import { useRegion } from '../regions/current.js'
+import { regionLabel } from '../regions/registry.js'
 import { useA11yPrefs, setA11yPref } from '../state/a11yPrefs.js'
 import ReportStatus from './ReportStatus.jsx'
 import MobileDiscover from './MobileDiscover.jsx'
@@ -43,11 +46,13 @@ export default function SwipeDeck() {
   const isPhone = useMediaQuery(PHONE_QUERY)
   const { listView } = useA11yPrefs()
   const { setDarkPage } = useApp()
+  const region = useRegion()
+  const comingSoon = region?.status !== 'live'
   // Desktop Discover: paint the whole page emerald (no ivory strips around the hero).
   useEffect(() => {
-    setDarkPage(!isPhone && !groupOpen && !listView)
+    setDarkPage(!isPhone && !groupOpen && !listView && !comingSoon)
     return () => setDarkPage(false)
-  }, [isPhone, groupOpen, listView, setDarkPage])
+  }, [isPhone, groupOpen, listView, setDarkPage, comingSoon])
   // One handle per card, keyed by place id. (A single shared ref broke after the
   // first swipe: the departing card cleared it after the new top card had set it.)
   const handles = useRef({})
@@ -152,6 +157,9 @@ export default function SwipeDeck() {
 
   const savedThisRound = history.filter((h) => h.dir === 'right').length
 
+  // A region without surveyed places has nothing to swipe: say so honestly (never another region's cards).
+  if (comingSoon) return <RegionComingSoon screen="discover" />
+
   if (groupOpen) return <GroupSwipe onClose={() => setGroupOpen(false)} />
 
   if (listView) {
@@ -199,7 +207,7 @@ export default function SwipeDeck() {
         </Suspense>
         <div className="yp-copy mx-auto max-w-[600px] text-center md:order-1 md:mx-0 md:text-left">
           <h1 className="reveal d1 text-[clamp(36px,9.2vw,56px)] font-bold leading-[1.04] tracking-[-0.025em] md:text-[clamp(38px,3.6vw,56px)]">
-            Discover<br />Puducherry
+            {(() => { const [first, ...rest] = regionLabel(region, 'discover_title').split(' '); return <>{first}<br />{rest.join(' ')}</> })()}
           </h1>
           <p className="reveal d2 mt-4 text-[clamp(17px,1.65vw,22px)] leading-[1.55] text-[#b7c6bd] md:mt-[26px]">
             Swipe right to save a place, left to skip it.

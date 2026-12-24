@@ -14,9 +14,11 @@
     "build:preview": "vite build --mode preview --outDir dist-preview"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
     "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.3.5",
     "framer-motion": "^15.0.2",

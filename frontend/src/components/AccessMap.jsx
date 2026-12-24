@@ -21,6 +21,7 @@ import { useSession } from '../api/auth.js'
 import { toNeeds } from '../utils/needs.js'
 import { effectiveReliability } from '../utils/trustRules.js'
 import { CITY, GEOAPIFY_TILES_KEY } from '../config/env.js'
+import { useRegion } from '../regions/current.js'
 import { SectionTitle, Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, formatDate, CATEGORY_LABEL, ErrorState, LoadingState, errorText, AddressLine } from './ui.jsx'
 import { MenuButton } from './MenuSheet.jsx'
 import AccessFacts from './AccessFacts.jsx'
@@ -109,7 +110,10 @@ export default function AccessMap() {
   const [facilities, setFacilities] = useState(null)
   const [places, setPlaces] = useState([])
   const [types, setTypes] = useState([]) // [] = all
-  const [zoom, setZoom] = useState(CITY.zoom)
+  // Map area from the region pack (Puducherry: the same centre, zoom and bounds as before).
+  const region = useRegion()
+  const view = region?.map || CITY
+  const [zoom, setZoom] = useState(view.zoom)
   const [openOnly, setOpenOnly] = useState(false)
   const [layers, setLayers] = useState({ facilities: true, tourist: true, stores: true })
   const [selected, setSelected] = useState(null) // { kind: 'facility'|'place', id }
@@ -232,7 +236,9 @@ export default function AccessMap() {
 
   return (
     <div>
-      <SectionTitle icon={Accessibility} title="Yatra Access" subtitle="Pilot city Puducherry. Wheelchair access first; other needs through your accessibility profile." />
+      <SectionTitle icon={Accessibility} title="Yatra Access" subtitle={region?.status === 'live' && region.id === 'puducherry'
+        ? 'Pilot city Puducherry. Wheelchair access first; other needs through your accessibility profile.'
+        : `${region?.name}. Wheelchair access first; other needs through your accessibility profile.`} />
 
       {/* Filters */}
       <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
@@ -285,8 +291,15 @@ export default function AccessMap() {
             </div>
           )}
 
-          <MapContainer center={[CITY.center.lat, CITY.center.lng]} zoom={CITY.zoom} className={`h-full w-full ${NO_TILES ? 'yp-gridmap' : ''}`} zoomControl={false} attributionControl={false}
-            preferCanvas maxBounds={CITY.bounds} maxBoundsViscosity={0.8} minZoom={12} maxZoom={19}>
+          {region?.status !== 'live' && (
+            // Planned region: the map opens on it, but nothing is listed until it is surveyed.
+            <div className="absolute inset-x-2 top-2 z-[500] rounded-2xl bg-brand-900/95 p-3 text-gold-100 shadow-lg ring-1 ring-gold-500/30 backdrop-blur" role="status" data-testid="region-not-surveyed">
+              <p className="text-sm font-bold">{region?.name} · Coming soon</p>
+              <p className="mt-0.5 text-sm text-gold-100/80">0 places surveyed. Accessibility: Not surveyed. Missing data never means a place is accessible.</p>
+            </div>
+          )}
+          <MapContainer center={[view.center.lat, view.center.lng]} zoom={view.zoom} className={`h-full w-full ${NO_TILES ? 'yp-gridmap' : ''}`} zoomControl={false} attributionControl={false}
+            preferCanvas maxBounds={view.bounds} maxBoundsViscosity={0.8} minZoom={12} maxZoom={19}>
             {NO_TILES ? null : GEO_TILES ? (
               <TileLayer url={GEO_TILES} tileSize={512} zoomOffset={-1} maxNativeZoom={20} maxZoom={19} className="yp-tiles"
                 updateWhenIdle updateWhenZooming={false} keepBuffer={1} crossOrigin="anonymous" />

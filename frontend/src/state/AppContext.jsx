@@ -1,16 +1,20 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { CITY, SUPABASE_ENABLED, SUPABASE_URL, SUPABASE_ANON_KEY } from '../config/env.js'
+import { CITY, FEATURES, SUPABASE_ENABLED, SUPABASE_URL, SUPABASE_ANON_KEY } from '../config/env.js'
 import { LS, loadSavedIds, persistSavedIds } from '../api/client.js'
 import { toNeeds } from '../utils/needs.js'
+import { currentRegion, useRegion } from '../regions/current.js'
 
 const AppContext = createContext(null)
-const TABS = ['discover', 'price', 'plan', 'ask', 'access', 'saved', 'profile']
+// 'explore' (region picker) exists only with VITE_FEATURE_REGIONS on; 'eat' only with VITE_FEATURE_EAT_GUIDE on.
+const TABS = ['discover', 'price', 'plan', 'ask', 'access', 'saved', 'profile', ...(FEATURES.regions ? ['explore'] : []), ...(FEATURES.eatGuide ? ['eat'] : [])]
 
 export function AppProvider({ children }) {
   /* ---------- section 8 contract ---------- */
   // profile = array of access needs, e.g. ['wheelchair', 'parent']; [] = Standard
   const [profile, setProfileState] = useState(() => toNeeds(LS.get('profile', [])))
-  const [userLocation, setUserLocation] = useState(CITY.center)
+  // Start at the region's centre (Puducherry: the Promenade, as before).
+  const [userLocation, setUserLocation] = useState(() => currentRegion()?.map.center || CITY.center)
+  const region = useRegion()
   const [savedIds, setSavedIds] = useState(() => loadSavedIds())
   const [group, setGroup] = useState(null)
 
@@ -126,9 +130,18 @@ export function AppProvider({ children }) {
   }, [])
 
   const resetLocation = useCallback(() => {
-    setUserLocation(CITY.center)
+    setUserLocation(currentRegion()?.map.center || CITY.center)
     setGpsStatus('default')
   }, [])
+
+  // Switching region (only possible with VITE_FEATURE_REGIONS): start from that region's centre.
+  const firstRegion = useRef(region?.id)
+  useEffect(() => {
+    if (region?.id === firstRegion.current) return
+    firstRegion.current = region?.id
+    setUserLocation(region?.map.center || CITY.center)
+    setGpsStatus('default')
+  }, [region?.id]) // eslint-disable-line react-hooks/exhaustive-deps -- only a change of region matters
 
   // Optional Supabase auth — Guest mode when keys are missing; never crash.
   useEffect(() => {

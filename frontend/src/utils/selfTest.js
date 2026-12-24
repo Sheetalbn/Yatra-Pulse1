@@ -14,9 +14,18 @@ import { dedupePlaces, nameSimilarity, samePlace } from './placeIdentity.js'
 import { barriersOnRoute, routeVerdict, pointAlong, distanceToRoute } from './routeRules.js'
 import { clusterScreenPoints, haversine } from './geo.js'
 import { summarizeObservations } from './accessFacts.js'
+import { allPacks, getPack, validatePack, regionLabel, REGION_INDEX, DEFAULT_REGION_ID } from '../regions/registry.js'
+import { currentRegionId, setRegion } from '../regions/current.js'
+import { regionData } from '../regions/data.js'
+import { CITY } from '../config/env.js'
+import { RIDE_APPS, SCOOTER_DAY } from './tripRules.js'
+import * as pudSeed from '../data/puducherrySeed.js'
 import { parseRetryAfter, waitText } from '../state/rateLimit.js'
 import { isDue } from '../state/outbox.js'
 import { placeFacts, freshness, confidence, matchRequirements, makeObservation, lastConfirmed, reportAllowed, detailText } from './accessFacts.js'
+import { fillOrDrop, fromBundled, withMenus, hasMenu, normDish, chapterOf, dishOffers, signatureDishes, tableTicket, menuChapters, moods as eatMoods, MIN_PRICED_DISHES } from '../eat/eatModel.js'
+import { restaurantMenus as eatMenus } from '../data/restaurantMenus.js'
+import { ootyFoodSpots, spotPrice } from '../data/ootyFoodSpots.js'
 
 const PROMENADE = { lat: 11.9338, lng: 79.8342 }
 
@@ -213,6 +222,73 @@ export function runSelfTest() {
   check('Wait text reads naturally', waitText(1) === '1 second' && waitText(45) === '45 seconds' && waitText(60) === '1 minute' && waitText(61) === '2 minutes')
   check('Outbox holds an item until the server says it may retry', isDue({}, t0) && !isDue({ next_try_at: '2026-12-21T10:01:00Z' }, t0) && isDue({ next_try_at: '2026-12-21T09:59:00Z' }, t0))
 
+  // Region packs (Tamil Nadu item 1): every pack valid; Puducherry identical to the old constants
+  const packs = allPacks()
+  const bad = packs.map((p) => [p.id, validatePack(p)]).filter(([, e]) => e.length)
+  check('Region packs: all 12 listed and every pack passes the schema rules', packs.length === 12 && REGION_INDEX.regions.length === 12 && !bad.length, JSON.stringify(bad).slice(0, 200))
+  check('Region packs: Puducherry is the default and the only live region', DEFAULT_REGION_ID === 'puducherry' && packs.filter((p) => p.status === 'live').map((p) => p.id).join() === 'puducherry')
+  check('Region packs: planned regions hold no data at all (every dataset Not known)', packs.filter((p) => p.status === 'planned').every((p) => Object.values(p.datasets).every((d) => d.status === 'not_known' && d.provenance.verification === 'not_known') && !p.transport && !p.booking))
+  check('Region packs: every planned map centre is sourced (Wikidata, CC0) and inside its bounds', packs.filter((p) => p.status === 'planned').every((p) => /wikidata\.org\/wiki\/Q\d+/.test(p.map.provenance.source_url) && p.map.provenance.licence === 'CC0 1.0' && !validatePack(p).length))
+  const pud = getPack('puducherry')
+  check('Golden: map centre, zoom, bounds and search area are the old constants', JSON.stringify(CITY) === JSON.stringify({ name: 'Puducherry', center: { lat: 11.9338, lng: 79.8342 }, zoom: 15, bounds: [[11.8, 79.68], [12.06, 79.92]] })
+    && JSON.stringify(pud.map.search_rect) === JSON.stringify({ west: 79.68, south: 11.8, east: 79.92, north: 12.06 }))
+  const OLD_RIDE_APPS = [
+    { id: 'rapido-bike', app: 'Rapido', ride: 'Bike taxi', cls: 'bike', seats: 1, base: 20, perKm: 6, perMin: 0.5, minFare: 30, pickup: 4 },
+    { id: 'uber-moto', app: 'Uber', ride: 'Moto', cls: 'bike', seats: 1, base: 22, perKm: 6.5, perMin: 0.5, minFare: 30, pickup: 5 },
+    { id: 'rapido-auto', app: 'Rapido', ride: 'Auto', cls: 'auto', seats: 3, base: 30, perKm: 14, perMin: 1, minFare: 40, pickup: 5 },
+    { id: 'uber-auto', app: 'Uber', ride: 'Auto', cls: 'auto', seats: 3, base: 30, perKm: 15, perMin: 1, minFare: 45, pickup: 6 },
+    { id: 'ola-auto', app: 'Ola', ride: 'Auto', cls: 'auto', seats: 3, base: 35, perKm: 15, perMin: 1, minFare: 45, pickup: 6 },
+    { id: 'rapido-cab', app: 'Rapido', ride: 'Cab Economy', cls: 'cab', seats: 4, base: 55, perKm: 13, perMin: 1.5, minFare: 90, pickup: 8 },
+    { id: 'uber-go', app: 'Uber', ride: 'Go', cls: 'cab', seats: 4, base: 60, perKm: 15, perMin: 1.5, minFare: 100, pickup: 7 },
+    { id: 'ola-mini', app: 'Ola', ride: 'Mini', cls: 'cab', seats: 4, base: 60, perKm: 15, perMin: 1.5, minFare: 100, pickup: 8 },
+    { id: 'uber-xl', app: 'Uber', ride: 'XL', cls: 'suv', seats: 6, base: 90, perKm: 21, perMin: 2, minFare: 160, pickup: 10 },
+    { id: 'ola-suv', app: 'Ola', ride: 'SUV', cls: 'suv', seats: 6, base: 90, perKm: 20, perMin: 2, minFare: 150, pickup: 11 },
+  ]
+  check('Golden: ride-app estimates, scooter rent, bus fallback and metro note unchanged', JSON.stringify(RIDE_APPS) === JSON.stringify(OLD_RIDE_APPS) && SCOOTER_DAY.min === 300 && SCOOTER_DAY.max === 450
+    && pud.transport.fallback_bus_fare.min === 8 && pud.transport.fallback_bus_fare.max === 12 && pud.transport.metro_note === 'Puducherry has no metro. The town bus is the closest option'
+    && compareRideApps(5, 15, 2).length === 10 && pud.transport.provenance.verification === 'unverified')
+  const OLD_LINKS = ['https://www.redbus.in/bus-tickets/chennai-to-pondicherry', 'https://www.tnstc.in', 'https://www.redbus.in/bus-tickets/pondicherry-to-chennai', 'https://www.tnstc.in',
+    'https://www.redbus.in/buses/pondicherry-bus-tickets', 'https://www.redbus.com/bus-travels/puducherry-road-transport-corporation-prtc', 'https://www.abhibus.com/operator/5917/prtc']
+  check('Golden: bus booking journeys and links unchanged', pud.booking.trips.map((t) => t.label).join('|') === 'Chennai → Puducherry|Puducherry → Chennai|Other cities (Bengaluru, Karaikal…)'
+    && JSON.stringify(pud.booking.trips.flatMap((t) => t.links.map((l) => l.url))) === JSON.stringify(OLD_LINKS))
+  check('Golden: Puducherry wording unchanged', regionLabel(pud, 'discover_title') === 'Discover Puducherry' && regionLabel(pud, 'clock_place') === 'Puducherry' && regionLabel(pud, 'ask_scope') === 'Anywhere in Puducherry'
+    && regionLabel(pud, 'sample_bill') === 'Or try a sample Puducherry bill' && regionLabel(pud, 'pilot_note') === 'Pilot city: Puducherry' && regionLabel(pud, 'start_place') === 'Promenade')
+  check('Region data: Puducherry uses its original datasets; Chennai has none (never Puducherry\'s)', regionData('puducherry').places === pudSeed.places && regionData('puducherry').benchmarks === pudSeed.benchmarks
+    && regionData('chennai').places.length === 0 && regionData('chennai').benchmarks.length === 0 && regionData('nowhere').places.length === 0 && getPack('nowhere') === null && getPack('__proto__') === null)
+  check('Region flag off: always Puducherry, switching is ignored', currentRegionId() === 'puducherry' && setRegion('chennai') === false && currentRegionId() === 'puducherry')
+  check('Labels for a planned region are plain and honest', regionLabel(getPack('chennai'), 'discover_title') === 'Discover Chennai' && regionLabel(getPack('madurai'), 'ask_scope') === 'Anywhere in Madurai')
+
+  // Eat guide (flag VITE_FEATURE_EAT_GUIDE): only restaurants with menus; unknown prices never count
+  const eatAll = eatMenus.map((r) => fromBundled(r))
+  const eatRs = withMenus(eatAll)
+  check('Eat: only restaurants with a priced menu are kept', eatRs.length === eatAll.filter((r) => r.dishes.filter((d) => d.price != null).length >= MIN_PRICED_DISHES).length
+    && !hasMenu({ dishes: [{ price: 10 }, { price: 20 }, { price: null }] }) && hasMenu({ dishes: [{ price: 10 }, { price: 20 }, { price: 30 }] }) && eatRs.length > 0)
+  check('Eat: a missing or bad price stays null, never 0', normDish({ name: 'X', price: null }).price === null && normDish({ name: 'X', price: '₹ 120' }).price === 120
+    && normDish({ name: 'X', price: 0 }).price === null && normDish({ name: 'X', price: -5 }).price === null && normDish({ name: 'X', veg: 'unknown' }).veg === null)
+  const tk = tableTicket({ a: { dish: { name: 'a', price: 160 }, qty: 2 }, b: { dish: { name: 'b', price: null }, qty: 1 }, c: { dish: { name: 'c', price: 350 }, qty: 1 } })
+  check('Eat: table total adds priced dishes only and lists the rest apart', tk.total === 670 && tk.items === 4 && tk.unpriced.join() === 'b')
+  const eatFew = dishOffers([{ id: '1', name: 'A', dishes: [{ name: 'Masala Dosa', price: 90 }] }, { id: '2', name: 'B', dishes: [{ name: 'Dosa', price: 60 }] }], 'dosa')
+  const eatThree = dishOffers([1, 2, 3].map((i) => ({ id: String(i), name: `R${i}`, dishes: [{ name: 'Dosa', price: i * 50 }] })), 'dosa')
+  check('Eat: dish search is cheapest first; typical price only with 3+ menus', eatFew.offers.map((o) => o.dish.price).join() === '60,90' && eatFew.typical === null && eatThree.typical === 100)
+  check('Eat: chapters come from what the restaurant wrote', chapterOf('Veg 65 Starters', 'Gobi 65') === 'starters' && chapterOf('Milk Chai', 'Masala Chai') === 'drinks' && chapterOf('', 'Chicken Biryani') === 'rice' && chapterOf('', 'Zzz') === 'more')
+  const sig = signatureDishes(eatRs, 8)
+  check('Eat: spinning-table dishes are real menu lines with prices, one per restaurant', sig.length === 8 && sig.every((p) => p.dish.price != null && p.restaurant.dishes.includes(p.dish)) && new Set(sig.map((p) => p.restaurant.id)).size === 8)
+  check('Eat: every menu-book page holds each dish exactly once', eatRs.every((r) => menuChapters(r).reduce((n, c) => n + c.dishes.length, 0) === r.dishes.length))
+  check('Eat: moods only group restaurants that fit, 2 or more', eatMoods(eatRs).every((m) => m.restaurants.length >= 2 && m.restaurants.every(m.test)))
+
+  check('Ooty food spots: 19 unique places, team-list source, checked ones name an https source', ootyFoodSpots.length === 19 && new Set(ootyFoodSpots.map((x) => x.id)).size === 19
+    && new Set(ootyFoodSpots.map((x) => x.name.toLowerCase())).size === 19 && ootyFoodSpots.every((x) => !x.checked || (x.checked.length && x.checked.every((c) => c.url.startsWith('https://')) && x.checked_note)))
+  check('Ooty food spots: no price is made up; unknown says so', spotPrice({}) === 'Price not known' && spotPrice({ from: 80 }) === 'From ₹80' && spotPrice({ for_two: 1200, price: { min: 1, max: 2 } }) === 'About ₹1,200 for two'
+    && ootyFoodSpots.filter((x) => !x.price && !x.from && !x.for_two).map((x) => x.id).join() === 'iyengar-bakery-ooty,tea-factory-ooty,crown-bakery-ooty,hyderabad-biryani-house-ooty')
+  const est = fillOrDrop({ dishes: [
+    { name: 'Gobi 65', price: 160, chapter: 'starters' }, { name: 'Chilli Paneer', price: 200, chapter: 'starters' }, { name: 'Paneer 65', price: null, chapter: 'starters' },
+    { name: 'Mystery Shake', price: null, chapter: 'drinks' }, { name: 'Tea', price: 20, chapter: 'drinks' }] })
+  const estDish = est.dishes.find((d) => d.name === 'Paneer 65')
+  check('Eat: an unpriced dish is estimated from the same menu section, or removed', estDish?.price === 180 && estDish.estimate === true
+    && !est.dishes.some((d) => d.name === 'Mystery Shake') && est.dishes.length === 4 && eatRs.every((r) => r.dishes.every((d) => d.price != null)))
+  check('Eat: estimates never count as real prices', !hasMenu({ dishes: [{ price: 10 }, { price: 20 }, { price: 30, estimate: true }] })
+    && dishOffers([{ id: '1', name: 'A', dishes: [{ name: 'Dosa', price: 90, estimate: true }] }], 'dosa').count === 0
+    && tableTicket({ a: { dish: { name: 'a', price: 100, estimate: true }, qty: 1 } }).estimated === true)
   const failed = results.filter((r) => !r.pass).length
   console.log(`\n${results.length - failed}/${results.length} checks passed`)
   return { passed: results.length - failed, failed }

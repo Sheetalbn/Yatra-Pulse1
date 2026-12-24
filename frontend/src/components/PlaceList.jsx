@@ -1,6 +1,8 @@
 // List and search view for Discover (Improvements plan §1.5, §7): the same places as the card
 // deck, with no swiping. Works with keyboard and screen readers; every action is a button.
 import { useMemo, useState } from 'react'
+import { useRegion } from '../regions/current.js'
+import { regionLabel } from '../regions/registry.js'
 import { Search, Heart, Info, LayoutGrid } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { CATEGORY_FILTERS, tipsFor } from '../utils/feedRules.js'
@@ -10,6 +12,7 @@ import { useActiveRequirements } from './AccessFacts.jsx'
 import { Chip, DataBadge, placeSpend, PlaceNotes, CategoryTips, CATEGORY_LABEL, AccessBadges } from './ui.jsx'
 
 export default function PlaceList({ feed, loading, mode, setMode, categories, toggleCategory, onDetails, onCards }) {
+  const region = useRegion()
   const { savedIds, toggleSave, announce } = useApp()
   const [q, setQ] = useState('')
   const observations = useObservations()
@@ -22,7 +25,7 @@ export default function PlaceList({ feed, loading, mode, setMode, categories, to
   return (
     <section aria-label="Places list" className="mx-auto max-w-3xl">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-bold text-brand-900">Discover Puducherry</h1>
+        <h1 className="text-2xl font-bold text-brand-900">{regionLabel(region, 'discover_title')}</h1>
         <button type="button" onClick={onCards} className="inline-flex min-h-12 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-brand-800 ring-1 ring-slate-300 hover:bg-white">
           <LayoutGrid size={16} aria-hidden /> Switch to cards
         </button>

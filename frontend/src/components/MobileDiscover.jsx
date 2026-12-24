@@ -3,6 +3,7 @@
 // Middle: ImmersiveCard stack. Bottom: the app's floating glass tab bar.
 // All state and handlers come from SwipeDeck, so behaviour is identical to desktop.
 import { lazy, Suspense, useEffect, useState } from 'react'
+import RegionChip from './RegionChip.jsx'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Users, SlidersHorizontal, Undo2, X, Heart, RotateCcw, Check, List } from 'lucide-react'
@@ -86,9 +87,10 @@ export default function MobileDiscover({
         <GlassBtn label="Filters and access needs" onClick={() => setSheet(true)} badge={filtersOn}><SlidersHorizontal size={19} aria-hidden /></GlassBtn>
       </header>
 
-      {/* live Puducherry time, under the Group / Undo buttons */}
-      <div className="pointer-events-none absolute left-4 z-20 top-[calc(max(12px,env(safe-area-inset-top))+56px)]">
+      {/* live time in the region (IST), under the Group / Undo buttons; with regions on, the region chip too */}
+      <div className="pointer-events-none absolute left-4 z-20 flex items-center gap-2 top-[calc(max(12px,env(safe-area-inset-top))+56px)]">
         <LiveClock variant="glass" />
+        <RegionChip variant="glass" className="pointer-events-auto" />
       </div>
 
       {/* 3D Pulse Pin: leans with your swipe and reacts to save/skip/flip */}

@@ -408,6 +408,27 @@ Implemented in the team backend; full rules in the repo `README.md`.
 - `POST /api/menus/{place_id}/corrections` `{id, issue, item_name?, correct_price_inr?, note?, reporter_role}` → 201 `{id, review_status, duplicate}`. 20 per day per IP.
 - `POST /api/access/summary` `{place_id, attributes?, reports[]}` → `{summary, sentences[{text, report_ids, citations[{report_id, observed_at}]}], facts[], insufficient, method}`.
 
+## Eat guide (behind `EAT_GUIDE_ENABLED`, default off; 404 when off)
+
+- `GET /api/eat/restaurants?city=chennai&limit=20` → `{city, source_label: "IndiaRestros", source_url, status: ok|unavailable,
+  checked, left_out_without_menu, items: [{id, name, city, area, address, lat, lng, cuisines[], cost_for_two|null,
+  source_label, source_url, as_of, verification, dishes: [{name, price|null, veg|null, category}]}]}`. Only restaurants
+  with 3+ priced dishes. Cached 6 h (`INDIARESTROS_CACHE_TTL`). No phone numbers.
+- `GET /api/eat/dishes?q=dosa&city=chennai` → `{city, q, status, items: [{dish, price, veg, restaurant}]}`, cheapest first,
+  unpriced rows dropped.
+- Bad city or query: 422. IndiaRestros unreachable: `status: "unavailable"`, `items: []` (never another city's data).
+
+## Regions (Tamil Nadu item 1, behind `REGIONS_ENABLED`, default off)
+
+- `GET /api/regions/` → `{schema_version, updated_at, default_region: "puducherry", count, items: [{id, name, status:
+  live|planned, kind, district, state, pack_version, map: {center, zoom, bounds}, coverage: {<dataset>: verification}}]}`
+- `GET /api/regions/{id}` → the whole pack (`regions/<id>/region.json`). Both are 404 while the flag is off.
+- Optional `region` (query, or form field on `/api/scan-pay/analyze`) on `/api/places/`, `/api/menus/{place_id}`,
+  `/api/pricing/benchmark`. Absent or `puducherry`: the answer is byte-identical to before. A planned region:
+  `count: 0`, `items: []`, `verification: "not_known"`; the benchmark keeps its keys with every price `null`,
+  `sample_count: 0` and a note starting "Not known"; a scan compares against nothing. Never another region's data.
+  Unknown id, or any other region with the flag off: 404.
+
 ## Rate limits (improvement 1, behind flags)
 
 Any endpoint may answer **429 Too Many Requests** when `RATE_LIMITS_ENABLED` is on (and the v1.24 per-route limits

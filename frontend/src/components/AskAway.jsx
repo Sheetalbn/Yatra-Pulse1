@@ -2,6 +2,8 @@
 // ask, answer, reply, vote, sort (Hot / New / Top), filter by topic or place, report.
 // There are deliberately NO private messages: everything stays public.
 import { useEffect, useMemo, useState } from 'react'
+import { useRegion } from '../regions/current.js'
+import { regionLabel } from '../regions/registry.js'
 import {
   MessagesSquare, ArrowBigUp, ArrowBigDown, MessageCircle, Search, Plus, ArrowLeft, Flag, Trash2, MapPin, Loader2, CornerDownRight, ShieldCheck, EyeOff,
 } from 'lucide-react'
@@ -194,6 +196,7 @@ function Rules() {
 /* --------------------------------- composer --------------------------------- */
 
 function Composer({ onCancel, onPosted }) {
+  const region = useRegion()
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
   const [topic, setTopic] = useState('transport')
@@ -233,7 +236,7 @@ function Composer({ onCancel, onPosted }) {
         </label>
         <label className="text-sm font-semibold text-slate-800">Place <span className="font-normal text-slate-500">(optional)</span>
           <select value={placeId} onChange={(e) => setPlaceId(e.target.value)} className={`${field} min-h-12`}>
-            <option value="">Anywhere in Puducherry</option>
+            <option value="">{regionLabel(region, 'ask_scope')}</option>
             {places.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </label>

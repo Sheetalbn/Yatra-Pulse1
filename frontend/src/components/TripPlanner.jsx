@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import RegionComingSoon from './RegionComingSoon.jsx'
+import { useRegion } from '../regions/current.js'
+import { regionLabel } from '../regions/registry.js'
 import {
   Route as RouteIcon, Users, Minus, Plus, UtensilsCrossed, Clock, Trash2, Footprints, Bus, TrainFront, CarTaxiFront, Bike, Motorbike, Car,
   CarFront, ExternalLink, Sparkles, Landmark, Soup, ChevronDown, Heart, Wallet, Timer, Loader2, Star,
@@ -50,8 +53,15 @@ function loadPlan(me) {
 }
 
 export default function TripPlanner() {
+  // A region without surveyed places or transport data has nothing to plan with: say so honestly.
+  if (useRegion()?.status !== 'live') return <RegionComingSoon screen="plan" />
+  return <TripPlannerLive />
+}
+
+function TripPlannerLive() {
   const { profile, userLocation, gpsStatus, announce } = useApp()
-  const me = { id: 'me', name: gpsStatus === 'on' ? 'My current location (GPS)' : 'My location (Promenade)', lat: userLocation.lat, lng: userLocation.lng }
+  const startPlace = regionLabel(useRegion(), 'start_place') // Puducherry: "Promenade"
+  const me = { id: 'me', name: gpsStatus === 'on' ? 'My current location (GPS)' : `My location (${startPlace})`, lat: userLocation.lat, lng: userLocation.lng }
   const [plan, setPlan] = useState(() => loadPlan(me))
   const { people, budget, start, stops, legModes } = plan
   const update = (patch) => setPlan((p) => ({ ...p, ...(typeof patch === 'function' ? patch(p) : patch) }))

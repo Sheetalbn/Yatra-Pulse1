@@ -1,9 +1,11 @@
-// Real-time clock in Puducherry time (IST, Asia/Kolkata), shared by the whole app.
+// Real-time clock in the region's time (every region pack uses IST, Asia/Kolkata; the pack validator
+// enforces it, since these formatters are built once), shared by the whole app.
 // One timer for everyone: it ticks on the second (or minute) boundary and pauses
 // while the tab is hidden, then catches up as soon as it's visible again.
 import { useEffect, useState } from 'react'
+import { defaultPack } from '../regions/registry.js'
 
-export const CITY_TZ = 'Asia/Kolkata'
+export const CITY_TZ = defaultPack().timezone // 'Asia/Kolkata'
 
 const listeners = new Set()
 let timer = 0

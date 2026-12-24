@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 
 from backend.app.services import menu_ingestion as ing
+from backend.app.services import regions
 from backend.app.services.menu_store import get_menu_for_place
 from backend.app.services.ratelimit import limit
 
@@ -8,7 +9,9 @@ router = APIRouter()
 
 
 @router.get("/{place_id}")
-def get_menu(place_id: str):
+def get_menu(place_id: str, region: str | None = Query(None, description="Region pack id; default puducherry")):
+    if regions.is_planned(regions.resolve(region)):
+        return {"place_id": place_id, "count": 0, "items": [], "region": region, "verification": "not_known"}
     items = get_menu_for_place(place_id)
     return {"place_id": place_id, "count": len(items), "items": items}
 

@@ -1,4 +1,7 @@
 import { useNow, cityParts } from '../state/clock.js'
+import RegionComingSoon from './RegionComingSoon.jsx'
+import { useRegion } from '../regions/current.js'
+import { regionLabel } from '../regions/registry.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDownUp, Route as RouteIcon, Bus, Car, CarTaxiFront, Scale } from 'lucide-react'
 import { IndianRupee, ScanLine, Camera, Upload, FileText, ShieldCheck, Loader2, CheckCircle2, AlertTriangle, AlertOctagon, HelpCircle, Flag, Receipt, MessageCircleHeart, Plus, Trash2, Info } from 'lucide-react'
@@ -31,6 +34,12 @@ const VERDICT_STYLE = {
 }
 
 export default function PriceScanner() {
+  // Prices are only ever compared within the same region; a region without data shows "Not known".
+  if (useRegion()?.status !== 'live') return <RegionComingSoon screen="price" />
+  return <PriceScannerLive />
+}
+
+function PriceScannerLive() {
   const [tab, setTab] = useState('quick')
   return (
     <div>
@@ -55,6 +64,7 @@ export default function PriceScanner() {
 
 function QuickCheck() {
   const { announce, openReport, userLocation, gpsStatus } = useApp()
+  const startPlace = regionLabel(useRegion(), 'start_place')
   const [benchmarks, setBenchmarks] = useState([])
   const [distMode, setDistMode] = useState('places') // 'places' (From → To) | 'km'
   const [from, setFrom] = useState(null)
@@ -181,7 +191,7 @@ function QuickCheck() {
             </div>
             {distMode === 'places' ? (
               <>
-                <LocationPicker label="From" value={from} onChange={setFrom} myLocation={{ id: 'me', name: gpsStatus === 'on' ? 'My current location (GPS)' : 'My location (Promenade)', lat: userLocation.lat, lng: userLocation.lng }} />
+                <LocationPicker label="From" value={from} onChange={setFrom} myLocation={{ id: 'me', name: gpsStatus === 'on' ? 'My current location (GPS)' : `My location (${startPlace})`, lat: userLocation.lat, lng: userLocation.lng }} />
                 <div className="flex justify-center">
                   <button type="button" onClick={() => { setFrom(to); setTo(from) }} aria-label="Swap From and To" className="grid h-10 w-10 place-items-center rounded-full bg-white text-slate-700 ring-1 ring-slate-300"><ArrowDownUp size={16} aria-hidden /></button>
                 </div>
@@ -290,6 +300,7 @@ function RangeBar({ min, max, value }) {
 /* ================================ Scan Bill ================================ */
 
 function ScanBill() {
+  const region = useRegion()
   const { openReport, announce } = useApp()
   const [samples, setSamples] = useState([])
   const [preview, setPreview] = useState(null)
@@ -371,7 +382,7 @@ function ScanBill() {
           <input ref={camRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onFile} />
           <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onFile} />
           <div className="border-t border-slate-100 pt-3">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Or try a sample Puducherry bill</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{regionLabel(region, 'sample_bill')}</p>
             <div className="grid gap-2">
               {samples.map((s) => (
                 <button key={s.id} type="button" onClick={() => onSample(s.id)} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-slate-50 px-3 text-left text-sm font-semibold text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100">

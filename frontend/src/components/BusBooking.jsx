@@ -4,45 +4,23 @@
 // Links checked Dec 2026.
 import { useState } from 'react'
 import { Ticket, ExternalLink } from 'lucide-react'
+import { useRegion } from '../regions/current.js'
 
-const TRIPS = [
-  {
-    id: 'from-chennai', label: 'Chennai → Puducherry',
-    hint: 'About 3½ hours by road · government and private buses through the day',
-    links: [
-      { name: 'redBus', note: 'Compare times, seats & prices', url: 'https://www.redbus.in/bus-tickets/chennai-to-pondicherry' },
-      { name: 'TNSTC / SETC', note: 'Tamil Nadu government buses (official)', url: 'https://www.tnstc.in' },
-    ],
-  },
-  {
-    id: 'to-chennai', label: 'Puducherry → Chennai',
-    hint: 'Buses leave from the Puducherry New Bus Stand (Maraimalai Adigal Salai)',
-    links: [
-      { name: 'redBus', note: 'Compare times, seats & prices', url: 'https://www.redbus.in/bus-tickets/pondicherry-to-chennai' },
-      { name: 'TNSTC / SETC', note: 'Tamil Nadu government buses (official)', url: 'https://www.tnstc.in' },
-    ],
-  },
-  {
-    id: 'other', label: 'Other cities (Bengaluru, Karaikal…)',
-    hint: 'PRTC is Puducherry’s own government bus company',
-    links: [
-      { name: 'redBus · all Puducherry buses', note: 'Search any route to or from Puducherry', url: 'https://www.redbus.in/buses/pondicherry-bus-tickets' },
-      { name: 'PRTC on redBus', note: 'Puducherry Road Transport Corporation', url: 'https://www.redbus.com/bus-travels/puducherry-road-transport-corporation-prtc' },
-      { name: 'PRTC on AbhiBus', note: 'Official PRTC booking partner', url: 'https://www.abhibus.com/operator/5917/prtc' },
-    ],
-  },
-]
-
+// The journeys and links come from the region pack (regions/<id>/region.json → booking), with their
+// source and check date. Puducherry's are exactly the links used before. A region without booking data
+// shows no panel rather than another region's links.
 export default function BusBooking({ className = '', compact = false }) {
-  const [trip, setTrip] = useState(TRIPS[0].id)
+  const region = useRegion()
+  const TRIPS = region?.booking?.trips || []
+  const [trip, setTrip] = useState(TRIPS[0]?.id)
+  if (!TRIPS.length) return null
   const t = TRIPS.find((x) => x.id === trip) || TRIPS[0]
   return (
     <section aria-label="Book a bus ticket" className={`rounded-2xl bg-white p-3 ring-1 ring-gold-200 sm:p-4 ${className}`}>
       <h3 className="flex items-center gap-2 text-sm font-bold text-brand-900"><Ticket size={16} className="text-gold-600" aria-hidden /> Book a bus ticket</h3>
       {!compact && (
         <p className="mt-1 text-xs text-slate-600">
-          <b>Town buses</b> inside Puducherry don’t need booking. Get on and pay the conductor in cash.
-          For buses <b>between cities</b>, book here:
+          {townBusNote(region)} For buses <b>between cities</b>, book here:
         </p>
       )}
       <div role="radiogroup" aria-label="Which journey" className="mt-2 flex flex-wrap gap-1.5">
@@ -71,4 +49,11 @@ export default function BusBooking({ className = '', compact = false }) {
       <p className="mt-2 text-[11px] text-slate-500">Live prices, times and seats are shown on the booking site. Yatra Pulse doesn’t sell tickets or take any commission.</p>
     </section>
   )
+}
+
+/** "Town buses inside Puducherry don't need booking…" with "Town buses" in bold, from the pack. */
+function townBusNote(region) {
+  const note = region?.transport?.town_bus_booking_note || ''
+  if (!note.startsWith('Town buses')) return note
+  return <><b>Town buses</b>{note.slice('Town buses'.length)}</>
 }

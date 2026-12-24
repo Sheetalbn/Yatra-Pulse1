@@ -240,6 +240,17 @@ create table notifications (
 | Safety-critical changes (step-free entrance, ramp, door, lift, toilet) and any change to a known value start as `pending` and need a moderator. | Service layer; same list as `SAFETY_CRITICAL` in `accessFacts.js`. |
 | Confirmations count once per person (independent confirmations only). | `count(distinct reporter_id)` in the fact update. |
 
+## Region packs (Tamil Nadu item 1)
+
+Files, not tables, in `regions/` (schema `regions/schema/region-pack.schema.json`). A pack has `schema_version` (semver),
+`pack_version` (date, `YYYY.MM.DD`), `id`, `name`, `status` (`live` | `planned`), `kind`, `state`, `district`, `aliases`,
+`timezone` (Asia/Kolkata), `currency` (INR), `languages`, `map` (center, zoom, bounds, search_rect, provenance), `labels`,
+`transport`, `booking` and `datasets`: places, facilities, menus, benchmarks, tariffs, transport, bus_routes, areas,
+accessibility, barriers, community, climate. Each dataset and the map carry `provenance` = {source, source_url, as_of,
+verification: verified | community | unverified | sample | not_known, licence, note}. Rules: a planned pack holds no
+data (every dataset `not_known`); a record without a source must be `not_known`; one region never fills gaps from another.
+When this moves into the database every row gets `region_id` and the same provenance columns.
+
 ## Retention and deletion
 
 | Data | Kept | Then |

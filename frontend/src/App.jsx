@@ -9,6 +9,8 @@ import LoginPage from './components/LoginPage.jsx'
 import LiveClock from './components/LiveClock.jsx'
 import OfflineBanner from './components/OfflineBanner.jsx'
 import RateLimitBanner from './components/RateLimitBanner.jsx'
+import RegionChip from './components/RegionChip.jsx'
+import { useRegion } from './regions/current.js'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { useSession } from './api/auth.js'
 import { MotionConfig } from 'framer-motion'
@@ -20,6 +22,8 @@ const PriceScanner = lazy(() => import('./components/PriceScanner.jsx'))
 const TripPlanner = lazy(() => import('./components/TripPlanner.jsx'))
 const ProfileSettings = lazy(() => import('./components/ProfileSettings.jsx'))
 const AskAway = lazy(() => import('./components/AskAway.jsx'))
+const ExploreRegions = lazy(() => import('./components/ExploreRegions.jsx'))
+const EatGuide = lazy(() => import('./components/EatGuide.jsx'))
 const loadMap = () => import('./components/AccessMap.jsx')
 const AccessMap = lazy(loadMap)
 
@@ -43,11 +47,14 @@ const SCREENS = {
   saved: SavedItinerary,
   profile: ProfileSettings,
   ask: AskAway,
+  explore: ExploreRegions,
+  eat: EatGuide,
 }
 
 function Shell() {
   const { activeTab, announcement, reportTarget, immersive, darkPage } = useApp()
   useEffect(() => { checkHealth() }, []) // find out early whether the FastAPI backend is up
+  const region = useRegion()
   const Screen = SCREENS[activeTab] || SwipeDeck
 
   return (
@@ -60,8 +67,12 @@ function Shell() {
       <div className={`min-h-screen overflow-x-clip md:pl-64 ${darkPage ? 'md:bg-brand-900' : ''}`}>
         <div className={`${immersive ? 'max-md:hidden' : ''} sticky top-[65px] z-20 border-b ${darkPage ? 'md:border-gold-500/15 md:bg-brand-900/90' : ''} border-gold-200/60 bg-ivory/90 px-3 backdrop-blur md:top-0 md:px-8`}>
           <div className="mx-auto flex max-w-6xl items-center gap-3 py-1.5">
-            <span className={`hidden shrink-0 text-xs font-semibold uppercase tracking-wide sm:block ${darkPage ? 'md:text-gold-300' : 'text-slate-600'}`}>I'm travelling with</span>
-            <PresetBar dark={darkPage} />
+            <RegionChip dark={darkPage} />
+            {/* The Eat screen has no wheelchair / senior / baby filters, so the "I'm travelling with" bar is hidden there. */}
+            {activeTab !== 'eat' && <>
+              <span className={`hidden shrink-0 text-xs font-semibold uppercase tracking-wide sm:block ${darkPage ? 'md:text-gold-300' : 'text-slate-600'}`}>I'm travelling with</span>
+              <PresetBar dark={darkPage} />
+            </>}
             <LiveClock dark={darkPage} className="ml-auto max-md:hidden" />
           </div>
         </div>
@@ -69,8 +80,9 @@ function Shell() {
 
         <main id="main" className="mx-auto max-w-6xl px-3 pb-28 pt-4 md:px-8 md:pb-10 md:pt-6">
           <Suspense fallback={<Loader2 className="animate-spin text-brand-700" size={32} aria-label="Loading" />}>
-            <ErrorBoundary resetKey={activeTab}>
-              <Screen key={activeTab} />
+            <ErrorBoundary resetKey={`${activeTab}:${region?.id}`}>
+              {/* A new region remounts the screen, so every screen loads that region's data afresh. */}
+              <Screen key={`${activeTab}:${region?.id}`} />
             </ErrorBoundary>
           </Suspense>
         </main>

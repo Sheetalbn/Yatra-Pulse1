@@ -1,0 +1,145 @@
+"""Eat guide, browser test (VITE_FEATURE_EAT_GUIDE, with VITE_FEATURE_REGIONS on for the Chennai check).
+
+    python3 tests/e2e/eat.py --url http://127.0.0.1:4306 [--flag on|off] [--chrome PATH]
+
+flag on : Eat tab; spinning table shows a real menu dish with its price and turns; "Set your own table" adds up
+          the right total; the menu book turns to a chapter; the one-dish reel gives a typical price only with
+          3+ menus; mood cards open a list; Chennai (no menus loaded) shows an honest empty state, no Puducherry
+          restaurants; phone width 360 px has no sideways scroll; no page errors.
+flag off: no Eat tab and #eat does not open it.
+"""
+import argparse, asyncio, re, sys
+from playwright.async_api import async_playwright, expect
+
+P = argparse.ArgumentParser()
+P.add_argument("--url", required=True)
+P.add_argument("--flag", default="on", choices=["on", "off"])
+P.add_argument("--chrome", default=None)
+A = P.parse_args()
+results = []
+
+
+async def step(name, coro):
+    try:
+        await coro
+        results.append((name, True)); print("PASS", name)
+    except Exception as e:  # noqa: BLE001
+        results.append((name, False)); print("FAIL", name, "—", " | ".join(str(e).splitlines()[:3])[:300])
+
+
+async def run():
+    async with async_playwright() as p:
+        kw = {"args": ["--no-sandbox"]}
+        if A.chrome:
+            kw["executable_path"] = A.chrome
+        b = await p.chromium.launch(**kw)
+        ctx = await b.new_context(viewport={"width": 1366, "height": 900})
+        for pat in ["**/*cartocdn*/**", "**/*openstreetmap*/**", "**/*wikimedia*/**", "**/*wikipedia*/**", "**/accounts.google.com/**"]:
+            await ctx.route(pat, lambda r: r.abort())
+        page = await ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        await page.goto(A.url + "/#discover")
+        await page.get_by_role("button", name="Continue as guest").click()
+        await page.wait_for_timeout(1000)
+
+        if A.flag == "off":
+            async def off():
+                assert await page.get_by_role("button", name="Eat", exact=True).count() == 0
+                await page.goto(A.url + "/#eat"); await page.wait_for_timeout(800)
+                assert await page.get_by_test_id("eat-guide").count() == 0
+            await step("flag off: no Eat tab, #eat does not open it", off())
+        else:
+            async def open_tab():
+                await page.get_by_role("button", name="Eat", exact=True).first.click()
+                await expect(page.get_by_test_id("eat-guide")).to_be_visible()
+                await expect(page.get_by_test_id("eat-hero")).to_contain_text("31 kitchens with menus")
+            await step("Eat tab opens the guide (31 Puducherry restaurants with menus)", open_tab())
+
+            async def hero():
+                h = page.get_by_test_id("eat-hero")
+                first = await page.get_by_test_id("eat-hero-dish").inner_text()
+                await expect(h).to_contain_text("₹160")
+                await expect(h).to_contain_text("Bistro Restaurant")
+                await h.get_by_role("button", name="Next dish").click()
+                await expect(page.get_by_test_id("eat-hero-dish")).not_to_have_text(first)
+                await expect(h).to_contain_text("02 / 08")
+            await step("spinning table: real dish and price, turns to the next", hero())
+
+            async def table():
+                t = page.get_by_test_id("eat-table")
+                await t.get_by_role("button", name="Add Gobi 65 to my table").click()
+                await t.get_by_role("button", name="Add Gobi 65 to my table").click()
+                await t.get_by_role("button", name="Add Guntur Prawns to my table").click()
+                await expect(page.get_by_test_id("eat-total")).to_have_text("₹670")
+                await t.get_by_role("button", name="Remove one Gobi 65").click()
+                await expect(page.get_by_test_id("eat-total")).to_have_text("₹510")
+            await step("set your own table: live total 2×160+350, then −160", table())
+
+            async def book():
+                bk = page.get_by_test_id("eat-book")
+                await bk.get_by_role("combobox").select_option(label="#Dilliwaala6")
+                await bk.get_by_role("tab", name="Mains & curries").click()
+                await expect(bk).to_contain_text("Dal Tadka")
+                await expect(bk).to_contain_text("₹275")
+            await step("menu book turns to a chapter with real dishes and prices", book())
+
+            async def reel():
+                r = page.get_by_test_id("eat-reel")
+                await expect(page.get_by_test_id("eat-reel-summary")).to_have_text(re.compile(r"^7 menus list it\. Typical price ₹129\.$"))
+                await r.get_by_role("textbox").fill("waffle")
+                await expect(page.get_by_test_id("eat-reel-summary")).to_contain_text("so no typical price")
+                await r.get_by_role("textbox").fill("zzzz")
+                await expect(page.get_by_test_id("eat-reel-summary")).to_contain_text("No Puducherry menu here lists")
+            await step("one-dish reel: typical price only with 3+ menus", reel())
+
+            async def mood():
+                m = page.get_by_test_id("eat-moods")
+                await m.get_by_role("button", name=re.compile("Seafood plates")).first.click()
+                await expect(page.get_by_test_id("eat-mood-panel")).to_contain_text("restaurants")
+            await step("mood card opens its restaurants", mood())
+
+            async def chennai():
+                await page.goto(A.url + "/#explore"); await page.wait_for_timeout(600)
+                await page.get_by_role("button", name="Explore Chennai").click()
+                await page.goto(A.url + "/#eat"); await page.wait_for_timeout(1000)
+                await expect(page.get_by_test_id("eat-empty")).to_be_visible()
+                await expect(page.get_by_test_id("eat-empty")).to_contain_text("Not known")
+                assert await page.get_by_text("Bistro Restaurant").count() == 0
+                await page.get_by_role("button", name="See Puducherry menus").click()
+                await expect(page.get_by_test_id("eat-guide")).to_be_visible()
+            await step("Chennai without menus: honest empty state, no Puducherry data", chennai())
+
+            async def ooty():
+                await page.goto(A.url + "/#explore"); await page.wait_for_timeout(600)
+                await page.get_by_role("button", name="Explore Ooty").click()
+                await page.goto(A.url + "/#eat"); await page.wait_for_timeout(1000)
+                await expect(page.get_by_test_id("eat-spots")).to_be_visible()
+                await expect(page.get_by_test_id("eat-spot")).to_have_count(19)
+                await page.get_by_role("radio", name="Budget").click()
+                await expect(page.get_by_test_id("eat-spot")).to_have_count(4)
+                await expect(page.get_by_test_id("eat-no-menus")).to_contain_text("Not known")
+                assert await page.get_by_text("Bistro Restaurant").count() == 0
+                assert await page.get_by_text("I'm travelling with").count() == 0
+                await page.goto(A.url + "/#explore"); await page.wait_for_timeout(500)
+                await page.get_by_role("button", name="Explore Puducherry").click()
+                await page.goto(A.url + "/#eat"); await page.wait_for_timeout(800)
+            await step("Ooty: 19 food spots (4 budget), no Puducherry menus, no travelling-with bar", ooty())
+
+            async def phone():
+                await page.set_viewport_size({"width": 360, "height": 740})
+                await page.wait_for_timeout(500)
+                assert not await page.evaluate("document.documentElement.scrollWidth > innerWidth")
+                await expect(page.get_by_role("navigation", name="Main").last.get_by_role("button", name="Eat")).to_be_visible()
+            await step("phone 360 px: no sideways scroll, Eat in the tab bar", phone())
+
+        async def clean():
+            assert not errors, errors[:2]
+        await step("no page errors", clean())
+        await b.close()
+
+
+asyncio.run(run())
+ok = sum(1 for _, r in results if r)
+print(f"{ok}/{len(results)} passed")
+sys.exit(0 if ok == len(results) else 1)

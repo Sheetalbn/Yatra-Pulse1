@@ -13,6 +13,8 @@
 //   • Search is limited to the Puducherry rectangle.
 
 import { GEOAPIFY_API_KEY, ORS_API_KEY } from '../config/env.js'
+import { currentRegion, currentRegionId } from '../regions/current.js'
+import { DEFAULT_REGION_ID } from '../regions/registry.js'
 import { haversine, DETOUR_FACTOR, walkingMinutes } from '../utils/geo.js'
 import { hasNeed } from '../utils/needs.js'
 
@@ -22,7 +24,8 @@ const ORS = 'https://api.openrouteservice.org/v2/directions'
 const OSRM_FOOT = 'https://routing.openstreetmap.de/routed-foot/route/v1/driving' // foot-only server
 const OSRM_CAR = 'https://router.project-osrm.org/route/v1/driving'
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search'
-const RECT = { west: 79.68, south: 11.8, east: 79.92, north: 12.06 } // Puducherry area
+// Search area: the current region's rectangle from its pack (Puducherry: 79.68–79.92 E, 11.8–12.06 N, as before).
+const rect = () => currentRegion()?.map.search_rect || { west: 79.68, south: 11.8, east: 79.92, north: 12.06 }
 
 const DAY = 86400000
 const mem = new Map()
@@ -219,11 +222,14 @@ export async function getDrivingDistance(from, to) {
 
 /* --------------------------------- search -------------------------------- */
 
-/** Search addresses / places around Puducherry. → [{ id, name, detail, lat, lng, source }] */
+/** Search addresses / places inside the current region. → [{ id, name, detail, lat, lng, source }] */
 export async function geocode(query, near) {
   const q = query.trim()
   if (q.length < 3) return []
-  const key = `geo:${q.toLowerCase()}`
+  const RECT = rect()
+  const rid = currentRegionId()
+  // Puducherry keeps its old cache keys; other regions get their own so results never mix.
+  const key = rid === DEFAULT_REGION_ID ? `geo:${q.toLowerCase()}` : `geo:${rid}:${q.toLowerCase()}`
   const hit = cacheGet(key)
   if (hit) return hit
 

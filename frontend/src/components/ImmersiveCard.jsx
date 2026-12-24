@@ -3,6 +3,8 @@
 // and a row of round glass actions inside the card. Same drag / flip / keyboard
 // behaviour and ref API as SwipeCard: ref.swipe('left'|'right'), ref.flip().
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react'
+import { useRegion } from '../regions/current.js'
+import { regionLabel } from '../regions/registry.js'
 import { motion, useMotionValue, useMotionValueEvent, useTransform, animate } from 'framer-motion'
 import {
   Heart, X, MapPin, Flag, Navigation, BadgeCheck, Gem, Sparkles, Accessibility, Leaf, Sun, Armchair,
@@ -98,11 +100,12 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
   useImperativeHandle(ref, () => ({ swipe: fly, flip }), [leaving]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const photo = usePlacePhoto(place, stackIndex < 2)
+  const region = useRegion()
   const history = useReportHistory(place, isTop)
   const fit = placeMeetsProfile(place, profile)
   const Icon = CATEGORY_ICON[place.category] || Sparkles
   const isStore = place.tags?.includes('store')
-  const area = place.area || place.locality || 'Puducherry' // backend may send a neighbourhood
+  const area = place.area || place.locality || regionLabel(region, 'fallback_area') // backend may send a neighbourhood
   const capped = place.at_calm_limit
   const reportCount = history?.length || 0
 

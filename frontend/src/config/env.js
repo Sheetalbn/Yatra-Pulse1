@@ -1,6 +1,7 @@
 // Central runtime config. Every value comes from Vite's VITE_ env variables
 // (sign-in IDs can also come from src/config/signin.js).
 import * as SIGNIN from './signin.js'
+import { defaultPack } from '../regions/registry.js'
 
 const raw = import.meta.env || {}
 
@@ -36,13 +37,17 @@ export const SUPABASE_ENABLED = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
 const flag = (name) => ['1', 'true', 'yes', 'on'].includes(String(raw[name] ?? '').toLowerCase())
 export const FEATURES = {
   rateLimitUi: flag('VITE_FEATURE_RATE_LIMIT_UI'), // 1: friendly 429 banner, countdown, outbox back-off
+  regions: flag('VITE_FEATURE_REGIONS'), // region packs: region picker + Explore Tamil Nadu & Puducherry
+  eatGuide: flag('VITE_FEATURE_EAT_GUIDE'), // "Eat" screen: restaurants with menus, menu book, set your own table
 }
 
-// Pilot city
+// Pilot city: now read from the Puducherry region pack (regions/puducherry/region.json), same values as
+// before. Code that should follow the chosen region uses currentRegion() from src/regions/current.js.
+const PILOT = defaultPack()
 export const CITY = {
-  name: 'Puducherry',
-  center: { lat: 11.9338, lng: 79.8342 }, // Promenade area
-  zoom: 15,
+  name: PILOT.name,
+  center: PILOT.map.center, // Promenade area
+  zoom: PILOT.map.zoom,
   // Keep the map (and tile credits) inside the pilot area
-  bounds: [[11.80, 79.68], [12.06, 79.92]],
+  bounds: PILOT.map.bounds,
 }

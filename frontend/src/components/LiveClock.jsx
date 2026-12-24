@@ -1,13 +1,15 @@
-// Live clock in Puducherry time (IST). Ticks every second.
+// Live clock in the region's time (IST for every region pack; Puducherry by default). Ticks every second.
 // variant: 'bar' (desktop top bar) · 'compact' (phone header) · 'glass' (phone Discover)
 import { Clock } from 'lucide-react'
 import { useNow, cityTime, cityDate } from '../state/clock.js'
+import { useRegion } from '../regions/current.js'
+import { regionLabel } from '../regions/registry.js'
 
 export default function LiveClock({ variant = 'bar', dark = false, className = '' }) {
   const now = useNow('second')
   const time = cityTime(now)
   const date = cityDate(now)
-  const label = `Puducherry time ${time}, ${date}`
+  const label = `${regionLabel(useRegion(), 'clock_place')} time ${time}, ${date}`
 
   if (variant === 'compact') {
     return (

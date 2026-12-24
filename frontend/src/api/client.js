@@ -7,8 +7,9 @@ import { enqueue } from '../state/outbox.js'
 import { http, withFallback } from './http.js'
 import * as N from './normalize.js'
 import { toNeeds } from '../utils/needs.js'
-import * as seed from '../data/puducherrySeed.js'
-import * as tripSeed from '../data/tripSeed.js'
+// Bundled data now comes per region (src/regions/data.js); Puducherry's files are unchanged.
+import { regionData, allRegionPlaces } from '../regions/data.js'
+import { isPlannedRegion } from '../regions/current.js'
 import { buildFeed } from '../utils/feedRules.js'
 import { haversine } from '../utils/geo.js'
 import { rankFacilities } from '../utils/mobilityRules.js'
@@ -48,12 +49,16 @@ const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `id-${D
 
 const getReports = () => LS.get('reports', [])
 const getExposureCounts = () => LS.get(`exposure:${todayKey()}`, {})
-const demoFacilities = () => applyReportsToFacilities(seed.facilities, getReports())
-const demoPlaces = () => applyReportsToPlaces(seed.places, getReports())
+const demoFacilities = () => applyReportsToFacilities(regionData().facilities, getReports())
+const demoPlaces = () => applyReportsToPlaces(regionData().places, getReports())
+// A region without surveyed data (a planned pack) never asks the backend, whose data is Puducherry's:
+// its screens show "Not surveyed" / "Not known" instead. Puducherry is never affected by this.
+const planned = () => isPlannedRegion()
 
 /* ================================ PLACES ================================ */
 
 export async function getDiscoveryFeed({ mode = 'popular', budgetMax = 3000, categories = ['all'], radiusKm = null, userLocation } = {}) {
+  if (planned()) return []
   const opts = { mode, budgetMax, categories, radiusKm, userLocation }
   return withFallback(
     'feed',
@@ -110,11 +115,12 @@ export async function getSavedPlaces(ids = loadSavedIds()) {
     'places',
     async () => order(N.asArray(await http(`/places?ids=${encodeURIComponent(ids.join(','))}`)).map(N.place)),
     // Offline or no backend: the bundled places AND bundled restaurants, so every saved stop still opens.
-    async () => order(dedupePlaces(withRestaurants(demoPlaces(), bundledEateries))),
+    async () => order(dedupePlaces(withRestaurants(applyReportsToPlaces(allRegionPlaces(), getReports()), bundledEateries))),
   )
 }
 
 export async function getPlace(id) {
+  if (planned()) return null
   return withFallback(
     'places',
     async () => N.place(await http(`/places/${encodeURIComponent(id)}`)),
@@ -130,6 +136,7 @@ function withRestaurants(list, bundled, norm = N.place) {
 
 /** All places (tourist spots + stores & eateries) for the map. */
 export async function getAllPlaces() {
+  if (planned()) return []
   // Team backend: our place list plus the real restaurants from its menu dataset.
   // The 31 menu restaurants are always added (bundled menus); a backend's own copy of one wins.
   // Duplicates from different sources become one canonical place that keeps every source (§4.3).
@@ -142,14 +149,15 @@ export async function getAllPlaces() {
 /* ================================ PRICES ================================ */
 
 export async function getBenchmarks() {
+  if (planned()) return []
   // Team backend: food prices come from real Puducherry menus; fares and entry fees stay as before.
   return withFallback('benchmarks', () => firstRoute(
     async () => N.asArray(await http('/benchmarks')).map(N.benchmark),
     async () => {
-      const base = await withMenuPrices(seed.benchmarks)
+      const base = await withMenuPrices(regionData().benchmarks)
       return [...base, ...(await popularDishBenchmarks(base))].map(N.benchmark)
     },
-  ), async () => seed.benchmarks)
+  ), async () => regionData().benchmarks)
 }
 
 export async function checkPrice(itemKey, quotedInr, opts = {}) {
@@ -162,25 +170,26 @@ export async function checkPrice(itemKey, quotedInr, opts = {}) {
       })),
       async () => {
         // Team backend: judge food against real menu prices, everything else against our fares.
-        const target = seed.benchmarks.find((b) => b.item_key === itemKey)
+        const target = regionData().benchmarks.find((b) => b.item_key === itemKey)
         if (!target && itemKey.startsWith('menu_')) {
           const dish = await menuBenchmark(itemKey.slice(5).replace(/_/g, ' '))
           return evaluateFairPrice(itemKey, quotedInr, opts, dish ? [dish] : [])
         }
         const [real] = target?.category === 'food' ? await withMenuPrices([target]) : [target]
-        const list = seed.benchmarks.map((b) => (b.item_key === itemKey && real ? real : b))
+        const list = regionData().benchmarks.map((b) => (b.item_key === itemKey && real ? real : b))
         return evaluateFairPrice(itemKey, quotedInr, opts, list)
       },
     ),
     async () => {
       await delay(250)
-      return evaluateFairPrice(itemKey, quotedInr, opts, seed.benchmarks)
+      return evaluateFairPrice(itemKey, quotedInr, opts, regionData().benchmarks)
     },
   )
 }
 
 export async function getSampleBills() {
-  return seed.sampleBills.map(({ id, title }) => ({ id, title }))
+  if (planned()) return []
+  return regionData().sampleBills.map(({ id, title }) => ({ id, title }))
 }
 
 /**
@@ -216,7 +225,7 @@ export function parseBillText(text = '') {
 /** scanBill(fileOrSampleId) → { lines:[{name, qty, amount_inr}], source } */
 export async function scanBill(fileOrSampleId) {
   if (typeof fileOrSampleId === 'string') {
-    const bill = seed.sampleBills.find((b) => b.id === fileOrSampleId)
+    const bill = regionData().sampleBills.find((b) => b.id === fileOrSampleId)
     await delay(400)
     return { lines: bill ? bill.lines.map((l) => ({ ...l })) : [], source: 'sample', title: bill?.title }
   }
@@ -238,7 +247,7 @@ export async function scanBill(fileOrSampleId) {
       const ocrLines = await runOcr(fileOrSampleId)
       if (ocrLines && ocrLines.length) return { lines: ocrLines, source: 'ocr' }
       await delay(600)
-      const fallback = seed.sampleBills.find((b) => b.id === 'bill-inflated')
+      const fallback = regionData().sampleBills.find((b) => b.id === 'bill-inflated')
       return { lines: fallback.lines.map((l) => ({ ...l })), source: 'demo-fallback', title: 'Example reading. Photo reading isn’t connected yet' }
     },
   )
@@ -251,17 +260,17 @@ export async function explainBill(lines) {
     () => firstRoute(
       async () => {
         const r = await http('/bill/explain', { method: 'POST', body: { lines: clean } })
-        const local = explainBillRule(clean, seed.benchmarks)
+        const local = explainBillRule(clean, regionData().benchmarks)
         // Keep line order/indexes stable even if the server drops a field.
         return { ...local, ...r, lines: N.asArray(r?.lines).length === clean.length ? r.lines : local.lines }
       },
       async () => {
         // Team backend: each dish is checked against what Puducherry restaurants charge for it.
-        const [base, perLine] = await Promise.all([withMenuPrices(seed.benchmarks), menuBenchmarksForLines(clean)])
+        const [base, perLine] = await Promise.all([withMenuPrices(regionData().benchmarks), menuBenchmarksForLines(clean)])
         return explainBillRule(clean, [...perLine, ...base])
       },
     ),
-    async () => explainBillRule(clean, seed.benchmarks),
+    async () => explainBillRule(clean, regionData().benchmarks),
   )
 }
 
@@ -281,21 +290,24 @@ export async function getAutoDistance(from, to) {
 
 /** Area guides: famous sights + must-try foods. → [{ id, name, lat, lng, radius_km, famous_for[], must_try[] }] */
 export async function getAreaGuides() {
-  return withFallback('areas', async () => N.asArray(await http('/areas')).map(N.area), async () => tripSeed.areas)
+  if (planned()) return []
+  return withFallback('areas', async () => N.asArray(await http('/areas')).map(N.area), async () => regionData().areas)
 }
 
 /** Restaurants with a price tier. → [{ id, name, tier, cuisine, lat, lng, price_inr:{min,max}, known_for, veg }] */
 export async function getRestaurants() {
+  if (planned()) return []
   // Team backend: real restaurants from its menu dataset first, then our list.
   return withFallback('restaurants', async () => withRestaurants(await firstRoute(
     async () => N.asArray(await http('/restaurants')).map(N.restaurant),
-    async () => [...(await teamRestaurants()).map(N.restaurant), ...tripSeed.restaurants],
-  ), bundledRestaurants, N.restaurant), async () => withRestaurants(tripSeed.restaurants, bundledRestaurants, N.restaurant))
+    async () => [...(await teamRestaurants()).map(N.restaurant), ...regionData().restaurants],
+  ), bundledRestaurants, N.restaurant), async () => withRestaurants(regionData().restaurants, bundledRestaurants, N.restaurant))
 }
 
 /** Town bus corridors (route numbers, stops, first/last bus, trips per day). */
 export async function getBusRoutes() {
-  return withFallback('bus/routes', async () => N.asArray(await http('/bus/routes')).map(N.busRoute).filter((r) => r.stops.length >= 2), async () => tripSeed.busRoutes)
+  if (planned()) return []
+  return withFallback('bus/routes', async () => N.asArray(await http('/bus/routes')).map(N.busRoute).filter((r) => r.stops.length >= 2), async () => regionData().busRoutes)
 }
 
 /**
@@ -303,6 +315,7 @@ export async function getBusRoutes() {
  * Backend: POST /rides/quote → same shape as compareRideApps (live quotes when the team has them).
  */
 export async function getRideQuotes({ from, to, km, minutes, people = 1, needs = [] }) {
+  if (planned()) return []
   return withFallback(
     'rides/quote',
     async () => N.asArray(await http('/rides/quote', {
@@ -319,7 +332,7 @@ export async function getRideQuotes({ from, to, km, minutes, people = 1, needs =
  */
 export async function searchLocations(query, near) {
   const q = query.trim().toLowerCase()
-  const local = [...seed.landmarks, ...seed.places]
+  const local = [...regionData().landmarks, ...regionData().places]
     .filter((p) => !q || p.name.toLowerCase().includes(q))
     .slice(0, q ? 8 : 12)
     .map((p) => ({ id: p.id, name: p.name, detail: p.category ? 'Yatra Pulse place' : 'Landmark', lat: p.lat, lng: p.lng, source: 'local' }))
@@ -332,6 +345,7 @@ export async function searchLocations(query, near) {
 /* ============================== FACILITIES ============================== */
 
 export async function getNearbyFacilities(latlng, profile = [], types = null) {
+  if (planned()) return []
   const wanted = (f) => !types || !types.length || types.includes(f.type)
   return withFallback(
     'facilities',
@@ -347,6 +361,7 @@ export async function getNearbyFacilities(latlng, profile = [], types = null) {
 
 /** All facilities with community reports applied (for Comfort Score). */
 export async function getFacilities() {
+  if (planned()) return []
   return withFallback('facilities', async () => N.asArray(await http('/facilities')).map(N.facility), async () => demoFacilities())
 }
 
@@ -428,7 +443,7 @@ export async function getPlaceReportHistory(place, limit = 12) {
 function localPlaceHistory(place, limit) {
   const all = getReports()
   const nearby = new Map(
-    seed.facilities
+    regionData().facilities
       .map((f) => [f.id, { name: f.name, d: Math.round(haversine(place, f)) }])
       .filter(([, v]) => v.d <= 500),
   )

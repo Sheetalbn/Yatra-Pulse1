@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0.0",
+  "pack_version": "2026.12.21",
+  "id": "rameswaram",
+  "name": "Rameswaram",
+  "status": "planned",
+  "kind": "city",
+  "state": "Tamil Nadu",
+  "district": "Ramanathapuram district",
+  "aliases": [
+    "rameswaram"
+  ],
+  "timezone": "Asia/Kolkata",
+  "currency": "INR",
+  "languages": {
+    "spoken": [
+      "Tamil",
+      "English"
+    ],
+    "provenance": {
+      "source": "General knowledge",
+      "source_url": null,
+      "as_of": "2026-12-21",
+      "verification": "unverified",
+      "licence": null
+    }
+  },
+  "map": {
+    "center": {
+      "lat": 9.28,
+      "lng": 79.3
+    },
+    "zoom": 13,
+    "bounds": [
+      [
+        9.16,
+        79.18
+      ],
+      [
+        9.4,
+        79.42
+      ]
+    ],
+    "search_rect": {
+      "west": 79.18,
+      "south": 9.16,
+      "east": 79.42,
+      "north": 9.4
+    },
+    "provenance": {
+      "source": "Wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q1435144",
+      "as_of": "2026-12-21",
+      "verification": "unverified",
+      "licence": "CC0 1.0",
+      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window around it, not an official boundary."
+    }
+  },
+  "labels": {},
+  "transport": null,
+  "booking": null,
+  "datasets": {
+    "places": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No places collected for this region yet."
+      }
+    },
+    "facilities": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No facilities collected for this region yet."
+      }
+    },
+    "menus": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No menus collected for this region yet."
+      }
+    },
+    "benchmarks": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No price benchmarks collected for this region yet."
+      }
+    },
+    "tariffs": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No government tariffs collected for this region yet."
+      }
+    },
+    "transport": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No transport rules collected for this region yet."
+      }
+    },
+    "bus_routes": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No bus routes collected for this region yet."
+      }
+    },
+    "areas": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No areas collected for this region yet."
+      }
+    },
+    "accessibility": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No accessibility surveys collected for this region yet."
+      }
+    },
+    "barriers": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No barrier reports collected for this region yet."
+      }
+    },
+    "community": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No community reports collected for this region yet."
+      }
+    },
+    "climate": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No climate data collected for this region yet."
+      }
+    }
+  }
+}

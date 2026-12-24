@@ -53,7 +53,21 @@ run "rate limited (429), flag on" python3 tests/e2e/ratelimit.py --url http://12
 run "rate limited (429), flag off" python3 tests/e2e/ratelimit.py --url http://127.0.0.1:4302 --flag off $CHROME_ARG
 kill $STUB 2>/dev/null
 
-rm -rf dist-test-mock dist-test-auto dist-test-live dist-test-rl
+# Tamil Nadu item 1: region packs, with the flag on and off (full stub backend)
+VITE_FEATURE_REGIONS=true build auto dist-test-rg
+serve dist-test-rg 4305
+stub PORT=8000
+run "regions, flag on" python3 tests/e2e/regions.py --url http://127.0.0.1:4305 --flag on $CHROME_ARG
+run "regions, flag off" python3 tests/e2e/regions.py --url http://127.0.0.1:4302 --flag off $CHROME_ARG
+kill $STUB 2>/dev/null
+
+# Eat guide: restaurants with menus (offline build, with regions on for the Chennai check), flag on and off
+VITE_FEATURE_EAT_GUIDE=true VITE_FEATURE_REGIONS=true build mock dist-test-eat
+serve dist-test-eat 4306
+run "eat guide, flag on" python3 tests/e2e/eat.py --url http://127.0.0.1:4306 --flag on $CHROME_ARG
+run "eat guide, flag off" python3 tests/e2e/eat.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
+
+rm -rf dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat
 echo
 if [ "$FAILED" -eq 0 ]; then echo "ALL TEST RUNS PASSED"; else echo "$FAILED TEST RUN(S) FAILED"; fi
 exit "$FAILED"

@@ -6,6 +6,8 @@
 // "estimate — open the app for the live price".
 
 import { haversine } from './geo.js'
+import { currentRegion } from '../regions/current.js'
+import { defaultPack } from '../regions/registry.js'
 
 /* ------------------------------- helpers ------------------------------- */
 
@@ -30,18 +32,12 @@ export const fallbackDriveMinutes = (km) => Math.max(3, Math.round((km / 20) * 6
 /* ------------------------------ ride apps ------------------------------ */
 
 // Typical published-style rates (base, per km, per minute, minimum). ESTIMATES.
-export const RIDE_APPS = [
-  { id: 'rapido-bike', app: 'Rapido', ride: 'Bike taxi', cls: 'bike', seats: 1, base: 20, perKm: 6, perMin: 0.5, minFare: 30, pickup: 4 },
-  { id: 'uber-moto', app: 'Uber', ride: 'Moto', cls: 'bike', seats: 1, base: 22, perKm: 6.5, perMin: 0.5, minFare: 30, pickup: 5 },
-  { id: 'rapido-auto', app: 'Rapido', ride: 'Auto', cls: 'auto', seats: 3, base: 30, perKm: 14, perMin: 1, minFare: 40, pickup: 5 },
-  { id: 'uber-auto', app: 'Uber', ride: 'Auto', cls: 'auto', seats: 3, base: 30, perKm: 15, perMin: 1, minFare: 45, pickup: 6 },
-  { id: 'ola-auto', app: 'Ola', ride: 'Auto', cls: 'auto', seats: 3, base: 35, perKm: 15, perMin: 1, minFare: 45, pickup: 6 },
-  { id: 'rapido-cab', app: 'Rapido', ride: 'Cab Economy', cls: 'cab', seats: 4, base: 55, perKm: 13, perMin: 1.5, minFare: 90, pickup: 8 },
-  { id: 'uber-go', app: 'Uber', ride: 'Go', cls: 'cab', seats: 4, base: 60, perKm: 15, perMin: 1.5, minFare: 100, pickup: 7 },
-  { id: 'ola-mini', app: 'Ola', ride: 'Mini', cls: 'cab', seats: 4, base: 60, perKm: 15, perMin: 1.5, minFare: 100, pickup: 8 },
-  { id: 'uber-xl', app: 'Uber', ride: 'XL', cls: 'suv', seats: 6, base: 90, perKm: 21, perMin: 2, minFare: 160, pickup: 10 },
-  { id: 'ola-suv', app: 'Ola', ride: 'SUV', cls: 'suv', seats: 6, base: 90, perKm: 20, perMin: 2, minFare: 150, pickup: 11 },
-]
+// Ride-app rates and fallback fares now come from the region pack (regions/<id>/region.json → transport),
+// with their source and verification. Puducherry's values are exactly the ones used before (team estimates,
+// verification "unverified"). A region without transport data gets no estimates at all: never another
+// region's numbers.
+const transport = () => currentRegion()?.transport || null
+export const RIDE_APPS = defaultPack().transport.ride_apps
 
 export const APP_LINK = {
   Uber: (from, to) => `https://m.uber.com/ul/?action=setPickup&pickup[latitude]=${from.lat}&pickup[longitude]=${from.lng}&dropoff[latitude]=${to.lat}&dropoff[longitude]=${to.lng}`,
@@ -64,7 +60,7 @@ export function compareRideApps(km, driveMinutes, people = 1, needs = []) {
   const n = Math.max(1, people)
   const mins = driveMinutes ?? fallbackDriveMinutes(km)
   const wheelchair = needs.includes('wheelchair')
-  return RIDE_APPS.map((a) => {
+  return (transport()?.ride_apps || []).map((a) => {
     const vehicles = ceilDiv(n, a.seats)
     const per = appFare(a, km, mins)
     const unsuitable = wheelchair && (a.cls === 'bike' || a.cls === 'auto')
@@ -95,7 +91,7 @@ export const MODES = [
   { id: 'suv', label: 'SUV (6 seats)', seats: 6 },
 ]
 
-export const SCOOTER_DAY = { min: 300, max: 450 } // per scooter per day (seed benchmark)
+export const SCOOTER_DAY = defaultPack().transport.scooter_day // per scooter per day (seed benchmark)
 const SCOOTER_FUEL_PER_KM = 3
 
 /**
@@ -103,6 +99,8 @@ const SCOOTER_FUEL_PER_KM = 3
  * → [{ id, label, available, vehicles, total:{min,max}, per_person:{min,max}, minutes, wait_min, note, how }]
  */
 export function legOptions({ km, driveMinutes, people = 1, needs = [], benchmarks = [], bus = null }) {
+  const t = transport()
+  if (!t) return [] // no transport data for this region: Not known
   const n = Math.max(1, people)
   const drive = driveMinutes ?? fallbackDriveMinutes(km)
   const wheelchair = needs.includes('wheelchair')
@@ -129,7 +127,7 @@ export function legOptions({ km, driveMinutes, people = 1, needs = [], benchmark
       note: wheelchair ? 'Town buses have steps, not wheelchair friendly' : bus.available ? bus.summary : bus.reason,
     }))
   } else {
-    const fare = fareRange(benchmarks, 'town_bus', km) || { min: 8, max: 12 }
+    const fare = fareRange(benchmarks, 'town_bus', km) || t.fallback_bus_fare
     out.push(opt({
       id: 'bus', label: 'Town bus', total: { min: fare.min * n, max: fare.max * n }, minutes: 6 + 12 + Math.round(drive * 1.5), wait_min: 12,
       available: !wheelchair, how: 'Pay the conductor in cash',
@@ -137,8 +135,8 @@ export function legOptions({ km, driveMinutes, people = 1, needs = [], benchmark
     }))
   }
 
-  // Metro — not in Puducherry
-  out.push(opt({ id: 'metro', label: 'Metro', total: null, minutes: null, available: false, note: 'Puducherry has no metro. The town bus is the closest option' }))
+  // Metro — not in Puducherry (the note comes from the region pack)
+  out.push(opt({ id: 'metro', label: 'Metro', total: null, minutes: null, available: false, note: t.has_metro ? 'Metro times and fares not known yet' : t.metro_note }))
 
   // Auto — street auto, 3 per auto
   const autoV = ceilDiv(n, 3)
@@ -162,7 +160,7 @@ export function legOptions({ km, driveMinutes, people = 1, needs = [], benchmark
   const fuel = Math.round(km * SCOOTER_FUEL_PER_KM) * scV
   out.push(opt({
     id: 'scooter', label: 'Rented scooter', vehicles: scV, total: { min: fuel, max: fuel }, minutes: Math.round(drive * 0.9) + 3, wait_min: 0,
-    available: !wheelchair && !needs.includes('parent'), day_rent: { min: SCOOTER_DAY.min * scV, max: SCOOTER_DAY.max * scV },
+    available: !wheelchair && !needs.includes('parent'), day_rent: { min: t.scooter_day.min * scV, max: t.scooter_day.max * scV },
     how: 'Licence needed · helmet for both riders',
     note: wheelchair || needs.includes('parent') ? 'Not suitable for your group' : `${scV} scooter${scV > 1 ? 's' : ''} · fuel only here, day rent added once to the total`,
   }))
@@ -376,7 +374,8 @@ function feeder(km, people, benchmarks, toName, fromName) {
 function busSegment(route, a, b, atMin, people, benchmarks) {
   const km = Math.max(0.5, roadKm(a, b))
   const timing = busTiming(route, atMin)
-  const fare = fareRange(benchmarks, 'town_bus', km) || { min: 8, max: 12 }
+  // Bus routes exist only in regions with transport data (the pack validator checks this).
+  const fare = fareRange(benchmarks, 'town_bus', km) || transport()?.fallback_bus_fare
   const towards = b.id === route.stops[0].id ? route.stops[0].name : route.towards
   return {
     kind: 'bus', towards, route, from: a, to: b, km: Math.round(km * 10) / 10,

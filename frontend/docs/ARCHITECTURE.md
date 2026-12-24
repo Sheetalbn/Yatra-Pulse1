@@ -59,6 +59,13 @@ migrations/               # Alembic, versioned in Git
 
 Split a module into its own service only if traffic, team ownership or reliability needs it.
 
+## 2.2a Regions
+
+Destination, trip type and month stay separate. The destination is a region pack (data in `regions/`); code reads
+everything city-specific through a lookup (`src/regions/`, `backend/app/services/regions.py`), so a new region is a
+new folder plus one line in `regions/index.json`, with no code change. Both sides check packs on load and refuse a
+planned pack that holds data. Feature flags: `VITE_FEATURE_REGIONS`, `REGIONS_ENABLED` (both off by default).
+
 ## 2.3 Data ownership, integrity and retention
 
 PostgreSQL is the source of truth. The full schema, indexes and rules are in `DATA_MODEL.md`. In short:

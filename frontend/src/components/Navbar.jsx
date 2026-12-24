@@ -1,5 +1,8 @@
 import { useState } from 'react'
-import { History, Compass, IndianRupee, Accessibility, Heart, Flag, LocateFixed, Loader2, Activity, MapPin, Route, MessagesSquare } from 'lucide-react'
+import { History, Compass, IndianRupee, Accessibility, Heart, Flag, LocateFixed, Loader2, Activity, MapPin, Route, MessagesSquare, Map as MapIcon, UtensilsCrossed } from 'lucide-react'
+import { FEATURES } from '../config/env.js'
+import { useRegion } from '../regions/current.js'
+import { regionLabel } from '../regions/registry.js'
 import { useApp } from '../state/AppContext.jsx'
 import { useSession, signOut } from '../api/auth.js'
 import { THEMES, useTheme, setTheme } from '../state/theme.js'
@@ -12,6 +15,7 @@ export const TABS = [
   { id: 'discover', label: 'Discover', Icon: Compass },
   { id: 'access', label: 'Yatra Access', Icon: Accessibility },
   { id: 'plan', label: 'Trip Plan', Icon: Route },
+  ...(FEATURES.eatGuide ? [{ id: 'eat', label: 'Eat', Icon: UtensilsCrossed }] : []),
   { id: 'price', label: 'Fair Price', Icon: IndianRupee, beta: true },
   { id: 'ask', label: 'Ask away', Icon: MessagesSquare, beta: true },
   { id: 'saved', label: 'Saved', Icon: Heart },
@@ -32,8 +36,9 @@ function Logo({ small = false }) {
 
 function GpsButton({ compact = false }) {
   const { gpsStatus, useGps, resetLocation } = useApp()
+  const start = regionLabel(useRegion(), 'start_place') // Puducherry: "Promenade"
   const label =
-    gpsStatus === 'on' ? 'Using your GPS' : gpsStatus === 'locating' ? 'Locating…' : gpsStatus === 'denied' ? 'GPS off · Promenade' : 'Use my GPS'
+    gpsStatus === 'on' ? 'Using your GPS' : gpsStatus === 'locating' ? 'Locating…' : gpsStatus === 'denied' ? `GPS off · ${start}` : 'Use my GPS'
   return (
     <button
       type="button"
@@ -41,7 +46,7 @@ function GpsButton({ compact = false }) {
       className={`inline-flex min-h-12 items-center gap-2 rounded-xl px-3 text-sm font-semibold ring-1 ${
         gpsStatus === 'on' ? 'bg-gold-300 text-brand-900 ring-gold-300' : 'bg-white/[.06] text-gold-100 ring-gold-200/25 hover:bg-white/10'
       }`}
-      aria-label={gpsStatus === 'on' ? 'Using your GPS. Tap to go back to the Promenade.' : 'Use my GPS location'}
+      aria-label={gpsStatus === 'on' ? `Using your GPS. Tap to go back to the ${start}.` : 'Use my GPS location'}
     >
       {gpsStatus === 'locating' ? <Loader2 size={18} className="animate-spin" aria-hidden /> : gpsStatus === 'on' ? <LocateFixed size={18} aria-hidden /> : <MapPin size={18} aria-hidden />}
       {!compact && label}
@@ -82,6 +87,7 @@ export function PresetBar({ dark = false }) {
 
 export default function Navbar({ immersive = false }) {
   const { activeTab, setActiveTab, openReport, savedIds, openHistory, savedView } = useApp()
+  const region = useRegion()
 
   return (
     <>
@@ -113,6 +119,12 @@ export default function Navbar({ immersive = false }) {
           className={`mt-1 flex min-h-12 items-center gap-3 rounded-xl px-3 text-left text-[15px] font-semibold ${activeTab === 'saved' && savedView === 'history' ? 'bg-white/[.08] text-gold-100' : 'text-gold-100/85 hover:bg-white/[.06]'}`}>
           <History size={20} aria-hidden /> Report history
         </button>
+        {FEATURES.regions && (
+          <button type="button" onClick={() => setActiveTab('explore')} aria-current={activeTab === 'explore' ? 'page' : undefined}
+            className={`mt-1 flex min-h-12 items-center gap-3 rounded-xl px-3 text-left text-[15px] font-semibold ${activeTab === 'explore' ? 'bg-gold-500 text-brand-900 hc-dark-bg' : 'text-gold-100/85 hover:bg-white/[.06]'}`}>
+            <MapIcon size={20} aria-hidden /> Explore regions
+          </button>
+        )}
         <div className="mt-auto flex flex-col gap-2">
           <ThemeSwitch />
           <AccountBox />
@@ -124,7 +136,7 @@ export default function Navbar({ immersive = false }) {
           >
             <Flag size={18} aria-hidden /> Report an issue
           </button>
-          <p className="mt-2 text-xs text-gold-100/50">Pilot city: Puducherry · Map © OpenStreetMap contributors</p>
+          <p className="mt-2 text-xs text-gold-100/50">{regionLabel(region, 'pilot_note')} · Map © OpenStreetMap contributors</p>
         </div>
       </aside>
 
@@ -162,7 +174,7 @@ export default function Navbar({ immersive = false }) {
                 onClick={() => setActiveTab(id)}
                 aria-current={on ? 'page' : undefined}
                 aria-label={label}
-                className={`relative grid h-12 w-12 place-items-center rounded-full transition ${
+                className={`relative grid ${TABS.length > 6 ? 'h-11 w-11' : 'h-12 w-12'} place-items-center rounded-full transition ${
                   on ? 'bg-white/[.10] text-gold-300' : 'text-gold-100/70 hover:bg-white/[.06]'
                 }`}
               >

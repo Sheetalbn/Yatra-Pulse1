@@ -1,5 +1,52 @@
 # Yatra Pulse frontend — status (v1.22.0, 18 Dec 2026)
 
+## Eat guide (Dec 24): restaurants with menus (flag `VITE_FEATURE_EAT_GUIDE` / `EAT_GUIDE_ENABLED`, default off)
+
+New "Eat" tab in the style of the team's reference (alagappan567/restaurant-premium: crimson, sun yellow, cream; our own
+build, none of that site's name, logo, photos or code, which is private). Sections: spinning table of dishes (drag or
+arrows), Set your own table (live ticket total), Dining strips, menu book with turning pages and chapter chips, Every meal
+has a mood, One dish / every price reel. Fonts Anton + Archivo (SIL OFL, self-hosted, loaded only on this screen).
+
+Data: only restaurants that HAVE a menu (3+ priced dishes); others are left out. Puducherry = the bundled menu file
+(31 restaurants, all with menus). Other regions = backend `/api/eat/*` reading IndiaRestros (free public API, no key,
+120 req/min; credit the restaurant page; no bulk phone numbers). Unknown prices say "Not known" and are never added to a
+total; typical price needs 3+ menus; cities never mix. Dish photos are similar dishes from Wikimedia Commons, labelled.
+Code: `src/eat/eatModel.js`, `src/eat/eatData.js`, `src/eat/eat.css`, `src/components/EatGuide.jsx`;
+backend `services/indiarestros.py`, `routes/eat.py`.
+Open item: IndiaRestros is blocked from our build workspace (network allowlist and robots.txt for fetch tools), so the
+adapter is written to their published description and tested with a fake API; check it against
+https://indiarestros.com/openapi.json before turning `EAT_GUIDE_ENABLED` on.
+Ooty food spots (24 Dec): 19 places from the team's list (`src/data/ootyFoodSpots.js`), shown as "Food spots" when the
+region is Ooty. They have no menus, so they are not in the menu book or the table. Duplicates merged; 6 checked against
+public sources (Shinkow's address, Moddy's address, Earl's Secret cost for two, Hotel Coonoor Ramachandra, Ooty Coffee House,
+Hyderabad Biryani House), and checked facts replace the list's. "Earl's Secret Roadside Tea Stall" left out (no public trace).
+The "I'm travelling with" bar is hidden on the Eat screen only.
+Unpriced dishes (24 Dec): estimated from the same restaurant's menu (median of 2+ real prices in the same section, rounded
+to ₹10, shown "≈ ₹X est.") or removed. Estimates are kept out of menu counts, dish comparisons and the spinning table.
+Puducherry: 0 of 273 dishes unpriced, so nothing changes today; applies to IndiaRestros menus when they arrive.
+Tests: 10 rule checks (102/102), 9 backend tests (62 passed, 1 skipped), browser test `tests/e2e/eat.py` (on 10/10, off 2/2).
+
+## Tamil Nadu item 1 (Dec 21): region packs (branch `feature/region-packs`, behind flags, default off)
+
+Data (`regions/` at the repo root): `index.json`, `schema/region-pack.schema.json` (JSON Schema, semver 1.0.0), `README.md`,
+one `region.json` per destination with a dated `pack_version`. Puducherry is the first, live pack: its map, labels, clock,
+fares, ride apps, scooter rent, metro note and booking links moved there unchanged (unsourced fares marked `unverified`).
+11 planned packs (Chennai, Mahabalipuram, Madurai, Rameswaram, Kanyakumari, Ooty, Kodaikanal, Thanjavur, Coimbatore,
+Yercaud, Courtallam): map centre from Wikidata (CC0, 21 Dec 2026), every dataset `not_known`, no transport or booking.
+Every block carries source, source URL, date, verification and licence.
+
+Frontend (`VITE_FEATURE_REGIONS`): `src/regions/` (registry, current region, data lookup), region chip in the top bar,
+"Explore Tamil Nadu & Puducherry" screen, honest "coming soon" panel on Discover/Plan/Price and a "not surveyed" map
+overlay for planned regions; no backend calls and no Puducherry data for them. With the flag off the region is always
+Puducherry and `#explore` does not exist.
+
+Backend (`REGIONS_ENABLED`): `services/regions.py` (loads and checks packs), `GET /api/regions/`, `GET /api/regions/{id}`,
+optional `region` on `/api/places/`, `/api/menus/{place_id}`, `/api/pricing/benchmark` and `/api/scan-pay/analyze`.
+No region or `puducherry` gives byte-identical answers; planned regions answer empty / "Not known"; unknown ids are 404.
+
+Tests: 11 new rule checks (92/92), 15 backend tests (53 passed, 1 skipped), new browser test `tests/e2e/regions.py`
+(flag on 9/9, flag off 3/3); full matrix passed with Puducherry unchanged.
+
 ## Improvement 1 (Dec 21): rate limiting and benchmark caching (branch `feature/rate-limiting`, all behind flags)
 
 Backend (`backend/app/services/ratelimit.py`, `cache.py`):
