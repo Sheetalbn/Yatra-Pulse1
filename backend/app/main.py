@@ -1,7 +1,7 @@
 ﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.app.config import APP_NAME
-from backend.app.routes import access, eat, menus, places, pricing, regions, reports
+from backend.app.routes import access, eat, menus, places, pricing, regions, reports, suggest
 from backend.app.services import ratelimit
 from scan_pay.router import router as scan_pay_router
 
@@ -28,6 +28,7 @@ app.include_router(reports.router, prefix="/api/reports", tags=["reports"])
 app.include_router(access.router, prefix="/api/access", tags=["accessibility"])
 app.include_router(regions.router, prefix="/api/regions", tags=["regions"])
 app.include_router(eat.router, prefix="/api/eat", tags=["eat"])
+app.include_router(suggest.router, prefix="/api/suggest", tags=["suggest"])
 app.include_router(scan_pay_router)
 
 

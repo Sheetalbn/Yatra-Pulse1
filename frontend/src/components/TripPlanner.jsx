@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import TripStart from './TripStart.jsx'
+import { getTrip, useTripStore } from '../state/trip.js'
+import { FEATURES } from '../config/env.js'
 import RegionComingSoon from './RegionComingSoon.jsx'
 import { useRegion } from '../regions/current.js'
 import { regionLabel } from '../regions/registry.js'
@@ -54,8 +57,14 @@ function loadPlan(me) {
 
 export default function TripPlanner() {
   // A region without surveyed places or transport data has nothing to plan with: say so honestly.
-  if (useRegion()?.status !== 'live') return <RegionComingSoon screen="plan" />
-  return <TripPlannerLive />
+  const live = useRegion()?.status === 'live'
+  if (!FEATURES.tripSuggest) return live ? <TripPlannerLive /> : <RegionComingSoon screen="plan" />
+  return (
+    <>
+      <TripStart />
+      {live ? <TripPlannerLive /> : <RegionComingSoon screen="plan" />}
+    </>
+  )
 }
 
 function TripPlannerLive() {
@@ -71,6 +80,11 @@ function TripPlannerLive() {
   const [reload, setReload] = useState(0)
 
   useEffect(() => { LS.set('trip', plan) }, [plan])
+
+  // The trip's start time (From → To card) is the day plan's start time too.
+  useTripStore()
+  const tripTime = FEATURES.tripSuggest && getTrip()?.started ? getTrip().time : null
+  useEffect(() => { if (tripTime) setPlan((p) => (p.start === tripTime ? p : { ...p, start: tripTime })) }, [tripTime])
 
   useEffect(() => {
     let alive = true

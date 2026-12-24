@@ -28,6 +28,7 @@ import { restaurantMenus as eatMenus } from '../data/restaurantMenus.js'
 import { ootyFoodSpots, spotPrice } from '../data/ootyFoodSpots.js'
 import dishPhotoCredits from '../data/img/dishes/credits.json' with { type: 'json' }
 import { ENTRANCE, entranceFor } from '../data/entranceFees.js'
+import { suggestPlaces, slotOf, exposure } from './suggest.js'
 
 const PROMENADE = { lat: 11.9338, lng: 79.8342 }
 
@@ -301,6 +302,19 @@ export function runSelfTest() {
     && places.filter((p) => p.category === 'food').every((p) => entranceFor(p) === null)
     && places.filter((p) => ['heritage', 'beach', 'nature', 'spiritual', 'hidden_gem'].includes(p.category) && !ENTRANCE[p.id] && entranceFor(p)).every((p) => entranceFor(p).long === 'Entrance fee: Not known'))
   check('Entrance: every fee names a place that exists and a source', Object.entries(ENTRANCE).every(([id, e]) => byId(id) && e.source?.label && (e.free || e.adult > 0)))
+  const ids = (r) => r.suggestions.map((x) => x.place.id)
+  const cat = (id) => places.find((p) => p.id === id)?.category
+  const likedBeaches = places.filter((p) => p.category === 'beach').slice(0, 2).map((p) => p.id)
+  const dryEarly = suggestPlaces({ places, likedIds: likedBeaches, startHour: 6, weather: { rain_chance: 5, temp_c: 26 } })
+  const wetEarly = suggestPlaces({ places, likedIds: likedBeaches, startHour: 6, weather: { rain_chance: 85, temp_c: 26 } })
+  check('Suggest: saved beaches + dry early start → another beach on top, never a saved place, stay or restaurant',
+    cat(ids(dryEarly)[0]) === 'beach' && !ids(dryEarly).some((id) => likedBeaches.includes(id) || ['stay', 'food'].includes(cat(id))), ids(dryEarly).join(','))
+  check('Suggest: rain likely → no open-air places, indoor ones say why', wetEarly.suggestions.every((x) => exposure(x.place) !== 'outdoor')
+    && wetEarly.suggestions.some((x) => x.facts.some((f) => /rain is likely \(85%\)/.test(f))), ids(wetEarly).join(','))
+  const again = suggestPlaces({ places, likedIds: likedBeaches, startHour: 6, weather: { rain_chance: 5, temp_c: 26 } })
+  check('Suggest: same input → same list (no randomness); every pick has a reason', ids(again).join() === ids(dryEarly).join() && dryEarly.suggestions.every((x) => x.facts.length > 0))
+  check('Suggest: nothing saved → still suggests, weather unknown is fine', suggestPlaces({ places, likedIds: [], startHour: 10, weather: null }).suggestions.length > 0)
+  check('Suggest: start time → part of day', slotOf(6) === 'early' && slotOf(9) === 'morning' && slotOf(13) === 'midday' && slotOf(18) === 'evening' && slotOf(22) === 'night')
   const failed = results.filter((r) => !r.pass).length
   console.log(`\n${results.length - failed}/${results.length} checks passed`)
   return { passed: results.length - failed, failed }

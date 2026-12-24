@@ -67,7 +67,13 @@ serve dist-test-eat 4306
 run "eat guide, flag on" python3 tests/e2e/eat.py --url http://127.0.0.1:4306 --flag on $CHROME_ARG
 run "eat guide, flag off" python3 tests/e2e/eat.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
 
-rm -rf dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat
+# Home town + From → To trip + suggestions (weather answers are faked inside the test)
+VITE_FEATURE_TRIP_SUGGEST=true VITE_FEATURE_REGIONS=true build mock dist-test-trip
+serve dist-test-trip 4307
+run "trip suggestions, flag on" python3 tests/e2e/trip.py --url http://127.0.0.1:4307 --flag on $CHROME_ARG
+run "trip suggestions, flag off" python3 tests/e2e/trip.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
+
+rm -rf dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat dist-test-trip
 echo
 if [ "$FAILED" -eq 0 ]; then echo "ALL TEST RUNS PASSED"; else echo "$FAILED TEST RUN(S) FAILED"; fi
 exit "$FAILED"

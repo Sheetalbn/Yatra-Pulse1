@@ -39,6 +39,7 @@ export const FEATURES = {
   rateLimitUi: flag('VITE_FEATURE_RATE_LIMIT_UI'), // 1: friendly 429 banner, countdown, outbox back-off
   regions: flag('VITE_FEATURE_REGIONS'), // region packs: region picker + Explore Tamil Nadu & Puducherry
   eatGuide: flag('VITE_FEATURE_EAT_GUIDE'), // "Eat" screen: restaurants with menus, menu book, set your own table
+  tripSuggest: flag('VITE_FEATURE_TRIP_SUGGEST'), // home town step, From → To trip start, suggestions by likes, time and weather
 }
 
 // Pilot city: now read from the Puducherry region pack (regions/puducherry/region.json), same values as

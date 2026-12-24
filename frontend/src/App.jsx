@@ -6,6 +6,8 @@ import { Loader2 } from 'lucide-react'
 import SwipeDeck from './components/SwipeDeck.jsx'
 import ReportModal from './components/ReportModal.jsx'
 import LoginPage from './components/LoginPage.jsx'
+import HomeTownStep from './components/HomeTownStep.jsx'
+import { homeTownAsked, useTripStore } from './state/trip.js'
 import LiveClock from './components/LiveClock.jsx'
 import OfflineBanner from './components/OfflineBanner.jsx'
 import RateLimitBanner from './components/RateLimitBanner.jsx'
@@ -13,6 +15,7 @@ import RegionChip from './components/RegionChip.jsx'
 import { useRegion } from './regions/current.js'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { useSession } from './api/auth.js'
+import { FEATURES } from './config/env.js'
 import { MotionConfig } from 'framer-motion'
 import { useA11yPrefs } from './state/a11yPrefs.js'
 
@@ -99,7 +102,9 @@ function Shell() {
 // First visit (no account and no "guest" choice yet) → the sign-in page.
 function Gate() {
   const session = useSession()
+  useTripStore()
   if (!session) return <LoginPage onDone={() => window.scrollTo(0, 0)} />
+  if (FEATURES.tripSuggest && !homeTownAsked()) return <HomeTownStep />
   return <Shell />
 }
 

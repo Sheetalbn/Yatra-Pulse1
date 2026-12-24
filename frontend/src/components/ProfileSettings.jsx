@@ -16,6 +16,8 @@ import { FOOD_TIERS } from '../utils/tripRules.js'
 import { SectionTitle, errorText } from './ui.jsx'
 import { THEMES, useTheme, setTheme } from '../state/theme.js'
 import AccessibilitySettings from './AccessibilitySettings.jsx'
+import { FEATURES } from '../config/env.js'
+import { getHomeTown, setHomeTown, TOWNS } from '../state/trip.js'
 
 const card = 'card-surface rounded-3xl bg-white p-5 sm:p-6'
 const input = 'mt-1 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-900 outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-300'
@@ -71,6 +73,7 @@ export default function ProfileSettings() {
           <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Sign in with your email or Google to keep your saved places, trip plans and preferences on every device.</p>
           <button type="button" onClick={signOut} className={`${primary} mt-4`}>Sign in</button>
         </div>
+        {FEATURES.tripSuggest && <GuestHomeTown />}
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           <AccessibilitySettings />
           <Appearance />
@@ -223,8 +226,8 @@ function PersonalDetails({ user }) {
             </select>
           </label>
         </div>
-        <label className={`${label} block`}>Home city
-          <input aria-label="Home city" value={f.home_city} onChange={set('home_city')} placeholder="e.g. Chennai" autoComplete="address-level2" className={input} />
+        <label className={`${label} block`}>Home town (native place)
+          <input aria-label="Home town (native place)" value={f.home_city} onChange={set('home_city')} placeholder="e.g. Chennai" autoComplete="address-level2" className={input} />
         </label>
         <fieldset className="rounded-2xl bg-ivory/70 p-3 ring-1 ring-gold-200">
           <legend className="flex items-center gap-1.5 px-1 text-sm font-semibold text-slate-800"><LifeBuoy size={15} className="text-gold-600" aria-hidden /> Emergency contact</legend>
@@ -515,5 +518,29 @@ function DangerZone() {
       </div>
       <Status st={st} />
     </Section>
+  )
+}
+
+/** Guests keep their home town on this device (accounts keep it in Personal details). */
+function GuestHomeTown() {
+  const [town, setTown] = useState(getHomeTown())
+  const [msg, setMsg] = useState('')
+  const save = async (e) => {
+    e.preventDefault()
+    await setHomeTown(town)
+    setMsg(town.trim() ? 'Home town saved on this device.' : 'Home town cleared.')
+  }
+  return (
+    <form onSubmit={save} aria-label="Home town" className={`${card} mt-4`}>
+      <label htmlFor="guest-home" className="block text-sm font-semibold text-brand-900">Home town (native place)</label>
+      <p className="text-xs text-slate-600">The starting point of every trip you plan.</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <input id="guest-home" list="guest-home-towns" value={town} onChange={(e) => { setTown(e.target.value); setMsg('') }} placeholder="e.g. Chennai"
+          className="min-h-11 min-w-0 flex-1 rounded-xl bg-ivory px-3 ring-1 ring-gold-200 focus:outline-none focus:ring-2 focus:ring-brand-600" />
+        <datalist id="guest-home-towns">{TOWNS.map((t) => <option key={t} value={t} />)}</datalist>
+        <button type="submit" className={primary}>Save</button>
+      </div>
+      {msg && <p role="status" className="mt-2 text-sm font-semibold text-emerald-800">{msg}</p>}
+    </form>
   )
 }
