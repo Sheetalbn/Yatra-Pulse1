@@ -5,7 +5,7 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { useRegion } from '../regions/current.js'
 import { regionLabel } from '../regions/registry.js'
-import { motion, useMotionValue, useMotionValueEvent, useTransform, animate } from 'framer-motion'
+import { motion, useMotionValue, useMotionValueEvent, useTransform, animate } from 'motion/react'
 import {
   Heart, X, MapPin, Flag, Navigation, BadgeCheck, Gem, Sparkles, Accessibility, Leaf, Sun, Armchair,
   Footprints, Clock, Users, AlertTriangle, Store,

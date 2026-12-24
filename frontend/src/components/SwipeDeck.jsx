@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValue } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValue } from 'motion/react'
 import { Compass, Navigation, Heart, Info, Flame, Leaf, SlidersHorizontal, RotateCcw, Undo2, Users, X, MapPin, Droplets, Toilet, IndianRupee, Loader2, Map as MapIcon, Flag, List } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { getDiscoveryFeed, recordSwipe, recordView, getNearbyFacilities, getBenchmarks } from '../api/client.js'

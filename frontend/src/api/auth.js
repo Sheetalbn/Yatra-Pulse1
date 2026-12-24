@@ -7,6 +7,10 @@
 import { useSyncExternalStore } from 'react'
 import { http, withFallback } from './http.js'
 import { SOCIAL } from './social.js'
+import { supabaseOn } from '../data/repo.js'
+
+// With Supabase switched on (VITE_FEATURE_SUPABASE), sign-in goes through Supabase Auth instead of /auth/*.
+const sb = () => import('../data/supabaseAuth.js')
 
 const KEY = 'yp:auth'
 const listeners = new Set()
@@ -96,6 +100,7 @@ const sample = (user) => ({ kind: 'user', sample: true, user: normUser(user) })
 /* ------------------------------- sign in ------------------------------- */
 
 export async function signIn({ email, password }) {
+  if (supabaseOn()) { await (await sb()).sbSignIn(email, password); return session }
   const e = String(email).trim().toLowerCase()
   const s = await withFallback(
     'auth/login',
@@ -123,6 +128,7 @@ export async function signUp({ name, email, password }) {
  * The backend verifies the provider's token (POST /auth/social) and returns our session.
  */
 export async function socialSignIn(provider) {
+  if (supabaseOn() && provider === 'google') { await (await sb()).sbGoogle(); return session }
   const got = await SOCIAL[provider].signIn()
   const s = await withFallback(
     'auth/social',
@@ -139,6 +145,7 @@ export async function socialSignIn(provider) {
 
 /** → 'sent' | 'sample' */
 export async function forgotPassword(email) {
+  if (supabaseOn()) return (await sb()).sbForgot(email)
   return withFallback(
     'auth/forgot-password',
     async () => { await http('/auth/forgot-password', { method: 'POST', body: { email: String(email).trim().toLowerCase() } }); return 'sent' },
@@ -147,7 +154,16 @@ export async function forgotPassword(email) {
 }
 
 export const continueAsGuest = () => write({ kind: 'guest' })
-export const signOut = () => write(null)
+export const signOut = () => {
+  if (supabaseOn() && session?.kind === 'user') sb().then((m) => m.sbSignOut()).catch(() => {}) // Supabase event then clears the session
+  write(null)
+}
+
+/** Supabase session → the app's session (called by the auth watcher in AppContext). */
+export function adoptSupabaseSession(sbSession, toUser) {
+  if (!sbSession) { if (session?.kind === 'user' && !session.sample) write(null); return }
+  write({ kind: 'user', sample: false, provider: 'supabase', token: sbSession.access_token, user: normUser(toUser(sbSession.user)) })
+}
 
 /* --------------------------- profile settings --------------------------- */
 
@@ -260,6 +276,7 @@ export function resizePhoto(file, size = 256) {
 
 export async function deleteAccount() {
   const s = requireUser()
+  if (supabaseOn() && s.provider === 'supabase') { await (await sb()).sbDeleteAccount(); write(null); return }
   if (!s.sample) await withFallback('me/delete', async () => http('/me', { method: 'DELETE' }), null)
   try { ['yp:saved', 'yp:trip', 'yp:swipes', 'yp:profile'].forEach((k) => localStorage.removeItem(k)) } catch { /* ignore */ }
   write(null)

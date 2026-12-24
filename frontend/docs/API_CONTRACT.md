@@ -1,3 +1,71 @@
+# API contract
+
+Two back ends, one rule each:
+
+- **Supabase** (Postgres + Auth + Realtime) owns everything that belongs to a person: profile, preferences, swipes,
+  saved places, trips, group sessions and votes, reports. The app talks to it with `@supabase/supabase-js` and the
+  **anon key only**; Row Level Security decides what each user may read or write.
+- **FastAPI** (Deepthi's backend, `backend/`) owns shared reference data and anything that needs a secret: places,
+  menus, price benchmarks, bill scanning, AI helpers, map-provider proxies. Every route is under `/api/`. Routes that act
+  for a user check the Supabase access token (`Authorization: Bearer <jwt>`, verified with the project's JWT secret).
+
+All new paths use the `/api/` prefix. The old unprefixed paths (`/places`, `/swipes`, `/me`...) are kept only by the
+test stub for backwards compatibility and are not used by new code.
+
+## Supabase tables (see `supabase/migrations/`)
+
+| Table | Key columns | Who can read | Who can write |
+|---|---|---|---|
+| `profiles` | `id` (= auth user), `display_name`, `home_town`, `prefs` jsonb | owner | owner |
+| `destinations` | `id` text, `region_id`, `category`, `name`, `lat`, `lng`, `data` jsonb | everyone | service role (seed / admin) |
+| `destination_images` | `destination_id`, `url`, `credit`, `licence` | everyone | service role |
+| `swipe_decisions` | `user_id`, `destination_id`, `decision` (`save`/`skip`), `client_id` (idempotency), `undone_at` | owner | owner (insert; undo = set `undone_at`) |
+| `saved_places` | `user_id`, `destination_id` | owner | owner |
+| `trips` | `id`, `user_id`, `title`, `start_date`, `days`, `from_place`, `region_id`, `budget` | owner, group members | owner |
+| `trip_items` | `trip_id`, `day`, `position`, `destination_id`, `start_minute`, `visit_minutes`, `kind` | via trip | via trip owner |
+| `group_sessions` | `id`, `code` (6 chars), `owner_id`, `region_id`, `status` | members | owner (create, close) |
+| `group_members` | `session_id`, `user_id`, `display_name` | members of the session | self (join, leave) |
+| `group_votes` | `session_id`, `user_id`, `destination_id`, `vote` | members | self |
+| `group_matches` (view) | destinations every member voted `save` on | members | — |
+| `reports` | `user_id`, `destination_id`, `kind`, `body` jsonb, `client_id` | owner; moderators | owner (insert) |
+| `price_observations` | `user_id`, `item`, `amount_inr`, `region_id`, `observed_at` | everyone (aggregates) | authenticated (insert) |
+
+RPC functions (security definer, schema `public`, each checks `auth.uid()` itself):
+
+- `record_swipe(destination_id text, decision text, client_id uuid) → swipe_decisions` — idempotent on `client_id`;
+  also adds/removes the saved place in the same transaction.
+- `undo_swipe(client_id uuid) → swipe_decisions` — marks the decision undone and reverses its saved-place effect.
+- `join_group(code text, display_name text) → group_sessions`.
+- `migrate_guest_data(payload jsonb) → int` — copies a guest's saved ids and swipes into the new account once.
+
+Realtime: clients subscribe to `group_votes` and `group_members` changes filtered by `session_id`.
+
+## FastAPI (`/api/...`)
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| GET | `/api/places/` | none | reference places |
+| GET | `/api/menus/{place_id}` | none | |
+| GET | `/api/pricing/benchmark?item=` | none | |
+| POST | `/api/scan-pay/analyze` | optional | bill photo → lines (AI reads the photo only) |
+| GET | `/api/eat/restaurants?city=` | none | flag `EAT_GUIDE_ENABLED` |
+| POST | `/api/suggest/reasons` | none | flag `SUGGEST_AI_ENABLED` |
+| GET | `/api/me/verify` | Supabase JWT | returns the user id the server sees (used to check the JWT setup) |
+
+## Client rules
+
+- Every mutation carries a `client_id` (UUID) so retries are idempotent.
+- Mutations go through the outbox: saved locally first, sent when online, retried with back-off, never dropped silently.
+- Reads are cancelled with `AbortController` when the screen changes.
+- Errors are shown with a retry button; sample data is used only in the explicit offline demo (`VITE_API_MODE=mock`).
+
+---
+
+# Existing endpoint reference (kept as it was)
+
+The section below is the contract the app used before the MVP work. New code follows the rules above; these endpoints
+stay documented because the FastAPI backend and the test stub still serve them.
+
 # Yatra Pulse — Frontend ⇄ FastAPI contract (v1)
 
 **For the backend developer.** This is exactly what the web frontend calls today (`src/api/client.js`).

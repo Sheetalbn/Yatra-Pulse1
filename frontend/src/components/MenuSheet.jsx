@@ -3,7 +3,7 @@
 // licence, credited on each dish; they show the kind of dish, not this restaurant's plate.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { X, UtensilsCrossed, Search, Flag } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { menuFor } from '../api/team.js'

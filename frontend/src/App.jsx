@@ -16,7 +16,7 @@ import { useRegion } from './regions/current.js'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { useSession } from './api/auth.js'
 import { FEATURES } from './config/env.js'
-import { MotionConfig } from 'framer-motion'
+import { MotionConfig } from 'motion/react'
 import { useA11yPrefs } from './state/a11yPrefs.js'
 
 // Heavier tabs load on demand (the map pulls in Leaflet).

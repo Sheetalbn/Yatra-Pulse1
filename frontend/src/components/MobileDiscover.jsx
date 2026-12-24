@@ -5,7 +5,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import RegionChip from './RegionChip.jsx'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { Users, SlidersHorizontal, Undo2, X, Heart, RotateCcw, Check, List } from 'lucide-react'
 import { setA11yPref } from '../state/a11yPrefs.js'
 import { useApp } from '../state/AppContext.jsx'

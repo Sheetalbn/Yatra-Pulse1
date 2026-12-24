@@ -1,7 +1,7 @@
 // Sign in (no account creation in the app: team decision, 24 Dec 2026), in Yatra Pulse's emerald + #F8C42E.
 // Desktop: sign-in form beside an emerald panel. Phone: one card. Guests can always continue without an account.
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import { Mail, Lock, Eye, EyeOff, Loader2, ArrowRight, Compass } from 'lucide-react'
 import { signIn, forgotPassword, socialSignIn, continueAsGuest, validate } from '../api/auth.js'
 import { prepareGoogle } from '../api/social.js'

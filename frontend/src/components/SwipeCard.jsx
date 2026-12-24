@@ -4,7 +4,7 @@
 //  • Tap the picture, press ↑, or the "Reports & info" button — card flips over
 //  • Back of the card — live community report history for this place and nearby facilities
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, animate } from 'framer-motion'
+import { motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, animate } from 'motion/react'
 import {
   Heart, X, Waves, Landmark, UtensilsCrossed, ShoppingBag, Flower2, Trees, Gem, BedDouble, Compass, Leaf, Users, Clock, Info, Sparkles, Store,
   AlertTriangle, RotateCw, Flag, BadgeCheck, MapPin, Footprints, Wallet, Flame, CheckCircle2,

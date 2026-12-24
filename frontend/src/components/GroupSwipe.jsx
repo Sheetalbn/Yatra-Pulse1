@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { Users, ArrowLeft, Copy, PartyPopper, UserPlus, LogOut, CheckCircle2, XCircle, Check } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { getDiscoveryFeed, openGroupChannel, makeGroupCode, recordSwipe } from '../api/client.js'
