@@ -202,11 +202,13 @@ const SwipeCard = forwardRef(function SwipeCard(
               </div>
             ) : (
               <>
-                <p className="text-[15px] leading-snug text-slate-700">{place.short_desc}</p>
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-[15px] leading-snug text-slate-700">{place.short_desc}</p>
+                  <EntranceLine place={place} small className="shrink-0" />
+                </div>
                 <PlaceNotes place={place} />
                 <AddressLine place={place} />
                 {place.website && <WebsiteLink place={place} className="self-start" />}
-                <EntranceLine place={place} className="self-start" />
 
                 <div className="grid grid-cols-2 gap-2">
                   <Stat Icon={Wallet} label="Spend" value={placeSpend(place)} />

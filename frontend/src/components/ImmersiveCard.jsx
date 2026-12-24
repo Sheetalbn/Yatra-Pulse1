@@ -179,16 +179,18 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
           {/* bottom scrim + content */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-linear-to-t from-[#041611]/95 via-[#06201a]/60 to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 pb-4 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_input]:pointer-events-auto">
-            <p className="flex items-center gap-1.5 text-[13px] font-medium text-white/85">
-              <MapPin size={14} aria-hidden /> {area} · {formatWalk(place.distance_m, profile)}
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-white/85">
+                <MapPin size={14} className="shrink-0" aria-hidden /> <span className="truncate">{area} · {formatWalk(place.distance_m, profile)}</span>
+              </p>
+              {isTop && <EntranceLine place={place} glass small className="shrink-0" />}
+            </div>
             <h2 className="mt-1 flex flex-wrap items-baseline gap-x-2.5 text-[36px] leading-[1.02] text-[#fbf6ea]">
               <span>{place.name}</span>
               <span className="font-sans text-[22px] font-light text-gold-200">{mode === 'quiet' ? `${place.peace_score}/10` : spendLabel(place.est_spend_inr)}</span>
               {place.data_status === 'verified' && <BadgeCheck size={22} className="self-center text-sky-400" aria-label="Verified" />}
             </h2>
             {isTop && <AddressLine place={place} glass className="mt-1.5" />}
-            {isTop && <EntranceLine place={place} glass className="mt-2" />}
             {isTop && <PlaceNotes place={place} glass className="mt-1.5" />}
             {place.website && isTop && <WebsiteLink place={place} glass className="mt-2" />}
 

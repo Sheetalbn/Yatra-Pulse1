@@ -11,13 +11,13 @@ import { setA11yPref } from '../state/a11yPrefs.js'
 import { useApp } from '../state/AppContext.jsx'
 import { CATEGORY_FILTERS, BUDGET_ANY, tipsFor } from '../utils/feedRules.js'
 import { NEEDS } from '../utils/needs.js'
-import { PlaceArt } from './ImmersiveCard.jsx'
-import SwipeStack from '../swipe/SwipeStack.jsx'
+import ImmersiveCard, { PlaceArt } from './ImmersiveCard.jsx'
 import { usePlacePhoto } from '../api/photos.js'
 import DataSourcePill from './DataSourcePill.jsx'
 import LiveClock from './LiveClock.jsx'
 import { ErrorState, errorText, inr, CategoryTips } from './ui.jsx'
 
+// The 3D guide loads separately (Three.js is large) so the cards show first.
 
 const RADII = [
   { id: null, label: 'Any' },
@@ -37,13 +37,14 @@ function GlassBtn({ label, onClick, children, badge, disabled }) {
 }
 
 export default function MobileDiscover({
-  feed, top, loading, loadError, load, mode, setMode,
+  feed, index, visible, top, loading, loadError, load, mode, setMode,
   budgetMax, setBudgetMax, categories, toggleCategory, radiusKm, setRadiusKm,
-  stackApi, onProgress, onDecision, dragX, setDetailsFor, undo, canUndo, burst, setBurst, openGroup, savedThisRound,
+  cardRef, handleSwiped, dragX, setDetailsFor, undo, canUndo, burst, setBurst, openGroup, savedThisRound,
 }) {
-  const { profile, setProfile, toggleNeed, setImmersive } = useApp()
+  const { profile, setProfile, toggleNeed, focusFacilityOnMap, setImmersive } = useApp()
   const [sheet, setSheet] = useState(false)
-  const deckTop = 'top-[calc(max(12px,env(safe-area-inset-top))+104px)]'
+  // Show the 3D guide above the card when the phone screen is tall enough.
+  const deckTop = 'top-[calc(max(12px,env(safe-area-inset-top))+96px)]'
 
   // Hide the normal phone header and preset bar while this screen is up.
   useEffect(() => {
@@ -98,19 +99,24 @@ export default function MobileDiscover({
           <div className="grid h-full place-items-center rounded-[34px] bg-white/5 p-6 ring-1 ring-white/10">
             <ErrorState dark title="Couldn't load places" message={errorText(loadError)} onRetry={load} />
           </div>
-        ) : feed.length ? (
+        ) : top ? (
           <>
-            <SwipeStack feed={feed} mode={mode} profile={profile} apiRef={stackApi} dragX={dragX}
-              onDetails={setDetailsFor} onProgress={onProgress} onDecision={onDecision} />
-            {!top && (
-              <div className="absolute inset-0 grid place-items-center rounded-[30px] bg-[#0b2a23] p-8 text-center ring-1 ring-white/10">
-                <div>
-                  <p className="text-2xl font-semibold">That&apos;s every place</p>
-                  <p className="mt-2 text-sm text-white/70">You saved {savedThisRound} this round. Undo brings back the last card.</p>
-                  <button type="button" onClick={load} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-gold-500 px-5 font-semibold text-brand-900"><RotateCcw size={17} aria-hidden />Start over</button>
-                </div>
-              </div>
-            )}
+            {visible.map((p, i) => (
+              <ImmersiveCard
+                key={p.id}
+                ref={cardRef(p.id)}
+                place={p}
+                mode={mode}
+                profile={profile}
+                isTop={i === 0}
+                stackIndex={i}
+                onSwiped={handleSwiped}
+                onDragX={(v) => dragX.set(v)}
+                onDetails={() => setDetailsFor(p)}
+                onRoute={() => focusFacilityOnMap(p.id, { route: true })}
+              />
+            )).reverse()}
+            <p className="sr-only" aria-live="polite">{`Card ${index + 1} of ${feed.length}`}</p>
           </>
         ) : (
           <div className="grid h-full place-items-center rounded-[34px] bg-white/5 p-8 text-center ring-1 ring-white/10">

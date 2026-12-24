@@ -114,7 +114,7 @@ export function placeSpend(p) {
 }
 
 /** "Free entrance" / "Entrance ₹20" for sights; nothing for restaurants, shops, stays and paid activities. */
-export function EntranceLine({ place, glass = false, detail = false, className = '' }) {
+export function EntranceLine({ place, glass = false, detail = false, small = false, className = '' }) {
   const e = entranceFor(place)
   if (!e) return null
   const tone = glass
@@ -122,8 +122,8 @@ export function EntranceLine({ place, glass = false, detail = false, className =
     : (e.free ? 'bg-emerald-50 text-emerald-800 ring-emerald-200' : e.known ? 'bg-gold-100 text-brand-900 ring-gold-300' : 'bg-slate-100 text-slate-600 ring-slate-200')
   return (
     <div className={className} data-testid="entrance">
-      <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ring-1 ${glass ? 'backdrop-blur-md' : ''} ${tone}`}>
-        <Ticket size={13} aria-hidden /> {detail ? e.long : e.short}
+      <span className={`inline-flex items-center rounded-full font-bold ring-1 ${small ? 'gap-1 whitespace-nowrap px-2 py-0.5 text-[10.5px]' : 'gap-1.5 px-3 py-1 text-xs'} ${glass ? 'backdrop-blur-md' : ''} ${tone}`}>
+        <Ticket size={small ? 11 : 13} aria-hidden /> {detail ? e.long : e.short}
       </span>
       {detail && e.note && <p className={`mt-1 text-xs ${glass ? 'text-white/75' : 'text-slate-600'}`}>{e.note}</p>}
     </div>
