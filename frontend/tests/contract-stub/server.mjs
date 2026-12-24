@@ -42,6 +42,8 @@ const live = () => ({ facilities: applyReportsToFacilities(facilities, reports),
 // ---- accounts (test-only, in memory) ----
 const users = new Map() // token -> user
 let seq = 0
+// One existing account (the app has no sign-up screen), used by the e2e sign-in step.
+users.set('tok-seed', { id: 'u0', name: 'Asha Test', email: 'asha@example.com', email_verified: false, phone: '', providers: [], has_password: true, password: 'travel-pondy-2026', prefs: {} })
 const publicUser = (u) => { const { password, pending_phone, ...rest } = u; return rest }
 const issue = (u) => { const token = `tok-${++seq}`; users.set(token, u); return { access_token: token, user: publicUser(u) } }
 const who = (req) => users.get(String(req.headers.authorization || '').replace(/^Bearer /, ''))

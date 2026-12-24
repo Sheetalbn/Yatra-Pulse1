@@ -68,8 +68,8 @@ export default function ProfileSettings() {
         <SectionTitle icon={UserRound} title="Profile settings" />
         <div className={`${card} text-center`}>
           <p className="text-lg font-semibold text-brand-900">You’re exploring as a guest</p>
-          <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Create an account or sign in with Google to keep your saved places, trip plans and preferences on every device.</p>
-          <button type="button" onClick={signOut} className={`${primary} mt-4`}>Sign in or create an account</button>
+          <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Sign in with your email or Google to keep your saved places, trip plans and preferences on every device.</p>
+          <button type="button" onClick={signOut} className={`${primary} mt-4`}>Sign in</button>
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           <AccessibilitySettings />

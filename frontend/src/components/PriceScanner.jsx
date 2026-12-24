@@ -2,16 +2,15 @@ import { useNow, cityParts } from '../state/clock.js'
 import RegionComingSoon from './RegionComingSoon.jsx'
 import { useRegion } from '../regions/current.js'
 import { regionLabel } from '../regions/registry.js'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowDownUp, Route as RouteIcon, Bus, Car, CarTaxiFront, Scale } from 'lucide-react'
-import { IndianRupee, ScanLine, Camera, Upload, FileText, ShieldCheck, Loader2, CheckCircle2, AlertTriangle, AlertOctagon, HelpCircle, Flag, Receipt, MessageCircleHeart, Plus, Trash2, Info } from 'lucide-react'
+import { IndianRupee, Loader2, CheckCircle2, AlertTriangle, AlertOctagon, HelpCircle, Flag, Receipt, MessageCircleHeart, Info } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
-import { getBenchmarks, checkPrice, getSampleBills, scanBill, explainBill, getAutoDistance, getBusRoutes } from '../api/client.js'
+import { getBenchmarks, checkPrice, getAutoDistance, getBusRoutes } from '../api/client.js'
 import { busPlan } from '../utils/tripRules.js'
 import BusDetails from './BusDetails.jsx'
 import { VERDICTS, ESTABLISHED_SAMPLE_SIZE, PRICE_DISCLAIMER } from '../utils/priceRules.js'
 import { SectionTitle, Chip, DataBadge, inr, formatDate, ErrorState, errorText, EmeraldPanel } from './ui.jsx'
-import { stripExif } from '../utils/image.js'
 import ReportStatus from './ReportStatus.jsx'
 import LocationPicker from './LocationPicker.jsx'
 
@@ -40,22 +39,10 @@ export default function PriceScanner() {
 }
 
 function PriceScannerLive() {
-  const [tab, setTab] = useState('quick')
   return (
     <div>
       <SectionTitle icon={IndianRupee} title="Fair Price" />
-      <div role="tablist" aria-label="Fair price tools" className="mb-5 grid max-w-md grid-cols-2 gap-1 rounded-2xl bg-slate-200/70 p-1">
-        {[
-          { id: 'quick', label: 'Quick Check', Icon: IndianRupee },
-          { id: 'scan', label: 'Scan Bill', Icon: ScanLine },
-        ].map(({ id, label, Icon }) => (
-          <button key={id} role="tab" type="button" aria-selected={tab === id} onClick={() => setTab(id)}
-            className={`flex min-h-12 items-center justify-center gap-2 rounded-xl text-sm font-bold ${tab === id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`}>
-            <Icon size={18} aria-hidden /> {label}
-          </button>
-        ))}
-      </div>
-      {tab === 'quick' ? <QuickCheck /> : <ScanBill />}
+      <QuickCheck />
     </div>
   )
 }
@@ -296,235 +283,3 @@ function RangeBar({ min, max, value }) {
     </div>
   )
 }
-
-/* ================================ Scan Bill ================================ */
-
-function ScanBill() {
-  const region = useRegion()
-  const { openReport, announce } = useApp()
-  const [samples, setSamples] = useState([])
-  const [preview, setPreview] = useState(null)
-  const [lines, setLines] = useState(null)
-  const [source, setSource] = useState(null)
-  const [explained, setExplained] = useState(null)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const fileRef = useRef(null)
-  const camRef = useRef(null)
-
-  const [explainError, setExplainError] = useState(null)
-  useEffect(() => { getSampleBills().then(setSamples).catch(() => setSamples([])) }, [])
-  useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview])
-
-  // Re-check every time the (editable) lines change
-  useEffect(() => {
-    if (!lines) return
-    let alive = true
-    const t = setTimeout(() => {
-      setExplainError(null)
-      explainBill(lines).then((r) => alive && setExplained(r)).catch((e) => alive && (setExplainError(e), setExplained(null)))
-    }, 200)
-    return () => { alive = false; clearTimeout(t) }
-  }, [lines])
-
-  useEffect(() => {
-    if (explained && explained.flagged_count) announce(`${explained.flagged_count} line${explained.flagged_count > 1 ? 's' : ''} on this bill need a second look`)
-  }, [explained?.flagged_count]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const runScan = async (input) => {
-    setBusy(true)
-    setError('')
-    setExplained(null)
-    try {
-      const r = await scanBill(input)
-      setLines(r.lines)
-      setSource(r)
-    } catch (e) {
-      setError(`Could not read this bill. ${errorText(e)} Try a clearer photo or type the lines in yourself.`)
-      setLines((l) => l || [{ name: '', qty: 1, amount_inr: 0 }])
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  const onFile = async (e) => {
-    const file = e.target.files?.[0]
-    e.target.value = ''
-    if (!file) return
-    if (!file.type.startsWith('image/')) return setError('Please choose a photo (JPG or PNG).')
-    setBusy(true)
-    try {
-      const { blob, previewUrl } = await stripExif(file)
-      setPreview(previewUrl)
-      await runScan(blob)
-    } catch {
-      setBusy(false)
-      setError('That image could not be opened.')
-    }
-  }
-
-  const onSample = (id) => { setPreview(null); runScan(id) }
-  const updateLine = (i, patch) => setLines((ls) => ls.map((l, j) => (j === i ? { ...l, ...patch } : l)))
-
-  return (
-    <div className="grid gap-5 lg:grid-cols-[360px_1fr]">
-      <div className="min-w-0 space-y-3">
-        <div className="card-surface space-y-3 rounded-3xl bg-white p-5 ring-1 ring-slate-200">
-          <p className="text-sm text-slate-700">Take a photo of a menu, bill or price tag. We compare each line with usual local prices.</p>
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => camRef.current?.click()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-700 font-bold text-white">
-              <Camera size={18} aria-hidden /> Camera
-            </button>
-            <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white font-bold text-slate-800 ring-1 ring-slate-300">
-              <Upload size={18} aria-hidden /> Upload
-            </button>
-          </div>
-          <input ref={camRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onFile} />
-          <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onFile} />
-          <div className="border-t border-slate-100 pt-3">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{regionLabel(region, 'sample_bill')}</p>
-            <div className="grid gap-2">
-              {samples.map((s) => (
-                <button key={s.id} type="button" onClick={() => onSample(s.id)} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-slate-50 px-3 text-left text-sm font-semibold text-slate-800 ring-1 ring-slate-200 hover:bg-slate-100">
-                  <FileText size={18} className="shrink-0" aria-hidden /> {s.title}
-                </button>
-              ))}
-              <button type="button" onClick={() => { setPreview(null); setError(''); setSource({ source: 'manual', title: 'Typed by you' }); setLines([{ name: '', qty: 1, amount_inr: 0 }]) }}
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold text-brand-800 hover:bg-brand-50">
-                <Plus size={18} className="shrink-0" aria-hidden /> Type the bill in myself
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {preview && (
-          <figure className="card-surface overflow-hidden rounded-3xl bg-white ring-1 ring-slate-200">
-            <img src={preview} alt="Your bill photo (location and camera data removed)" className="max-h-80 w-full object-contain bg-slate-100" />
-            <figcaption className="flex items-center gap-1.5 p-3 text-xs font-semibold text-emerald-800">
-              <ShieldCheck size={15} aria-hidden /> EXIF stripped: location and camera details removed on your device
-            </figcaption>
-          </figure>
-        )}
-      </div>
-
-      <div className="min-w-0">
-        {busy ? (
-          <div className="grid min-h-48 place-items-center rounded-3xl bg-white ring-1 ring-slate-200"><Loader2 className="animate-spin text-brand-700" size={32} aria-label="Reading bill" /></div>
-        ) : lines ? (
-          <>
-            {error && <p role="alert" className="mb-3 rounded-2xl bg-rose-50 p-4 text-sm font-semibold text-rose-800 ring-1 ring-rose-200">{error}</p>}
-            {explainError && <div className="mb-3"><ErrorState compact title="Couldn't check these lines" message={errorText(explainError)} onRetry={() => setLines((l) => [...l])} /></div>}
-            <BillResults lines={lines} source={source} explained={explained} updateLine={updateLine} setLines={setLines} openReport={openReport} />
-          </>
-        ) : error ? (
-          <p role="alert" className="rounded-2xl bg-rose-50 p-4 font-semibold text-rose-800 ring-1 ring-rose-200">{error}</p>
-        ) : (
-          <EmeraldPanel Icon={ScanLine} title="Scan before you pay">
-            Take a photo of a bill or menu, or try a sample bill. Every line is checked against usual local prices, and optional service charges are flagged.
-          </EmeraldPanel>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function BillResults({ lines, source, explained, updateLine, setLines, openReport }) {
-  const sc = explained?.lines.find((l) => l.kind === 'service_charge')
-  return (
-    <div className="space-y-4">
-      {source?.source === 'demo-fallback' && (
-        <p className="rounded-2xl bg-gold-100 p-3 text-sm text-brand-900 ring-1 ring-gold-300">
-          <strong>Example reading:</strong> photo reading isn't connected yet, so these are example lines. Edit any line to match your bill.
-        </p>
-      )}
-
-      {source?.review && (
-        <div className="rounded-2xl bg-amber-50 p-3 text-sm text-amber-950 ring-1 ring-amber-200" data-testid="scan-review">
-          <p className="font-bold">Please check this reading</p>
-          <p className="mt-0.5">{source.review.reasons.length ? `The reader noticed: ${source.review.reasons.join('; ')}.` : 'Some lines may be wrong.'} Fix any line below. It has also gone to our team for a second look.</p>
-        </div>
-      )}
-      {source?.charges && (source.charges.tax_inr || source.charges.service_charge_inr) && (
-        <p className="text-sm text-slate-600">Printed on the bill: {source.charges.tax_inr ? `tax ${inr(source.charges.tax_inr)}` : ''}{source.charges.tax_inr && source.charges.service_charge_inr ? ' · ' : ''}{source.charges.service_charge_inr ? `service charge ${inr(source.charges.service_charge_inr)}` : ''}. Dishes are compared before tax.</p>
-      )}
-      {source?.currency && source.currency !== 'INR' && (
-        <p className="rounded-2xl bg-slate-50 p-3 text-sm text-slate-700 ring-1 ring-slate-200">This bill is in {source.currency}. Local prices are in rupees, so the lines are not compared.</p>
-      )}
-      {source?.extraction && (
-        <p className="text-[11px] text-slate-500" data-testid="scan-provenance">Read by {source.extraction.model} · {source.extraction.version}. Prices are compared with plain rules, not by the AI.</p>
-      )}
-
-      {explained && (
-        <div className="card-surface flex flex-wrap items-end justify-between gap-x-6 gap-y-2 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
-          <div>
-            <p className="text-[11px] font-semibold uppercase text-slate-600">Bill total</p>
-            <p className="text-2xl font-black text-slate-900">{inr(explained.total)}</p>
-          </div>
-          {explained.total_without_service_charge !== explained.total && (
-            <p className="text-sm text-slate-600">Without service charge: <b className="text-slate-900">{inr(explained.total_without_service_charge)}</b></p>
-          )}
-          {explained.flagged_count > 0 && (
-            <p className="w-full rounded-xl bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-800 ring-1 ring-rose-200">{explained.flagged_count} line{explained.flagged_count > 1 ? 's' : ''} to check below</p>
-          )}
-        </div>
-      )}
-
-      <section className="card-surface overflow-hidden rounded-3xl bg-white ring-1 ring-slate-200">
-        <div className="flex items-center justify-between gap-2 border-b border-slate-100 p-4">
-          <h2 className="font-bold text-slate-900">{source?.title || 'Your bill'}</h2>
-          <span className="text-xs text-slate-500">Tap a line to fix the reading</span>
-        </div>
-        <ul className="divide-y divide-slate-100">
-          {lines.map((line, i) => {
-            const ex = explained?.lines[i]
-            const s = ex ? VERDICT_STYLE[ex.verdict] : null
-            return (
-              <li key={i} className="p-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <input aria-label="Item name" value={line.name} onChange={(e) => updateLine(i, { name: e.target.value })} className="min-h-12 min-w-0 flex-1 basis-40 rounded-lg border border-transparent px-2 font-semibold text-slate-900 hover:border-slate-200 focus:border-slate-300" />
-                  <label className="flex items-center gap-1 text-sm text-slate-600">×
-                    <input aria-label="Quantity" type="number" min="1" value={line.qty} onChange={(e) => updateLine(i, { qty: Number(e.target.value) || 1 })} className="min-h-12 w-14 rounded-lg border border-slate-200 px-2 text-center" />
-                  </label>
-                  <label className="flex items-center gap-1 text-sm text-slate-600">₹
-                    <input aria-label="Amount in rupees" type="number" min="0" value={line.amount_inr} onChange={(e) => updateLine(i, { amount_inr: Number(e.target.value) || 0 })} className="min-h-12 w-24 rounded-lg border border-slate-200 px-2 text-right font-semibold text-slate-900" />
-                  </label>
-                  {s && <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${s.chip}`}><s.Icon size={13} aria-hidden />{s.short}</span>}
-                  <button type="button" onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))} aria-label={`Remove line ${line.name}`} className="grid h-12 w-12 place-items-center rounded-lg text-slate-500 hover:bg-slate-100"><Trash2 size={16} aria-hidden /></button>
-                </div>
-                {ex?.kind === 'item' && ex.fair_max != null && ex.verdict !== VERDICTS.INSUFFICIENT && (
-                  <p className="mt-1 px-2 text-sm text-slate-600">
-                    {inr(ex.unit_price)} each · usual {inr(ex.fair_min)}–{inr(ex.fair_max)} ({ex.matched.item_name}, {ex.sample_size} prices{ex.indicative ? ', indicative' : ''})
-                    {ex.verdict !== VERDICTS.WITHIN && <span className="block font-medium text-slate-800">{ex.advice}</span>}
-                  </p>
-                )}
-                {ex?.kind === 'item' && ex.verdict === VERDICTS.INSUFFICIENT && <p className="mt-1 px-2 text-sm text-slate-500">No local price data for this item yet.</p>}
-                {ex?.kind === 'tax' && <p className="mt-1 px-2 text-sm text-slate-500">{ex.info}</p>}
-                {ex?.kind === 'item' && (ex.verdict === VERDICTS.SLIGHT || ex.verdict === VERDICTS.SIGNIFICANT) && (
-                  <button type="button" onClick={() => openReport({ target_type: 'price', target_id: ex.matched.id, name: ex.matched.item_name, issue: 'wrong_price' })}
-                    className="ml-2 mt-1 inline-flex min-h-12 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-rose-700 hover:bg-rose-50">
-                    <Flag size={14} aria-hidden /> Report this price
-                  </button>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-        <button type="button" onClick={() => setLines((ls) => [...ls, { name: '', qty: 1, amount_inr: 0 }])} className="m-3 inline-flex min-h-12 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50">
-          <Plus size={16} aria-hidden /> Add a line
-        </button>
-      </section>
-
-      {sc && (
-        <section className="rounded-3xl bg-brand-50 p-5 text-brand-900 ring-2 ring-gold-300">
-          <p className="flex items-center gap-2 text-lg font-black"><Info size={22} aria-hidden /> Service charge: {sc.flag}</p>
-          <p className="mt-2 text-sm">{sc.info}</p>
-          <div className="mt-3 rounded-2xl bg-white/80 p-3 text-sm">
-            <p className="font-bold">How to ask politely</p>
-            <p className="mt-1">{sc.tip}</p>
-          </div>
-        </section>
-      )}
-    </div>
-  )
-}
-
