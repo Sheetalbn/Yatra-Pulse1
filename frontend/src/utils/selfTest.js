@@ -27,6 +27,7 @@ import { fillOrDrop, fromBundled, withMenus, hasMenu, normDish, chapterOf, dishO
 import { restaurantMenus as eatMenus } from '../data/restaurantMenus.js'
 import { ootyFoodSpots, spotPrice } from '../data/ootyFoodSpots.js'
 import dishPhotoCredits from '../data/img/dishes/credits.json' with { type: 'json' }
+import { ENTRANCE, entranceFor } from '../data/entranceFees.js'
 
 const PROMENADE = { lat: 11.9338, lng: 79.8342 }
 
@@ -294,6 +295,12 @@ export function runSelfTest() {
   check('Dish photos: every one credited, CC0 / public domain / CC BY / CC BY-SA only, with its Commons page', photoCredits.length >= 60
     && photoCredits.every(([, c]) => /^(CC0|CC BY(-SA)?( [\d.]+)?|Public domain)$/i.test(c.licence) && !/\b(NC|ND)\b/.test(c.licence)
       && c.author && c.file && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(c.source_url)))
+  const byId = (id) => [...places, ...pudSeed.featuredPlaces].find((p) => p.id === id)
+  check('Entrance: fee shown in ₹, free says free, unknown says Not known, none for restaurants', entranceFor(byId('botanical-garden'))?.short === 'Entrance ₹20'
+    && entranceFor(byId('promenade-beach'))?.short === 'Free entrance'
+    && places.filter((p) => p.category === 'food').every((p) => entranceFor(p) === null)
+    && places.filter((p) => ['heritage', 'beach', 'nature', 'spiritual', 'hidden_gem'].includes(p.category) && !ENTRANCE[p.id] && entranceFor(p)).every((p) => entranceFor(p).long === 'Entrance fee: Not known'))
+  check('Entrance: every fee names a place that exists and a source', Object.entries(ENTRANCE).every(([id, e]) => byId(id) && e.source?.label && (e.free || e.adult > 0)))
   const failed = results.filter((r) => !r.pass).length
   console.log(`\n${results.length - failed}/${results.length} checks passed`)
   return { passed: results.length - failed, failed }

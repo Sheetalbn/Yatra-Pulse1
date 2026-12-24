@@ -14,7 +14,7 @@ import { useApp } from '../state/AppContext.jsx'
 import { formatWalk } from '../utils/geo.js'
 import { placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard } from '../utils/needs.js'
-import { CATEGORY_LABEL, spendLabel, PlaceNotes, WebsiteLink, AddressLine, SourceInfo } from './ui.jsx'
+import { CATEGORY_LABEL, spendLabel, PlaceNotes, WebsiteLink, AddressLine, SourceInfo, EntranceLine } from './ui.jsx'
 import { CATEGORY_ICON, CardBack, useReportHistory } from './SwipeCard.jsx'
 import { usePlacePhoto } from '../api/photos.js'
 
@@ -188,6 +188,7 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
               {place.data_status === 'verified' && <BadgeCheck size={22} className="self-center text-sky-400" aria-label="Verified" />}
             </h2>
             {isTop && <AddressLine place={place} glass className="mt-1.5" />}
+            {isTop && <EntranceLine place={place} glass className="mt-2" />}
             {isTop && <PlaceNotes place={place} glass className="mt-1.5" />}
             {place.website && isTop && <WebsiteLink place={place} glass className="mt-2" />}
 

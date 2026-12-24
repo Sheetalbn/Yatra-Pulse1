@@ -24,13 +24,6 @@ const rupees = (n) => (n == null ? 'Not known' : `₹${Number(n).toLocaleString(
 const dishPrice = (d) => (d.estimate ? `≈ ${rupees(d.price)} est.` : rupees(d.price))
 const EST_TITLE = (d) => (d.estimate ? `Estimated from ${d.estimate_basis} priced dishes in the same section of this menu` : undefined)
 const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-/** "Label, Dec 2026" unless the label already names a year. */
-const withDate = (label, iso) => (label && /\b20\d\d\b/.test(label) ? label : [label, monthYear(iso)].filter(Boolean).join(', '))
-const monthYear = (iso) => {
-  if (!iso) return null
-  const d = new Date(`${iso}T00:00:00`)
-  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
-}
 
 function useWide(min = 768) {
   const q = `(min-width: ${min}px)`
@@ -274,7 +267,7 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
           </div>
           {ticket.estimated && <p className="mt-1 text-xs text-white/70">Includes estimated prices (≈), worked out from this restaurant&apos;s own menu.</p>}
           {ticket.unpriced.length > 0 && <p className="mt-1 text-xs text-white/70">Not counted (price not known): {ticket.unpriced.join(', ')}.</p>}
-          <p className="mt-2 text-[11px] leading-snug text-white/60">Their online-menu prices{monthYear(r.as_of) ? `, ${monthYear(r.as_of)}` : ''}. Tax, service charge and dine-in prices can differ.</p>
+          <p className="mt-2 text-[11px] leading-snug text-white/60">Tax, service charge and dine-in prices can differ.</p>
           <button type="button" onClick={goPrice} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--eat-sun)] px-4 font-bold text-[var(--eat-night)] hover:bg-[var(--eat-sun-2)]">
             <Receipt size={17} aria-hidden /> Check the real bill later
           </button>
@@ -359,7 +352,7 @@ function DishListPage({ r, chapter, pageNo }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 flex justify-between text-[10px] text-[var(--eat-deep)]/55"><span>Online-menu prices{monthYear(r.as_of) ? `, ${monthYear(r.as_of)}` : ''}</span><span>{pageNo}</span></p>
+      <p className="mt-3 flex justify-between text-[10px] text-[var(--eat-deep)]/55"><span /><span>{pageNo}</span></p>
     </div>
   )
 }
@@ -433,10 +426,6 @@ function MenuBook({ restaurants, bookId, setBookId }) {
           <button type="button" onClick={() => go(spread + 1)} disabled={spread === last} aria-label="Next page"
             className="grid h-12 w-12 place-items-center rounded-full bg-[var(--eat-crimson)] text-white disabled:opacity-30"><ChevronRight size={22} aria-hidden /></button>
         </div>
-        <p className="mt-3 text-center text-[11px] text-[var(--eat-deep)]/60">
-          Source: {withDate(r.source_label, r.as_of)}.{' '}
-          {r.source_url && <a href={r.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold underline">See the menu where we found it <ArrowUpRight size={11} className="inline" aria-hidden /></a>}
-        </p>
       </div>
     </section>
   )
@@ -643,7 +632,7 @@ function PhotoCredits() {
   const list = dishCredits()
   if (!list.length) return null
   return (
-    <details className="mt-3" data-testid="eat-photo-credits">
+    <details data-testid="eat-photo-credits">
       <summary className="cursor-pointer font-semibold text-[var(--eat-sun)]">Photo credits ({list.length})</summary>
       <ul className="mt-2 grid gap-1 text-xs text-white/75 sm:grid-cols-2">
         {list.map((c) => (
@@ -739,12 +728,9 @@ export default function EatGuide() {
       <MenuBook restaurants={restaurants} bookId={bookId || restaurants[0].id} setBookId={setBookId} />
       <Moods restaurants={restaurants} onMenu={openMenu} />
       <DishReel restaurants={restaurants} cityName={cityName} onMenu={openMenu} />
-      <footer className="rounded-3xl bg-[var(--eat-night)] p-6 text-sm text-white/80 md:p-8">
-        <p className="eat-wide text-lg uppercase text-[var(--eat-sun)]">Where this comes from</p>
-        <p className="mt-2">Menus: {withDate(state.source_label, state.as_of)}. Only restaurants with a priced menu are shown ({restaurants.length} here). Prices are the restaurants&apos; own online prices; dine-in, tax and service charge can differ. A dish listed without a price gets an estimate (≈) worked out from the same restaurant&apos;s menu, or is left out; estimates are never used to compare restaurants.</p>
-        <p className="mt-2">Dish photos show a similar dish from Wikimedia Commons, not the restaurant&apos;s food.</p>
+      {/* Photo licences (CC BY / BY-SA) require the authors to be credited, so this small list stays. */}
+      <footer className="rounded-3xl bg-[var(--eat-night)] px-6 py-4 text-sm text-white/80 md:px-8">
         <PhotoCredits />
-        {state.source_url && <p className="mt-2"><a href={state.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--eat-sun)] underline">{state.source_label}</a></p>}
       </footer>
     </div>
   )

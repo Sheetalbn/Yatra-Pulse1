@@ -9,7 +9,7 @@ import {
   Heart, X, Waves, Landmark, UtensilsCrossed, ShoppingBag, Flower2, Trees, Gem, BedDouble, Compass, Leaf, Users, Clock, Info, Sparkles, Store,
   AlertTriangle, RotateCw, Flag, BadgeCheck, MapPin, Footprints, Wallet, Flame, CheckCircle2,
 } from 'lucide-react'
-import { AccessBadges, DataBadge, placeSpend, PlaceNotes, CATEGORY_LABEL, WebsiteLink, AddressLine } from './ui.jsx'
+import { AccessBadges, DataBadge, placeSpend, PlaceNotes, CATEGORY_LABEL, WebsiteLink, AddressLine, EntranceLine } from './ui.jsx'
 import { formatWalk, formatDistance } from '../utils/geo.js'
 import { placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard } from '../utils/needs.js'
@@ -206,6 +206,7 @@ const SwipeCard = forwardRef(function SwipeCard(
                 <PlaceNotes place={place} />
                 <AddressLine place={place} />
                 {place.website && <WebsiteLink place={place} className="self-start" />}
+                <EntranceLine place={place} className="self-start" />
 
                 <div className="grid grid-cols-2 gap-2">
                   <Stat Icon={Wallet} label="Spend" value={placeSpend(place)} />

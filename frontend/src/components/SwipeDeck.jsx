@@ -8,7 +8,7 @@ import { FACILITY_TYPES } from '../utils/mobilityRules.js'
 import { formatWalk } from '../utils/geo.js'
 import SwipeCard, { SwipeButtons } from './SwipeCard.jsx'
 import GroupSwipe from './GroupSwipe.jsx'
-import { Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, CategoryTips, inr, ErrorState, errorText, EmeraldPanel, WebsiteLink, AddressLine } from './ui.jsx'
+import { Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, CategoryTips, inr, ErrorState, errorText, EmeraldPanel, WebsiteLink, AddressLine, EntranceLine } from './ui.jsx'
 import AccessFacts from './AccessFacts.jsx'
 import PlaceList from './PlaceList.jsx'
 import RegionComingSoon from './RegionComingSoon.jsx'
@@ -444,6 +444,7 @@ export function PlaceDetails({ place, compact = false }) {
         <AddressLine place={place} className="mt-1.5" />
         {place.website && <WebsiteLink place={place} className="mt-2" />}
         <p className="mt-2 text-sm text-slate-700"><strong>Typical spend:</strong> {placeSpend(place)} · <strong>Quiet:</strong> {place.quiet_hours}</p>
+        <EntranceLine place={place} detail className="mt-2" />
       </div>
 
       {!compact && <AccessBadges accessibility={place.accessibility} />}

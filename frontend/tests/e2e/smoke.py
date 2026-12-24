@@ -147,6 +147,8 @@ async def run():
         await step("a place card is shown", expect(page.locator("article").first).to_be_visible(timeout=8000))
         await step("card links to the official website", expect(page.get_by_role("link", name=re.compile("Official site")).first).to_have_attribute("href", re.compile("^https://")))
         await step("place card shows a real photo with its credit", expect(page.get_by_text("Photo: E2E Photographer · CC BY 4.0").first).to_be_visible(timeout=8000))
+        await step("sight card shows its entrance fee (₹, Free or Not known)", expect(page.get_by_test_id("entrance").first).to_contain_text(re.compile("Free entrance|Entrance ₹\\d+|Entrance fee not known"), timeout=8000))
+        await step("top bar has no Wheelchair button", expect(page.get_by_role("group", name="Access needs (choose any)").get_by_role("button", name="Wheelchair")).to_have_count(0))
         await shot(page, "discover")
         clock = page.get_by_role("timer").first
         await step("live clock shows Puducherry time", expect(clock).to_have_attribute("aria-label", re.compile(r"^Puducherry time \d{1,2}:\d{2}:\d{2} (AM|PM)")))

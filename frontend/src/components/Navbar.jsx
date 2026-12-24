@@ -69,7 +69,8 @@ export function PresetBar({ dark = false }) {
       <button type="button" aria-pressed={standard} onClick={() => { setProfile([]); announce('Standard: no access needs') }} className={`${base} ${standard ? on : off}`}>
         Standard
       </button>
-      {NEEDS.map((n) => {
+      {/* Wheelchair is chosen in Profile › Accessibility, not in this bar (team decision, 24 Dec 2026). */}
+      {NEEDS.filter((n) => n.id !== 'wheelchair').map((n) => {
         const active = profile.includes(n.id)
         return (
           <button key={n.id} type="button" aria-pressed={active}

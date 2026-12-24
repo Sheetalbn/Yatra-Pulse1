@@ -9,7 +9,7 @@ import { CATEGORY_FILTERS, tipsFor } from '../utils/feedRules.js'
 import { placeFacts, matchRequirements } from '../utils/accessFacts.js'
 import { useObservations } from '../state/accessStore.js'
 import { useActiveRequirements } from './AccessFacts.jsx'
-import { Chip, DataBadge, placeSpend, PlaceNotes, CategoryTips, CATEGORY_LABEL, AccessBadges } from './ui.jsx'
+import { Chip, DataBadge, placeSpend, PlaceNotes, CategoryTips, CATEGORY_LABEL, AccessBadges, EntranceLine } from './ui.jsx'
 
 export default function PlaceList({ feed, loading, mode, setMode, categories, toggleCategory, onDetails, onCards }) {
   const region = useRegion()
@@ -60,6 +60,7 @@ export default function PlaceList({ feed, loading, mode, setMode, categories, to
                 <div className="min-w-0">
                   <h2 className="text-lg font-bold text-slate-900">{p.name}</h2>
                   <p className="text-sm text-slate-600">{p.stay_type || p.collections?.[0] || CATEGORY_LABEL[p.category] || 'Place'} · {placeSpend(p)}</p>
+                  <EntranceLine place={p} className="mt-1" />
                 </div>
                 <DataBadge status={p.data_status} updatedAt={p.updated_at} sourceLabel={p.source_label} />
               </div>
