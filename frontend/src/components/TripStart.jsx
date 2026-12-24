@@ -108,7 +108,7 @@ function TripSummary({ trip, onEdit, picker = false }) {
         </div>
       </div>
       {isLive(pack) ? <Suggestions trip={trip} pack={pack} /> : (
-        <p className="card-surface rounded-3xl bg-white p-5 text-sm text-slate-700">Suggestions for {pack?.name || 'this place'} come once its places are added. Puducherry and Mahabalipuram have them today.</p>
+        <p className="card-surface rounded-3xl bg-white p-5 text-sm text-slate-700">Suggestions for {pack?.name || 'this place'} come once its places are added. Puducherry, Mahabalipuram and Madurai have them today.</p>
       )}
     </section>
   )

@@ -2,6 +2,7 @@
 // Run:  node src/utils/selfTest.js     (or import runSelfTest() in the browser console)
 import { places, facilities, benchmarks, sampleBills } from '../data/puducherrySeed.js'
 import { places as mbPlaces } from '../data/mahabalipuramPlaces.js'
+import { places as mdPlaces } from '../data/maduraiPlaces.js'
 import { evaluateFairPrice, explainBill } from './priceRules.js'
 import { rankFacilities, recommendedAlternative, comfortScore } from './mobilityRules.js'
 import { buildFeed, tipsFor } from './feedRules.js'
@@ -231,7 +232,7 @@ export function runSelfTest() {
   const packs = allPacks()
   const bad = packs.map((p) => [p.id, validatePack(p)]).filter(([, e]) => e.length)
   check('Region packs: all 12 listed and every pack passes the schema rules', packs.length === 12 && REGION_INDEX.regions.length === 12 && !bad.length, JSON.stringify(bad).slice(0, 200))
-  check('Region packs: Puducherry is the default; live regions are Puducherry and Mahabalipuram', DEFAULT_REGION_ID === 'puducherry' && packs.filter((p) => p.status === 'live').map((p) => p.id).join() === 'puducherry,mahabalipuram')
+  check('Region packs: Puducherry is the default; live regions are Puducherry, Mahabalipuram and Madurai', DEFAULT_REGION_ID === 'puducherry' && packs.filter((p) => p.status === 'live').map((p) => p.id).join() === 'puducherry,mahabalipuram,madurai')
   check('Region packs: planned regions hold no data at all (every dataset Not known)', packs.filter((p) => p.status === 'planned').every((p) => Object.values(p.datasets).every((d) => d.status === 'not_known' && d.provenance.verification === 'not_known') && !p.transport && !p.booking))
   check('Region packs: every planned map centre is sourced (Wikidata, CC0) and inside its bounds', packs.filter((p) => p.status === 'planned').every((p) => /wikidata\.org\/wiki\/Q\d+/.test(p.map.provenance.source_url) && p.map.provenance.licence === 'CC0 1.0' && !validatePack(p).length))
   const pud = getPack('puducherry')
@@ -303,6 +304,11 @@ export function runSelfTest() {
     && entranceFor(byId('promenade-beach'))?.short === 'Free entrance'
     && places.filter((p) => p.category === 'food').every((p) => entranceFor(p) === null)
     && places.filter((p) => ['heritage', 'beach', 'nature', 'spiritual', 'hidden_gem'].includes(p.category) && !ENTRANCE[p.id] && entranceFor(p)).every((p) => entranceFor(p).long === 'Entrance fee: Not known'))
+  const mdPack = getPack('madurai'), [[mdS, mdW], [mdN, mdE]] = mdPack.map.bounds
+  check('Madurai: 27 places, each inside the map bounds, linking its Wikipedia article, with no spend or score invented',
+    mdPlaces.length === 27 && mdPlaces.every((p) => p.region === 'madurai' && p.lat > mdS && p.lat < mdN && p.lng > mdW && p.lng < mdE
+      && /^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website) && p.est_spend_inr === null && !p.is_hidden_gem && p.short_desc)
+    && new Set(mdPlaces.map((p) => p.id)).size === 27 && mdPlaces.filter((p) => p.photo.file).every((p) => placePhotoCreditsJson[p.id]))
   check('Entrance: every fee names a place that exists and a source', Object.entries(ENTRANCE).every(([id, e]) => (byId(id) || mbPlaces.some((p) => p.id === id)) && e.source?.label && (e.free || e.adult > 0)))
   const ids = (r) => r.suggestions.map((x) => x.place.id)
   const cat = (id) => places.find((p) => p.id === id)?.category

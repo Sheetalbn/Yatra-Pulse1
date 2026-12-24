@@ -1,0 +1,492 @@
+{
+ "Q1424358": {
+  "q": "Q1424358",
+  "name": "Meenakshi Temple",
+  "types": "hindu temple, gopuram",
+  "desc": "historic Hindu temple in Madurai, Tamil Nadu, India",
+  "lat": 9.919722222,
+  "lng": 78.119444444,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi%20Temple%2C%20Gopuram%2C%20Madurai%2C%20India.jpg",
+  "article": "https://en.wikipedia.org/wiki/Meenakshi_Temple",
+  "dist": 0.0,
+  "extract": "Meenakshi Temple, also known as Meenakshi Sundareswarar Temple, is a historic Hindu temple located on the southern bank of the Vaigai River in Madurai, Tamil Nadu, India. It is dedicated to Meenakshi, a form of Parvati, and her consort Sundareswarar (Shiva).",
+  "photo": {
+   "file": "Meenakshi Temple, Gopuram, Madurai, India.jpg",
+   "licence": "CC BY 4.0",
+   "artist": "Vyacheslav Argenberg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Meenakshi_Temple%2C_Gopuram%2C_Madurai%2C_India.jpg/1280px-Meenakshi_Temple%2C_Gopuram%2C_Madurai%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Meenakshi_Temple,_Gopuram,_Madurai,_India.jpg"
+  }
+ },
+ "Q3536592": {
+  "q": "Q3536592",
+  "name": "Thirumalai Nayakkar Mahal",
+  "types": "palace",
+  "desc": "17th-century palace in Madurai, Tamil Nadu, India",
+  "lat": 9.91488,
+  "lng": 78.1243,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/S-TN-23%20Thirumalai%20Naicker%20Palace%20Madurai%201.jpg",
+  "article": "https://en.wikipedia.org/wiki/Thirumalai_Nayakkar_Mahal",
+  "dist": 0.8,
+  "extract": "Thirumalai Nayakkar Mahal is a palace located 2 km (1.2 mi) to the southeast of the Meenakshi Amman Temple in central Madurai, Tamil Nadu, India. It was built by Tirumala Nayaka, a king of the Madurai Nayak dynasty who ruled Madurai from 1623 to 1659, and was completed in 1636.",
+  "photo": {
+   "file": "S-TN-23 Thirumalai Naicker Palace Madurai 1.jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "R.K.Lakshmi",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/S-TN-23_Thirumalai_Naicker_Palace_Madurai_1.jpg/1280px-S-TN-23_Thirumalai_Naicker_Palace_Madurai_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:S-TN-23_Thirumalai_Naicker_Palace_Madurai_1.jpg"
+  }
+ },
+ "Q6381119": {
+  "q": "Q6381119",
+  "name": "Kazimar Big Mosque",
+  "types": "mosque",
+  "desc": "mosque in India",
+  "lat": 9.91275,
+  "lng": 78.1142,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Kazimarbigmosque.JPG",
+  "article": "https://en.wikipedia.org/wiki/Kazimar_Big_Mosque",
+  "dist": 1.0,
+  "extract": "The Kazimar Big Mosque, also known as the Kazimar Periya Pallivasal, is a Sufi Hanafi mosque in Madurai city, in the state of Tamil Nadu, India. The mosque was constructed in 683 AH (1284/1285 CE) and is the oldest mosque in the city.",
+  "photo": {
+   "file": "Kazimarbigmosque.JPG",
+   "licence": "Public domain",
+   "artist": "Wasifwasif (talk)",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/94/Kazimarbigmosque.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Kazimarbigmosque.JPG"
+  }
+ },
+ "Q24265178": {
+  "q": "Q24265178",
+  "name": "Sungam Mosque",
+  "types": "mosque",
+  "desc": "mosque in India",
+  "lat": 9.91275,
+  "lng": 78.1142,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Sungam%20mosque%2Cmadurai.jpg",
+  "article": "https://en.wikipedia.org/wiki/Sungam_Mosque",
+  "dist": 1.0,
+  "extract": "The Sungam Mosque, also known as the Sungam Pallivasal (Tamil: சுங்கம் பள்ளிவாசல், romanized: Toll Mosque) is a mosque in Madurai city, in the state of Tamil Nadu, India. The mosque was founded by Muslim Jamath people, and was completed in 1840 in the Mughal style.",
+  "photo": {
+   "file": "Sungam mosque,madurai.jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "ஜுபைர் அக்மல்",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Sungam_mosque%2Cmadurai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Sungam_mosque,madurai.jpg"
+  }
+ },
+ "Q11737306": {
+  "q": "Q11737306",
+  "name": "St. Mary's Cathedral, Madurai",
+  "types": "catholic cathedral",
+  "desc": "church building in Madurai, India",
+  "lat": 9.9125,
+  "lng": 78.1258,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/ST.MARY%27S%20CATHEDRAL%20FRONT%20VIEW.jpg",
+  "article": "https://en.wikipedia.org/wiki/St._Mary%27s_Cathedral,_Madurai",
+  "dist": 1.1,
+  "extract": "St. Mary's Cathedral Shrine or Church of Our Lady of Dolours is a Roman Catholic church situated in Madurai, Tamil Nadu in India.",
+  "photo": {
+   "file": "ST.MARY'S CATHEDRAL FRONT VIEW.jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Mamichaelraj",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/ST.MARY%27S_CATHEDRAL_FRONT_VIEW.jpg/1280px-ST.MARY%27S_CATHEDRAL_FRONT_VIEW.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:ST.MARY%27S_CATHEDRAL_FRONT_VIEW.jpg"
+  }
+ },
+ "Q12984017": {
+  "q": "Q12984017",
+  "name": "Thiru Aappanoor",
+  "types": "hindu temple",
+  "desc": "Shiva Temple in Madurai district, Tamil Nadu, India",
+  "lat": 9.9305,
+  "lng": 78.1228,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Appudayar1.jpg",
+  "article": "https://en.wikipedia.org/wiki/Thiru_Aappanoor",
+  "dist": 1.3,
+  "extract": "Thiru Aappanoor is a Hindu temple of the god Shiva in Sellur, Madurai, India. The Pandya Kings and the Royal Sethupathi kings made many contributions to this temple.",
+  "photo": {
+   "file": "Appudayar1.jpg",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Mohan Krishnan (talk)",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Appudayar1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Appudayar1.jpg"
+  }
+ },
+ "Q5586525": {
+  "q": "Q5586525",
+  "name": "Goripalayam Mosque",
+  "types": "mosque",
+  "desc": "mosque in India",
+  "lat": 9.929764,
+  "lng": 78.129125,
+  "image": null,
+  "article": "https://en.wikipedia.org/wiki/Goripalayam_Mosque",
+  "dist": 1.5,
+  "extract": "The Goripalayam Mosque (Tamil: கோரிப்பாளையம் தர்கா) is a large mosque and dargah complex, located in the Goripalayam area of Madurai City, in the state of Tamil Nadu, India. The mosque contains the tombs of the Sultan of Yemen, Khaja Syed Sultan Alauddin Badusha Razi, and a former Sultan of Madurai, Khaja Syed Sulthan Shamsuddin."
+ },
+ "Q16933938": {
+  "q": "Q16933938",
+  "name": "Tamukkam Palace",
+  "types": "palace",
+  "desc": "",
+  "lat": 9.9310069,
+  "lng": 78.1325184,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Queen%20Mangammal%20Palace%20Inside%20View.jpg",
+  "article": "https://en.wikipedia.org/wiki/Tamukkam_Palace",
+  "dist": 1.9,
+  "extract": "Tamukkam Palace is a palace located in Madurai, Tamil Nadu, India. Literally the Tamil word Tamukkam (Tamil:தமுக்கம்) means summer house.",
+  "photo": {
+   "file": "Queen Mangammal Palace Inside View.jpg",
+   "licence": "Public domain",
+   "artist": "Suresh, Madurai",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Queen_Mangammal_Palace_Inside_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Queen_Mangammal_Palace_Inside_View.jpg"
+  }
+ },
+ "Q5520712": {
+  "q": "Q5520712",
+  "name": "Gandhi Memorial Museum",
+  "types": "museum",
+  "desc": "memorial museum for Gandhi located in Madurai",
+  "lat": 9.929923,
+  "lng": 78.138593,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Gandhi%20museum%2C%20Madurai.jpg",
+  "article": "https://en.wikipedia.org/wiki/Gandhi_Memorial_Museum,_Madurai",
+  "dist": 2.4,
+  "extract": "Gandhi Memorial Museum, established in 1959, is a memorial museum for Mahatma Gandhi located in the city of Madurai in Tamil Nadu, India. Known as Gandhi Museum, it is now one of the five Gandhi Sanghralayas (Gandhi Museums) in the country.",
+  "photo": {
+   "file": "Gandhi museum, Madurai.jpg",
+   "licence": "CC0",
+   "artist": "Info-farmer",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gandhi_museum%2C_Madurai.jpg/1280px-Gandhi_museum%2C_Madurai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Gandhi_museum,_Madurai.jpg"
+  }
+ },
+ "Q6430508": {
+  "q": "Q6430508",
+  "name": "Koodal Azhagar Temple",
+  "types": "hindu temple",
+  "desc": "one of the 108 Divyadesams ( Vaishnavite temples), in Madurai main, Tamil Nadu, India",
+  "lat": 9.93,
+  "lng": 78.09972222,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Koodalazhagar%20%2817%29.jpg",
+  "article": "https://en.wikipedia.org/wiki/Koodal_Azhagar_Temple",
+  "dist": 2.4,
+  "extract": "Koodal Aḻagar Temple or Koodal Azhagar Temple in Madurai, a city in the South Indian state of Tamil Nadu, is a temple dedicated to the Hindu god Vishnu. Constructed in the Dravidian style of architecture, the temple is mentioned in the Divya Prabandha, the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries CE. It is one of the 108 Divya Desams dedicated to Vishnu, who is worshipped as Viyooga Sundarrajan, and his consort Lakshmi as Mathuravalli.",
+  "photo": {
+   "file": "Koodalazhagar (17).jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ssriram mt",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Koodalazhagar_%2817%29.jpg/1280px-Koodalazhagar_%2817%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Koodalazhagar_(17).jpg"
+  }
+ },
+ "Q114243817": {
+  "q": "Q114243817",
+  "name": "Prasanna Venkatachalapathy Temple, Tallakulam",
+  "types": "hindu temple",
+  "desc": "vaishnavite temple in Madurai",
+  "lat": 9.934083333,
+  "lng": 78.135888888,
+  "image": null,
+  "article": "https://en.wikipedia.org/wiki/Prasanna_Venkatachalapathy_Temple,_Tallakulam",
+  "dist": 2.4,
+  "extract": "Arulmigu Prasanna Venkatachalapathy temple, Tallakulam  is a Vaishnavite temple, constructed by King (Mannar) Thirumalai Naicker, dating back to 600 years ago. This temple is under purview of the administration of Kallalagar temple of Azhagar koil, of Madurai district."
+ },
+ "Q16893656": {
+  "q": "Q16893656",
+  "name": "Kovalanpottal",
+  "types": "archaeological site",
+  "desc": "Archaeological Site in Madurai",
+  "lat": 9.903709159,
+  "lng": 78.099768189,
+  "image": null,
+  "article": "https://en.wikipedia.org/wiki/Kovalanpottal",
+  "dist": 2.8,
+  "extract": "Kovalanpottal is a place located in Palanganatham near Madakulam in Madurai district, Tamil Nadu, India. As per Tamil epic Silappatikaram, Kovalan is believed to be beheaded here by the orders of Pandyan king Neduncheziyan."
+ },
+ "Q7914540": {
+  "q": "Q7914540",
+  "name": "Vandiyur Mariamman Temple",
+  "types": "hindu temple",
+  "desc": "temple in Madurai, India",
+  "lat": 9.910348864,
+  "lng": 78.147863759,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Vandiyur%20Mariamman%20Temple%2034.jpg",
+  "article": "https://en.wikipedia.org/wiki/Vandiyur_Mariamman_Temple",
+  "dist": 3.3,
+  "extract": "Vandiyur Mariamman Temple is a Hindu Temple in Madurai, Tamil Nadu, India. It is dedicated to Mariamman.",
+  "photo": {
+   "file": "Vandiyur Mariamman Temple 34.jpg",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Saurabh Sharan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Vandiyur_Mariamman_Temple_34.jpg/1280px-Vandiyur_Mariamman_Temple_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Vandiyur_Mariamman_Temple_34.jpg"
+  }
+ },
+ "Q7914544": {
+  "q": "Q7914544",
+  "name": "Vandiyur Mariamman Teppakulam",
+  "types": "temple tank",
+  "desc": "temple tank in Madurai, India",
+  "lat": 9.910341801,
+  "lng": 78.147985655,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Sri%20Mariamman.jpg",
+  "article": "https://en.wikipedia.org/wiki/Vandiyur_Mariamman_Teppakulam",
+  "dist": 3.3,
+  "extract": "Vandiyur Mariamman Temple is a Hindu Temple in Madurai, Tamil Nadu, India. It is dedicated to Mariamman.",
+  "photo": {
+   "file": "Sri Mariamman.jpg",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Lombardelli",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Sri_Mariamman.jpg/1280px-Sri_Mariamman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sri_Mariamman.jpg"
+  }
+ },
+ "Q12987111": {
+  "q": "Q12987111",
+  "name": "Sri Pandi Muneeswarar Temple (Pandi Kovil)",
+  "types": "hindu temple",
+  "desc": "Temple located in Madurai city, Tamil Nadu, India",
+  "lat": 9.934166666,
+  "lng": 78.168333333,
+  "image": null,
+  "article": "https://en.wikipedia.org/wiki/Sri_Pandi_Muneeswarar_Temple_(Pandi_Kovil)",
+  "dist": 5.6,
+  "extract": "Sri Pandi Muneeswarar Temple (commonly known as Pandi Kovil) is a temple located in Melamadai area of Madurai, Tamil Nadu, India. The main deity of the temple is Pandi Muneeswarar."
+ },
+ "Q7785423": {
+  "q": "Q7785423",
+  "name": "Subramaniya Swamy Temple, Thiruparankundram",
+  "types": "hindu temple",
+  "desc": "Hindu temple in Madurai, Tamil Nadu, India",
+  "lat": 9.8798,
+  "lng": 78.0711,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Thiruparamkundram%20%281%29.jpg",
+  "article": "https://en.wikipedia.org/wiki/Subramaniya_Swamy_Temple,_Thiruparankundram",
+  "dist": 6.9,
+  "extract": "Subramaniya Swamy Temple is a Hindu temple dedicated to the Hindu god Murugan, located in Thiruparankundram, a suburb of Madurai in Tamil Nadu, India. It is one of the Six Abodes of Murugan (Arupadai Veedu), a set of foremost and sacred Hindu temples, dedicated to Murugan.",
+  "photo": {
+   "file": "Thiruparamkundram (1).jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ssriram mt",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Thiruparamkundram_%281%29.jpg/1280px-Thiruparamkundram_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Thiruparamkundram_(1).jpg"
+  }
+ },
+ "Q61064527": {
+  "q": "Q61064527",
+  "name": "Thirupparankundram Rock-cut Cave and Inscription",
+  "types": "temple",
+  "desc": "Cave in India",
+  "lat": 9.874166666,
+  "lng": 78.070833333,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%B0%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%A9%E0%AF%8D%E0%AE%B1%E0%AE%AE%E0%AF%8D%20%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AF%88%E0%AE%B5%E0%AE%B0%E0%AF%88%20%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D.jpg",
+  "article": "https://en.wikipedia.org/wiki/Thirupparankundram_Rock-cut_Cave_and_Inscription",
+  "dist": 7.3,
+  "extract": "Thirupparankundram Rock-cut Cave and Inscription, also known as Umai Andar or Umaiyandar temple, is a rock cut cave temple with inscriptions at the foot of the Thirupparankundram rock hill's south face. It is located in the town of Thirupparankundram, about 10 kilometres (6.2 mi) southwest of Madurai city, Tamil Nadu, India.",
+  "photo": {
+   "file": "திருப்பரங்குன்றம் குடைவரை கோவில்.jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Mamichaelraj",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%B0%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%A9%E0%AF%8D%E0%AE%B1%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AF%88%E0%AE%B5%E0%AE%B0%E0%AF%88_%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D.jpg/1280px-%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%B0%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%A9%E0%AF%8D%E0%AE%B1%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AF%88%E0%AE%B5%E0%AE%B0%E0%AF%88_%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%B0%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%A9%E0%AF%8D%E0%AE%B1%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AF%88%E0%AE%B5%E0%AE%B0%E0%AF%88_%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D.jpg"
+  }
+ },
+ "Q17052879": {
+  "q": "Q17052879",
+  "name": "Thiruparankundram Dargah",
+  "types": "dargah",
+  "desc": "Sufi shrine in Tamil Nadu, India",
+  "lat": 9.89,
+  "lng": 78.056,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20of%20Thiruparankundram%20Madurai.jpg",
+  "article": "https://en.wikipedia.org/wiki/Thiruparankundram_Dargah",
+  "dist": 7.7,
+  "extract": "The Thiruparankundram Dargah, also known as Thirupparankundram malai Dargah, is a dargah (Sufi shrine) located in Thiruparankundram, Madurai district of the Indian state of Tamil Nadu. Located on the northeastern side of the Tirupparankundram hillock, the Dargah was built in the 13th century CE as a memorial for Sikandar Badushah, who was warlord died on war.",
+  "photo": {
+   "file": "Panorama of Thiruparankundram Madurai.jpg",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Pratyeka",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Panorama_of_Thiruparankundram_Madurai.jpg/1280px-Panorama_of_Thiruparankundram_Madurai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Thiruparankundram_Madurai.jpg"
+  }
+ },
+ "Q12977948": {
+  "q": "Q12977948",
+  "name": "Samanar Hills",
+  "types": "rock formation, archaeological site",
+  "desc": "hills in Tamil Nadu, India",
+  "lat": 9.92278,
+  "lng": 78.0472,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Samanar%20Malai%20Caves%2C%20Madurai.jpg",
+  "article": "https://en.wikipedia.org/wiki/Samanar_Hills",
+  "dist": 7.9,
+  "extract": "Samanar Hills, also known as Samanar Malai or Amanarmalai or Melmalai, is a rocky stretch of hills located near Vadivelkari village, 10 kilometres (6.2 mi) west of Madurai city, Tamil Nadu, India. They stretch east–west over 3 kilometers towards Muthupatti village.",
+  "photo": {
+   "file": "Samanar Malai Caves, Madurai.jpg",
+   "licence": "CC BY-SA 3.0",
+   "artist": "எஸ்ஸார்",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Samanar_Malai_Caves%2C_Madurai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Samanar_Malai_Caves,_Madurai.jpg"
+  }
+ },
+ "Q6965437": {
+  "q": "Q6965437",
+  "name": "Narasingam Yoga Narasimha Perumal Temple",
+  "types": "hindu temple",
+  "desc": "Hindu temple in Tamil Nadu, India",
+  "lat": 9.96682,
+  "lng": 78.1889,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Narasingam%20%284%29.jpg",
+  "article": "https://en.wikipedia.org/wiki/Narasingam_Yoga_Narasimha_Perumal_Temple",
+  "dist": 9.2,
+  "extract": "Narasingam is a village located 8 km from Madurai on the road to Melur, in the Indian state of Tamil Nadu. It is named for the nearby cave temple dedicated to Yoga Narasimha Perumal, at the foot of the Yanaimalai hills.",
+  "photo": {
+   "file": "Narasingam (4).jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ssriram mt",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Narasingam_%284%29.jpg/1280px-Narasingam_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Narasingam_(4).jpg"
+  }
+ },
+ "Q25551381": {
+  "q": "Q25551381",
+  "name": "Keeladi excavation site",
+  "types": "archaeological site, historical region",
+  "desc": "ASI Archaeological site in Tamil Nadu",
+  "lat": 9.863073,
+  "lng": 78.182093,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/KeeladiExcavationCamp2.jpg",
+  "article": "https://en.wikipedia.org/wiki/Keezhadi_excavation_site",
+  "dist": 9.3,
+  "extract": "Keezhadi, or Keeladi (Tamil: [kiːɻaɖi], ISO: Kīḻaṭi), is a Sangam period settlement site, where excavation is being carried out by the Archaeological Survey of India (ASI) and the Tamil Nadu State Department of Archaeology. This site is located near the town of Keezhadi in Sivaganga district, Tamil Nadu, about 12 km southeast of Madurai.",
+  "photo": {
+   "file": "KeeladiExcavationCamp2.jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "VijayaVSR",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/57/KeeladiExcavationCamp2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:KeeladiExcavationCamp2.jpg"
+  }
+ },
+ "Q15694332": {
+  "q": "Q15694332",
+  "name": "Yanaimalai",
+  "types": "hill, archaeological site",
+  "desc": "hill in Tamil Nadu, India",
+  "lat": 9.97083333,
+  "lng": 78.19194444,
+  "image": null,
+  "article": "https://en.wikipedia.org/wiki/Yanaimalai",
+  "dist": 9.8,
+  "extract": "Yanaimalai (Elephant Hill) is a protected monument and tourist attraction in Tamil Nadu, India. It has Jain sculptures, a Shaivite temple, and a Vaishnavite temple, namely the Narasingam Yoga Narasimha Perumal Temple."
+ },
+ "Q12984252": {
+  "q": "Q12984252",
+  "name": "Thirumohoor Kalamegaperumal Temple",
+  "types": "hindu temple",
+  "desc": "temple in India",
+  "lat": 9.95103,
+  "lng": 78.2071,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Tirumohur%2821%29.jpg",
+  "article": "https://en.wikipedia.org/wiki/Thirumohoor_Kalamegaperumal_temple",
+  "dist": 10.2,
+  "extract": "The Thirumohoor Kalamegaperumal Temple (also known as Thirumohoor or Tirumogoor temple) is a Hindu temple near Melur, Madurai district in the Indian state of Tamil Nadu, to the Hindu god Vishnu. Constructed in the Dravidian style of architecture, the temple is glorified in the Nalayira Divya Prabandham, the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries CE. It is one of the 108 Divya Desams dedicated to Vishnu, who is worshipped as Kalamega Perumal and his consort Lakshmi as Mohanavalli Thayar.",
+  "photo": {
+   "file": "Tirumohur(21).jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ssriram mt",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Tirumohur%2821%29.jpg/1280px-Tirumohur%2821%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Tirumohur(21).jpg"
+  }
+ },
+ "Q4813688": {
+  "q": "Q4813688",
+  "name": "Athisayam",
+  "types": "amusement park",
+  "desc": "tamil ward",
+  "lat": 9.969355,
+  "lng": 78.040542,
+  "image": null,
+  "article": "https://en.wikipedia.org/wiki/Athisayam",
+  "dist": 10.3,
+  "extract": "Athisayam (Tamil: அதிசயம்) is an amusement theme park located in Paravai on Madurai - Dindigul National Highway 7, 12 km from Madurai. The park is located on a 70 acres (280,000 m2) site and features about 4 games and 2 water rides."
+ },
+ "Q60617894": {
+  "q": "Q60617894",
+  "name": "Pushpavaneswarar temple",
+  "types": "hindu temple",
+  "desc": "temple in India",
+  "lat": 9.82694444,
+  "lng": 78.25666667,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Thiruppuvanam%20%281%29.jpg",
+  "article": "https://en.wikipedia.org/wiki/Pushpavaneswarar_temple",
+  "dist": 18.2,
+  "extract": "Pushpavaneswarar temple  (also called Poovananathar temple or Thirpoovanam temple) in Thirupuvanam, a town in Sivaganga district in the South Indian state of Tamil Nadu, is dedicated to the Hindu god Shiva. Constructed in the Dravidian style of architecture, the temple is believed to have been built during the Cholas period in the 7th century.",
+  "photo": {
+   "file": "Thiruppuvanam (1).jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ssriram mt",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Thiruppuvanam_%281%29.jpg/1280px-Thiruppuvanam_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Thiruppuvanam_(1).jpg"
+  }
+ },
+ "Q14623575": {
+  "q": "Q14623575",
+  "name": "Shri Pathirakali Mariamman Temple",
+  "types": "hindu temple",
+  "desc": "Hindu temple in Tamil Nadu, India",
+  "lat": 9.81,
+  "lng": 77.98,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Shri%20Pathrakali%20Mariamman%20Temple%2C%20Thirumangalam%2C%20Madurai.gif",
+  "article": "https://en.wikipedia.org/wiki/Shri_Pathirakali_Mariamman_Temple",
+  "dist": 19.5,
+  "extract": "Shri Pathirakali Mariamman Temple (Tamil: ஸ்ரீ பத்திரகாளி மாரியம்மன் திருக்கோவில்) is one of the oldest temples in Madurai district. The Thirumangalam city is known that the mangalyam for goddess Meenakshi of Madurai was designed and done here, so the name Tiru+Mangal(y)am came.",
+  "photo": {
+   "file": "Shri Pathrakali Mariamman Temple, Thirumangalam, Madurai.gif",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Saba.k16",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Shri_Pathrakali_Mariamman_Temple%2C_Thirumangalam%2C_Madurai.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Shri_Pathrakali_Mariamman_Temple,_Thirumangalam,_Madurai.gif"
+  }
+ },
+ "Q28154197": {
+  "q": "Q28154197",
+  "name": "Kallazhagar Temple",
+  "types": "hindu temple",
+  "desc": "temple in India",
+  "lat": 10.074136,
+  "lng": 78.214356,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Kallazhagar%20%2831%29.jpg",
+  "article": "https://en.wikipedia.org/wiki/Kallalagar_Temple",
+  "dist": 20.1,
+  "extract": "Kallalagar Temple or Kallazhagar Temple, also known by its own toponym Thirumaliruncholai, is a Hindu temple dedicated to the Hindu protector god Vishnu in Alagar Koyil, a village in Madurai district in the South Indian state of Tamil Nadu. Constructed in the Tamil Style of Architecture, the temple is glorified in the Naalayira Divya Prabandham, the early medieval Tamil canon of the Azhvar saints from the 6th–9th centuries CE. It is one of the 108 Divya Desams dedicated to Vishnu, who is worshiped as Kallalagar, and his consort Lakshmi as Thirumagal.",
+  "photo": {
+   "file": "Kallazhagar (31).jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ssriram mt",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Kallazhagar_%2831%29.jpg/1280px-Kallazhagar_%2831%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kallazhagar_(31).jpg"
+  }
+ },
+ "Q7156977": {
+  "q": "Q7156977",
+  "name": "Pazhamudircholai Murugan Temple",
+  "types": "hindu temple",
+  "desc": "temple in India",
+  "lat": 10.094107,
+  "lng": 78.223536,
+  "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Pazhamudhircholai.jpg",
+  "article": "https://en.wikipedia.org/wiki/Murugan_Temple,_Pazhamudircholai",
+  "dist": 22.5,
+  "extract": "Solaimalai Murugan Temple is a Hindu temple, located atop a hill, in the outskirts of Madurai in Tamil Nadu. It is dedicated to Murugan, and is one of the six abodes of Murugan (Arupadaiveedu).",
+  "photo": {
+   "file": "Pazhamudhircholai.jpg",
+   "licence": "Public domain",
+   "artist": "Raji.srinivas (talk)",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Pazhamudhircholai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Pazhamudhircholai.jpg"
+  }
+ }
+}

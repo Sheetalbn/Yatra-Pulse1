@@ -5,6 +5,7 @@ import * as seed from '../data/puducherrySeed.js'
 import * as tripSeed from '../data/tripSeed.js'
 import { restaurantMenus } from '../data/restaurantMenus.js'
 import { places as mahabalipuramPlaces } from '../data/mahabalipuramPlaces.js'
+import { places as maduraiPlaces } from '../data/maduraiPlaces.js'
 import { currentRegionId } from './current.js'
 
 const EMPTY = Object.freeze({
@@ -29,6 +30,11 @@ const BUNDLED = {
   mahabalipuram: {
     ...EMPTY,
     places: mahabalipuramPlaces,
+  },
+  // Places only (Wikidata + Wikipedia + Commons, 25 Dec 2026). Facilities, menus, prices and buses are not surveyed yet.
+  madurai: {
+    ...EMPTY,
+    places: maduraiPlaces,
   },
 }
 
