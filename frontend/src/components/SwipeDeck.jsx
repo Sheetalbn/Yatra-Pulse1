@@ -263,15 +263,6 @@ export default function SwipeDeck() {
           </div>
 
           {/* Deck */}
-          {/* deck progress */}
-          {feed.length > 0 && (
-            <div className="mx-auto mt-4 flex max-w-md items-center gap-3" aria-hidden>
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                <motion.div className="h-full rounded-full bg-gold-500" animate={{ width: `${Math.min(100, (index / feed.length) * 100)}%` }} />
-              </div>
-              <span className="text-xs font-bold tabular-nums text-[#b7c6bd]">{Math.min(index + 1, feed.length)}/{feed.length}</span>
-            </div>
-          )}
           <div className="relative mx-auto mt-3 h-[620px] w-full max-w-[480px] sm:h-[660px]" style={{ perspective: 1400 }}>
             <AnimatePresence>
               {burst && (
@@ -304,6 +295,7 @@ export default function SwipeDeck() {
                       mode={mode}
                       profile={profile}
                       isTop={i === 0}
+                      progress={feed.length ? (index + 1) / feed.length : 0}
                       stackIndex={i}
                       onSwiped={handleSwiped}
                       onDragX={(v) => dragX.set(v)}

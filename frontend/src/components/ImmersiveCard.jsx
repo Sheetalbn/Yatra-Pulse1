@@ -14,7 +14,7 @@ import { useApp } from '../state/AppContext.jsx'
 import { formatWalk } from '../utils/geo.js'
 import { placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard } from '../utils/needs.js'
-import { CATEGORY_LABEL, spendLabel, PlaceNotes, WebsiteLink, AddressLine, SourceInfo, EntranceLine } from './ui.jsx'
+import { CATEGORY_LABEL, spendLabel, PlaceNotes, WebsiteLink, AddressLine, SourceInfo, EntranceLine, ProgressLines } from './ui.jsx'
 import { CATEGORY_ICON, CardBack, useReportHistory } from './SwipeCard.jsx'
 import { usePlacePhoto } from '../api/photos.js'
 
@@ -71,7 +71,7 @@ function tagsFor(place) {
 }
 
 const ImmersiveCard = forwardRef(function ImmersiveCard(
-  { place, mode, profile, isTop, stackIndex = 0, onSwiped, onDragX, onDetails, onFlip, onRoute },
+  { place, mode, profile, isTop, stackIndex = 0, progress = null, onSwiped, onDragX, onDetails, onFlip, onRoute },
   ref,
 ) {
   const { openReport } = useApp()
@@ -147,8 +147,9 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
           {isTop && <motion.div aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/4 w-[150%] bg-linear-to-r from-transparent via-white/14 to-transparent mix-blend-soft-light" style={{ x: sheenX }} />}
           {stackIndex > 0 && <div className="pointer-events-none absolute inset-0 bg-black/35" />}
 
+          {isTop && progress != null && <ProgressLines progress={progress} className="absolute inset-x-5 top-3" />}
           {/* top chips */}
-          <div className="pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between gap-2">
+          <div className="pointer-events-none absolute inset-x-4 top-6 flex items-start justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-md">
               {isStore ? <Store size={13} aria-hidden /> : <Icon size={13} aria-hidden />} {place.stay_type || place.collections?.[0] || CATEGORY_LABEL[place.category]}
             </span>
@@ -163,7 +164,7 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
 
           {photo?.credit && (
             <a href={photo.link || undefined} target="_blank" rel="noopener noreferrer" tabIndex={isTop ? 0 : -1}
-              className="absolute right-4 top-[52px] max-w-[60%] truncate rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-white/75 backdrop-blur-md">
+              className="absolute right-4 top-[60px] max-w-[60%] truncate rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-white/75 backdrop-blur-md">
               Photo: {photo.credit}
             </a>
           )}

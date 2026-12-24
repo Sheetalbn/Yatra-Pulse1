@@ -109,6 +109,7 @@ export default function MobileDiscover({
                 mode={mode}
                 profile={profile}
                 isTop={i === 0}
+                progress={feed.length ? (index + 1) / feed.length : 0}
                 stackIndex={i}
                 onSwiped={handleSwiped}
                 onDragX={(v) => dragX.set(v)}

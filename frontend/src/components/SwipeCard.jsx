@@ -9,7 +9,7 @@ import {
   Heart, X, Waves, Landmark, UtensilsCrossed, ShoppingBag, Flower2, Trees, Gem, BedDouble, Compass, Leaf, Users, Clock, Info, Sparkles, Store,
   AlertTriangle, RotateCw, Flag, BadgeCheck, MapPin, Footprints, Wallet, Flame, CheckCircle2,
 } from 'lucide-react'
-import { AccessBadges, DataBadge, placeSpend, PlaceNotes, CATEGORY_LABEL, WebsiteLink, AddressLine, EntranceLine } from './ui.jsx'
+import { AccessBadges, DataBadge, placeSpend, PlaceNotes, CATEGORY_LABEL, WebsiteLink, AddressLine, EntranceLine, ProgressLines } from './ui.jsx'
 import { formatWalk, formatDistance } from '../utils/geo.js'
 import { placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard } from '../utils/needs.js'
@@ -42,7 +42,7 @@ export function useReportHistory(place, enabled) {
  * Ref API: swipe('left' | 'right'), flip()
  */
 const SwipeCard = forwardRef(function SwipeCard(
-  { place, mode, profile, isTop, onSwiped, stackIndex = 0, onDragX, onDetails, onFlip },
+  { place, mode, profile, isTop, onSwiped, stackIndex = 0, progress = null, onDragX, onDetails, onFlip },
   ref,
 ) {
   const { openReport } = useApp()
@@ -147,6 +147,7 @@ const SwipeCard = forwardRef(function SwipeCard(
                 <img src={photo.url} alt="" draggable={false} className="yp-photo yp-kenburns h-full w-full object-cover" />
               </motion.span>
             )}
+            {isTop && progress != null && <ProgressLines progress={progress} className="absolute inset-x-5 top-3 z-[3]" />}
             {/* decorative shapes */}
             <span className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/20 blur-2xl" aria-hidden />
             {!photo?.url && <motion.span
@@ -160,7 +161,7 @@ const SwipeCard = forwardRef(function SwipeCard(
             <span className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-black/60 via-black/25 to-transparent" aria-hidden />
             {photo?.credit && <span className="absolute bottom-1.5 right-3 max-w-[55%] truncate text-[10px] text-white/75">Photo: {photo.credit}</span>}
 
-            <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+            <span className="absolute left-3 top-6 flex flex-wrap gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2.5 py-1 text-xs font-bold text-slate-800 backdrop-blur">
                 {isStore ? <Store size={13} aria-hidden /> : <Icon size={13} aria-hidden />}
                 {place.stay_type || place.collections?.[0] || CATEGORY_LABEL[place.category]}
@@ -190,7 +191,7 @@ const SwipeCard = forwardRef(function SwipeCard(
               </>
             )}
           </button>
-          {place.data_status !== 'demo' && isTop && <span className="absolute right-3 top-3 z-[2]"><DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} compact /></span>}
+          {place.data_status !== 'demo' && isTop && <span className="absolute right-3 top-6 z-[2]"><DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} compact /></span>}
 
           <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
             {capped ? (

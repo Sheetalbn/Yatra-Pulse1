@@ -295,3 +295,19 @@ export function WebsiteLink({ place, glass = false, className = '' }) {
     </a>
   )
 }
+
+/** Thin story-style lines across the top of the card: how far through the places you are, without numbers. */
+export function ProgressLines({ progress = 0, segments = 4, className = '' }) {
+  return (
+    <div className={`pointer-events-none flex gap-1.5 ${className}`} aria-hidden data-testid="progress-lines">
+      {Array.from({ length: segments }, (_, i) => {
+        const fill = Math.max(0, Math.min(1, progress * segments - i))
+        return (
+          <span key={i} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/40 shadow-[0_1px_3px_rgba(0,0,0,.45)]">
+            <span className="block h-full rounded-full bg-white transition-[width] duration-300" style={{ width: `${fill * 100}%` }} />
+          </span>
+        )
+      })}
+    </div>
+  )
+}
