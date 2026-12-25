@@ -6,7 +6,6 @@ export { NEEDS, toNeeds, hasNeed, isStandard, needsLabel } from './needs.js'
 
 export const FACILITY_TYPES = {
   toilet: { label: 'Toilet', color: '#2f5d8a' },
-  wheelchair_toilet: { label: 'Accessible toilet', color: '#5b4a8b' },
   water: { label: 'Drinking water', color: '#2a7f8f' },
   hospital: { label: 'Hospital', color: '#9b2f3a' },
   parking: { label: 'Parking', color: '#5c5548' },
@@ -16,7 +15,7 @@ export const FACILITY_TYPES = {
   ramp: { label: 'Ramp', color: '#b0602c' },
 }
 
-const TOILET_TYPES = ['toilet', 'wheelchair_toilet']
+const TOILET_TYPES = ['toilet']
 const isToiletType = (t) => TOILET_TYPES.includes(t)
 
 /** Types that may replace each other when suggesting an alternative. */
@@ -64,7 +63,7 @@ export function checkFacilityForProfile(f, profile = []) {
     meets: checks.every((c) => c.meets),
     hard: checks.some((c) => c.hard),
     penalty: checks.reduce((s, c) => s + c.penalty, 0),
-    reason: checks.map((c) => c.reason).filter(Boolean).join(' · '),
+    reason: checks.map((c) => c.reason).filter(Boolean).join(', '),
   }
 }
 
@@ -90,7 +89,7 @@ export function rankFacilities(facilities = [], userLatLng, profile = []) {
         effective_m,
         meets_profile: check.meets,
         not_usable: check.hard,
-        reason: reasons.join(' · '),
+        reason: reasons.join(', '),
       }
     })
     .sort((a, b) => a.effective_m - b.effective_m)
@@ -112,7 +111,10 @@ function placeMeetsNeed(place, need) {
     case 'wheelchair':
       if (a.wheelchair === 'yes') return { ok: true, reason: 'Wheelchair accessible' }
       if (a.wheelchair === 'partial' && a.step_free_entry) return { ok: true, reason: 'Partly accessible, step-free entry' }
-      return { ok: false, reason: 'not wheelchair-accessible' }
+      // Never turn missing data into a verdict (plan §1.2): unknown is said as unknown.
+      if (!a.wheelchair || a.wheelchair === 'unknown') return { ok: false, unknown: true, reason: 'wheelchair access not known yet' }
+      if (a.wheelchair === 'partial') return { ok: false, reason: 'reported only partly wheelchair-accessible' }
+      return { ok: false, reason: 'reported not wheelchair-accessible' }
     case 'senior_visual':
       if (a.effort === 'tiring') return { ok: false, reason: 'tiring and uneven for senior or visual assist' }
       return { ok: true, reason: '' }

@@ -7,5 +7,5 @@
 //
 // Paste the IDs between the quotes. A value in .env (VITE_GOOGLE_CLIENT_ID / VITE_FACEBOOK_APP_ID)
 // still wins over these, so teammates can use their own. Steps: docs/SOCIAL_LOGIN.md
-export const GOOGLE_CLIENT_ID = ''
+export const GOOGLE_CLIENT_ID = '351498664415-c8jkeoglmfvj8j1r68ice7j3f48u6mil.apps.googleusercontent.com'
 export const FACEBOOK_APP_ID = ''

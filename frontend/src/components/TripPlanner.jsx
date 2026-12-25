@@ -1,4 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
+import TripStart from './TripStart.jsx'
+import { getTrip, useTripStore } from '../state/trip.js'
+import { FEATURES } from '../config/env.js'
+import RegionComingSoon from './RegionComingSoon.jsx'
+import { useRegion } from '../regions/current.js'
+import { regionLabel } from '../regions/registry.js'
 import {
   Route as RouteIcon, Users, Minus, Plus, UtensilsCrossed, Clock, Trash2, Footprints, Bus, TrainFront, CarTaxiFront, Bike, Motorbike, Car,
   CarFront, ExternalLink, Sparkles, Landmark, Soup, ChevronDown, Heart, Wallet, Timer, Loader2, Star,
@@ -11,6 +17,7 @@ import {
 import BusDetails from './BusDetails.jsx'
 import { cityHHMM } from '../state/clock.js'
 import BusBooking from './BusBooking.jsx'
+import { MenuButton } from './MenuSheet.jsx'
 import { getSession } from '../api/auth.js'
 import { SectionTitle, DataBadge, inr, ErrorState, LoadingState, errorText } from './ui.jsx'
 import LocationPicker from './LocationPicker.jsx'
@@ -49,8 +56,18 @@ function loadPlan(me) {
 }
 
 export default function TripPlanner() {
+  // A region without surveyed places or transport data has nothing to plan with: say so honestly.
+  const live = useRegion()?.status === 'live'
+  if (!FEATURES.tripSuggest) return live ? <TripPlannerLive /> : <RegionComingSoon screen="plan" />
+  if (!live) return <><TripStart /><RegionComingSoon screen="plan" /></>
+  // Order: Trip Plan (with the trip bar), food budget, the rest of the plan, and "Suggested for you" last.
+  return <TripPlannerLive header={<TripStart part="header" />} footer={<TripStart part="suggestions" />} />
+}
+
+function TripPlannerLive({ header = null, footer = null }) {
   const { profile, userLocation, gpsStatus, announce } = useApp()
-  const me = { id: 'me', name: gpsStatus === 'on' ? 'My current location (GPS)' : 'My location (Promenade)', lat: userLocation.lat, lng: userLocation.lng }
+  const startPlace = regionLabel(useRegion(), 'start_place') // Puducherry: "Promenade"
+  const me = { id: 'me', name: gpsStatus === 'on' ? 'My current location (GPS)' : `My location (${startPlace})`, lat: userLocation.lat, lng: userLocation.lng }
   const [plan, setPlan] = useState(() => loadPlan(me))
   const { people, budget, start, stops, legModes } = plan
   const update = (patch) => setPlan((p) => ({ ...p, ...(typeof patch === 'function' ? patch(p) : patch) }))
@@ -60,6 +77,11 @@ export default function TripPlanner() {
   const [reload, setReload] = useState(0)
 
   useEffect(() => { LS.set('trip', plan) }, [plan])
+
+  // The trip's start time (From → To card) is the day plan's start time too.
+  useTripStore()
+  const tripTime = FEATURES.tripSuggest && getTrip()?.started ? getTrip().time : null
+  useEffect(() => { if (tripTime) setPlan((p) => (p.start === tripTime ? p : { ...p, start: tripTime })) }, [tripTime])
 
   useEffect(() => {
     let alive = true
@@ -129,37 +151,19 @@ export default function TripPlanner() {
   }
   const reset = () => setPlan({ ...loadPlan(me), stops: [{ key: 'start', loc: me, stay_min: 0, eat: false }, { key: newKey(), loc: null, stay_min: 60, eat: false }], legModes: {} })
 
-  if (data.loading) return <div><Title /><LoadingState label="Loading fares, restaurants and area guides…" /></div>
-  if (data.error) return <div><Title /><ErrorState title="Couldn’t load the trip planner" message={errorText(data.error)} onRetry={() => { setData((d) => ({ ...d, loading: true })); setReload((n) => n + 1) }} /></div>
+  if (data.loading) return <div><Title />{header}<LoadingState label="Loading fares, restaurants and area guides" /></div>
+  if (data.error) return <div><Title />{header}<ErrorState title="Couldn’t load the trip planner" message={errorText(data.error)} onRetry={() => { setData((d) => ({ ...d, loading: true })); setReload((n) => n + 1) }} /></div>
 
   return (
     <div>
       <Title />
+      {header}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-4">
-          {/* ---------------- Who's going ---------------- */}
-          <section aria-labelledby="tp-people" className="card-surface rounded-3xl bg-white p-4 sm:p-5">
-            <h2 id="tp-people" className="flex items-center gap-2 text-xl text-brand-900"><Users size={20} className="text-gold-600" aria-hidden /> Who’s going?</h2>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-1 rounded-2xl bg-ivory p-1 ring-1 ring-gold-200">
-                <button type="button" onClick={() => setPeople(people - 1)} disabled={people <= 1} aria-label="One person fewer" className="grid h-11 w-11 place-items-center rounded-xl text-brand-900 hover:bg-white disabled:opacity-40"><Minus size={18} aria-hidden /></button>
-                <output aria-live="polite" aria-label="Number of people" className="min-w-16 text-center text-lg font-bold text-brand-900">{people} {people > 1 ? 'people' : 'person'}</output>
-                <button type="button" onClick={() => setPeople(people + 1)} disabled={people >= 20} aria-label="One more person" className="grid h-11 w-11 place-items-center rounded-xl text-brand-900 hover:bg-white disabled:opacity-40"><Plus size={18} aria-hidden /></button>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {GROUP_PRESETS.map((g) => (
-                  <button key={g.n} type="button" onClick={() => setPeople(g.n)} aria-pressed={people === g.n}
-                    className={`min-h-11 rounded-full px-4 text-sm font-semibold ring-1 ${people === g.n ? 'bg-brand-800 text-gold-100 ring-brand-800' : 'bg-white text-slate-700 ring-slate-300 hover:ring-gold-400'}`}>{g.label}</button>
-                ))}
-              </div>
-            </div>
-            <p className="mt-2 text-sm text-slate-600">Prices change with your group size: an auto fits 3, a cab 4, an SUV 6. Bus and food are per person.</p>
-          </section>
-
           {/* ---------------- Food budget ---------------- */}
           <section aria-labelledby="tp-food" className="card-surface rounded-3xl bg-white p-4 sm:p-5">
             <h2 id="tp-food" className="flex items-center gap-2 text-xl text-brand-900"><UtensilsCrossed size={20} className="text-gold-600" aria-hidden /> How much would you like to spend on food?</h2>
-            <p className="mt-1 text-sm text-slate-600">Per person, per meal. We’ll suggest restaurants at each stop where you eat.</p>
+            <p className="mt-1 text-sm text-slate-600">Per person, per meal. Used to suggest places to eat.</p>
             <div role="radiogroup" aria-label="Food budget" className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {FOOD_TIERS.map((t) => {
                 const on = !budget.amount && budget.tier === t.id
@@ -199,6 +203,25 @@ export default function TripPlanner() {
             {budget.amount ? <p className="mt-2 text-sm text-slate-600">{inr(budget.amount)} per person fits <b>{FOOD_TIERS.find((t) => t.id === tierForAmount(budget.amount)).label}</b> places. We’ll show restaurants that start at or below it.</p> : null}
           </section>
 
+          {/* ---------------- Who's going ---------------- */}
+          <section aria-labelledby="tp-people" className="card-surface rounded-3xl bg-white p-4 sm:p-5">
+            <h2 id="tp-people" className="flex items-center gap-2 text-xl text-brand-900"><Users size={20} className="text-gold-600" aria-hidden /> Who’s going?</h2>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-1 rounded-2xl bg-ivory p-1 ring-1 ring-gold-200">
+                <button type="button" onClick={() => setPeople(people - 1)} disabled={people <= 1} aria-label="One person fewer" className="grid h-11 w-11 place-items-center rounded-xl text-brand-900 hover:bg-white disabled:opacity-40"><Minus size={18} aria-hidden /></button>
+                <output aria-live="polite" aria-label="Number of people" className="min-w-16 text-center text-lg font-bold text-brand-900">{people} {people > 1 ? 'people' : 'person'}</output>
+                <button type="button" onClick={() => setPeople(people + 1)} disabled={people >= 20} aria-label="One more person" className="grid h-11 w-11 place-items-center rounded-xl text-brand-900 hover:bg-white disabled:opacity-40"><Plus size={18} aria-hidden /></button>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {GROUP_PRESETS.map((g) => (
+                  <button key={g.n} type="button" onClick={() => setPeople(g.n)} aria-pressed={people === g.n}
+                    className={`min-h-11 rounded-full px-4 text-sm font-semibold ring-1 ${people === g.n ? 'bg-brand-800 text-gold-100 ring-brand-800' : 'bg-white text-slate-700 ring-slate-300 hover:ring-gold-400'}`}>{g.label}</button>
+                ))}
+              </div>
+            </div>
+            <p className="mt-2 text-sm text-slate-600">An auto fits 3, a cab 4, an SUV 6. Bus and food are per person.</p>
+          </section>
+
           {/* ---------------- Route ---------------- */}
           <section aria-labelledby="tp-route" className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -232,6 +255,8 @@ export default function TripPlanner() {
           <Summary totals={totals} people={people} stops={stops} legs={legs} />
         </aside>
       </div>
+
+      {footer && <div className="mt-6" data-testid="trip-suggestions-last">{footer}</div>}
 
       {/* phone: total always in view, above the tab bar */}
       {totals && (
@@ -291,15 +316,15 @@ function StopCard({ i, stop, me, people, budget, data, last, onChange, onRemove 
               {eats.map((r) => (
                 <li key={r.id} className="rounded-2xl bg-ivory/70 p-3 ring-1 ring-gold-200">
                   <p className="font-semibold text-slate-900">{r.name}</p>
-                  <p className="text-xs text-slate-600">{r.cuisine}{r.veg ? ' · Veg' : ''} · {r.km} km away</p>
+                  <p className="text-xs text-slate-600">{r.cuisine}{r.veg ? ', Veg' : ''}, {r.km} km away</p>
                   <p className="mt-1 text-sm text-slate-700">Known for: {r.known_for}</p>
-                  <p className="mt-1 text-sm"><b className="text-brand-800">{range(r.price_inr)}</b> <span className="text-slate-600">per person</span>{people > 1 && <span className="text-slate-600"> · {range({ min: r.price_inr.min * people, max: r.price_inr.max * people })} for {people}</span>}</p>
-                  <div className="mt-1.5"><DataBadge status={r.data_status} sourceLabel={r.source_label} updatedAt={r.updated_at} compact /></div>
+                  <p className="mt-1 text-sm"><b className="text-brand-800">{range(r.price_inr)}</b> <span className="text-slate-600">per person</span>{people > 1 && <span className="text-slate-600">, {range({ min: r.price_inr.min * people, max: r.price_inr.max * people })} for {people}</span>}</p>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2"><DataBadge status={r.data_status} sourceLabel={r.source_label} updatedAt={r.updated_at} compact /><MenuButton restaurant={r} className="ml-auto" /></div>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-2 rounded-2xl bg-ivory/70 p-3 text-sm text-slate-700 ring-1 ring-gold-200">No restaurants in our list near this stop for that budget yet. Try another budget, or check the must-try foods above.</p>
+            <p className="mt-2 rounded-2xl bg-ivory/70 p-3 text-sm text-slate-700 ring-1 ring-gold-200">No restaurants near this stop for this budget. Try another budget.</p>
           )}
         </div>
       )}
@@ -335,7 +360,7 @@ function LegCard({ leg, i, people, needs, onChoose }) {
   if (!leg?.ready) {
     return (
       <div className="relative my-1 ml-[17px] border-l-2 border-dashed border-gold-300 py-3 pl-4 text-sm text-slate-600 sm:ml-[37px] sm:pl-6">
-        {leg?.loading ? <span className="inline-flex items-center gap-2"><Loader2 size={15} className="animate-spin text-brand-700" aria-hidden /> Working out the road distance {from} → {to}…</span>
+        {leg?.loading ? <span className="inline-flex items-center gap-2"><Loader2 size={15} className="animate-spin text-brand-700" aria-hidden /> Working out the road distance {from} → {to}</span>
           : leg?.error ? 'Couldn’t get the distance for this leg. Try another point.'
           : `Pick ${from} and ${to} to compare ways to get there.`}
       </div>
@@ -347,10 +372,10 @@ function LegCard({ leg, i, people, needs, onChoose }) {
     <div className="relative my-1 ml-[17px] border-l-2 border-dashed border-gold-300 py-3 pl-2.5 sm:ml-[37px] sm:pl-6">
       <section aria-label={`Getting from ${from} to ${to}`} className="rounded-3xl bg-ivory/80 p-3 ring-1 ring-gold-200 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm font-semibold text-slate-700">{from} → {to} · {leg.km} km{leg.approximate ? ' (approx.)' : ''}{leg.minutes ? ` · ${leg.minutes} min by road` : ''}</p>
+          <p className="text-sm font-semibold text-slate-700">{from} → {to}, {leg.km} km{leg.approximate ? ' (approx.)' : ''}{leg.minutes ? `, ${leg.minutes} min by road` : ''}</p>
           {o && (
             <p className="flex items-center gap-1.5 text-sm font-bold text-brand-900">
-              <Icon size={17} className="text-gold-600" aria-hidden /> {o.label} · {range(o.total)} · {fmtDuration(o.minutes)}
+              <Icon size={17} className="text-gold-600" aria-hidden /> {o.label}, {range(o.total)}, {fmtDuration(o.minutes)}
             </p>
           )}
         </div>
@@ -368,8 +393,8 @@ function LegCard({ leg, i, people, needs, onChoose }) {
                 {m.available ? (
                   <>
                     <span className={`mt-1 text-base font-bold ${on ? 'text-white' : 'text-brand-900'}`}>{m.total.max === 0 ? 'Free' : range(m.total)}{m.day_rent ? <span className="text-xs font-semibold"> fuel</span> : null}</span>
-                    <span className={`text-xs ${on ? 'text-gold-200' : 'text-slate-500'}`}>{m.total.max ? `${range(m.per_person)} each · ` : ''}{fmtDuration(m.minutes)}</span>
-                    <span className={`mt-1 line-clamp-2 text-[11px] leading-snug ${on ? 'text-gold-100/80' : 'text-slate-500'}`}>{m.note}</span>
+                    <span className={`text-xs ${on ? 'text-gold-200' : 'text-slate-500'}`}>{m.total.max ? `${range(m.per_person)} each, ` : ''}{fmtDuration(m.minutes)}</span>
+                    <span className={`mt-1 text-[11px] leading-snug ${on ? 'text-gold-100/80' : 'text-slate-500'}`}>{m.note}</span>
                   </>
                 ) : <span className="mt-1 text-xs leading-snug">{m.note}</span>}
                 {tags.length > 0 && m.available && (
@@ -382,7 +407,7 @@ function LegCard({ leg, i, people, needs, onChoose }) {
           })}
         </div>
         {o?.id === 'bus' && o.bus_plan && <BusDetails plan={o.bus_plan} people={people} className="mt-3" />}
-        {o?.how && o.id !== 'bus' && <p className="mt-2 text-xs text-slate-600">{o.how}{o.day_rent ? ` · Day rent ${range(o.day_rent)} for ${o.vehicles} scooter${o.vehicles > 1 ? 's' : ''}` : ''}</p>}
+        {o?.how && o.id !== 'bus' && <p className="mt-2 text-xs text-slate-600">{o.how}{o.day_rent ? `, Day rent ${range(o.day_rent)} for ${o.vehicles} scooter${o.vehicles > 1 ? 's' : ''}` : ''}</p>}
 
         <button type="button" onClick={() => setShowApps((v) => !v)} aria-expanded={showApps}
           className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-brand-800 ring-1 ring-gold-300 hover:bg-gold-100">
@@ -414,7 +439,7 @@ function RideApps({ leg, people, needs }) {
     return () => { alive = false }
   }, [leg.key, leg.km, leg.minutes, people, needs, retry]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (state.loading) return <LoadingState label="Comparing ride apps…" />
+  if (state.loading) return <LoadingState label="Comparing ride apps" />
   if (state.error) return <div className="mt-3"><ErrorState compact title="Couldn’t compare ride apps" message={errorText(state.error)} onRetry={() => { setState({ loading: true, quotes: [], error: null }); setRetry((n) => n + 1) }} /></div>
 
   const rows = state.quotes.filter((q) => filter === 'all' || q.cls === filter)
@@ -443,13 +468,13 @@ function RideApps({ leg, people, needs }) {
                   className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-brand-800 ring-1 ring-gold-300 hover:bg-gold-100"><ExternalLink size={15} aria-hidden /></a>
               )}
             </div>
-            <p className="mt-1 text-xs text-slate-500">{q.seats} seat{q.seats > 1 ? 's' : ''} · {q.vehicles} needed · pickup ~{q.pickup_min} min · {fmtDuration(q.minutes)} door to door{!q.available && q.note ? ` · ${q.note}` : ''}</p>
+            <p className="mt-1 text-xs text-slate-500">{q.seats} seat{q.seats > 1 ? 's' : ''}, {q.vehicles} needed, pickup ~{q.pickup_min} min, {fmtDuration(q.minutes)} door to door{!q.available && q.note ? `, ${q.note}` : ''}</p>
           </li>
         ))}
         {!rows.length && <li className="p-3 text-sm text-slate-600">No rides of this type.</li>}
       </ul>
       <p className="mt-2 text-xs text-slate-600">
-        {anyLive ? 'Live quotes from the Yatra Pulse server where shown; others are estimates.' : 'Our estimate from typical app rates, not live prices. Busy-time surge can raise them; open the app to see the real fare.'}
+        {anyLive ? 'Live quotes from the Yatra Pulse server where shown; others are estimates.' : 'Estimate, not a live price. Surge can raise it; check the app for the real fare.'}
       </p>
     </div>
   )
@@ -465,8 +490,8 @@ function Summary({ totals, people, stops, legs }) {
         <Sparkles className="text-gold-300" size={22} aria-hidden />
         <h2 className="mt-2 text-2xl text-white">Your trip total</h2>
         <p className="mt-2 text-sm text-gold-100/85">
-          {missing ? `Pick ${missing === 1 ? 'one more place' : `${missing} more places`} and we’ll add up travel, waiting, time at each stop and food for your group.`
-            : legs.some((l) => l.loading) ? 'Working out distances…' : 'Add a second stop to see the total.'}
+          {missing ? `Pick ${missing === 1 ? 'one more place' : `${missing} more places`} to see the total time and cost.`
+            : legs.some((l) => l.loading) ? 'Working out distances' : 'Add a second stop to see the total.'}
         </p>
       </div>
     )
@@ -488,7 +513,7 @@ function Summary({ totals, people, stops, legs }) {
 
       <dl className="mt-4 space-y-1.5 text-sm">
         <Row label="Transport" value={range(t.transport)} />
-        <Row label={`Food · ${t.meals} meal${t.meals === 1 ? '' : 's'} × ${people}`} value={range(t.food)} />
+        <Row label={`Food, ${t.meals} meal${t.meals === 1 ? '' : 's'} × ${people}`} value={range(t.food)} />
         {t.scooter_rent && <Row label="Scooter day rent" value={range(t.scooter_rent)} />}
         <Row label="Time at stops" value={fmtDuration(t.stay_min)} />
       </dl>
@@ -497,12 +522,12 @@ function Summary({ totals, people, stops, legs }) {
         {t.timeline.map((e, k) => e.kind === 'stop' ? (
           <li key={k} className="flex gap-2 py-1">
             <span className="w-16 shrink-0 text-xs font-semibold text-gold-300">{e.arrive}</span>
-            <span className="min-w-0"><b className="text-white">{e.name}</b>{e.stay_min ? <span className="text-gold-100/75"> · {fmtDuration(e.stay_min)}{e.eat ? ' · meal' : ''}</span> : null}</span>
+            <span className="min-w-0"><b className="text-white">{e.name}</b>{e.stay_min ? <span className="text-gold-100/75">, {fmtDuration(e.stay_min)}{e.eat ? ', meal' : ''}</span> : null}</span>
           </li>
         ) : (
           <li key={k} className="flex gap-2 py-0.5 text-xs text-gold-100/70">
             <span className="w-16 shrink-0">{e.at}</span>
-            <span>↓ {e.mode} · {fmtDuration(e.minutes)} · {e.cost.max === 0 ? 'free' : range(e.cost)}</span>
+            <span>↓ {e.mode}, {fmtDuration(e.minutes)}, {e.cost.max === 0 ? 'free' : range(e.cost)}</span>
           </li>
         ))}
       </ol>

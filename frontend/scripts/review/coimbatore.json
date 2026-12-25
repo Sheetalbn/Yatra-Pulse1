@@ -1,0 +1,16 @@
+{
+ "drop": [
+  "cb-basilica-of-our-lady-of-the-holy-rosary-karumathampatti",
+  "cb-coimbatore-elephant-reserve",
+  "cb-palakkad-gap-pass",
+  "cb-ramakrishna-mission-delhi",
+  "cb-ranganathaswamy-temple-karamadai",
+  "cb-roman-catholic-diocese-of-coimbatore",
+  "cb-siruvani-waterfalls",
+  "cb-vaideki-falls",
+  "cb-velliangiri-mountains",
+  "cb-walayar-dam"
+ ],
+ "reject_photo": [],
+ "why": "Reviewed by eye on 25 Dec 2026: drop = not a place to visit, a duplicate, outside the region or a wrong Wikidata position; reject_photo = signboard instead of the place. City only (team sheet, 25 Dec 2026): places more than 15 km from the city centre dropped (Siruvani, Walayar, Velliangiri, Karumathampatti, Karamadai, the elephant reserve, Vaideki Falls)."
+}

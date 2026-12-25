@@ -1,0 +1,533 @@
+{
+ "rows": [
+  {
+   "category": "Popular",
+   "place": "Kodaikanal Lake (Kodai Lake)",
+   "location": "Central Kodaikanal",
+   "why": "Star-shaped man-made lake and the town’s best-known landmark; walking, cycling, boating and horse rides are popular.",
+   "best_for": "Boating, cycling, lakeside walks, families",
+   "notes": "Busy on weekends and holidays; boating operations and rates can change.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Popular",
+   "place": "Coaker’s Walk",
+   "location": "Near Kodaikanal Lake, town centre",
+   "why": "Paved cliffside promenade with wide valley views when the weather is clear.",
+   "best_for": "Easy walks, viewpoints, photography",
+   "notes": "Mist can block the view; check local entry timings and fee.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Popular",
+   "place": "Bryant Park",
+   "location": "Beside Kodaikanal Lake",
+   "why": "Landscaped botanical park known for flower beds, glasshouse and seasonal flower displays.",
+   "best_for": "Gardens, families, photography",
+   "notes": "Flower displays are seasonal; expect crowds during the summer flower show.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Popular",
+   "place": "Pillar Rocks",
+   "location": "About 7–8 km from town",
+   "why": "Three towering granite rock pillars and a dramatic valley viewpoint.",
+   "best_for": "Scenic views, photography, short visits",
+   "notes": "Visibility changes with fog; forest-managed entry and ticketing may apply.",
+   "source": "https://kodaikanalwildlifesanctuary.com/ecotourism/"
+  },
+  {
+   "category": "Popular",
+   "place": "Guna Caves (Devil’s Kitchen)",
+   "location": "Pillar Rocks Road, forest circuit",
+   "why": "Famous cave formations and forest surroundings, widely associated with the film Guna.",
+   "best_for": "Nature, film-location interest, photography",
+   "notes": "Cave interiors are dangerous and access is restricted; view only from permitted areas.",
+   "source": "https://kodaikanalwildlifesanctuary.com/ecotourism/"
+  },
+  {
+   "category": "Popular",
+   "place": "Pine Forest",
+   "location": "12-Mile Road / forest circuit",
+   "why": "Tall pine trees create a distinctive woodland setting and popular photography stop.",
+   "best_for": "Photography, short nature walks",
+   "notes": "Can be crowded; take care on sloping or damp ground.",
+   "source": "https://kodaikanalwildlifesanctuary.com/ecotourism/"
+  },
+  {
+   "category": "Popular",
+   "place": "Green Valley View",
+   "location": "Near Golf Club, Kodaikanal",
+   "why": "High viewpoint overlooking a deep valley and distant plains when visibility allows.",
+   "best_for": "Valley views, photography",
+   "notes": "Stay behind barriers; monkeys and crowds are common; fog can reduce visibility.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Popular",
+   "place": "Dolphin’s Nose",
+   "location": "Vattakanal area, roughly 8 km from town",
+   "why": "Distinctive rock ledge reached by a downhill walk, with sweeping valley scenery.",
+   "best_for": "Trekking, adventure, photography",
+   "notes": "Requires a walk on uneven paths; avoid cliff edges and check trail conditions.",
+   "source": "https://www.tamilnadutourism.com/destinations/dindigul/kodaikanal"
+  },
+  {
+   "category": "Popular",
+   "place": "Silver Cascade Falls",
+   "location": "Kodaikanal–Dindigul ghat road, about 8 km from town",
+   "why": "Roadside waterfall formed by the overflow from Kodaikanal Lake.",
+   "best_for": "Quick stop, photography, scenic drive",
+   "notes": "Water flow varies by season; slippery rocks and roadside traffic require caution.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Popular",
+   "place": "Moir Point",
+   "location": "12-Mile Road / forest circuit",
+   "why": "Forest-side viewpoint overlooking the surrounding hills and valleys.",
+   "best_for": "Viewpoints, short stop, scenic drive",
+   "notes": "Forest Department entry/ticketing rules may apply; check current arrangements.",
+   "source": "https://kodaikanalwildlifesanctuary.com/ecotourism/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Mannavanur Lake",
+   "location": "About 35 km from Kodaikanal",
+   "why": "High-altitude lake surrounded by broad grasslands and shola forest; quieter rural scenery.",
+   "best_for": "Peaceful landscapes, photography, nature",
+   "notes": "Eco-tourism activities and access can be seasonal or regulated; verify locally.",
+   "source": "https://kodaikanalwildlifesanctuary.com/ecotourism/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Berijam Lake",
+   "location": "About 21–28 km from town, forest zone",
+   "why": "Quiet freshwater reservoir within protected forest, known for birdlife and pristine surroundings.",
+   "best_for": "Birdwatching, nature, quiet scenery",
+   "notes": "Restricted forest access; permits and official forest vehicle arrangements are required. No general boating.",
+   "source": "https://kodaikanalwildlifesanctuary.com/ecotourism/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Bear Shola Falls",
+   "location": "About 1.5 km from Kodaikanal Lake",
+   "why": "Small forest waterfall reached by a short walk through a green shola setting.",
+   "best_for": "Short nature walk, picnic, photography",
+   "notes": "Flow is seasonal; path and rocks can be slippery after rain.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Pambar Falls (Liril Falls)",
+   "location": "Near Golf Links Road, Kodaikanal",
+   "why": "Small stepped waterfall tucked into a green setting, often less of a headline stop than the major viewpoints.",
+   "best_for": "Short walk, photography, nature",
+   "notes": "Access may involve steps and uneven ground; avoid climbing wet rocks.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Fairy Falls",
+   "location": "About 5 km from town",
+   "why": "Small scenic waterfall and picnic area in a quieter wooded setting.",
+   "best_for": "Nature, photography, short outing",
+   "notes": "Water flow and safe access vary with rainfall; check local conditions.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Silent Valley View",
+   "location": "Kodaikanal viewpoint circuit",
+   "why": "A quieter valley lookout known for forested hills and misty views.",
+   "best_for": "Peaceful viewpoints, landscape photography",
+   "notes": "Stay within marked safe areas; children should be supervised near edges.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Upper Lake View",
+   "location": "Upper Lake Road",
+   "why": "Elevated viewpoint giving the classic overhead view of Kodaikanal Lake and surrounding hills.",
+   "best_for": "Quick photo stop, panoramic views",
+   "notes": "Views depend on weather; roadside stopping should be done safely.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Chettiar Park",
+   "location": "On the way to Kurinji Andavar Temple",
+   "why": "Small landscaped park on a slope, usually a calmer alternative to the busier central park.",
+   "best_for": "Relaxed walks, gardens, families",
+   "notes": "Check current opening status and seasonal flower conditions.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Kurinji Andavar Temple",
+   "location": "About 4 km from Kodaikanal Lake",
+   "why": "Temple dedicated to Lord Murugan with views towards the Palani Hills; associated with the Kurinji flower.",
+   "best_for": "Culture, temple visit, hill views",
+   "notes": "Dress respectfully and avoid disturbing worship; flower blooming is rare and cyclical.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Shenbaganur Museum of Natural History",
+   "location": "Shenbaganur, around 5 km from town",
+   "why": "Museum and orchidarium featuring regional natural history, flora, fauna and archaeological collections.",
+   "best_for": "Culture, learning, indoor visit",
+   "notes": "Confirm current opening hours before travelling.",
+   "source": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Poombarai Village",
+   "location": "Around 18 km from Kodaikanal",
+   "why": "Picturesque hillside village surrounded by terraced farms, with a traditional rural atmosphere.",
+   "best_for": "Village scenery, photography, cultural experience",
+   "notes": "Respect residents and private property; roads are narrow and winding.",
+   "source": "https://www.tamilnadutourism.com/destinations/dindigul/kodaikanal"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Vattakanal",
+   "location": "About 3–4 km from Kodaikanal town",
+   "why": "Small hillside settlement near forest trails and Dolphin’s Nose, known for quieter cafés and valley scenery.",
+   "best_for": "Walking, cafés, viewpoints, relaxed stay",
+   "notes": "Steep lanes and narrow roads; trail conditions can change after rain.",
+   "source": "https://www.tamilnadutourism.com/destinations/dindigul/kodaikanal"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Perumal Peak",
+   "location": "Perumal Malai range, outside town",
+   "why": "Mountain peak and trekking destination offering expansive views across the Palani Hills.",
+   "best_for": "Trekking, adventure, panoramic views",
+   "notes": "Plan with a knowledgeable local guide; check permissions and weather before trekking.",
+   "source": "https://www.tamilnadutourism.com/destinations/dindigul/kodaikanal"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Kumbakarai Falls",
+   "location": "Near Periyakulam, at the foothills; longer drive from Kodaikanal",
+   "why": "Waterfall formed in two stages, with natural rock pools and forest surroundings.",
+   "best_for": "Waterfall visit, nature, day trip",
+   "notes": "Not in central Kodaikanal; water levels and bathing safety vary. Follow local instructions.",
+   "source": "https://kodaikanalwildlifesanctuary.com/ecotourism/"
+  }
+ ],
+ "files": {
+  "BearSholaFalls,Kodaikanal.JPG": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Aruna at Malayalam Wikipedia",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/52/BearSholaFalls%2CKodaikanal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:BearSholaFalls,Kodaikanal.JPG",
+   "local": "img/BearSholaFalls_Kodaikanal.JPG"
+  },
+  "Beautiful misty view of Pillar Rocks of Kodaikanal, Tamil Nadu, India.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Kreativeart",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/60/Beautiful_misty_view_of_Pillar_Rocks_of_Kodaikanal%2C_Tamil_Nadu%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Beautiful_misty_view_of_Pillar_Rocks_of_Kodaikanal,_Tamil_Nadu,_India.jpg",
+   "local": "img/Beautiful_misty_view_of_Pillar_Rocks_of_Kodaikanal_Tamil_Nadu_India.jpg"
+  },
+  "Berijam lake.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ezhilan stark",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Berijam_lake.jpg/1280px-Berijam_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Berijam_lake.jpg",
+   "local": "img/Berijam_lake.jpg"
+  },
+  "Bryant Park, Kodaikanal.jpg": {
+   "licence": "CC BY 3.0",
+   "artist": "Ishfaq Shams",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Bryant_Park%2C_Kodaikanal.jpg/1280px-Bryant_Park%2C_Kodaikanal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bryant_Park,_Kodaikanal.jpg",
+   "local": "img/Bryant_Park_Kodaikanal.jpg"
+  },
+  "Bryant Park in Kodaikanal.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "KARTY JazZ",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Bryant_Park_in_Kodaikanal.jpg/1280px-Bryant_Park_in_Kodaikanal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Bryant_Park_in_Kodaikanal.jpg",
+   "local": "img/Bryant_Park_in_Kodaikanal.jpg"
+  },
+  "Coakers Walk, 6FJV+2F4, Kodaikanal, Tamil Nadu - vrtmrtn2k26 (1).jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Vinayaraj",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Coakers_Walk%2C_6FJV%2B2F4%2C_Kodaikanal%2C_Tamil_Nadu_-_vrtmrtn2k26_%281%29.jpg/1280px-Coakers_Walk%2C_6FJV%2B2F4%2C_Kodaikanal%2C_Tamil_Nadu_-_vrtmrtn2k26_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Coakers_Walk,_6FJV%2B2F4,_Kodaikanal,_Tamil_Nadu_-_vrtmrtn2k26_(1).jpg",
+   "local": "img/Coakers_Walk_6FJV_2F4_Kodaikanal_Tamil_Nadu_vrtmrtn2k26_1_.jpg"
+  },
+  "Dolphin Nose, Kodaikanal.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "ACKSEN",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Dolphin_Nose%2C_Kodaikanal.jpg/1280px-Dolphin_Nose%2C_Kodaikanal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dolphin_Nose,_Kodaikanal.jpg",
+   "local": "img/Dolphin_Nose_Kodaikanal.jpg"
+  },
+  "Entrance of Guna cave.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Navaneethpp",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Entrance_of_Guna_cave.jpg/1280px-Entrance_of_Guna_cave.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Guna_cave.jpg",
+   "local": "img/Entrance_of_Guna_cave.jpg"
+  },
+  "Guna Caves - kodaikanal.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Muralikrishna m",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Guna_Caves_-_kodaikanal.jpg/1280px-Guna_Caves_-_kodaikanal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Guna_Caves_-_kodaikanal.jpg",
+   "local": "img/Guna_Caves_kodaikanal.jpg"
+  },
+  "Kodaikanal - Coakers Walk.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Muralikrishna m",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Kodaikanal_-_Coakers_Walk.jpg/1280px-Kodaikanal_-_Coakers_Walk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kodaikanal_-_Coakers_Walk.jpg",
+   "local": "img/Kodaikanal_Coakers_Walk.jpg"
+  },
+  "Kodaikanal Solar Observatory-a.jpg": {
+   "licence": "CC BY 2.5",
+   "artist": "Marcus334 at English Wikipedia",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Kodaikanal_Solar_Observatory-a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Kodaikanal_Solar_Observatory-a.jpg",
+   "local": "img/Kodaikanal_Solar_Observatory_a.jpg"
+  },
+  "Kodaikanal Wildlife Sanctuary-Kodaikanal-Silent Valley View-WUS05168.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Rainer Halama",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Kodaikanal_Wildlife_Sanctuary-Kodaikanal-Silent_Valley_View-WUS05168.jpg/1280px-Kodaikanal_Wildlife_Sanctuary-Kodaikanal-Silent_Valley_View-WUS05168.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kodaikanal_Wildlife_Sanctuary-Kodaikanal-Silent_Valley_View-WUS05168.jpg",
+   "local": "img/Kodaikanal_Wildlife_Sanctuary_Kodaikanal_Silent_Valley_View_WUS05168.jpg"
+  },
+  "Kodaikanal Wildlife Sanctuary-Moir Point-WUS05138.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Rainer Halama",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Kodaikanal_Wildlife_Sanctuary-Moir_Point-WUS05138.jpg/1280px-Kodaikanal_Wildlife_Sanctuary-Moir_Point-WUS05138.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kodaikanal_Wildlife_Sanctuary-Moir_Point-WUS05138.jpg",
+   "local": "img/Kodaikanal_Wildlife_Sanctuary_Moir_Point_WUS05138.jpg"
+  },
+  "Kodaikanal Wildlife Sanctuary- Pillar Rocks-WUS05124.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Rainer Halama",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Kodaikanal_Wildlife_Sanctuary-_Pillar_Rocks-WUS05124.jpg/1280px-Kodaikanal_Wildlife_Sanctuary-_Pillar_Rocks-WUS05124.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kodaikanal_Wildlife_Sanctuary-_Pillar_Rocks-WUS05124.jpg",
+   "local": "img/Kodaikanal_Wildlife_Sanctuary_Pillar_Rocks_WUS05124.jpg"
+  },
+  "Kurinji Andavar Temple 01.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "A.Logananth",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Kurinji_Andavar_Temple_01.jpg/1280px-Kurinji_Andavar_Temple_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kurinji_Andavar_Temple_01.jpg",
+   "local": "img/Kurinji_Andavar_Temple_01.jpg"
+  },
+  "Mannavanur Lake.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Harish Govindarajan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Mannavanur_Lake.jpg/1280px-Mannavanur_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Mannavanur_Lake.jpg",
+   "local": "img/Mannavanur_Lake.jpg"
+  },
+  "Poombarai Village view.jpg": {
+   "licence": "CC0",
+   "artist": "SridharRG",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Poombarai_Village_view.jpg/1280px-Poombarai_Village_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Poombarai_Village_view.jpg",
+   "local": "img/Poombarai_Village_view.jpg"
+  },
+  "The Silver Cascade.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Challiyan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/The_Silver_Cascade.jpg/1280px-The_Silver_Cascade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Silver_Cascade.jpg",
+   "local": "img/The_Silver_Cascade.jpg"
+  },
+  "Top View of Kodai Lake.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Lpriyatham",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Top_View_of_Kodai_Lake.jpg/1280px-Top_View_of_Kodai_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Top_View_of_Kodai_Lake.jpg",
+   "local": "img/Top_View_of_Kodai_Lake.jpg"
+  }
+ },
+ "loc": {
+  "Kodaikanal Lake (Kodai Lake)": [
+   10.234,
+   77.486,
+   "https://www.wikidata.org/wiki/Q6425075",
+   "nature",
+   "Top View of Kodai Lake.jpg"
+  ],
+  "Coaker’s Walk": [
+   10.23237,
+   77.49373,
+   "https://www.openstreetmap.org/node/3514039593",
+   "nature",
+   "Kodaikanal - Coakers Walk.jpg"
+  ],
+  "Bryant Park": [
+   10.23057,
+   77.4924,
+   "https://www.openstreetmap.org/way/205256728",
+   "nature",
+   "Bryant Park, Kodaikanal.jpg"
+  ],
+  "Pillar Rocks": [
+   10.20992,
+   77.46515,
+   "https://www.openstreetmap.org/node/2152354375",
+   "nature",
+   "Kodaikanal Wildlife Sanctuary- Pillar Rocks-WUS05124.jpg"
+  ],
+  "Guna Caves (Devil’s Kitchen)": [
+   10.21,
+   77.461,
+   "https://www.wikidata.org/wiki/Q13112333",
+   "nature",
+   "Guna Caves - kodaikanal.jpg"
+  ],
+  "Pine Forest": [
+   10.21335,
+   77.45862,
+   "https://www.openstreetmap.org/node/4607424289",
+   "nature",
+   null
+  ],
+  "Green Valley View": [
+   10.20998,
+   77.4761,
+   "https://www.openstreetmap.org/node/11184171081",
+   "nature",
+   null
+  ],
+  "Dolphin’s Nose": [
+   10.20904,
+   77.48721,
+   "https://www.openstreetmap.org/node/1167052391",
+   "nature",
+   "Dolphin Nose, Kodaikanal.jpg"
+  ],
+  "Silver Cascade Falls": [
+   10.241944444,
+   77.510555555,
+   "https://www.wikidata.org/wiki/Q135725883",
+   "nature",
+   "The Silver Cascade.jpg"
+  ],
+  "Moir Point": [
+   10.21052,
+   77.4483,
+   "https://www.openstreetmap.org/node/4405908711",
+   "nature",
+   "Kodaikanal Wildlife Sanctuary-Moir Point-WUS05138.jpg"
+  ],
+  "Mannavanur Lake": [
+   10.22445,
+   77.36067,
+   "https://www.openstreetmap.org/way/737062840",
+   "nature",
+   "Mannavanur Lake.jpg"
+  ],
+  "Berijam Lake": [
+   10.183333333,
+   77.395555555,
+   "https://www.wikidata.org/wiki/Q4891811",
+   "nature",
+   "Berijam lake.jpg"
+  ],
+  "Bear Shola Falls": [
+   10.23961,
+   77.47864,
+   "https://www.openstreetmap.org/node/1168848798",
+   "nature",
+   "BearSholaFalls,Kodaikanal.JPG"
+  ],
+  "Pambar Falls (Liril Falls)": [
+   10.2333,
+   77.4833,
+   null,
+   "nature",
+   null
+  ],
+  "Fairy Falls": [
+   10.2237,
+   77.4668,
+   "https://www.openstreetmap.org/node/11181026341",
+   "nature",
+   null
+  ],
+  "Silent Valley View": [
+   10.18812,
+   77.42527,
+   "https://www.openstreetmap.org/node/4605093389",
+   "nature",
+   "Kodaikanal Wildlife Sanctuary-Kodaikanal-Silent Valley View-WUS05168.jpg"
+  ],
+  "Upper Lake View": [
+   10.23023,
+   77.47576,
+   "https://www.openstreetmap.org/node/4607432400",
+   "nature",
+   null
+  ],
+  "Chettiar Park": [
+   10.25048,
+   77.49906,
+   "https://www.openstreetmap.org/way/101264293",
+   "nature",
+   null
+  ],
+  "Kurinji Andavar Temple": [
+   10.25322,
+   77.502,
+   "https://www.openstreetmap.org/way/1206222139",
+   "spiritual",
+   "Kurinji Andavar Temple 01.jpg"
+  ],
+  "Shenbaganur Museum of Natural History": [
+   10.23,
+   77.5,
+   "https://www.wikidata.org/wiki/Q137798895",
+   "heritage",
+   null
+  ],
+  "Poombarai Village": [
+   10.25708,
+   77.40925,
+   "https://www.openstreetmap.org/node/3027640409",
+   "experience",
+   "Poombarai Village view.jpg"
+  ],
+  "Vattakanal": [
+   10.21506,
+   77.48496,
+   "https://www.openstreetmap.org/node/1167052554",
+   "experience",
+   null
+  ],
+  "Perumal Peak": [
+   10.30027778,
+   77.56583333,
+   "https://www.wikidata.org/wiki/Q7171032",
+   "nature",
+   null
+  ]
+ },
+ "excluded": {
+  "Kumbakarai Falls": "Near Periyakulam in Theni district, outside Kodaikanal (the sheet itself notes it is not in Kodaikanal)."
+ },
+ "extra": [
+  {
+   "name": "Kodaikanal Solar Observatory",
+   "lat": 10.23222222,
+   "lng": 77.46472222,
+   "loc_src": "https://www.wikidata.org/wiki/Q3348492",
+   "wiki": "https://en.wikipedia.org/wiki/Kodaikanal_Solar_Observatory",
+   "cat": "heritage",
+   "file": "Kodaikanal Solar Observatory-a.jpg",
+   "desc": "The Kodaikanal Solar Observatory is a solar observatory owned and operated by the Indian Institute of Astrophysics."
+  }
+ ]
+}

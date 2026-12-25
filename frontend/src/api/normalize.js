@@ -5,7 +5,7 @@
 const GRADIENTS = {
   beach: 'from-sky-500 to-amber-300', heritage: 'from-amber-300 to-rose-400', food: 'from-yellow-400 to-orange-300',
   market: 'from-fuchsia-400 to-orange-200', spiritual: 'from-orange-300 to-yellow-200', nature: 'from-emerald-500 to-lime-300',
-  hidden_gem: 'from-teal-500 to-sky-200',
+  hidden_gem: 'from-teal-500 to-sky-200', stay: 'from-sky-700 to-amber-200', experience: 'from-orange-600 to-amber-200',
 }
 const BACKEND_LABEL = 'From the Yatra Pulse server, not yet verified'
 
@@ -25,10 +25,14 @@ export function place(p = {}) {
     address: p.address || p.formatted_address || '',
     est_spend_inr: { min: num(p.est_spend_inr?.min), max: num(p.est_spend_inr?.max, num(p.est_spend_inr?.min)) },
     tags: Array.isArray(p.tags) ? p.tags : [],
+    access_facts: Array.isArray(p.access_facts) ? p.access_facts : undefined,
     accessibility: {
       wheelchair: ['yes', 'partial', 'no', 'unknown'].includes(a.wheelchair) ? a.wheelchair : 'unknown',
-      step_free_entry: Boolean(a.step_free_entry), seating: Boolean(a.seating), shade: Boolean(a.shade),
-      effort: ['easy', 'moderate', 'tiring'].includes(a.effort) ? a.effort : 'moderate',
+      // Missing stays null (unknown), never false: missing data is not a "no" (plan §1.2).
+      step_free_entry: a.step_free_entry == null ? null : Boolean(a.step_free_entry),
+      seating: a.seating == null ? null : Boolean(a.seating),
+      shade: a.shade == null ? null : Boolean(a.shade),
+      effort: ['easy', 'moderate', 'tiring'].includes(a.effort) ? a.effort : null,
     },
     popularity_score: num(p.popularity_score, 50),
     peace_score: num(p.peace_score, 5),
@@ -57,6 +61,7 @@ export function facility(f = {}) {
     hours: f.hours || 'Hours not known',
     is_free: f.is_free !== false,
     fee_inr: num(f.fee_inr),
+    access_facts: Array.isArray(f.access_facts) ? f.access_facts : undefined,
     accessibility: {
       wheelchair: Boolean(a.wheelchair), baby_change: Boolean(a.baby_change), audio_or_tactile: Boolean(a.audio_or_tactile),
       shaded: Boolean(a.shaded), seating: Boolean(a.seating),

@@ -48,7 +48,7 @@ export default function ReportHistory() {
   }, [shown])
 
   if (error) return <ErrorState title="Couldn't load report history" message={errorText(error)} onRetry={() => setTries((t) => t + 1)} />
-  if (!reports) return <LoadingState label="Loading reports…" />
+  if (!reports) return <LoadingState label="Loading reports" />
 
   const verified = reports.filter((r) => r.verified).length
   return (
@@ -86,8 +86,8 @@ export default function ReportHistory() {
                       {r.verified ? <BadgeCheck size={20} aria-hidden /> : <Hourglass size={18} aria-hidden />}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="font-semibold text-slate-900">{ISSUE_LABEL[r.issue]} · {r.target_name || r.target_id}</p>
-                      <p className="text-xs text-slate-500">{timeAgo(r.created_at)}{r.gps_accuracy_m ? ` · GPS ±${r.gps_accuracy_m} m` : ''}{r.photo_preview_url ? ' · photo' : ''}</p>
+                      <p className="font-semibold text-slate-900">{ISSUE_LABEL[r.issue]}, {r.target_name || r.target_id}</p>
+                      <p className="text-xs text-slate-500">{timeAgo(r.created_at)}{r.gps_accuracy_m ? `, GPS ±${r.gps_accuracy_m} m` : ''}{r.photo_preview_url ? ', photo' : ''}</p>
                       {r.note && <p className="mt-1 text-sm text-slate-700">“{r.note}”</p>}
                       {r.reported_inr && <p className="mt-1 inline-flex items-center gap-1 text-sm text-slate-700"><IndianRupee size={13} aria-hidden />Charged ₹{r.reported_inr}</p>}
                       <div className="mt-2 flex items-center gap-2 text-xs">

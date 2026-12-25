@@ -1,21 +1,26 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValue } from 'framer-motion'
-import { Compass, Navigation, Heart, Info, Flame, Leaf, SlidersHorizontal, RotateCcw, Undo2, Users, X, MapPin, Droplets, Toilet, IndianRupee, Loader2, Map as MapIcon, Flag } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { shortDesc } from '../utils/text.js'
+import { AnimatePresence, motion, useMotionValue } from 'motion/react'
+import { Compass, Navigation, Heart, Info, Flame, Leaf, SlidersHorizontal, RotateCcw, Undo2, Users, X, MapPin, Droplets, Toilet, IndianRupee, Loader2, Map as MapIcon, Flag, List } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { getDiscoveryFeed, recordSwipe, recordView, getNearbyFacilities, getBenchmarks } from '../api/client.js'
-import { CATEGORY_FILTERS } from '../utils/feedRules.js'
+import { CATEGORY_FILTERS, BUDGET_ANY, budgetText, tipsFor } from '../utils/feedRules.js'
 import { FACILITY_TYPES } from '../utils/mobilityRules.js'
 import { formatWalk } from '../utils/geo.js'
 import SwipeCard, { SwipeButtons } from './SwipeCard.jsx'
 import GroupSwipe from './GroupSwipe.jsx'
-import StoryPlayer from './StoryPlayer.jsx'
-import { Chip, DataBadge, AccessBadges, spendLabel, inr, ErrorState, errorText, EmeraldPanel, WebsiteLink, AddressLine } from './ui.jsx'
+import { Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, CategoryTips, inr, ErrorState, errorText, EmeraldPanel, WebsiteLink, AddressLine, EntranceLine } from './ui.jsx'
+import AccessFacts from './AccessFacts.jsx'
+import PlaceList from './PlaceList.jsx'
+import RegionComingSoon from './RegionComingSoon.jsx'
+import { useRegion } from '../regions/current.js'
+import { regionLabel } from '../regions/registry.js'
+import { useA11yPrefs, setA11yPref } from '../state/a11yPrefs.js'
 import ReportStatus from './ReportStatus.jsx'
 import MobileDiscover from './MobileDiscover.jsx'
 import { useMediaQuery, PHONE_QUERY } from '../utils/useMediaQuery.js'
 
 // Three.js is ~500 KB: load the Pulse Pin mascot separately so the cards appear first.
-const RobotStage = lazy(() => import('./RobotStage.jsx'))
 
 const RADII = [
   { id: null, label: 'Any distance' },
@@ -38,19 +43,21 @@ export default function SwipeDeck() {
   const [detailsFor, setDetailsFor] = useState(null)
   const [groupOpen, setGroupOpen] = useState(Boolean(group))
   const isPhone = useMediaQuery(PHONE_QUERY)
+  const { listView } = useA11yPrefs()
   const { setDarkPage } = useApp()
+  const region = useRegion()
+  const comingSoon = region?.status !== 'live'
   // Desktop Discover: paint the whole page emerald (no ivory strips around the hero).
   useEffect(() => {
-    setDarkPage(!isPhone && !groupOpen)
+    setDarkPage(!isPhone && !groupOpen && !listView && !comingSoon)
     return () => setDarkPage(false)
-  }, [isPhone, groupOpen, setDarkPage])
+  }, [isPhone, groupOpen, listView, setDarkPage, comingSoon])
   // One handle per card, keyed by place id. (A single shared ref broke after the
   // first swipe: the departing card cleared it after the new top card had set it.)
   const handles = useRef({})
   const cardRef = (id) => (h) => { if (h) handles.current[id] = h; else if (handles.current[id]) delete handles.current[id] }
   const topIdRef = useRef(null)
   const topHandle = () => handles.current[topIdRef.current]
-  const robotRef = useRef(null)
   const deckRef = useRef(null)
   const dragX = useMotionValue(0) // shared with the buttons so they react to the drag
   const [burst, setBurst] = useState(null) // heart burst after a save
@@ -106,8 +113,6 @@ export default function SwipeDeck() {
       if (dir === 'right') saveOnly(place.id)
       setHistory((h) => [...h, { id: place.id, dir }])
       dragX.set(0)
-      robotRef.current?.setDrag(0)
-      robotRef.current?.react(dir === 'right' ? 'save' : 'skip')
       if (dir === 'right') setBurst(Date.now())
       setIndex((i) => i + 1)
       announce(dir === 'right' ? `Saved ${place.name}` : `Skipped ${place.name}`)
@@ -148,7 +153,22 @@ export default function SwipeDeck() {
 
   const savedThisRound = history.filter((h) => h.dir === 'right').length
 
+  // A region without surveyed places has nothing to swipe: say so honestly (never another region's cards).
+  if (comingSoon) return <RegionComingSoon screen="discover" />
+
   if (groupOpen) return <GroupSwipe onClose={() => setGroupOpen(false)} />
+
+  if (listView) {
+    return (
+      <>
+        <PlaceList feed={feed} loading={loading} mode={mode} setMode={setMode} categories={categories} toggleCategory={toggleCategory}
+          onDetails={setDetailsFor} onCards={() => setA11yPref('listView', false)} />
+        <AnimatePresence>
+          {detailsFor && <DetailsDrawer place={detailsFor} onClose={() => setDetailsFor(null)} onSave={() => { saveOnly(detailsFor.id); announce(`Saved ${detailsFor.name}`); setDetailsFor(null) }} />}
+        </AnimatePresence>
+      </>
+    )
+  }
 
   if (isPhone) {
     return (
@@ -159,7 +179,6 @@ export default function SwipeDeck() {
           toggleCategory={toggleCategory} radiusKm={radiusKm} setRadiusKm={setRadiusKm} cardRef={cardRef}
           handleSwiped={handleSwiped} dragX={dragX} setDetailsFor={setDetailsFor} undo={undo} canUndo={history.length > 0}
           burst={burst} setBurst={setBurst} openGroup={() => setGroupOpen(true)} savedThisRound={savedThisRound}
-          robotRef={robotRef}
         />
         <AnimatePresence>
           {detailsFor && <DetailsDrawer place={detailsFor} onClose={() => setDetailsFor(null)} onSave={() => { setDetailsFor(null); swipe('right') }} />}
@@ -176,29 +195,29 @@ export default function SwipeDeck() {
   return (
     <>
     <div className="yp-stage relative -mx-3 -mt-4 overflow-hidden px-3 pb-8 font-display text-white md:-mx-8 md:-mt-6 md:px-8">
-      {/* ================= Hero: copy + 3D guide ================= */}
-      <section className="yp-hero relative z-[2] mx-auto grid max-w-[1344px] items-center gap-2 pt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:pt-8" aria-label="Welcome">
-        <Suspense fallback={<div className="relative h-[280px] sm:h-[340px] md:order-2 md:h-[440px]"><div className="robot-loader absolute left-1/2 top-1/2" /></div>}>
-          <RobotStage ref={robotRef} className="h-[280px] sm:h-[340px] md:order-2 md:h-[440px]" />
-        </Suspense>
-        <div className="yp-copy mx-auto max-w-[600px] text-center md:order-1 md:mx-0 md:text-left">
-          <h1 className="reveal d1 text-[clamp(36px,9.2vw,56px)] font-bold leading-[1.04] tracking-[-0.025em] md:text-[clamp(38px,3.6vw,56px)]">
-            Discover<br />Puducherry
-          </h1>
-          <p className="reveal d2 mt-4 text-[clamp(17px,1.65vw,22px)] leading-[1.55] text-[#b7c6bd] md:mt-[26px]">
-            Swipe right to save a place, left to skip it.
-          </p>
-          <div className="reveal d3 mt-[26px] flex flex-wrap items-center justify-center gap-3 md:mt-9 md:justify-start">
-            <button type="button" onClick={startSwiping} className="btn-try">Start swiping</button>
+      {/* ================= Hero ================= */}
+      {/* Compact hero: title, one line of help and the two actions in one band, so the deck shows without scrolling */}
+      <section className="yp-hero relative z-[2] mx-auto max-w-6xl pt-4 md:pt-6" aria-label="Welcome">
+        <div className="yp-copy mx-auto max-w-[720px] text-center lg:flex lg:max-w-none lg:items-end lg:justify-between lg:gap-6 lg:text-left">
+          <div className="min-w-0">
+            <h1 className="reveal d1 text-[clamp(36px,9.2vw,56px)] font-bold leading-[1.04] tracking-[-0.025em] md:text-[clamp(34px,3.2vw,46px)]">
+              {(() => { const [first, ...rest] = regionLabel(region, 'discover_title').split(' '); return <>{first}<br className="lg:hidden" />{' '}{rest.join(' ')}</> })()}
+            </h1>
+            <p className="reveal d2 mt-3 text-[clamp(16px,1.4vw,19px)] leading-[1.5] text-[#b7c6bd]">
+              Swipe right to save a place, left to skip it.
+            </p>
+          </div>
+          <div className="reveal d3 mt-5 flex flex-wrap items-center justify-center gap-3 lg:mt-0 lg:shrink-0 lg:justify-end">
+            <button type="button" onClick={startSwiping} className="btn-try btn-try-compact">Start swiping</button>
             <button type="button" onClick={() => setGroupOpen(true)}
-              className="inline-flex h-[54px] items-center gap-2 rounded-full px-6 text-base font-semibold text-[#e9e1cc] ring-1 ring-white/15 transition hover:bg-white/5 hover:text-white">
+              className="inline-flex h-[52px] items-center gap-2 rounded-full px-6 text-base font-semibold text-[#e9e1cc] ring-1 ring-white/15 transition hover:bg-white/5 hover:text-white">
               <Users size={18} aria-hidden /> Group Swipe
             </button>
           </div>
         </div>
       </section>
 
-      <div ref={deckRef} className="relative z-[2] mx-auto mt-8 grid max-w-6xl scroll-mt-28 gap-6 lg:grid-cols-[1fr_380px]">
+      <div ref={deckRef} className="relative z-[2] mx-auto mt-6 grid max-w-6xl scroll-mt-28 gap-6 lg:grid-cols-[1fr_380px]">
         {/* -------- Left: controls + deck -------- */}
         <div className="mx-auto w-full min-w-0 max-w-md lg:max-w-none">
           {/* Mode toggle */}
@@ -222,14 +241,14 @@ export default function SwipeDeck() {
             <button type="button" onClick={() => setShowFilters((s) => !s)} aria-expanded={showFilters}
               className="inline-flex min-h-12 items-center gap-2 rounded-xl px-2 text-sm font-semibold text-[#e9e1cc] hover:bg-white/5 hover:text-white">
               <SlidersHorizontal size={18} aria-hidden /> Filters
-              <span className="text-[#b7c6bd]">· up to {inr(budgetMax)} · {radiusKm ? `${radiusKm} km` : 'any distance'}</span>
+              <span className="text-[#b7c6bd]">{budgetText(budgetMax)}, {radiusKm ? `${radiusKm} km` : 'any distance'}</span>
             </button>
             {showFilters && (
               <div className="mt-2 space-y-4 rounded-2xl bg-white/[.06] p-4 ring-1 ring-white/10">
                 <label className="block">
-                  <span className="flex justify-between text-sm font-semibold text-white"><span>Budget per stop</span><span>{inr(budgetMax)}</span></span>
+                  <span className="flex justify-between text-sm font-semibold text-white"><span>Budget per stop</span><span>{budgetMax >= BUDGET_ANY ? 'Any' : inr(budgetMax)}</span></span>
                   <input type="range" min={100} max={3000} step={100} value={budgetMax} onChange={(e) => setBudgetMax(Number(e.target.value))}
-                    className="mt-2 h-12 w-full accent-[#f8c42e]" aria-valuetext={`${budgetMax} rupees`} />
+                    className="mt-2 h-12 w-full accent-[#f8c42e]" aria-valuetext={budgetMax >= BUDGET_ANY ? 'Any budget' : `${budgetMax} rupees`} />
                 </label>
                 <div>
                   <span className="text-sm font-semibold text-white">Distance</span>
@@ -244,18 +263,10 @@ export default function SwipeDeck() {
                 <Chip tone="dark" key={c.id} active={categories.includes(c.id)} onClick={() => toggleCategory(c.id)}>{c.label}</Chip>
               ))}
             </div>
+            <CategoryTips tips={tipsFor(categories)} dark className="mt-2" />
           </div>
 
           {/* Deck */}
-          {/* deck progress */}
-          {feed.length > 0 && (
-            <div className="mx-auto mt-4 flex max-w-md items-center gap-3" aria-hidden>
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                <motion.div className="h-full rounded-full bg-gold-500" animate={{ width: `${Math.min(100, (index / feed.length) * 100)}%` }} />
-              </div>
-              <span className="text-xs font-bold tabular-nums text-[#b7c6bd]">{Math.min(index + 1, feed.length)}/{feed.length}</span>
-            </div>
-          )}
           <div className="relative mx-auto mt-3 h-[620px] w-full max-w-[480px] sm:h-[660px]" style={{ perspective: 1400 }}>
             <AnimatePresence>
               {burst && (
@@ -288,12 +299,12 @@ export default function SwipeDeck() {
                       mode={mode}
                       profile={profile}
                       isTop={i === 0}
+                      progress={feed.length ? (index + 1) / feed.length : 0}
                       stackIndex={i}
                       onSwiped={handleSwiped}
-                      onDragX={(v) => { dragX.set(v); robotRef.current?.setDrag(v) }}
+                      onDragX={(v) => dragX.set(v)}
                       onDetails={() => setDetailsFor(p)}
-                      onFlip={() => robotRef.current?.react('flip')}
-                    />
+                                          />
                   ))
                   .reverse()}
               </AnimatePresence>
@@ -322,6 +333,9 @@ export default function SwipeDeck() {
             )}
             <button type="button" onClick={undo} disabled={!history.length} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl px-3 font-semibold text-[#e9e1cc] hover:bg-white/5 hover:text-white disabled:opacity-40">
               <Undo2 size={16} aria-hidden /> Undo
+            </button>
+            <button type="button" onClick={() => setA11yPref('listView', true)} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl px-3 font-semibold text-[#e9e1cc] hover:bg-white/5 hover:text-white">
+              <List size={16} aria-hidden /> List view
             </button>
           </div>
         </div>
@@ -391,7 +405,7 @@ export function PlaceDetails({ place, compact = false }) {
     let alive = true
     setFacilities(null)
     setFacError(null)
-    getNearbyFacilities({ lat: place.lat, lng: place.lng }, profile, ['toilet', 'wheelchair_toilet', 'water'])
+    getNearbyFacilities({ lat: place.lat, lng: place.lng }, profile, ['toilet', 'water'])
       .then((list) => alive && setFacilities(list))
       .catch((e) => alive && (setFacError(e), setFacilities([])))
     getBenchmarks().then((b) => alive && setBenchmarks(b)).catch(() => alive && setBenchmarks([]))
@@ -410,16 +424,18 @@ export function PlaceDetails({ place, compact = false }) {
       <div>
         <div className="flex items-start justify-between gap-2">
           <h3 className={`${compact ? 'text-lg' : 'text-xl'} font-bold text-slate-900`}>{place.name}</h3>
-          <DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} />
+          <DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} hideVerified />
         </div>
-        <p className="mt-1 text-sm text-slate-600">{place.short_desc}</p>
+        <p className="mt-1 text-sm text-slate-600">{shortDesc(place.short_desc)}</p>
+        <PlaceNotes place={place} className="mt-1.5" />
         <AddressLine place={place} className="mt-1.5" />
         {place.website && <WebsiteLink place={place} className="mt-2" />}
-        <p className="mt-2 text-sm text-slate-700"><strong>Typical spend:</strong> {spendLabel(place.est_spend_inr)} · <strong>Quiet:</strong> {place.quiet_hours}</p>
+        <p className="mt-2 text-sm text-slate-700"><strong>Typical spend:</strong> {placeSpend(place)}, <strong>Quiet:</strong> {place.quiet_hours}</p>
+        <EntranceLine place={place} detail className="mt-2" />
       </div>
 
       {!compact && <AccessBadges accessibility={place.accessibility} />}
-      {!compact && place.story && <StoryPlayer place={place} />}
+      <AccessFacts place={place} />
 
       <section>
         <h4 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-600">Nearest essentials</h4>
@@ -438,11 +454,11 @@ export function PlaceDetails({ place, compact = false }) {
                 <li key={f.id} className="flex items-center gap-3 rounded-xl bg-slate-50 p-2.5">
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-white" style={{ background: FACILITY_TYPES[f.type]?.color }}><Icon size={18} aria-hidden /></span>
                   <div className="min-w-0 flex-1 text-sm">
-                    <p className="truncate font-semibold text-slate-900">{f.name}</p>
+                    <p className="break-words font-semibold text-slate-900">{f.name}</p>
                     <p className={`${!f.is_open || f.not_usable ? 'text-rose-700' : 'text-slate-600'}`}>
                       {far ? `${(f.distance_m / 1000).toFixed(1)} km away` : formatWalk(f.distance_m, profile)}
-                      {!f.is_open && ' · Closed'}
-                      {f.is_open && f.not_usable && ' · Not usable for you'}
+                      {!f.is_open && ', Closed'}
+                      {f.is_open && f.not_usable && ', Not usable for you'}
                     </p>
                   </div>
                   <button type="button" onClick={() => focusFacilityOnMap(f.id)} aria-label={`Show ${f.name} on map`} className="grid h-12 w-12 place-items-center rounded-lg text-brand-700 hover:bg-white">

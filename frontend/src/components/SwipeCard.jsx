@@ -4,23 +4,23 @@
 //  • Tap the picture, press ↑, or the "Reports & info" button — card flips over
 //  • Back of the card — live community report history for this place and nearby facilities
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, animate } from 'framer-motion'
+import { shortDesc } from '../utils/text.js'
+import { motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, animate } from 'motion/react'
 import {
-  Heart, X, Waves, Landmark, UtensilsCrossed, ShoppingBag, Flower2, Trees, Gem, Leaf, Users, Clock, Info, Sparkles, Store,
+  Heart, X, Waves, Landmark, UtensilsCrossed, ShoppingBag, Flower2, Trees, Gem, BedDouble, Compass, Leaf, Users, Clock, Info, Sparkles, Store,
   AlertTriangle, RotateCw, Flag, BadgeCheck, MapPin, Footprints, Wallet, Flame, CheckCircle2,
 } from 'lucide-react'
-import { AccessBadges, DataBadge, spendLabel, CATEGORY_LABEL, WebsiteLink, AddressLine } from './ui.jsx'
+import { AccessBadges, DataBadge, placeSpend, PlaceNotes, CATEGORY_LABEL, WebsiteLink, AddressLine, EntranceLine, ProgressLines } from './ui.jsx'
 import { formatWalk, formatDistance } from '../utils/geo.js'
 import { placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard } from '../utils/needs.js'
 import { useApp } from '../state/AppContext.jsx'
 import { getPlaceReportHistory } from '../api/client.js'
-import StoryPlayer from './StoryPlayer.jsx'
 import { usePlacePhoto } from '../api/photos.js'
 import { ISSUE_LABEL, timeAgo, VerifyBar } from './ReportStatus.jsx'
 
 export const CATEGORY_ICON = {
-  beach: Waves, heritage: Landmark, food: UtensilsCrossed, market: ShoppingBag, spiritual: Flower2, nature: Trees, hidden_gem: Gem,
+  beach: Waves, heritage: Landmark, food: UtensilsCrossed, market: ShoppingBag, spiritual: Flower2, nature: Trees, hidden_gem: Gem, stay: BedDouble, experience: Compass,
 }
 
 const SWIPE_THRESHOLD = 110
@@ -39,11 +39,11 @@ export function useReportHistory(place, enabled) {
 }
 
 /**
- * Props: place, mode, profile, isTop, onSwiped(dir), stackIndex, showStory, onDragX(v), onDetails()
+ * Props: place, mode, profile, isTop, onSwiped(dir), stackIndex, onDragX(v), onDetails()
  * Ref API: swipe('left' | 'right'), flip()
  */
 const SwipeCard = forwardRef(function SwipeCard(
-  { place, mode, profile, isTop, onSwiped, stackIndex = 0, showStory = true, onDragX, onDetails, onFlip },
+  { place, mode, profile, isTop, onSwiped, stackIndex = 0, progress = null, onDragX, onDetails, onFlip },
   ref,
 ) {
   const { openReport } = useApp()
@@ -148,6 +148,7 @@ const SwipeCard = forwardRef(function SwipeCard(
                 <img src={photo.url} alt="" draggable={false} className="yp-photo yp-kenburns h-full w-full object-cover" />
               </motion.span>
             )}
+            {isTop && progress != null && <ProgressLines progress={progress} className="absolute inset-x-5 top-3 z-[3]" />}
             {/* decorative shapes */}
             <span className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/20 blur-2xl" aria-hidden />
             {!photo?.url && <motion.span
@@ -159,12 +160,12 @@ const SwipeCard = forwardRef(function SwipeCard(
               <Icon size={170} strokeWidth={1.1} />
             </motion.span>}
             <span className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-black/60 via-black/25 to-transparent" aria-hidden />
-            {photo?.credit && <span className="absolute bottom-1.5 right-3 max-w-[55%] truncate text-[10px] text-white/75">Photo: {photo.credit}</span>}
+            {photo?.credit && <span className="absolute bottom-1.5 right-3 max-w-[55%] break-words text-[10px] text-white/75">Photo: {photo.credit}</span>}
 
-            <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+            <span className="absolute left-3 top-6 flex flex-wrap gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2.5 py-1 text-xs font-bold text-slate-800 backdrop-blur">
                 {isStore ? <Store size={13} aria-hidden /> : <Icon size={13} aria-hidden />}
-                {CATEGORY_LABEL[place.category]}
+                {place.stay_type || place.collections?.[0] || CATEGORY_LABEL[place.category]}
               </span>
               {place.is_hidden_gem && place.category !== 'hidden_gem' && <span className="inline-flex items-center gap-1 rounded-full bg-slate-900/80 px-2.5 py-1 text-xs font-bold text-amber-200 backdrop-blur"><Gem size={13} aria-hidden />Hidden gem</span>}
               {place.tags?.includes('family-run') && <span className="rounded-full bg-white/85 px-2.5 py-1 text-xs font-bold text-rose-700 backdrop-blur">Family-run</span>}
@@ -175,7 +176,7 @@ const SwipeCard = forwardRef(function SwipeCard(
             <span className="absolute inset-x-4 bottom-3 block">
               <span className="font-serif-display block text-[28px] leading-[1.05] text-[#fbf6ea] drop-shadow-md">{place.name}</span>
               <span className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
-                <RotateCw size={12} aria-hidden /> Tap to flip · reports & info
+                <RotateCw size={12} aria-hidden /> Tap for details
               </span>
             </span>
 
@@ -191,7 +192,12 @@ const SwipeCard = forwardRef(function SwipeCard(
               </>
             )}
           </button>
-          {place.data_status !== 'demo' && isTop && <span className="absolute right-3 top-3 z-[2]"><DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} compact /></span>}
+          {isTop && (
+            <span className="absolute right-3 top-6 z-[2] flex flex-col items-end gap-1.5">
+              <EntranceLine place={place} small className="shadow-sm" />
+              {place.data_status !== 'demo' && <DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} compact hideVerified />}
+            </span>
+          )}
 
           <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
             {capped ? (
@@ -203,12 +209,13 @@ const SwipeCard = forwardRef(function SwipeCard(
               </div>
             ) : (
               <>
-                <p className="text-[15px] leading-snug text-slate-700">{place.short_desc}</p>
+                <p className="text-[15px] leading-snug text-slate-700">{shortDesc(place.short_desc)}</p>
+                <PlaceNotes place={place} />
                 <AddressLine place={place} />
                 {place.website && <WebsiteLink place={place} className="self-start" />}
 
                 <div className="grid grid-cols-2 gap-2">
-                  <Stat Icon={Wallet} label="Spend" value={spendLabel(place.est_spend_inr)} />
+                  <Stat Icon={Wallet} label="Spend" value={placeSpend(place)} />
                   <Stat Icon={Footprints} label="From you" value={formatWalk(place.distance_m, profile).replace(' walk', '')} />
                 </div>
                 {mode === 'quiet'
@@ -234,10 +241,10 @@ const SwipeCard = forwardRef(function SwipeCard(
                   <button type="button" onClick={flip}
                     className={`flex min-h-12 items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold ring-1 ${history?.length ? 'bg-amber-50 text-amber-950 ring-amber-200' : 'bg-slate-50 text-slate-700 ring-slate-200'}`}>
                     <Flag size={16} className="shrink-0" aria-hidden />
-                    <span className="min-w-0 flex-1 truncate">
-                      {!history ? 'Checking reports…' : history.length
-                        ? `${history.length} report${history.length === 1 ? '' : 's'} here · latest: ${ISSUE_LABEL[latest.issue]} ${timeAgo(latest.created_at)}`
-                        : 'No problems reported · see history'}
+                    <span className="min-w-0 flex-1 break-words">
+                      {!history ? 'Checking reports' : history.length
+                        ? `${history.length} report${history.length === 1 ? '' : 's'} here, latest: ${ISSUE_LABEL[latest.issue]} ${timeAgo(latest.created_at)}`
+                        : 'No problems reported, see history'}
                     </span>
                     <RotateCw size={15} className="shrink-0 opacity-70" aria-hidden />
                   </button>
@@ -251,7 +258,6 @@ const SwipeCard = forwardRef(function SwipeCard(
                   </div>
                 )}
 
-                {showStory && place.story && isTop && <StoryPlayer place={place} compact />}
               </>
             )}
           </div>
@@ -275,7 +281,7 @@ export function CardBack({ place, history, flipped, flip, openReport, onDetails,
     aria-hidden={!flipped}
   >
     <div className={`flex shrink-0 items-center justify-between gap-2 bg-linear-to-r px-4 py-3 ${place.header_gradient}`}>
-      <p className="min-w-0 truncate text-lg font-extrabold text-white drop-shadow">{place.name}</p>
+      <p className="min-w-0 break-words text-lg font-extrabold text-white drop-shadow">{place.name}</p>
       <button type="button" tabIndex={flipped ? 0 : -1} onClick={flip} aria-label="Flip back"
         className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-black/30 text-white backdrop-blur hover:bg-black/45">
         <RotateCw size={18} aria-hidden />
@@ -286,17 +292,17 @@ export function CardBack({ place, history, flipped, flip, openReport, onDetails,
       <section>
         <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-amber-300"><Flag size={15} aria-hidden />Report history</h3>
         {!history ? (
-          <p className="mt-2 text-sm text-slate-300">Loading…</p>
+          <p className="mt-2 text-sm text-slate-300">Loading</p>
         ) : history.length === 0 ? (
-          <p className="mt-2 rounded-xl bg-white/5 p-3 text-sm text-slate-300">No problems reported here or at nearby toilets, ramps or water points. Be the first to help.</p>
+          <p className="mt-2 rounded-xl bg-white/5 p-3 text-sm text-slate-300">No problems reported yet.</p>
         ) : (
           <ol className="relative mt-3 space-y-3 border-l-2 border-white/15 pl-4">
             {history.map((r) => (
               <li key={r.id} className="relative">
                 <span className={`absolute -left-[23px] top-1 h-3 w-3 rounded-full ring-4 ring-slate-900 ${r.verified ? 'bg-emerald-400' : 'bg-amber-400'}`} aria-hidden />
-                <p className="text-sm font-semibold">{ISSUE_LABEL[r.issue]} · <span className="font-normal text-slate-300">{timeAgo(r.created_at)}</span></p>
+                <p className="text-sm font-semibold">{ISSUE_LABEL[r.issue]}, <span className="font-normal text-slate-300">{timeAgo(r.created_at)}</span></p>
                 <p className="text-xs text-slate-400">
-                  {r.about === 'place' ? 'At this place' : <><MapPin size={11} className="inline" aria-hidden /> {r.target_name} · {formatDistance(r.distance_m)} away</>}
+                  {r.about === 'place' ? 'At this place' : <><MapPin size={11} className="inline" aria-hidden /> {r.target_name}, {formatDistance(r.distance_m)} away</>}
                 </p>
                 {r.note && <p className="mt-1 text-sm text-slate-200">“{r.note}”</p>}
                 {r.reported_inr && <p className="mt-0.5 text-sm text-slate-200">Charged ₹{r.reported_inr}</p>}
@@ -352,7 +358,7 @@ function Stat({ Icon, label, value, meter, tone }) {
   return (
     <div className="rounded-2xl bg-slate-50 px-2.5 py-2 ring-1 ring-slate-100">
       <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500"><Icon size={12} aria-hidden />{label}</p>
-      <p className="mt-0.5 truncate text-[15px] font-extrabold text-slate-900">{value}</p>
+      <p className="mt-0.5 break-words text-[15px] font-extrabold text-slate-900">{value}</p>
       {meter != null && (
         <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200" aria-hidden>
           <div className={`h-full rounded-full ${tone === 'teal' ? 'bg-teal-500' : 'bg-orange-500'}`} style={{ width: `${Math.round(meter * 100)}%` }} />
@@ -392,7 +398,7 @@ export function SwipeButtons({ onSkip, onFlip, onSave, disabled, saveLabel = 'Sa
           <Heart size={20} fill="currentColor" aria-hidden /> {saveLabel}
         </motion.button>
       </div>
-      <p className={`mt-2 hidden text-center text-xs sm:block ${dark ? 'text-[#b7c6bd]' : 'text-slate-500'}`} aria-hidden>Keyboard: ← Skip · ↑ Flip · → {saveLabel}</p>
+      <p className={`mt-2 hidden text-center text-xs sm:block ${dark ? 'text-[#b7c6bd]' : 'text-slate-500'}`} aria-hidden>Keyboard: ← Skip, ↑ Flip, → {saveLabel}</p>
     </div>
   )
 }

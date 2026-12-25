@@ -8,6 +8,7 @@
 //   GET  /api/places/                                                    → restaurants in the menu dataset
 //   GET  /api/menus/{place_id}                                           → one restaurant's menu
 import { http } from './http.js'
+import { restaurantMenus, MENUS_UPDATED } from '../data/restaurantMenus.js'
 
 const MENU_SOURCE = 'Puducherry restaurant menus (team backend, updated daily)'
 const MIN_SAMPLES = 3 // fewer menu prices than this is not enough to judge a price
@@ -48,6 +49,11 @@ export async function scanReceipt(file, { isPeakOrPremium = false } = {}) {
     title: r?.merchant_name ? `Read from your photo (${r.merchant_name}). Check each line` : 'Read from your photo. Check each line',
     confidence: typeof r?.overall_readability === 'number' ? r.overall_readability : null,
     checked: items, // the backend's own verdict for each line, kept for reference
+    // Plan §5.2: what the backend says about this reading (review queue, charges, where it came from).
+    review: r?.review_status === 'needs_review' ? { reasons: Array.isArray(r.review_reasons) ? r.review_reasons.map(String).slice(0, 6) : [] } : null,
+    charges: r?.charges || null,
+    currency: r?.currency || 'INR',
+    extraction: r?.extraction ? { version: String(r.extraction.extraction_version || ''), model: String(r.extraction.model || ''), at: String(r.extraction.extracted_at || '') } : null,
   }
 }
 
@@ -63,8 +69,10 @@ export async function menuBenchmark(dish) {
   if (q.length < 2) return null
   const r = await http(`/api/pricing/benchmark?item=${encodeURIComponent(q)}`)
   const n = Number(r?.sample_count) || 0
-  if (n < MIN_SAMPLES || r.min_fair_inr == null) return null
+  if (n < MIN_SAMPLES || r.min_fair_inr == null || r.sufficient === false) return null
   const max = Math.min(Number(r.max_fair_inr), Math.round(Number(r.median_fair_inr) * 1.5))
+  // "family" = similar dishes (every word of the name matches), never the exact dish: always indicative.
+  const similar = r.match_type === 'family'
   return {
     item_key: `menu_${slug(q)}`,
     item_name: q,
@@ -72,11 +80,15 @@ export async function menuBenchmark(dish) {
     unit: 'per_item',
     min_inr: Number(r.min_fair_inr),
     max_inr: Math.max(Number(r.min_fair_inr), max),
+    median_inr: Number.isFinite(Number(r.median_fair_inr)) ? Number(r.median_fair_inr) : null,
     sample_size: n,
+    indicative: similar || r.indicative === true || n < 10,
+    match_type: r.match_type || null,
+    portion: r.portion || null,
     aliases: [q.toLowerCase()],
     data_status: 'community',
-    source_label: `${MENU_SOURCE} · ${n} prices`,
-    updated_at: today(),
+    source_label: `${MENU_SOURCE}, ${n} prices${similar ? ' of similar dishes' : ''}`,
+    updated_at: r.observed_to || today(),
     offers: Array.isArray(r.offers) ? r.offers : [],
   }
 }
@@ -88,7 +100,7 @@ export async function withMenuPrices(benchmarks = []) {
     const term = (b.aliases && b.aliases[0]) || b.item_name
     try {
       const m = await menuBenchmark(term)
-      return m ? { ...b, min_inr: m.min_inr, max_inr: m.max_inr, sample_size: m.sample_size, data_status: m.data_status, source_label: m.source_label, updated_at: m.updated_at } : b
+      return m ? { ...b, min_inr: m.min_inr, max_inr: m.max_inr, median_inr: m.median_inr, sample_size: m.sample_size, data_status: m.data_status, source_label: m.source_label, updated_at: m.updated_at } : b
     } catch {
       return b
     }
@@ -127,6 +139,9 @@ export async function menuBenchmarksForLines(lines = []) {
 }
 
 /* ------------------------------- restaurants ------------------------------- */
+// The same 31 restaurants come from two places: the team backend (GET /api/places/) when it runs,
+// and src/data/restaurantMenus.js (the team's menu file, bundled) when it doesn't. Both are turned
+// into the app's shapes here, with the same ids ("menu-<place_id>"), so menus match either way.
 
 async function teamPlaces() {
   const r = await http('/api/places/')
@@ -135,55 +150,67 @@ async function teamPlaces() {
 
 const perPerson = (p) => (Number(p.cost_for_two) > 0 ? Number(p.cost_for_two) / 2 : null)
 const tierOf = (pp) => (pp == null ? 'budget' : pp <= 150 ? 'local' : pp <= 350 ? 'budget' : pp <= 800 ? 'premium' : 'luxury')
-const SOURCE_NOTE = 'Restaurant and price from public menus (team backend); hours and access not checked'
+const SOURCE_NOTE = 'Restaurant and prices from public online menus (team dataset); hours and access not checked'
+const shopName = (p) => p.shop_name || p.name || 'Restaurant'
 
-/** Trip Plan restaurants. */
-export async function teamRestaurants() {
-  return (await teamPlaces()).map((p) => {
-    const pp = perPerson(p)
-    return {
-      id: `menu-${p.place_id}`,
-      name: p.shop_name,
-      tier: tierOf(pp),
-      cuisine: (p.cuisines || []).slice(0, 2).join(', '),
-      lat: Number(p.lat), lng: Number(p.lng),
-      area: p.zone,
-      address: p.address || '',
-      price_inr: pp ? { min: round10(pp * 0.8), max: round10(pp * 1.2) } : { min: 0, max: 0 },
-      known_for: (p.cuisines || []).slice(0, 3).join(', '),
-      veg: false,
-      data_status: 'community',
-      source_label: SOURCE_NOTE,
-      backend_place_id: p.place_id,
-    }
-  })
+/** Bundled menu for a restaurant id ("menu-<place_id>"), place_id or name. → { dishes, ... } | null */
+export function menuFor(idOrName) {
+  const key = String(idOrName || '').replace(/^menu-/, '')
+  return restaurantMenus.find((m) => m.place_id === key || m.name === key) || null
 }
 
-/** The same restaurants as map places (Stores & eateries layer). */
-export async function teamEateries() {
-  return (await teamPlaces()).map((p) => {
-    const pp = perPerson(p)
-    const cuisines = (p.cuisines || []).slice(0, 3).join(', ')
-    return {
-      id: `menu-${p.place_id}`,
-      name: p.shop_name,
-      category: 'food',
-      lat: Number(p.lat), lng: Number(p.lng),
-      address: p.address || '',
-      address_verified: Boolean(p.address),
-      short_desc: [cuisines, p.zone].filter(Boolean).join(' · ') || 'Restaurant',
-      est_spend_inr: pp ? { min: round10(pp * 0.8), max: round10(pp * 1.2) } : { min: 0, max: 0 },
-      tags: ['restaurant'],
-      accessibility: { wheelchair: 'unknown', effort: 'easy' },
-      popularity_score: Number(p.rating) > 0 ? Math.min(100, Math.round(Number(p.rating) * 20)) : 50,
-      data_status: 'community',
-      source_label: SOURCE_NOTE,
-      updated_at: today(),
-      menu_items: p.item_count || 0,
-      backend_place_id: p.place_id,
-    }
-  })
+/** A restaurant (from the backend or the bundled file) → Trip Plan restaurant. */
+export function shopToRestaurant(p) {
+  const pp = perPerson(p)
+  const menu = menuFor(p.place_id)
+  return {
+    id: `menu-${p.place_id}`,
+    name: shopName(p),
+    tier: tierOf(pp),
+    cuisine: (p.cuisines || []).slice(0, 2).join(', '),
+    lat: Number(p.lat), lng: Number(p.lng),
+    area: p.zone,
+    address: p.address || '',
+    price_inr: pp ? { min: round10(pp * 0.8), max: round10(pp * 1.2) } : { min: 0, max: 0 },
+    known_for: menu ? menu.dishes.slice(0, 3).map((d) => d.name).join(', ') : (p.cuisines || []).slice(0, 3).join(', '),
+    veg: false,
+    data_status: 'community',
+    source_label: SOURCE_NOTE,
+    updated_at: MENUS_UPDATED,
+    backend_place_id: p.place_id,
+    menu_count: menu ? menu.dishes.length : 0,
+  }
 }
+
+/** A restaurant → map place (Stores & eateries layer). */
+export function shopToEatery(p) {
+  const pp = perPerson(p)
+  const menu = menuFor(p.place_id)
+  const cuisines = (p.cuisines || []).slice(0, 3).join(', ')
+  return {
+    id: `menu-${p.place_id}`,
+    name: shopName(p),
+    category: 'food',
+    lat: Number(p.lat), lng: Number(p.lng),
+    address: p.address || '',
+    address_verified: Boolean(p.address),
+    short_desc: [cuisines, p.zone].filter(Boolean).join(', ') || 'Restaurant',
+    est_spend_inr: pp ? { min: round10(pp * 0.8), max: round10(pp * 1.2) } : { min: 0, max: 0 },
+    tags: ['restaurant'],
+    accessibility: { wheelchair: 'unknown' }, // not surveyed: every fact shows as Not known
+    popularity_score: Number(p.rating) > 0 ? Math.min(100, Math.round(Number(p.rating) * 20)) : 50,
+    data_status: 'community',
+    source_label: SOURCE_NOTE,
+    updated_at: MENUS_UPDATED,
+    backend_place_id: p.place_id,
+    menu_count: menu ? menu.dishes.length : 0,
+  }
+}
+
+export const teamRestaurants = async () => (await teamPlaces()).map(shopToRestaurant)
+export const teamEateries = async () => (await teamPlaces()).map(shopToEatery)
+export const bundledRestaurants = () => restaurantMenus.map(shopToRestaurant)
+export const bundledEateries = () => restaurantMenus.map(shopToEatery)
 
 /** One restaurant's menu: [{ name, price, category, is_veg }] */
 export async function teamMenu(backendPlaceId) {

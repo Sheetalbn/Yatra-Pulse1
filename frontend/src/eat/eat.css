@@ -1,0 +1,73 @@
+/* Eat guide look: emerald (the app's brand green), sun yellow, cream, white; wide heavy headings, condensed poster names.
+   Scoped to .eat so nothing else in the app changes. Fonts are self-hosted (SIL Open Font Licence). */
+.eat {
+  --eat-crimson: #1d6a57;
+  --eat-deep: #0f3d33;
+  --eat-night: #06201a;
+  --eat-sun: #f7b521;
+  --eat-sun-2: #ffcf4d;
+  --eat-cream: #f3e6d1;
+  --eat-linen: #eadbc2;
+  --eat-ink: #06201a;
+  color: var(--eat-ink);
+  font-family: var(--font-sans);
+}
+.eat-wide { font-family: "Archivo Variable", "Archivo", system-ui, sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; }
+.eat-poster { font-family: "Anton", "Archivo Variable", Impact, sans-serif; font-weight: 400; letter-spacing: 0.01em; text-transform: uppercase; line-height: 0.92; }
+
+/* linen tablecloth, drawn with CSS only */
+.eat-linen {
+  background-color: var(--eat-cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120, 80, 40, 0.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(120, 80, 40, 0.04) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), transparent 60%);
+}
+.eat-plate {
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fffdf8 0 58%, #f1e8da 60% 70%, #e2d3bb 71% 72%, #f7f1e6 73%);
+  box-shadow: 8px 12px 22px -8px rgba(6, 32, 26, 0.45), inset 0 0 0 1px rgba(90, 50, 20, 0.12);
+}
+.eat-plate img { border-radius: 9999px; }
+
+/* hero table rotation */
+.eat-table { transition: transform 900ms cubic-bezier(.22, .9, .2, 1); will-change: transform; }
+.eat-table.dragging { transition: none; }
+.eat-table .eat-seat { transition: transform 900ms cubic-bezier(.22, .9, .2, 1), filter 400ms; }
+.eat-table.dragging .eat-seat { transition: none; }
+
+/* dotted leader between dish and price */
+.eat-leader { flex: 1; min-width: 1.25rem; border-bottom: 2px dotted rgba(15, 61, 51, 0.35); transform: translateY(-0.3em); }
+
+/* menu book */
+.eat-book { perspective: 2200px; }
+.eat-page { background: linear-gradient(90deg, #f1e3c8, #f8eedb 8%, #fbf4e6 60%, #f4e7cf); }
+.eat-page.left { background: linear-gradient(270deg, #f1e3c8, #f8eedb 8%, #fbf4e6 60%, #f4e7cf); }
+.eat-leaf { transform-origin: left center; transform-style: preserve-3d; }
+.eat-leaf > .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.eat-leaf > .face.back { transform: rotateY(180deg); }
+.eat-cover { background: radial-gradient(circle at 30% 20%, #2a8670, #0f3d33 55%, #06201a); box-shadow: inset 0 0 0 10px rgba(247, 181, 33, .14), inset 0 0 0 12px rgba(247, 181, 33, .35); }
+
+/* mood strip: endless, pauses on hover/focus, stops for reduced motion */
+@keyframes eat-marquee { to { transform: translateX(-50%); } }
+.eat-marquee { animation: eat-marquee 60s linear infinite; }
+.eat-marquee-wrap:hover .eat-marquee,
+.eat-marquee-wrap:focus-within .eat-marquee,
+.eat-marquee-wrap[data-paused="true"] .eat-marquee { animation-play-state: paused; }
+
+/* dining strips */
+.eat-strip { transition: flex-grow 600ms cubic-bezier(.22, .9, .2, 1); }
+
+/* plate drop on "Set your own table" */
+@keyframes eat-drop { 0% { transform: translateY(-38px) scale(1.12); opacity: 0; } 65% { transform: translateY(4px) scale(.98); opacity: 1; } 100% { transform: none; } }
+.eat-drop { animation: eat-drop 520ms cubic-bezier(.3, 1.4, .5, 1) both; }
+
+.eat-reel { scroll-snap-type: x mandatory; scrollbar-width: none; }
+.eat-reel::-webkit-scrollbar { display: none; }
+.eat-reel > * { scroll-snap-align: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eat-table, .eat-table .eat-seat, .eat-strip { transition: none; }
+  .eat-marquee { animation: none; }
+  .eat-drop { animation: none; }
+}

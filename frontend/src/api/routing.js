@@ -13,6 +13,8 @@
 //   • Search is limited to the Puducherry rectangle.
 
 import { GEOAPIFY_API_KEY, ORS_API_KEY } from '../config/env.js'
+import { currentRegion, currentRegionId } from '../regions/current.js'
+import { DEFAULT_REGION_ID } from '../regions/registry.js'
 import { haversine, DETOUR_FACTOR, walkingMinutes } from '../utils/geo.js'
 import { hasNeed } from '../utils/needs.js'
 
@@ -22,7 +24,8 @@ const ORS = 'https://api.openrouteservice.org/v2/directions'
 const OSRM_FOOT = 'https://routing.openstreetmap.de/routed-foot/route/v1/driving' // foot-only server
 const OSRM_CAR = 'https://router.project-osrm.org/route/v1/driving'
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search'
-const RECT = { west: 79.68, south: 11.8, east: 79.92, north: 12.06 } // Puducherry area
+// Search area: the current region's rectangle from its pack (Puducherry: 79.68–79.92 E, 11.8–12.06 N, as before).
+const rect = () => currentRegion()?.map.search_rect || { west: 79.68, south: 11.8, east: 79.92, north: 12.06 }
 
 const DAY = 86400000
 const mem = new Map()
@@ -101,7 +104,7 @@ async function geoapifyRoute(from, to, mode) {
     steps: (f.properties.legs?.[0]?.steps || [])
       .map((s) => ({ text: s.instruction?.text || 'Continue', distance_m: Math.round(s.distance || 0) }))
       .filter((s, i, arr) => s.distance_m > 0 || i === arr.length - 1),
-    provider: mode === 'walk' ? 'Geoapify · shortest walk' : 'Geoapify · shortest road',
+    provider: mode === 'walk' ? 'Geoapify, shortest walk' : 'Geoapify, shortest road',
   }
 }
 
@@ -119,7 +122,7 @@ async function orsWheelchair(from, to) {
     distance_m: Math.round(f.properties.summary.distance),
     seconds: Math.round(f.properties.summary.duration || 0),
     steps: (f.properties.segments?.[0]?.steps || []).map((s) => ({ text: s.instruction, distance_m: Math.round(s.distance) })),
-    provider: 'OpenRouteService · wheelchair (step-free)',
+    provider: 'OpenRouteService, wheelchair profile (advisory)',
   }
 }
 
@@ -173,8 +176,8 @@ export async function getWalkingRoute(from, to, profile = []) {
   if (hit) return { ...hit, duration_min: walkingMinutes(hit.distance_m, profile), cached: true }
 
   const attempts = wheel
-    ? [() => orsWheelchair(from, to), () => geoapifyRoute(from, to, 'walk'), () => osrmRoute(from, to, OSRM_FOOT, 'OSRM · walking')]
-    : [() => geoapifyRoute(from, to, 'walk'), () => osrmRoute(from, to, OSRM_FOOT, 'OSRM · walking')]
+    ? [() => orsWheelchair(from, to), () => geoapifyRoute(from, to, 'walk'), () => osrmRoute(from, to, OSRM_FOOT, 'OSRM, walking')]
+    : [() => geoapifyRoute(from, to, 'walk'), () => osrmRoute(from, to, OSRM_FOOT, 'OSRM, walking')]
   const r = await firstThatWorks(attempts)
 
   if (!r) {
@@ -189,8 +192,9 @@ export async function getWalkingRoute(from, to, profile = []) {
     ...r,
     approximate: false,
     note: wheel && !r.provider.includes('wheelchair')
-      ? 'Walking route. It may include steps. The step-free wheelchair service did not answer.'
-      : wheel ? 'Step-free route where OpenStreetMap has the data. Kerbs and slopes can still vary.' : null,
+      ? 'Walking route. It may include steps. The wheelchair routing service did not answer.'
+      : wheel ? 'Advisory route, not verified. It avoids steps where OpenStreetMap has data, but kerbs, slopes, surfaces and blocked paths are not checked.' : 'Advisory route, not checked on the ground.',
+    advisory: true,
   }
   // Don't keep a non-step-free fallback for days: try the wheelchair service again next session.
   if (wheel && !r.provider.includes('wheelchair')) mem.set(key, route)
@@ -206,7 +210,7 @@ export async function getDrivingDistance(from, to) {
   const hit = cacheGet(key)
   if (hit) return { ...hit, cached: true }
 
-  const r = await firstThatWorks([() => geoapifyRoute(from, to, 'drive'), () => osrmRoute(from, to, OSRM_CAR, 'OSRM · road')])
+  const r = await firstThatWorks([() => geoapifyRoute(from, to, 'drive'), () => osrmRoute(from, to, OSRM_CAR, 'OSRM, road')])
   if (!r) {
     const km = Math.round(((haversine(from, to) * DETOUR_FACTOR) / 1000) * 10) / 10
     return { km, minutes: null, coords: null, provider: 'Straight-line estimate × 1.3', approximate: true }
@@ -218,11 +222,14 @@ export async function getDrivingDistance(from, to) {
 
 /* --------------------------------- search -------------------------------- */
 
-/** Search addresses / places around Puducherry. → [{ id, name, detail, lat, lng, source }] */
+/** Search addresses / places inside the current region. → [{ id, name, detail, lat, lng, source }] */
 export async function geocode(query, near) {
   const q = query.trim()
   if (q.length < 3) return []
-  const key = `geo:${q.toLowerCase()}`
+  const RECT = rect()
+  const rid = currentRegionId()
+  // Puducherry keeps its old cache keys; other regions get their own so results never mix.
+  const key = rid === DEFAULT_REGION_ID ? `geo:${q.toLowerCase()}` : `geo:${rid}:${q.toLowerCase()}`
   const hit = cacheGet(key)
   if (hit) return hit
 

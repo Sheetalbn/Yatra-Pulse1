@@ -2,22 +2,22 @@
 // Top: glass buttons (group, undo, filters) and a Popular / Quiet pill.
 // Middle: ImmersiveCard stack. Bottom: the app's floating glass tab bar.
 // All state and handlers come from SwipeDeck, so behaviour is identical to desktop.
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import RegionChip from './RegionChip.jsx'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Users, SlidersHorizontal, Undo2, X, Heart, RotateCcw, Check } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
+import { Users, SlidersHorizontal, Undo2, X, Heart, RotateCcw, Check, List } from 'lucide-react'
+import { setA11yPref } from '../state/a11yPrefs.js'
 import { useApp } from '../state/AppContext.jsx'
-import { CATEGORY_FILTERS } from '../utils/feedRules.js'
+import { CATEGORY_FILTERS, BUDGET_ANY, tipsFor } from '../utils/feedRules.js'
 import { NEEDS } from '../utils/needs.js'
 import ImmersiveCard, { PlaceArt } from './ImmersiveCard.jsx'
 import { usePlacePhoto } from '../api/photos.js'
 import DataSourcePill from './DataSourcePill.jsx'
 import LiveClock from './LiveClock.jsx'
-import { ErrorState, errorText, inr } from './ui.jsx'
-import { useMediaQuery } from '../utils/useMediaQuery.js'
+import { ErrorState, errorText, inr, CategoryTips } from './ui.jsx'
 
 // The 3D guide loads separately (Three.js is large) so the cards show first.
-const RobotStage = lazy(() => import('./RobotStage.jsx'))
 
 const RADII = [
   { id: null, label: 'Any' },
@@ -39,13 +39,12 @@ function GlassBtn({ label, onClick, children, badge, disabled }) {
 export default function MobileDiscover({
   feed, index, visible, top, loading, loadError, load, mode, setMode,
   budgetMax, setBudgetMax, categories, toggleCategory, radiusKm, setRadiusKm,
-  cardRef, handleSwiped, dragX, setDetailsFor, undo, canUndo, burst, setBurst, openGroup, savedThisRound, robotRef,
+  cardRef, handleSwiped, dragX, setDetailsFor, undo, canUndo, burst, setBurst, openGroup, savedThisRound,
 }) {
   const { profile, setProfile, toggleNeed, focusFacilityOnMap, setImmersive } = useApp()
   const [sheet, setSheet] = useState(false)
   // Show the 3D guide above the card when the phone screen is tall enough.
-  const showRobot = useMediaQuery('(min-height: 700px)')
-  const deckTop = showRobot ? 'top-[calc(max(12px,env(safe-area-inset-top))+132px)]' : 'top-[calc(max(12px,env(safe-area-inset-top))+64px)]'
+  const deckTop = 'top-[calc(max(12px,env(safe-area-inset-top))+96px)]'
 
   // Hide the normal phone header and preset bar while this screen is up.
   useEffect(() => {
@@ -66,7 +65,6 @@ export default function MobileDiscover({
         )}
       </AnimatePresence>
       <div className="absolute inset-0 bg-linear-to-b from-black/40 via-transparent to-black/70" aria-hidden />
-      {showRobot && <div className="absolute inset-x-0 top-0 h-[300px] bg-linear-to-b from-[#06201a] via-[#06201a]/95 to-transparent" aria-hidden />}
 
       {/* top bar */}
       <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-4 pt-[max(12px,env(safe-area-inset-top))]">
@@ -85,19 +83,11 @@ export default function MobileDiscover({
         <GlassBtn label="Filters and access needs" onClick={() => setSheet(true)} badge={filtersOn}><SlidersHorizontal size={19} aria-hidden /></GlassBtn>
       </header>
 
-      {/* live Puducherry time, under the Group / Undo buttons */}
-      <div className="pointer-events-none absolute left-4 z-20 top-[calc(max(12px,env(safe-area-inset-top))+56px)]">
+      {/* live time in the region (IST), under the Group / Undo buttons; with regions on, the region chip too */}
+      <div className="pointer-events-none absolute left-4 z-20 flex items-center gap-2 top-[calc(max(12px,env(safe-area-inset-top))+56px)]">
         <LiveClock variant="glass" />
+        <RegionChip variant="glass" className="pointer-events-auto" />
       </div>
-
-      {/* 3D Pulse Pin: leans with your swipe and reacts to save/skip/flip */}
-      {showRobot && (
-        <div className="pointer-events-none absolute inset-x-0 z-[5] top-[calc(max(12px,env(safe-area-inset-top))+30px)] h-[112px]">
-          <Suspense fallback={null}>
-            <RobotStage ref={robotRef} className="mx-auto h-full w-[200px]" />
-          </Suspense>
-        </div>
-      )}
 
       {/* deck */}
       <div className={`absolute inset-x-3 z-10 ${deckTop} bottom-[calc(env(safe-area-inset-bottom)+92px)]`} style={{ perspective: 1400 }}>
@@ -119,10 +109,10 @@ export default function MobileDiscover({
                 mode={mode}
                 profile={profile}
                 isTop={i === 0}
+                progress={feed.length ? (index + 1) / feed.length : 0}
                 stackIndex={i}
                 onSwiped={handleSwiped}
-                onDragX={(v) => { dragX.set(v); robotRef?.current?.setDrag(v) }}
-                onFlip={() => robotRef?.current?.react('flip')}
+                onDragX={(v) => dragX.set(v)}
                 onDetails={() => setDetailsFor(p)}
                 onRoute={() => focusFacilityOnMap(p.id, { route: true })}
               />
@@ -171,6 +161,10 @@ export default function MobileDiscover({
                 <h2 className="text-xl font-semibold">Filters</h2>
                 <button type="button" onClick={() => setSheet(false)} aria-label="Close filters" className="grid h-11 w-11 place-items-center rounded-full bg-white/10"><X size={18} aria-hidden /></button>
               </div>
+              <button type="button" onClick={() => { setSheet(false); setA11yPref('listView', true) }}
+                className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-white/10 text-sm font-semibold ring-1 ring-white/15">
+                <List size={17} aria-hidden /> Show as a list (no swiping)
+              </button>
 
               <section className="mt-4">
                 <h3 className="text-sm font-semibold text-white/70">I'm travelling with</h3>
@@ -183,9 +177,9 @@ export default function MobileDiscover({
               </section>
 
               <section className="mt-5">
-                <h3 className="flex justify-between text-sm font-semibold text-white/70"><span>Budget per stop</span><span className="text-white">{inr(budgetMax)}</span></h3>
+                <h3 className="flex justify-between text-sm font-semibold text-white/70"><span>Budget per stop</span><span className="text-white">{budgetMax >= BUDGET_ANY ? 'Any' : inr(budgetMax)}</span></h3>
                 <input type="range" min={100} max={3000} step={100} value={budgetMax} onChange={(e) => setBudgetMax(Number(e.target.value))}
-                  className="mt-2 h-10 w-full accent-[#f8c42e]" aria-label="Budget per stop" aria-valuetext={`${budgetMax} rupees`} />
+                  className="mt-2 h-10 w-full accent-[#f8c42e]" aria-label="Budget per stop" aria-valuetext={budgetMax >= BUDGET_ANY ? 'Any budget' : `${budgetMax} rupees`} />
               </section>
 
               <section className="mt-3">
@@ -200,6 +194,7 @@ export default function MobileDiscover({
                 <div className="mt-2 flex flex-wrap gap-2">
                   {CATEGORY_FILTERS.map((c) => <SheetChip key={c.id} active={categories.includes(c.id)} onClick={() => toggleCategory(c.id)}>{c.label}</SheetChip>)}
                 </div>
+                <CategoryTips tips={tipsFor(categories)} dark className="mt-3" />
               </section>
 
               <div className="mt-6 flex items-center justify-between gap-3">

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Sheetalbn/Yatra-Pulse1/regions/schema/region-pack.schema.json",
+  "title": "Yatra Pulse region pack",
+  "description": "One destination (region). Trip type and travel month are separate and are not part of a pack. Every dataset and every configuration block says where it came from, when, and how far it is verified. Missing data is status not_known, never a guess.",
+  "type": "object",
+  "required": ["schema_version", "pack_version", "id", "name", "status", "kind", "state", "district", "aliases", "timezone", "currency", "languages", "map", "labels", "transport", "booking", "datasets"],
+  "additionalProperties": false,
+  "$defs": {
+    "verification": { "enum": ["verified", "community", "unverified", "sample", "not_known"] },
+    "provenance": {
+      "type": "object",
+      "required": ["source", "as_of", "verification"],
+      "properties": {
+        "source": { "type": ["string", "null"] },
+        "source_url": { "type": ["string", "null"] },
+        "as_of": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "verification": { "$ref": "#/$defs/verification" },
+        "licence": { "type": ["string", "null"] },
+        "note": { "type": "string" }
+      }
+    },
+    "latlng": { "type": "object", "required": ["lat", "lng"], "properties": { "lat": { "type": "number", "minimum": -90, "maximum": 90 }, "lng": { "type": "number", "minimum": -180, "maximum": 180 } } },
+    "dataset": {
+      "type": "object",
+      "required": ["status", "provenance"],
+      "properties": {
+        "status": { "enum": ["available", "partial", "sample", "not_known"] },
+        "location": { "type": "string" },
+        "source_label": { "type": "string" },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.\\d+\\.\\d+$" },
+    "pack_version": { "type": "string", "pattern": "^\\d{4}\\.\\d{2}\\.\\d{2}(\\.\\d+)?$" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$" },
+    "name": { "type": "string", "minLength": 2 },
+    "status": { "enum": ["live", "planned"] },
+    "kind": { "enum": ["city", "union_territory"] },
+    "state": { "type": "string" },
+    "district": { "type": "string" },
+    "aliases": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "timezone": { "const": "Asia/Kolkata" },
+    "currency": { "const": "INR" },
+    "languages": { "type": "object", "required": ["spoken", "provenance"], "properties": { "spoken": { "type": "array", "items": { "type": "string" } }, "provenance": { "$ref": "#/$defs/provenance" } } },
+    "map": {
+      "type": "object",
+      "required": ["center", "zoom", "bounds", "search_rect", "provenance"],
+      "properties": {
+        "center": { "$ref": "#/$defs/latlng" },
+        "zoom": { "type": "integer", "minimum": 10, "maximum": 18 },
+        "bounds": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } } },
+        "search_rect": { "type": "object", "required": ["west", "south", "east", "north"] },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "labels": { "type": "object", "additionalProperties": { "type": "string" } },
+    "transport": { "type": ["object", "null"] },
+    "booking": { "type": ["object", "null"] },
+    "datasets": {
+      "type": "object",
+      "required": ["places", "facilities", "menus", "benchmarks", "tariffs", "transport", "bus_routes", "areas", "accessibility", "barriers", "community", "climate"],
+      "additionalProperties": { "$ref": "#/$defs/dataset" }
+    }
+  }
+}

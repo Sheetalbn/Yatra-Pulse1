@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { Users, ArrowLeft, Copy, PartyPopper, UserPlus, LogOut, CheckCircle2, XCircle, Check } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { getDiscoveryFeed, openGroupChannel, makeGroupCode, recordSwipe } from '../api/client.js'
@@ -36,7 +36,7 @@ export default function GroupSwipe({ onClose }) {
         }
       />
       {loading ? (
-        <LoadingState label="Loading places…" />
+        <LoadingState label="Loading places" />
       ) : loadError ? (
         <ErrorState title="Couldn't load places for the group" message={errorText(loadError)} onRetry={() => window.location.reload()} />
       ) : group ? (
@@ -87,7 +87,7 @@ function GroupSetup({ defaultPreset, onReady }) {
           className="min-h-12 w-32 rounded-xl border border-slate-300 px-3 text-center font-mono text-lg tracking-[0.3em]" />
         <button type="button" onClick={() => start(code)} className="min-h-12 flex-1 rounded-xl bg-slate-900 font-bold text-white hc-dark-bg">Join group</button>
       </div>
-      <p className="text-xs text-slate-500">Tip: open this site in a second browser tab and join with the same code. Swipes sync between tabs on this device.</p>
+      <p className="text-xs text-slate-500">Tip: join with the same code in another tab. Swipes sync on this device.</p>
     </div>
   )
 }
@@ -199,7 +199,7 @@ function GroupSession({ places, group, setGroup, announce }) {
         <div className="relative h-[520px]">
           {top ? (
             queue.slice(0, 3).map((p, i) => (
-              <SwipeCard key={p.id} ref={i === 0 ? topRef : null} place={p} mode="popular" profile={me.needs ?? me.preset} isTop={i === 0} stackIndex={i} onSwiped={handleSwiped} showStory={false} />
+              <SwipeCard key={p.id} ref={i === 0 ? topRef : null} place={p} mode="popular" profile={me.needs ?? me.preset} isTop={i === 0} stackIndex={i} onSwiped={handleSwiped} />
             )).reverse()
           ) : (
             <div className="card-surface grid h-full place-items-center rounded-3xl bg-white p-6 text-center ring-1 ring-slate-200">
@@ -220,7 +220,7 @@ function GroupSession({ places, group, setGroup, announce }) {
             {Object.entries(group.members).map(([id, m]) => (
               <li key={id} className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 text-sm">
                 <span className="font-semibold text-slate-900">{m.name}{id === group.meId && ' (you)'}</span>
-                <span className="text-right text-slate-600">{needsLabel(m.needs ?? m.preset, { short: true })} · {Object.keys(group.swipes[id] || {}).length} swipes</span>
+                <span className="text-right text-slate-600">{needsLabel(m.needs ?? m.preset, { short: true })}, {Object.keys(group.swipes[id] || {}).length} swipes</span>
               </li>
             ))}
           </ul>

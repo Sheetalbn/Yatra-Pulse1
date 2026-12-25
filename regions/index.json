@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-21",
+  "default_region": "puducherry",
+  "regions": [
+    {
+      "id": "puducherry",
+      "name": "Puducherry",
+      "status": "live",
+      "pack_version": "2026.12.21",
+      "district": "Puducherry district",
+      "state": "Puducherry (Union Territory)"
+    },
+    {
+      "id": "chennai",
+      "name": "Chennai",
+      "status": "live",
+      "pack_version": "2026.12.25",
+      "district": "Chennai district",
+      "state": "Tamil Nadu"
+    },
+    {
+      "id": "mahabalipuram",
+      "name": "Mahabalipuram",
+      "status": "live",
+      "pack_version": "2026.12.24",
+      "district": "Kanchipuram district",
+      "state": "Tamil Nadu"
+    },
+    {
+      "id": "madurai",
+      "name": "Madurai",
+      "status": "live",
+      "pack_version": "2026.12.25",
+      "district": "Madurai district",
+      "state": "Tamil Nadu"
+    },
+    {
+      "id": "rameswaram",
+      "name": "Rameswaram",
+      "status": "live",
+      "pack_version": "2026.12.25",
+      "district": "Ramanathapuram district",
+      "state": "Tamil Nadu"
+    },
+    {
+      "id": "kanyakumari",
+      "name": "Kanyakumari",
+      "status": "live",
+      "pack_version": "2026.12.25",
+      "district": "Kanniyakumari district",
+      "state": "Tamil Nadu"
+    },
+    {
+      "id": "ooty",
+      "name": "Ooty",
+      "status": "live",
+      "pack_version": "2026.12.25",
+      "district": "Nilgiris district",
+      "state": "Tamil Nadu"
+    },
+    {
+      "id": "kodaikanal",
+      "name": "Kodaikanal",
+      "status": "live",
+      "pack_version": "2026.12.25",
+      "district": "Dindigul district",
+      "state": "Tamil Nadu"
+    },
+    {
+      "id": "thanjavur",
+      "name": "Thanjavur",
+      "status": "live",
+      "pack_version": "2026.12.25",
+      "district": "Thanjavur district",
+      "state": "Tamil Nadu"
+    },
+    {
+      "id": "coimbatore",
+      "name": "Coimbatore",
+      "status": "live",
+      "pack_version": "2026.12.25",
+      "district": "Coimbatore district",
+      "state": "Tamil Nadu"
+    },
+    {
+      "id": "yercaud",
+      "name": "Yercaud",
+      "status": "live",
+      "pack_version": "2026.12.25",
+      "district": "Salem district",
+      "state": "Tamil Nadu"
+    },
+    {
+      "id": "courtallam",
+      "name": "Courtallam",
+      "status": "live",
+      "pack_version": "2026.12.25",
+      "district": "Tenkasi taluk",
+      "state": "Tamil Nadu"
+    }
+  ]
+}

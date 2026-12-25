@@ -4,12 +4,11 @@
 
 export const NEEDS = [
   { id: 'wheelchair', label: 'Wheelchair', short: 'Wheelchair' },
-  { id: 'senior_visual', label: 'Senior & Visual Assist', short: 'Senior/Visual' },
-  { id: 'parent', label: 'Parents + Baby', short: 'Parents + Baby' },
+  { id: 'senior_visual', label: 'Senior citizens', short: 'Seniors' },
 ]
 
 // Kept so older saved data ('senior', 'visual', 'none') still loads.
-const LEGACY = { senior: 'senior_visual', visual: 'senior_visual', none: null }
+const LEGACY = { senior: 'senior_visual', visual: 'senior_visual', none: null, parent: null } // 'parent' (Parents + Baby) removed 24 Dec 2026
 
 /** Normalise a string, array or nothing into a clean array of need ids. */
 export function toNeeds(profile) {

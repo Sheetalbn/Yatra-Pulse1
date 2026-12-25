@@ -1,8 +1,11 @@
 // Small shared UI pieces. No business logic here.
-import { AlertCircle, RefreshCw, Loader2, BadgeCheck, Users, FlaskConical, Accessibility, Armchair, Sun, Footprints, DoorOpen } from 'lucide-react'
+import { AlertCircle, RefreshCw, Loader2, BadgeCheck, Users, FlaskConical, Accessibility, Armchair, Sun, Footprints, DoorOpen, Ticket } from 'lucide-react'
+import { entranceFor } from '../data/entranceFees.js'
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { usePlaceAddress } from '../api/address.js'
+import { FEATURES } from '../config/env.js'
+import { useRateLimitWait, waitText } from '../state/rateLimit.js'
 
 const STATUS = {
   verified: { label: 'Verified', cls: 'bg-emerald-100 text-emerald-800 ring-emerald-300', Icon: BadgeCheck },
@@ -82,14 +85,15 @@ export function SourceInfo({ status = 'unverified', sourceLabel, updatedAt, clas
   )
 }
 
-export function DataBadge({ status = 'demo', updatedAt, sourceLabel, compact = false }) {
+export function DataBadge({ status = 'demo', updatedAt, sourceLabel, compact = false, hideVerified = false }) {
   if (status === 'demo') return null // no "Demo" labels in the UI (sources still say "estimate")
+  if (hideVerified && status === 'verified') return null // places: a checked place carries no badge (team choice, 25 Dec 2026)
   const s = STATUS[status] || STATUS.unverified
   return (
     <SourceInfo status={status} sourceLabel={sourceLabel} updatedAt={updatedAt}>
       <s.Icon size={12} aria-hidden />
       {s.label}
-      {!compact && updatedAt && <span className="opacity-75">· {formatDate(updatedAt)}</span>}
+      {!compact && updatedAt && <span className="opacity-75">{formatDate(updatedAt)}</span>}
     </SourceInfo>
   )
 }
@@ -104,18 +108,65 @@ export function formatDate(d) {
 
 export const inr = (n) => (n == null || Number.isNaN(n) ? 'N/A' : `₹${Math.round(n).toLocaleString('en-IN')}`)
 
+/** Spend with its unit when known: "₹200 to ₹500 per person", "₹1,000 to ₹2,000 a night". */
+export function placeSpend(p) {
+  const base = spendLabel(p?.est_spend_inr)
+  return p?.budget_note && base !== 'Free' && base !== 'Not known' ? `${base} ${p.budget_note}` : base
+}
+
+/** "Free entrance" / "Entrance ₹20" for sights; nothing for restaurants, shops, stays and paid activities. */
+export function EntranceLine({ place, glass = false, detail = false, small = false, className = '' }) {
+  const e = entranceFor(place)
+  if (!e) return null
+  const tone = glass
+    ? (small ? (e.free ? 'bg-[#0F3D33]/85 text-emerald-50 ring-emerald-200/50' : e.known ? 'bg-[#0F3D33]/85 text-[#F3C75F] ring-[#F3C75F]/50' : 'bg-black/60 text-white/90 ring-white/30')
+      : e.free ? 'bg-emerald-400/20 text-emerald-50 ring-emerald-200/40' : e.known ? 'bg-gold-300/20 text-gold-100 ring-gold-200/40' : 'bg-white/10 text-white/80 ring-white/25')
+    : (e.free ? 'bg-emerald-50 text-emerald-800 ring-emerald-200' : e.known ? 'bg-gold-100 text-brand-900 ring-gold-300' : 'bg-slate-100 text-slate-600 ring-slate-200')
+  return (
+    <div className={className} data-testid="entrance">
+      <span className={`inline-flex items-center rounded-full font-bold ring-1 ${small ? 'gap-1 whitespace-nowrap px-2 py-0.5 text-[10.5px]' : 'gap-1.5 px-3 py-1 text-xs'} ${glass ? 'backdrop-blur-md' : ''} ${tone}`}>
+        <Ticket size={small ? 11 : 13} aria-hidden /> {detail ? e.long : e.short}
+      </span>
+      {detail && e.note && <p className={`mt-1 text-xs ${glass ? 'text-white/75' : 'text-slate-600'}`}>{e.note}</p>}
+    </div>
+  )
+}
+
+/** The team's hacks for the chosen category (stay, food, experience). */
+export function CategoryTips({ tips = [], dark = false, className = '' }) {
+  if (!tips.length) return null
+  return (
+    <div role="note" aria-label="Tips" className={`rounded-2xl p-3 text-sm ring-1 ${dark ? 'bg-gold-300/10 text-gold-100 ring-gold-300/30' : 'bg-gold-100 text-brand-900 ring-gold-300'} ${className}`}>
+      {tips.map(([title, text]) => <p key={title} className="mt-0.5 first:mt-0"><strong>{title}:</strong> {text}</p>)}
+    </div>
+  )
+}
+
+/** Must-try dish and the team's one-line verdict, when a place has them. */
+export function PlaceNotes({ place: p, glass = false, className = '' }) {
+  if (!p?.must_try && !p?.team_says) return null
+  const tone = glass ? 'text-gold-100' : 'text-slate-800'
+  return (
+    <div className={`space-y-0.5 text-sm ${tone} ${className}`}>
+      {p.must_try && <p><strong>Must try:</strong> {p.must_try}</p>}
+      {p.team_says && <p><strong>Team says:</strong> {p.team_says}</p>}
+    </div>
+  )
+}
+
 export function spendLabel(est) {
-  if (!est) return 'N/A'
+  if (!est) return 'Not known'
   if (est.max === 0) return 'Free'
   if (est.min === 0) return `Free to ${inr(est.max)}`
+  if (est.min === est.max) return inr(est.min)
   return `${inr(est.min)} to ${inr(est.max)}`
 }
 
 const WHEEL = {
-  yes: { text: 'Wheelchair OK', cls: 'bg-emerald-50 text-emerald-800 ring-emerald-200' },
-  partial: { text: 'Partly accessible', cls: 'bg-amber-50 text-amber-900 ring-amber-200' },
-  no: { text: 'Not wheelchair accessible', cls: 'bg-rose-50 text-rose-800 ring-rose-200' },
-  unknown: { text: 'Access unknown', cls: 'bg-slate-50 text-slate-700 ring-slate-200' },
+  yes: { text: 'Wheelchair: reported OK', cls: 'bg-emerald-50 text-emerald-800 ring-emerald-200' },
+  partial: { text: 'Wheelchair: partly', cls: 'bg-amber-50 text-amber-900 ring-amber-200' },
+  no: { text: 'Wheelchair: reported hard', cls: 'bg-rose-50 text-rose-800 ring-rose-200' },
+  unknown: { text: 'Wheelchair: not known', cls: 'bg-slate-50 text-slate-700 ring-slate-200' },
 }
 
 export function AccessBadges({ accessibility: a = {}, small = false }) {
@@ -170,19 +221,22 @@ export function SectionTitle({ icon: Icon, title, subtitle, right, hideSubtitleO
 }
 
 export const CATEGORY_LABEL = {
-  beach: 'Beach', heritage: 'Heritage', food: 'Food', market: 'Market & Stores', spiritual: 'Spiritual', nature: 'Nature', hidden_gem: 'Hidden Gem',
+  beach: 'Beach', heritage: 'Heritage', food: 'Food', market: 'Market & Stores', spiritual: 'Spiritual', nature: 'Nature', hidden_gem: 'Hidden Gem', stay: 'Where to stay', experience: 'Experiences',
 }
 
 /** Standard error block with a Retry button. */
 export function ErrorState({ title = 'Something went wrong', message, onRetry, dark = false, compact = false }) {
+  const wait = useRateLimitWait()
+  const holding = FEATURES.rateLimitUi && wait > 0
+  if (holding && title === 'Something went wrong') title = 'Please wait a moment'
   return (
     <div role="alert" className={`rounded-2xl p-4 text-sm ring-1 ${dark ? 'bg-rose-500/10 text-rose-100 ring-rose-400/30' : 'bg-rose-50 text-rose-900 ring-rose-200'} ${compact ? '' : 'text-center'}`}>
       <p className={`flex items-center gap-1.5 font-bold ${compact ? '' : 'justify-center'}`}><AlertCircle size={16} aria-hidden /> {title}</p>
       {message && <p className="mt-1 opacity-90">{message}</p>}
       {onRetry && (
-        <button type="button" onClick={onRetry}
-          className={`mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 font-semibold ${dark ? 'bg-white text-slate-900' : 'bg-[#8c2f39] text-white hover:bg-[#74242e]'}`}>
-          <RefreshCw size={15} aria-hidden /> Try again
+        <button type="button" onClick={onRetry} disabled={holding}
+          className={`mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${dark ? 'bg-white text-slate-900' : 'bg-[#8c2f39] text-white hover:bg-[#74242e]'}`}>
+          <RefreshCw size={15} aria-hidden /> {holding ? `Try again in ${waitText(wait)}` : 'Try again'}
         </button>
       )}
     </div>
@@ -190,7 +244,7 @@ export function ErrorState({ title = 'Something went wrong', message, onRetry, d
 }
 
 /** Standard loading block. */
-export function LoadingState({ label = 'Loading…', dark = false }) {
+export function LoadingState({ label = 'Loading', dark = false }) {
   return (
     <div role="status" className={`flex items-center justify-center gap-2 p-6 text-sm ${dark ? 'text-[#b7c6bd]' : 'text-slate-600'}`}>
       <Loader2 size={20} className={`animate-spin ${dark ? 'text-gold-500' : 'text-brand-700'}`} aria-hidden /> {label}
@@ -225,7 +279,7 @@ export function AddressLine({ place, glass = false, className = '', enabled = tr
   return (
     <p className={`flex items-start gap-1.5 text-[13px] leading-snug ${glass ? 'text-white/90' : 'text-slate-600'} ${className}`} data-testid="place-address">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-      <span><span className="sr-only">Address: </span>{text}{checked ? '' : <span className={glass ? 'text-white/60' : 'text-slate-400'}> · approx. street</span>}</span>
+      <span><span className="sr-only">Address: </span>{text}{checked ? '' : <span className={glass ? 'text-white/60' : 'text-slate-400'}>, approx. street</span>}</span>
     </p>
   )
 }
@@ -240,7 +294,23 @@ export function WebsiteLink({ place, glass = false, className = '' }) {
       title={place.website_label || 'Official website'}
       className={`inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full px-3 text-xs font-semibold ${glass ? 'bg-black/30 text-white ring-1 ring-white/25 backdrop-blur-md hover:bg-black/45' : 'bg-white text-brand-800 ring-1 ring-gold-300 hover:bg-gold-100'} ${className}`}>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
-      <span className="truncate">Official site · {host}</span>
+      <span className="break-words">{place.website_kind === 'source' ? 'Read more' : 'Official site'}: {host}</span>
     </a>
+  )
+}
+
+/** Thin story-style lines across the top of the card: how far through the places you are, without numbers. */
+export function ProgressLines({ progress = 0, segments = 4, className = '' }) {
+  return (
+    <div className={`pointer-events-none flex gap-1.5 ${className}`} aria-hidden data-testid="progress-lines">
+      {Array.from({ length: segments }, (_, i) => {
+        const fill = Math.max(0, Math.min(1, progress * segments - i))
+        return (
+          <span key={i} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/40 shadow-[0_1px_3px_rgba(0,0,0,.45)]">
+            <span className="block h-full rounded-full bg-white transition-[width] duration-300" style={{ width: `${fill * 100}%` }} />
+          </span>
+        )
+      })}
+    </div>
   )
 }

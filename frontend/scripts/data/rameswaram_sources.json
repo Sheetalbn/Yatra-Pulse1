@@ -1,0 +1,338 @@
+{
+ "places": [
+  {
+   "key": "Q14565670",
+   "name": "Ramanathaswamy Temple",
+   "lat": 9.288106,
+   "lng": 79.317282,
+   "types": "hindu temple",
+   "wiki": "https://en.wikipedia.org/wiki/Ramanathaswamy_Temple",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Ramanathaswamy%20temple7.JPG",
+   "loc_src": "https://www.wikidata.org/wiki/Q14565670",
+   "redirected_to": null,
+   "extract": "Ramanathaswamy Temple (Rāmanātasvāmi Kōyil) is a Hindu temple dedicated to the Hindu god Shiva located on Rameswaram island in the state of Tamil Nadu, India. It is one of the twelve Jyotirlinga temples.",
+   "file": "Ramanathaswamy temple7.JPG"
+  },
+  {
+   "key": "Q4693209",
+   "name": "Agni Tirtham",
+   "lat": 9.288498,
+   "lng": 79.320731,
+   "types": "",
+   "wiki": "https://en.wikipedia.org/wiki/Agni_Tirtham",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Agni%20Tirtham.null.jpg",
+   "loc_src": "https://www.wikidata.org/wiki/Q4693209",
+   "redirected_to": null,
+   "extract": "Agni Tirtham is one of the Tirthas of Rameswaram, Tamil Nadu, India. The beach east of Ramanathaswamy Temple is known by this name.",
+   "file": "Agni Tirtham.null.jpg"
+  },
+  {
+   "key": "Q111939570",
+   "name": "Dr. A.P.J. Abdul Kalam Memorial",
+   "lat": 9.288132,
+   "lng": 79.27091,
+   "types": "mausoleum, memorial",
+   "wiki": "https://en.wikipedia.org/wiki/Dr._A._P._J._Abdul_Kalam_Memorial",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Front%20view%20of%20APJ%20Abdul%20Kalam%20Memorial%20.jpg",
+   "loc_src": "https://www.wikidata.org/wiki/Q111939570",
+   "redirected_to": null,
+   "extract": "Dr. A. P. J. Abdul Kalam Memorial is a memorial dedicated to the former president of the Republic of India A. P. J. Abdul Kalam located in Peikarumbu, Rameswaram, Tamil Nadu, India.",
+   "file": "Front view of APJ Abdul Kalam Memorial .jpg"
+  },
+  {
+   "key": "Q15239986",
+   "name": "Kothandaramaswamy Temple",
+   "lat": 9.2333,
+   "lng": 79.348,
+   "types": "hindu temple, kodandarama temple",
+   "wiki": "https://en.wikipedia.org/wiki/Kothandaramaswamy_Temple",
+   "image": null,
+   "loc_src": "https://www.wikidata.org/wiki/Q15239986",
+   "redirected_to": null,
+   "extract": "The Kothandaramaswamy Temple at Rameswaram, Tamil Nadu is a shrine dedicated to the Hindu deity Rama. The temple is Classified one among the 108 Abhimana Kshethram of Vaishnavate tradition.",
+   "file_options": [
+    "Kothandaramar Temple, Rameswaram.jpg"
+   ]
+  },
+  {
+   "key": "Q18129155",
+   "name": "Pamban Lighthouse",
+   "lat": 9.2881,
+   "lng": 79.2186,
+   "types": "lighthouse",
+   "wiki": "https://en.wikipedia.org/wiki/Pamban_Lighthouse",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Pamban%20lighthouse%2C%20Rameswaram.jpg",
+   "loc_src": "https://www.wikidata.org/wiki/Q18129155",
+   "redirected_to": null,
+   "extract": "The Pamban Lighthouse is a lighthouse on the Pamban Island in the Indian state of Tamil Nadu. The original tower commissioned in 1846 was 41 ft (12 m) tall and used coconut oil based wick lamps.",
+   "file": "Pamban lighthouse, Rameswaram.jpg"
+  },
+  {
+   "key": "Q28180338",
+   "name": "Dhanushkodi Beach",
+   "lat": 9.215135,
+   "lng": 79.358524,
+   "types": "beach",
+   "wiki": "https://en.wikipedia.org/wiki/Dhanushkodi_Beach",
+   "image": null,
+   "loc_src": "https://www.wikidata.org/wiki/Q28180338",
+   "redirected_to": null,
+   "extract": "Dhanushkodi Beach lies on the tip of the Rameswaram island. In this beach, the Bay of Bengal and Gulf of Mannar Sea of  Indian Ocean merge which is known as Arichal Munai in Tamil.",
+   "file_options": [
+    "Dhanushkodi Beach.jpg",
+    "Danushkodi beach.jpg"
+   ]
+  },
+  {
+   "key": "Q133839285",
+   "name": "New Pamban Bridge",
+   "lat": 9.282569444,
+   "lng": 79.201641666,
+   "types": "vertical-lift bridge",
+   "wiki": "https://en.wikipedia.org/wiki/New_Pamban_Bridge",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/The%20New%20Pamban%20Bridge.jpg",
+   "loc_src": "https://www.wikidata.org/wiki/Q133839285",
+   "redirected_to": null,
+   "extract": "The New Pamban Bridge (pronounced: /pɑːmbən/ romanised: pāmban, (Tamil: [paːmbɐn])) is a vertical lift railway sea bridge that connects the town of Mandapam in mainland India with Rameswaram on Pamban Island. The new bridge is constructed parallel to the old Pamban Bridge opened in 1914 and was planned to replace the same.",
+   "file": "The New Pamban Bridge.jpg"
+  },
+  {
+   "key": "Q1854285",
+   "name": "Pamban Bridge",
+   "lat": 9.282465,
+   "lng": 79.199935,
+   "types": "railway bridge, truss bridge, cantilever bridge, prestressed concrete bridge",
+   "wiki": "https://en.wikipedia.org/wiki/Pamban_Bridge",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Pamban%20bridge%20near%20rameshwaram.JPG",
+   "loc_src": "https://www.wikidata.org/wiki/Q1854285",
+   "redirected_to": null,
+   "extract": "Pamban Bridge (Tamil: [paːmbɐn], romanised: pāmban) was a railway bridge that connected the town of Rameswaram on Pamban Island with Mandapam in mainland India. Opened on 24 February 1914, it was India's first sea bridge, and was the longest sea bridge in India until the opening of the Bandra–Worli Sea Link in 2010.",
+   "file": "Pamban bridge near rameshwaram.JPG"
+  },
+  {
+   "key": "Q1207562",
+   "name": "Dhanushkodi",
+   "lat": 9.17777778,
+   "lng": 79.41666667,
+   "types": "town",
+   "wiki": "https://en.wikipedia.org/wiki/Dhanushkodi",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Dhanushkodi%20buildings.JPG",
+   "loc_src": "https://www.wikidata.org/wiki/Q1207562",
+   "redirected_to": null,
+   "extract": "Dhanushkodi (Tamil: [d̪ɐnuʃkoɖi]) is an abandoned town at the south-eastern tip of Pamban Island of the state of Tamil Nadu in India. It is south-east of Pamban and is about 24 kilometres (15 mi) west of Talaimannar in Sri Lanka.",
+   "file": "Dhanushkodi buildings.JPG"
+  },
+  {
+   "key": "Q24088770",
+   "name": "Dhanushkodi railway station",
+   "lat": 9.1793,
+   "lng": 79.4157,
+   "types": "former railway station",
+   "wiki": "https://en.wikipedia.org/wiki/Dhanushkodi_railway_station",
+   "image": "http://commons.wikimedia.org/wiki/Special:FilePath/Dhanushkodi%20railway%20station.jpg",
+   "loc_src": "https://www.wikidata.org/wiki/Q24088770",
+   "redirected_to": null,
+   "extract": "Dhanushkodi railway station is an abandoned railway station in Tamil Nadu, India. It was abandoned during the 1964 Rameswaram cyclone.",
+   "file": "Dhanushkodi railway station.jpg"
+  },
+  {
+   "key": "Q5620476",
+   "name": "Gurudwara Guru Nanak Dham",
+   "lat": 9.288312,
+   "lng": 79.311937,
+   "types": "gurdwara",
+   "wiki": "https://en.wikipedia.org/wiki/Gurudwara_Guru_Nanak_Dham",
+   "image": null,
+   "loc_src": "https://www.wikidata.org/wiki/Q5620476",
+   "redirected_to": null,
+   "extract": "Gurudwara Guru Nanak Dham is a gurdwara situated in the town of Rameswaram in Tamil Nadu, India. The gurdwara was constructed to commemorate the visit of the first Sikh guru, Guru Nanak, to Rameswaram in about 1511.",
+   "file_options": []
+  },
+  {
+   "key": "node/3931930713",
+   "name": "Gandhamadhana Parvatham",
+   "lat": 9.3028,
+   "lng": 79.3053,
+   "types": "hill",
+   "wiki": null,
+   "image": null,
+   "loc_src": "https://www.openstreetmap.org/node/3931930713",
+   "redirected_to": null,
+   "file_options": [
+    "Arulmigu ramar patam temple.jpg",
+    "Arulmuguramapata temple view1.jpg"
+   ]
+  },
+  {
+   "key": "node/13985009101",
+   "name": "Villoondi Theertham",
+   "lat": 9.29283,
+   "lng": 79.2622,
+   "types": "tirtha",
+   "wiki": null,
+   "image": null,
+   "loc_src": "https://www.openstreetmap.org/node/13985009101",
+   "redirected_to": null,
+   "file_options": [
+    "Villonditheertham rameswaram.jpg"
+   ]
+  },
+  {
+   "key": "node/11806680479",
+   "name": "Lakshmana Theertham",
+   "lat": 9.28545,
+   "lng": 79.3062,
+   "types": "tirtha",
+   "wiki": null,
+   "image": null,
+   "loc_src": "https://www.openstreetmap.org/node/11806680479",
+   "redirected_to": null,
+   "file_options": []
+  },
+  {
+   "key": "node/9577070883",
+   "name": "Arichal Munai",
+   "lat": 9.15038,
+   "lng": 79.4491,
+   "types": "viewpoint",
+   "wiki": null,
+   "image": null,
+   "loc_src": "https://www.openstreetmap.org/node/9577070883",
+   "redirected_to": null,
+   "file_options": [
+    "Arichal Munai.jpg"
+   ]
+  },
+  {
+   "key": "node/13985755002",
+   "name": "House of Kalam",
+   "lat": 9.28469,
+   "lng": 79.3123,
+   "types": "museum",
+   "wiki": null,
+   "image": null,
+   "loc_src": "https://www.openstreetmap.org/node/13985755002",
+   "redirected_to": null,
+   "file_options": []
+  },
+  {
+   "key": "way/548651350",
+   "name": "Jada Theertham",
+   "lat": 9.25629,
+   "lng": 79.3154,
+   "types": "tirtha",
+   "wiki": null,
+   "image": null,
+   "loc_src": "https://www.openstreetmap.org/way/548651350",
+   "redirected_to": null,
+   "file_options": []
+  }
+ ],
+ "files": {
+  "Agni Tirtham.null.jpg": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Maskaravivek",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Agni_Tirtham.null.jpg/1280px-Agni_Tirtham.null.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Agni_Tirtham.null.jpg",
+   "local": "rm_img/Agni_Tirtham.null.jpg"
+  },
+  "Dhanushkodi buildings.JPG": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Shubham Gupta",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Dhanushkodi_buildings.JPG/1280px-Dhanushkodi_buildings.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dhanushkodi_buildings.JPG",
+   "local": "rm_img/Dhanushkodi_buildings.JPG"
+  },
+  "Dhanushkodi railway station.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Shajinss",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Dhanushkodi_railway_station.jpg/1280px-Dhanushkodi_railway_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dhanushkodi_railway_station.jpg",
+   "local": "rm_img/Dhanushkodi_railway_station.jpg"
+  },
+  "Front view of APJ Abdul Kalam Memorial .jpg": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Maskaravivek",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Front_view_of_APJ_Abdul_Kalam_Memorial_.jpg/1280px-Front_view_of_APJ_Abdul_Kalam_Memorial_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Front_view_of_APJ_Abdul_Kalam_Memorial_.jpg",
+   "local": "rm_img/Front_view_of_APJ_Abdul_Kalam_Memorial_.jpg"
+  },
+  "Kothandaramar Temple, Rameswaram.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Drajay1976",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Kothandaramar_Temple%2C_Rameswaram.jpg/1280px-Kothandaramar_Temple%2C_Rameswaram.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Kothandaramar_Temple,_Rameswaram.jpg",
+   "local": "rm_img/Kothandaramar_Temple_Rameswaram.jpg"
+  },
+  "Pamban bridge near rameshwaram.JPG": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Shubham Gupta",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Pamban_bridge_near_rameshwaram.JPG/1280px-Pamban_bridge_near_rameshwaram.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Pamban_bridge_near_rameshwaram.JPG",
+   "local": "rm_img/Pamban_bridge_near_rameshwaram.JPG"
+  },
+  "Pamban lighthouse, Rameswaram.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Drajay1976",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/58/Pamban_lighthouse%2C_Rameswaram.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Pamban_lighthouse,_Rameswaram.jpg",
+   "local": "rm_img/Pamban_lighthouse_Rameswaram.jpg"
+  },
+  "Ramanathaswamy temple7.JPG": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ssriram mt",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ramanathaswamy_temple7.JPG/1280px-Ramanathaswamy_temple7.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ramanathaswamy_temple7.JPG",
+   "local": "rm_img/Ramanathaswamy_temple7.JPG"
+  },
+  "The New Pamban Bridge.jpg": {
+   "licence": "GODL-India",
+   "artist": "Prime Minister's Office",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/The_New_Pamban_Bridge.jpg/1280px-The_New_Pamban_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:The_New_Pamban_Bridge.jpg",
+   "local": "rm_img/The_New_Pamban_Bridge.jpg"
+  },
+  "Arichal Munai.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Shajinss",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Arichal_Munai.jpg/1280px-Arichal_Munai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Arichal_Munai.jpg",
+   "local": "rm_img/Arichal_Munai.jpg"
+  },
+  "Arulmigu ramar patam temple.jpg": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Shajinss",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Arulmigu_ramar_patam_temple.jpg/1280px-Arulmigu_ramar_patam_temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Arulmigu_ramar_patam_temple.jpg",
+   "local": "rm_img/Arulmigu_ramar_patam_temple.jpg"
+  },
+  "Arulmuguramapata temple view1.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Shajinss",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Arulmuguramapata_temple_view1.jpg/1280px-Arulmuguramapata_temple_view1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Arulmuguramapata_temple_view1.jpg",
+   "local": "rm_img/Arulmuguramapata_temple_view1.jpg"
+  },
+  "Danushkodi beach.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Saral Shots",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Danushkodi_beach.jpg/1280px-Danushkodi_beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Danushkodi_beach.jpg",
+   "local": "rm_img/Danushkodi_beach.jpg"
+  },
+  "Dhanushkodi Beach.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Praveen.ece120@gmail.com",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Dhanushkodi_Beach.jpg/1280px-Dhanushkodi_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Dhanushkodi_Beach.jpg",
+   "local": "rm_img/Dhanushkodi_Beach.jpg"
+  },
+  "Villonditheertham rameswaram.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Shajinss",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Villonditheertham_rameswaram.jpg/1280px-Villonditheertham_rameswaram.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Villonditheertham_rameswaram.jpg",
+   "local": "rm_img/Villonditheertham_rameswaram.jpg"
+  }
+ }
+}

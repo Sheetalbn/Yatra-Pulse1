@@ -3,18 +3,19 @@
 // and a row of round glass actions inside the card. Same drag / flip / keyboard
 // behaviour and ref API as SwipeCard: ref.swipe('left'|'right'), ref.flip().
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react'
-import { motion, useMotionValue, useMotionValueEvent, useTransform, animate } from 'framer-motion'
+import { useRegion } from '../regions/current.js'
+import { regionLabel } from '../regions/registry.js'
+import { motion, useMotionValue, useMotionValueEvent, useTransform, animate } from 'motion/react'
 import {
-  Heart, X, MapPin, Flag, Navigation, BadgeCheck, Gem, Sparkles, Accessibility, Leaf, Sun, Armchair,
+  Heart, X, MapPin, Flag, Navigation, Gem, Sparkles, Accessibility, Leaf, Sun, Armchair,
   Footprints, Clock, Users, AlertTriangle, Store,
 } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { formatWalk } from '../utils/geo.js'
 import { placeMeetsProfile } from '../utils/mobilityRules.js'
 import { needsLabel, isStandard } from '../utils/needs.js'
-import { CATEGORY_LABEL, spendLabel, WebsiteLink, AddressLine, SourceInfo } from './ui.jsx'
+import { CATEGORY_LABEL, spendLabel, PlaceNotes, WebsiteLink, AddressLine, SourceInfo, EntranceLine, ProgressLines } from './ui.jsx'
 import { CATEGORY_ICON, CardBack, useReportHistory } from './SwipeCard.jsx'
-import StoryPlayer from './StoryPlayer.jsx'
 import { usePlacePhoto } from '../api/photos.js'
 
 const SWIPE_THRESHOLD = 100
@@ -58,7 +59,7 @@ function tagsFor(place) {
   const out = []
   if (place.is_hidden_gem) out.push({ Icon: Gem, text: 'Hidden gem' })
   if (place.tags?.includes('family-run')) out.push({ Icon: Users, text: 'Family-run' })
-  if (a.wheelchair === 'yes') out.push({ Icon: Accessibility, text: 'Wheelchair OK' })
+  if (a.wheelchair === 'yes') out.push({ Icon: Accessibility, text: 'Wheelchair: reported OK' })
   else if (a.step_free_entry) out.push({ Icon: Accessibility, text: 'Step-free' })
   if (a.shade) out.push({ Icon: Sun, text: 'Shade' })
   if (a.seating) out.push({ Icon: Armchair, text: 'Seating' })
@@ -70,7 +71,7 @@ function tagsFor(place) {
 }
 
 const ImmersiveCard = forwardRef(function ImmersiveCard(
-  { place, mode, profile, isTop, stackIndex = 0, onSwiped, onDragX, onDetails, onFlip, onRoute },
+  { place, mode, profile, isTop, stackIndex = 0, progress = null, onSwiped, onDragX, onDetails, onFlip, onRoute },
   ref,
 ) {
   const { openReport } = useApp()
@@ -98,11 +99,12 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
   useImperativeHandle(ref, () => ({ swipe: fly, flip }), [leaving]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const photo = usePlacePhoto(place, stackIndex < 2)
+  const region = useRegion()
   const history = useReportHistory(place, isTop)
   const fit = placeMeetsProfile(place, profile)
   const Icon = CATEGORY_ICON[place.category] || Sparkles
   const isStore = place.tags?.includes('store')
-  const area = place.area || place.locality || 'Puducherry' // backend may send a neighbourhood
+  const area = place.area || place.locality || regionLabel(region, 'fallback_area') // backend may send a neighbourhood
   const capped = place.at_calm_limit
   const reportCount = history?.length || 0
 
@@ -145,23 +147,27 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
           {isTop && <motion.div aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/4 w-[150%] bg-linear-to-r from-transparent via-white/14 to-transparent mix-blend-soft-light" style={{ x: sheenX }} />}
           {stackIndex > 0 && <div className="pointer-events-none absolute inset-0 bg-black/35" />}
 
+          {isTop && progress != null && <ProgressLines progress={progress} className="absolute inset-x-5 top-3" />}
           {/* top chips */}
-          <div className="pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between gap-2">
+          <div className="pointer-events-none absolute inset-x-4 top-6 flex items-start justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-md">
-              {isStore ? <Store size={13} aria-hidden /> : <Icon size={13} aria-hidden />} {CATEGORY_LABEL[place.category]}
+              {isStore ? <Store size={13} aria-hidden /> : <Icon size={13} aria-hidden />} {place.stay_type || place.collections?.[0] || CATEGORY_LABEL[place.category]}
             </span>
-            {place.data_status !== 'demo' && isTop && (
+            <span className="flex flex-col items-end gap-1.5">
+            {isTop && <EntranceLine place={place} glass small className="pointer-events-auto" />}
+            {place.data_status !== 'demo' && place.data_status !== 'verified' && isTop && (
               <SourceInfo status={place.data_status} sourceLabel={place.source_label} updatedAt={place.updated_at} glass
                 className={`pointer-events-auto inline-flex min-h-8 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ring-1 backdrop-blur-md ${
                   place.data_status === 'verified' ? 'bg-emerald-500/30 text-emerald-50 ring-emerald-300/40'
                     : place.data_status === 'community' ? 'bg-amber-500/30 text-amber-50 ring-amber-300/40'
                       : 'bg-orange-500/30 text-orange-50 ring-orange-300/40'}`} />
             )}
+            </span>
           </div>
 
           {photo?.credit && (
             <a href={photo.link || undefined} target="_blank" rel="noopener noreferrer" tabIndex={isTop ? 0 : -1}
-              className="absolute right-4 top-[52px] max-w-[60%] truncate rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-white/75 backdrop-blur-md">
+              className="absolute left-4 top-[60px] max-w-[60%] break-words rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-white/75 backdrop-blur-md">
               Photo: {photo.credit}
             </a>
           )}
@@ -175,17 +181,21 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
           )}
 
           {/* bottom scrim + content */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-linear-to-t from-[#041611]/95 via-[#06201a]/60 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 pb-4 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_input]:pointer-events-auto">
-            <p className="flex items-center gap-1.5 text-[13px] font-medium text-white/85">
-              <MapPin size={14} aria-hidden /> {area} · {formatWalk(place.distance_m, profile)}
-            </p>
+          {/* taller, denser scrim so the name, area and price stay readable on bright photos */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[80%] bg-[linear-gradient(to_top,rgba(4,22,17,.97)_0%,rgba(4,22,17,.9)_42%,rgba(6,32,26,.6)_68%,transparent_100%)]" />
+          <div className="card-legible pointer-events-none absolute inset-x-0 bottom-0 p-5 pb-4 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_input]:pointer-events-auto">
+            <div className="flex items-center justify-between gap-2">
+              <p className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-white/85">
+                <MapPin size={14} className="shrink-0" aria-hidden /> <span className="break-words">{area}, {formatWalk(place.distance_m, profile)}</span>
+              </p>
+            </div>
             <h2 className="mt-1 flex flex-wrap items-baseline gap-x-2.5 text-[36px] leading-[1.02] text-[#fbf6ea]">
               <span>{place.name}</span>
               <span className="font-sans text-[22px] font-light text-gold-200">{mode === 'quiet' ? `${place.peace_score}/10` : spendLabel(place.est_spend_inr)}</span>
-              {place.data_status === 'verified' && <BadgeCheck size={22} className="self-center text-sky-400" aria-label="Verified" />}
+              
             </h2>
             {isTop && <AddressLine place={place} glass className="mt-1.5" />}
+            {isTop && <PlaceNotes place={place} glass className="mt-1.5" />}
             {place.website && isTop && <WebsiteLink place={place} glass className="mt-2" />}
 
             {capped ? (
@@ -208,7 +218,6 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
                   {tagsFor(place).map((t) => <Tag key={t.text} Icon={t.Icon}>{t.text}</Tag>)}
                   {place.accessibility?.effort === 'tiring' && <Tag Icon={Footprints}>Tiring</Tag>}
                 </div>
-                {isTop && place.story && <div className="mt-3"><StoryPlayer place={place} compact glass /></div>}
               </>
             )}
 

@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0.0",
+  "pack_version": "2026.12.25",
+  "id": "kanyakumari",
+  "name": "Kanyakumari",
+  "status": "live",
+  "kind": "city",
+  "state": "Tamil Nadu",
+  "district": "Kanniyakumari district",
+  "aliases": [
+    "kanyakumari"
+  ],
+  "timezone": "Asia/Kolkata",
+  "currency": "INR",
+  "languages": {
+    "spoken": [
+      "Tamil",
+      "English"
+    ],
+    "provenance": {
+      "source": "General knowledge",
+      "source_url": null,
+      "as_of": "2026-12-21",
+      "verification": "unverified",
+      "licence": null
+    }
+  },
+  "map": {
+    "center": {
+      "lat": 8.0911,
+      "lng": 77.5417
+    },
+    "zoom": 14,
+    "bounds": [
+      [
+        8.0,
+        77.2
+      ],
+      [
+        8.45,
+        77.65
+      ]
+    ],
+    "search_rect": {
+      "west": 77.2,
+      "south": 8.0,
+      "east": 77.65,
+      "north": 8.45
+    },
+    "provenance": {
+      "source": "Wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q222267",
+      "as_of": "2026-12-21",
+      "verification": "unverified",
+      "licence": "CC0 1.0",
+      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window from the tip to Thirparappu, not an official boundary."
+    }
+  },
+  "labels": {},
+  "transport": {
+    "status": "not_known",
+    "provenance": {
+      "source": null,
+      "source_url": null,
+      "as_of": "2026-12-25",
+      "verification": "not_known",
+      "licence": null,
+      "note": "No ride, bus or auto prices collected for Kanyakumari yet: the app shows no estimates."
+    }
+  },
+  "booking": null,
+  "datasets": {
+    "places": {
+      "status": "available",
+      "location": "frontend:src/data/kanyakumariPlaces.js#places",
+      "provenance": {
+        "source": "Wikidata, Wikipedia and OpenStreetMap (positions); Wikipedia (descriptions); Wikimedia Commons (photos)",
+        "source_url": "https://www.wikidata.org/",
+        "as_of": "2026-12-25",
+        "verification": "unverified",
+        "licence": "Wikidata CC0; OpenStreetMap ODbL; Wikipedia text CC BY-SA 4.0; photos credited per file",
+        "note": "21 famous spots in and around Kanyakumari. Each place links its source. 10 carry a one-line note instead of a Wikipedia opening. Spend, access and hours are not known."
+      }
+    },
+    "facilities": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No facilities collected for this region yet."
+      }
+    },
+    "menus": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No menus collected for this region yet."
+      }
+    },
+    "benchmarks": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No price benchmarks collected for this region yet."
+      }
+    },
+    "tariffs": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No government tariffs collected for this region yet."
+      }
+    },
+    "transport": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No transport rules collected for this region yet."
+      }
+    },
+    "bus_routes": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No bus routes collected for this region yet."
+      }
+    },
+    "areas": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No areas collected for this region yet."
+      }
+    },
+    "accessibility": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No accessibility surveys collected for this region yet."
+      }
+    },
+    "barriers": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No barrier reports collected for this region yet."
+      }
+    },
+    "community": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No community reports collected for this region yet."
+      }
+    },
+    "climate": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No climate data collected for this region yet."
+      }
+    }
+  }
+}

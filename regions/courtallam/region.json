@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0.0",
+  "pack_version": "2026.12.25",
+  "id": "courtallam",
+  "name": "Courtallam",
+  "status": "live",
+  "kind": "city",
+  "state": "Tamil Nadu",
+  "district": "Tenkasi taluk",
+  "aliases": [
+    "courtallam"
+  ],
+  "timezone": "Asia/Kolkata",
+  "currency": "INR",
+  "languages": {
+    "spoken": [
+      "Tamil",
+      "English"
+    ],
+    "provenance": {
+      "source": "General knowledge",
+      "source_url": null,
+      "as_of": "2026-12-21",
+      "verification": "unverified",
+      "licence": null
+    }
+  },
+  "map": {
+    "center": {
+      "lat": 8.9342,
+      "lng": 77.2778
+    },
+    "zoom": 14,
+    "bounds": [
+      [
+        8.87,
+        77.168
+      ],
+      [
+        9.035,
+        77.371
+      ]
+    ],
+    "search_rect": {
+      "west": 77.168,
+      "south": 8.87,
+      "east": 77.371,
+      "north": 9.035
+    },
+    "provenance": {
+      "source": "Wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q1026773",
+      "as_of": "2026-12-21",
+      "verification": "unverified",
+      "licence": "CC0 1.0",
+      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window around the places, not an official boundary."
+    }
+  },
+  "labels": {},
+  "transport": {
+    "status": "not_known",
+    "provenance": {
+      "source": null,
+      "source_url": null,
+      "as_of": "2026-12-25",
+      "verification": "not_known",
+      "licence": null,
+      "note": "No ride, bus or auto prices collected for Courtallam yet: the app shows no estimates."
+    }
+  },
+  "booking": null,
+  "datasets": {
+    "places": {
+      "status": "available",
+      "location": "frontend:src/data/courtallamPlaces.js#places",
+      "provenance": {
+        "source": "Wikidata and OpenStreetMap (places, positions); Wikipedia (descriptions); Wikimedia Commons (photos)",
+        "source_url": "https://www.wikidata.org/",
+        "as_of": "2026-12-25",
+        "verification": "unverified",
+        "licence": "Wikidata CC0; OpenStreetMap ODbL; Wikipedia text CC BY-SA 4.0; photos credited per file",
+        "note": "11 places from scripts/region_pipeline.py. Each place links its source. Spend, access, hours and ratings are not known."
+      }
+    },
+    "facilities": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No facilities collected for this region yet."
+      }
+    },
+    "menus": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No menus collected for this region yet."
+      }
+    },
+    "benchmarks": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No price benchmarks collected for this region yet."
+      }
+    },
+    "tariffs": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No government tariffs collected for this region yet."
+      }
+    },
+    "transport": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No transport rules collected for this region yet."
+      }
+    },
+    "bus_routes": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No bus routes collected for this region yet."
+      }
+    },
+    "areas": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No areas collected for this region yet."
+      }
+    },
+    "accessibility": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No accessibility surveys collected for this region yet."
+      }
+    },
+    "barriers": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No barrier reports collected for this region yet."
+      }
+    },
+    "community": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No community reports collected for this region yet."
+      }
+    },
+    "climate": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No climate data collected for this region yet."
+      }
+    }
+  }
+}

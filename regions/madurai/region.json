@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0.0",
+  "pack_version": "2026.12.25",
+  "id": "madurai",
+  "name": "Madurai",
+  "status": "live",
+  "kind": "city",
+  "state": "Tamil Nadu",
+  "district": "Madurai district",
+  "aliases": [
+    "madurai"
+  ],
+  "timezone": "Asia/Kolkata",
+  "currency": "INR",
+  "languages": {
+    "spoken": [
+      "Tamil",
+      "English"
+    ],
+    "provenance": {
+      "source": "General knowledge",
+      "source_url": null,
+      "as_of": "2026-12-21",
+      "verification": "unverified",
+      "licence": null
+    }
+  },
+  "map": {
+    "center": {
+      "lat": 9.9197,
+      "lng": 78.1194
+    },
+    "zoom": 13,
+    "bounds": [
+      [
+        9.6697,
+        77.8694
+      ],
+      [
+        10.1697,
+        78.3694
+      ]
+    ],
+    "search_rect": {
+      "west": 77.8694,
+      "south": 9.6697,
+      "east": 78.3694,
+      "north": 10.1697
+    },
+    "provenance": {
+      "source": "Wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q228405",
+      "as_of": "2026-12-21",
+      "verification": "unverified",
+      "licence": "CC0 1.0",
+      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window around it, not an official boundary."
+    }
+  },
+  "labels": {},
+  "transport": {
+    "status": "not_known",
+    "provenance": {
+      "source": null,
+      "source_url": null,
+      "as_of": "2026-12-25",
+      "verification": "not_known",
+      "licence": null,
+      "note": "No ride, bus or auto prices collected for Madurai yet: the app shows no estimates."
+    }
+  },
+  "booking": null,
+  "datasets": {
+    "places": {
+      "status": "available",
+      "location": "frontend:src/data/maduraiPlaces.js#places",
+      "provenance": {
+        "source": "Wikidata (places and map positions); Wikipedia (descriptions); Wikimedia Commons (photos)",
+        "source_url": "https://www.wikidata.org/",
+        "as_of": "2026-12-25",
+        "verification": "unverified",
+        "licence": "Wikidata CC0; Wikipedia text CC BY-SA 4.0; photos credited per file",
+        "note": "27 places with a Wikipedia article within 25 km. Each place links its article. Spend, access and hours are not known."
+      }
+    },
+    "facilities": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No facilities collected for this region yet."
+      }
+    },
+    "menus": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No menus collected for this region yet."
+      }
+    },
+    "benchmarks": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No price benchmarks collected for this region yet."
+      }
+    },
+    "tariffs": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No government tariffs collected for this region yet."
+      }
+    },
+    "transport": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No transport rules collected for this region yet."
+      }
+    },
+    "bus_routes": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No bus routes collected for this region yet."
+      }
+    },
+    "areas": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No areas collected for this region yet."
+      }
+    },
+    "accessibility": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No accessibility surveys collected for this region yet."
+      }
+    },
+    "barriers": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No barrier reports collected for this region yet."
+      }
+    },
+    "community": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No community reports collected for this region yet."
+      }
+    },
+    "climate": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No climate data collected for this region yet."
+      }
+    }
+  }
+}

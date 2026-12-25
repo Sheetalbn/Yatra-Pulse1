@@ -45,3 +45,24 @@ export function formatDistance(distanceM) {
   if (!Number.isFinite(distanceM)) return 'N/A'
   return distanceM >= 1000 ? `${(distanceM / 1000).toFixed(1)} km` : `${Math.round(distanceM)} m`
 }
+
+/**
+ * Map clustering for dense areas (Improvements plan §4.2). Groups points whose screen positions
+ * fall within `cellPx` of a cluster's first point. Input: [{ id, x, y }] in screen pixels.
+ * Output: [{ ids, x, y }] where x/y is the mean position; single points come back as 1-id groups.
+ */
+export function clusterScreenPoints(points = [], cellPx = 48) {
+  const groups = []
+  for (const p of points) {
+    const g = groups.find((c) => Math.abs(c.x0 - p.x) <= cellPx && Math.abs(c.y0 - p.y) <= cellPx)
+    if (g) {
+      g.ids.push(p.id)
+      g.sx += p.x
+      g.sy += p.y
+    } else groups.push({ ids: [p.id], x0: p.x, y0: p.y, sx: p.x, sy: p.y })
+  }
+  return groups.map((g) => ({ ids: g.ids, x: g.sx / g.ids.length, y: g.sy / g.ids.length }))
+}
+
+/** Below this zoom, dense pins are grouped into numbered clusters. */
+export const CLUSTER_BELOW_ZOOM = 16

@@ -1,0 +1,423 @@
+{
+  "schema_version": "1.0.0",
+  "pack_version": "2026.12.21",
+  "id": "puducherry",
+  "name": "Puducherry",
+  "status": "live",
+  "kind": "union_territory",
+  "state": "Puducherry (Union Territory)",
+  "district": "Puducherry district",
+  "aliases": [
+    "puducherry",
+    "pondicherry",
+    "pondy"
+  ],
+  "timezone": "Asia/Kolkata",
+  "currency": "INR",
+  "languages": {
+    "spoken": [
+      "Tamil",
+      "French",
+      "English"
+    ],
+    "provenance": {
+      "source": "Yatra Pulse team",
+      "source_url": null,
+      "as_of": "2026-12-18",
+      "verification": "unverified",
+      "licence": null,
+      "note": "General knowledge; to be checked against an official source."
+    }
+  },
+  "map": {
+    "center": {
+      "lat": 11.9338,
+      "lng": 79.8342
+    },
+    "zoom": 15,
+    "bounds": [
+      [
+        11.8,
+        79.68
+      ],
+      [
+        12.06,
+        79.92
+      ]
+    ],
+    "search_rect": {
+      "west": 79.68,
+      "south": 11.8,
+      "east": 79.92,
+      "north": 12.06
+    },
+    "provenance": {
+      "source": "Yatra Pulse team",
+      "source_url": null,
+      "as_of": "2026-12-14",
+      "verification": "unverified",
+      "licence": null,
+      "note": "Pilot map area set by the team around the Promenade. Wikidata Q639421 gives 11.93, 79.83."
+    }
+  },
+  "labels": {
+    "discover_title": "Discover Puducherry",
+    "clock_place": "Puducherry",
+    "ask_scope": "Anywhere in Puducherry",
+    "sample_bill": "Or try a sample Puducherry bill",
+    "pilot_note": "Pilot city: Puducherry",
+    "fallback_area": "Puducherry",
+    "start_place": "Promenade"
+  },
+  "transport": {
+    "has_metro": false,
+    "metro_note": "Puducherry has no metro. The town bus is the closest option",
+    "town_bus_booking_note": "Town buses inside Puducherry don’t need booking. Get on and pay the conductor in cash.",
+    "fallback_bus_fare": {
+      "min": 8,
+      "max": 12
+    },
+    "scooter_day": {
+      "min": 300,
+      "max": 450
+    },
+    "ride_apps": [
+      {
+        "id": "rapido-bike",
+        "app": "Rapido",
+        "ride": "Bike taxi",
+        "cls": "bike",
+        "seats": 1,
+        "base": 20,
+        "perKm": 6,
+        "perMin": 0.5,
+        "minFare": 30,
+        "pickup": 4
+      },
+      {
+        "id": "uber-moto",
+        "app": "Uber",
+        "ride": "Moto",
+        "cls": "bike",
+        "seats": 1,
+        "base": 22,
+        "perKm": 6.5,
+        "perMin": 0.5,
+        "minFare": 30,
+        "pickup": 5
+      },
+      {
+        "id": "rapido-auto",
+        "app": "Rapido",
+        "ride": "Auto",
+        "cls": "auto",
+        "seats": 3,
+        "base": 30,
+        "perKm": 14,
+        "perMin": 1,
+        "minFare": 40,
+        "pickup": 5
+      },
+      {
+        "id": "uber-auto",
+        "app": "Uber",
+        "ride": "Auto",
+        "cls": "auto",
+        "seats": 3,
+        "base": 30,
+        "perKm": 15,
+        "perMin": 1,
+        "minFare": 45,
+        "pickup": 6
+      },
+      {
+        "id": "ola-auto",
+        "app": "Ola",
+        "ride": "Auto",
+        "cls": "auto",
+        "seats": 3,
+        "base": 35,
+        "perKm": 15,
+        "perMin": 1,
+        "minFare": 45,
+        "pickup": 6
+      },
+      {
+        "id": "rapido-cab",
+        "app": "Rapido",
+        "ride": "Cab Economy",
+        "cls": "cab",
+        "seats": 4,
+        "base": 55,
+        "perKm": 13,
+        "perMin": 1.5,
+        "minFare": 90,
+        "pickup": 8
+      },
+      {
+        "id": "uber-go",
+        "app": "Uber",
+        "ride": "Go",
+        "cls": "cab",
+        "seats": 4,
+        "base": 60,
+        "perKm": 15,
+        "perMin": 1.5,
+        "minFare": 100,
+        "pickup": 7
+      },
+      {
+        "id": "ola-mini",
+        "app": "Ola",
+        "ride": "Mini",
+        "cls": "cab",
+        "seats": 4,
+        "base": 60,
+        "perKm": 15,
+        "perMin": 1.5,
+        "minFare": 100,
+        "pickup": 8
+      },
+      {
+        "id": "uber-xl",
+        "app": "Uber",
+        "ride": "XL",
+        "cls": "suv",
+        "seats": 6,
+        "base": 90,
+        "perKm": 21,
+        "perMin": 2,
+        "minFare": 160,
+        "pickup": 10
+      },
+      {
+        "id": "ola-suv",
+        "app": "Ola",
+        "ride": "SUV",
+        "cls": "suv",
+        "seats": 6,
+        "base": 90,
+        "perKm": 20,
+        "perMin": 2,
+        "minFare": 150,
+        "pickup": 11
+      }
+    ],
+    "provenance": {
+      "source": "Yatra Pulse team",
+      "source_url": null,
+      "as_of": "2026-12-15",
+      "verification": "unverified",
+      "licence": null,
+      "note": "Team estimates used since v1.9. Not published by the ride apps; to be replaced by sourced figures (plan item 4)."
+    }
+  },
+  "booking": {
+    "trips": [
+      {
+        "id": "from-chennai",
+        "label": "Chennai → Puducherry",
+        "hint": "About 3½ hours by road, government and private buses through the day",
+        "links": [
+          {
+            "name": "redBus",
+            "note": "Compare times, seats & prices",
+            "url": "https://www.redbus.in/bus-tickets/chennai-to-pondicherry"
+          },
+          {
+            "name": "TNSTC / SETC",
+            "note": "Tamil Nadu government buses (official)",
+            "url": "https://www.tnstc.in"
+          }
+        ]
+      },
+      {
+        "id": "to-chennai",
+        "label": "Puducherry → Chennai",
+        "hint": "Buses leave from the Puducherry New Bus Stand (Maraimalai Adigal Salai)",
+        "links": [
+          {
+            "name": "redBus",
+            "note": "Compare times, seats & prices",
+            "url": "https://www.redbus.in/bus-tickets/pondicherry-to-chennai"
+          },
+          {
+            "name": "TNSTC / SETC",
+            "note": "Tamil Nadu government buses (official)",
+            "url": "https://www.tnstc.in"
+          }
+        ]
+      },
+      {
+        "id": "other",
+        "label": "Other cities (Bengaluru, Karaikal…)",
+        "hint": "PRTC is Puducherry’s own government bus company",
+        "links": [
+          {
+            "name": "redBus, all Puducherry buses",
+            "note": "Search any route to or from Puducherry",
+            "url": "https://www.redbus.in/buses/pondicherry-bus-tickets"
+          },
+          {
+            "name": "PRTC on redBus",
+            "note": "Puducherry Road Transport Corporation",
+            "url": "https://www.redbus.com/bus-travels/puducherry-road-transport-corporation-prtc"
+          },
+          {
+            "name": "PRTC on AbhiBus",
+            "note": "Official PRTC booking partner",
+            "url": "https://www.abhibus.com/operator/5917/prtc"
+          }
+        ]
+      }
+    ],
+    "provenance": {
+      "source": "Yatra Pulse team",
+      "source_url": null,
+      "as_of": "2026-12-16",
+      "verification": "community",
+      "licence": null,
+      "note": "Links checked by the team, Dec 2026. Prices and times are always shown on the linked sites."
+    }
+  },
+  "datasets": {
+    "places": {
+      "status": "available",
+      "location": "frontend:src/data/puducherrySeed.js#places",
+      "provenance": {
+        "source": "Yatra Pulse team",
+        "source_url": null,
+        "as_of": "2026-12-18",
+        "verification": "unverified",
+        "licence": null,
+        "note": "Team picks and photos; each place carries its own data_status."
+      }
+    },
+    "facilities": {
+      "status": "available",
+      "location": "frontend:src/data/puducherrySeed.js#facilities",
+      "provenance": {
+        "source": "Yatra Pulse team",
+        "source_url": null,
+        "as_of": "2026-12-18",
+        "verification": "sample",
+        "licence": null
+      }
+    },
+    "menus": {
+      "status": "available",
+      "location": "backend:puducherry_city_menus.json",
+      "source_label": "Puducherry restaurant menus (team backend, updated daily)",
+      "provenance": {
+        "source": "Public online menus (magicpin) via the team's daily collector",
+        "source_url": null,
+        "as_of": "2026-12-20",
+        "verification": "community",
+        "licence": null,
+        "note": "Collected daily; the source's terms still need a person's check."
+      }
+    },
+    "benchmarks": {
+      "status": "available",
+      "location": "frontend:src/data/puducherrySeed.js#benchmarks",
+      "provenance": {
+        "source": "Yatra Pulse team",
+        "source_url": null,
+        "as_of": "2026-12-18",
+        "verification": "unverified",
+        "licence": null,
+        "note": "Local price estimates with sample sizes; menu prices replace food rows when 3+ comparable prices exist."
+      }
+    },
+    "tariffs": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No government tariffs collected for this region yet."
+      }
+    },
+    "transport": {
+      "status": "available",
+      "location": "regions/puducherry/region.json#transport",
+      "provenance": {
+        "source": "Yatra Pulse team",
+        "source_url": null,
+        "as_of": "2026-12-15",
+        "verification": "unverified",
+        "licence": null
+      }
+    },
+    "bus_routes": {
+      "status": "available",
+      "location": "frontend:src/data/tripSeed.js#busRoutes",
+      "provenance": {
+        "source": "Yatra Pulse team",
+        "source_url": null,
+        "as_of": "2026-12-18",
+        "verification": "unverified",
+        "licence": null,
+        "note": "Route numbers to be checked at the bus stand."
+      }
+    },
+    "areas": {
+      "status": "available",
+      "location": "frontend:src/data/tripSeed.js#areas",
+      "provenance": {
+        "source": "Yatra Pulse team",
+        "source_url": null,
+        "as_of": "2026-12-18",
+        "verification": "unverified",
+        "licence": null
+      }
+    },
+    "accessibility": {
+      "status": "partial",
+      "location": "frontend:src/data/puducherrySeed.js#places.access",
+      "provenance": {
+        "source": "Yatra Pulse team",
+        "source_url": null,
+        "as_of": "2026-12-18",
+        "verification": "unverified",
+        "licence": null,
+        "note": "12 facts per place; unreported facts show Not known."
+      }
+    },
+    "barriers": {
+      "status": "sample",
+      "location": "frontend:src/state/routeStore.js#SAMPLE_BARRIERS",
+      "provenance": {
+        "source": "Yatra Pulse team",
+        "source_url": null,
+        "as_of": "2026-12-18",
+        "verification": "sample",
+        "licence": null
+      }
+    },
+    "community": {
+      "status": "available",
+      "location": "device+backend:/reports",
+      "provenance": {
+        "source": "Yatra Pulse team",
+        "source_url": null,
+        "as_of": "2026-12-18",
+        "verification": "community",
+        "licence": null
+      }
+    },
+    "climate": {
+      "status": "not_known",
+      "provenance": {
+        "source": null,
+        "source_url": null,
+        "as_of": "2026-12-21",
+        "verification": "not_known",
+        "licence": null,
+        "note": "No climate data collected for this region yet."
+      }
+    }
+  }
+}

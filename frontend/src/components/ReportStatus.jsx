@@ -59,13 +59,13 @@ export default function ReportStatus({ targetId, targetType, targetName, baseCou
       </div>
 
       {status.issues.length === 0 ? (
-        <p className="mt-1 text-sm text-slate-600">{baseCount ? 'Earlier reports are already reflected above.' : 'No reports yet. Seen a problem? Let others know.'}</p>
+        <p className="mt-1 text-sm text-slate-600">{baseCount ? 'Earlier reports are already reflected above.' : 'No reports yet.'}</p>
       ) : (
         <ul className="mt-2 space-y-2">
           {status.issues.map((i) => (
             <li key={i.issue}>
               <div className="mb-1 flex items-center justify-between gap-2 text-sm">
-                <span className="font-semibold text-slate-800">{ISSUE_LABEL[i.issue] || i.issue} · {i.count} report{i.count === 1 ? '' : 's'}</span>
+                <span className="font-semibold text-slate-800">{ISSUE_LABEL[i.issue] || i.issue}, {i.count} report{i.count === 1 ? '' : 's'}</span>
                 {i.verified ? (
                   <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700"><BadgeCheck size={14} aria-hidden />Verified, map updated</span>
                 ) : (
@@ -85,7 +85,7 @@ export default function ReportStatus({ targetId, targetType, targetName, baseCou
       {!compact && status.latest.length > 0 && (
         <ul className="mt-2 space-y-1 border-t border-slate-200 pt-2 text-xs text-slate-600">
           {status.latest.map((r) => (
-            <li key={r.id}>• {ISSUE_LABEL[r.issue]} · {timeAgo(r.created_at)}{r.note ? `: “${r.note}”` : ''}</li>
+            <li key={r.id}>{ISSUE_LABEL[r.issue]}, {timeAgo(r.created_at)}{r.note ? `: “${r.note}”` : ''}</li>
           ))}
         </ul>
       )}

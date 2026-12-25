@@ -18,6 +18,9 @@ import { applyReportsToFacilities, applyReportsToPlaces, summarizeReports, repor
 const PORT = Number(process.env.PORT || 8000)
 const MISSING = new Set((process.env.STUB_MISSING || '').split(',').filter(Boolean))
 const BROKEN = new Set((process.env.STUB_BROKEN || '').split(',').filter(Boolean))
+// Improvement 1 test: these endpoints answer 429 with Retry-After (seconds from STUB_RETRY_AFTER, default 3).
+const LIMITED = new Set((process.env.STUB_LIMITED || '').split(',').filter(Boolean))
+const RETRY_AFTER = String(process.env.STUB_RETRY_AFTER || '3')
 const reports = []
 const log = []
 
@@ -39,6 +42,8 @@ const live = () => ({ facilities: applyReportsToFacilities(facilities, reports),
 // ---- accounts (test-only, in memory) ----
 const users = new Map() // token -> user
 let seq = 0
+// One existing account (the app has no sign-up screen), used by the e2e sign-in step.
+users.set('tok-seed', { id: 'u0', name: 'Asha Test', email: 'asha@example.com', email_verified: false, phone: '', providers: [], has_password: true, password: 'travel-pondy-2026', prefs: {} })
 const publicUser = (u) => { const { password, pending_phone, ...rest } = u; return rest }
 const issue = (u) => { const token = `tok-${++seq}`; users.set(token, u); return { access_token: token, user: publicUser(u) } }
 const who = (req) => users.get(String(req.headers.authorization || '').replace(/^Bearer /, ''))
@@ -166,6 +171,10 @@ http.createServer(async (req, res) => {
     if (name !== '__log') log.push(`${req.method} ${url.pathname}`)
     if (MISSING.has(name)) return json(res, 404, { detail: 'Not Found' })
     if (BROKEN.has(name)) return json(res, 500, { detail: 'Internal Server Error' })
+    if (LIMITED.has(name)) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Access-Control-Expose-Headers': 'Retry-After', 'Retry-After': RETRY_AFTER })
+      return res.end(JSON.stringify({ detail: 'Too many requests', retry_after: Number(RETRY_AFTER) }))
+    }
     const out = fn(m, url.searchParams, body, raw, req)
     return Array.isArray(out) && typeof out[0] === 'number' ? json(res, out[0], out[1]) : json(res, 200, out)
   }

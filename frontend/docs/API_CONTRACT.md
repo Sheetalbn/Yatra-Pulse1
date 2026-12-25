@@ -1,3 +1,71 @@
+# API contract
+
+Two back ends, one rule each:
+
+- **Supabase** (Postgres + Auth + Realtime) owns everything that belongs to a person: profile, preferences, swipes,
+  saved places, trips, group sessions and votes, reports. The app talks to it with `@supabase/supabase-js` and the
+  **anon key only**; Row Level Security decides what each user may read or write.
+- **FastAPI** (Deepthi's backend, `backend/`) owns shared reference data and anything that needs a secret: places,
+  menus, price benchmarks, bill scanning, AI helpers, map-provider proxies. Every route is under `/api/`. Routes that act
+  for a user check the Supabase access token (`Authorization: Bearer <jwt>`, verified with the project's JWT secret).
+
+All new paths use the `/api/` prefix. The old unprefixed paths (`/places`, `/swipes`, `/me`...) are kept only by the
+test stub for backwards compatibility and are not used by new code.
+
+## Supabase tables (see `supabase/migrations/`)
+
+| Table | Key columns | Who can read | Who can write |
+|---|---|---|---|
+| `profiles` | `id` (= auth user), `display_name`, `home_town`, `prefs` jsonb | owner | owner |
+| `destinations` | `id` text, `region_id`, `category`, `name`, `lat`, `lng`, `data` jsonb | everyone | service role (seed / admin) |
+| `destination_images` | `destination_id`, `url`, `credit`, `licence` | everyone | service role |
+| `swipe_decisions` | `user_id`, `destination_id`, `decision` (`save`/`skip`), `client_id` (idempotency), `undone_at` | owner | owner (insert; undo = set `undone_at`) |
+| `saved_places` | `user_id`, `destination_id` | owner | owner |
+| `trips` | `id`, `user_id`, `title`, `start_date`, `days`, `from_place`, `region_id`, `budget` | owner, group members | owner |
+| `trip_items` | `trip_id`, `day`, `position`, `destination_id`, `start_minute`, `visit_minutes`, `kind` | via trip | via trip owner |
+| `group_sessions` | `id`, `code` (6 chars), `owner_id`, `region_id`, `status` | members | owner (create, close) |
+| `group_members` | `session_id`, `user_id`, `display_name` | members of the session | self (join, leave) |
+| `group_votes` | `session_id`, `user_id`, `destination_id`, `vote` | members | self |
+| `group_matches` (view) | destinations every member voted `save` on | members | — |
+| `reports` | `user_id`, `destination_id`, `kind`, `body` jsonb, `client_id` | owner; moderators | owner (insert) |
+| `price_observations` | `user_id`, `item`, `amount_inr`, `region_id`, `observed_at` | everyone (aggregates) | authenticated (insert) |
+
+RPC functions (security definer, schema `public`, each checks `auth.uid()` itself):
+
+- `record_swipe(destination_id text, decision text, client_id uuid) → swipe_decisions` — idempotent on `client_id`;
+  also adds/removes the saved place in the same transaction.
+- `undo_swipe(client_id uuid) → swipe_decisions` — marks the decision undone and reverses its saved-place effect.
+- `join_group(code text, display_name text) → group_sessions`.
+- `migrate_guest_data(payload jsonb) → int` — copies a guest's saved ids and swipes into the new account once.
+
+Realtime: clients subscribe to `group_votes` and `group_members` changes filtered by `session_id`.
+
+## FastAPI (`/api/...`)
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| GET | `/api/places/` | none | reference places |
+| GET | `/api/menus/{place_id}` | none | |
+| GET | `/api/pricing/benchmark?item=` | none | |
+| POST | `/api/scan-pay/analyze` | optional | bill photo → lines (AI reads the photo only) |
+| GET | `/api/eat/restaurants?city=` | none | flag `EAT_GUIDE_ENABLED` |
+| POST | `/api/suggest/reasons` | none | flag `SUGGEST_AI_ENABLED` |
+| GET | `/api/me/verify` | Supabase JWT | returns the user id the server sees (used to check the JWT setup) |
+
+## Client rules
+
+- Every mutation carries a `client_id` (UUID) so retries are idempotent.
+- Mutations go through the outbox: saved locally first, sent when online, retried with back-off, never dropped silently.
+- Reads are cancelled with `AbortController` when the screen changes.
+- Errors are shown with a retry button; sample data is used only in the explicit offline demo (`VITE_API_MODE=mock`).
+
+---
+
+# Existing endpoint reference (kept as it was)
+
+The section below is the contract the app used before the MVP work. New code follows the rules above; these endpoints
+stay documented because the FastAPI backend and the test stub still serve them.
+
 # Yatra Pulse — Frontend ⇄ FastAPI contract (v1)
 
 **For the backend developer.** This is exactly what the web frontend calls today (`src/api/client.js`).
@@ -313,3 +381,129 @@ calls them through `src/api/team.js` whenever the matching route above answers 4
 | Restaurants (map, Trip Plan) | `GET /api/places/` | Sheetal |
 | One restaurant's menu | `GET /api/menus/{place_id}` | Sheetal |
 | Connection check | `GET /health` | Sheetal |
+
+## Accessibility facts and offline reports (v1.18.0, proposed)
+
+From the Improvements & Implementation Plan §1.2–1.4 and §8. Until these routes exist the app keeps
+reports on the device and labels them "kept on this device only". Full table design: `docs/DATA_MODEL.md`.
+
+### Idempotency (all POSTs that create a report)
+
+The app sends `Idempotency-Key: <id>` and the same `id` in the body. It retries with the **same key**
+after a network error or when the device comes back online. The server must store the key and, on a
+repeat, return the first answer (200/201) without creating a second row. 404/405/501 tells the app the
+route isn't ready; it then stops retrying and keeps the item on the device.
+
+### Place and facility objects: optional `access_facts`
+
+```json
+"access_facts": [
+  { "key": "ramp", "value": "partial", "detail": "Ramp at side door, steep (about 1:8)",
+    "source_type": "team_survey", "observed_at": "2026-12-10T09:30:00Z", "verified_at": "2026-12-15T11:00:00Z",
+    "confirmations": 2, "disputes": 0 }
+]
+```
+
+- `key`: one of `step_free_entrance, ramp, door_width, parking_dropoff, lift, circulation, seating,
+  accessible_toilet, shade, visual_support, hearing_support, quiet_space`.
+- `value`: `yes | no | partial | unknown`. Leave a key out (or send `unknown`) when nobody has seen it.
+  **Never** send `no` for missing data.
+- `source_type`: `official | team_survey | community | estimate`. Never "certified".
+- The app works out freshness (Current, Needs reconfirmation, Outdated, Disputed, Unverified) and
+  confidence itself; the server may also send `status` and `expires_at`.
+- Without `access_facts` the app reads the older `accessibility` object and shows those facts as
+  "Team estimate", Unverified. A missing field stays unknown.
+
+### `POST /places/{place_id}/accessibility-reports`
+
+```json
+{ "id": "obs-promenade-beach-ramp-m4x2k1-ab12c", "place_id": "promenade-beach", "attribute": "ramp",
+  "value": "no", "kind": "change", "note": "Ramp blocked by a cart", "has_photo": false,
+  "observed_at": "2026-12-18T05:10:00Z", "submitted_at": "2026-12-18T05:10:00Z" }
+```
+
+`kind` is `confirm` (still true) or `change`. → `201 { "report": { …, "moderation": "pending" } }`.
+A `change` must not overwrite the published fact; it adds a dispute until moderated.
+
+### `GET /places/{place_id}/accessibility-reports?limit=20`
+
+→ reports newest first (for the fact's history list). Reporter shown only as "traveller".
+
+### `POST /reports` (existing)
+
+Now also sent with `Idempotency-Key`; the body `id` is the key.
+
+## Routes, place identity and corrections (v1.23.0, proposed)
+
+All three POSTs use the same idempotency key rule as accessibility reports. Until the backend has
+them, the app keeps the items on the device (outbox status `device_only`). Each needs a signed-in user;
+the server sets `reporter_id` from the token and ignores any value in the body.
+
+### `POST /route-observations`
+A barrier seen on a walking route. Never changes a place's facts.
+```json
+{ "id": "uuid (idempotency key)", "type": "steps|no_kerb_ramp|blocked_footpath|narrow|broken_surface|steep|flooding|no_footpath",
+  "lat": 11.9335, "lng": 79.8338, "note": "≤ 280 chars", "observed_at": "ISO-8601" }
+```
+`lat`/`lng` are rounded to 4 decimals (~11 m) by the app. → `201 { "id", "moderation": "pending" }`
+
+### `GET /route-observations?bbox=minLng,minLat,maxLng,maxLat`
+Accepted barriers in the box, newest first: `[{ id, type, lat, lng, note, observed_at }]`. No reporter ids.
+
+### `POST /places/{place_id}/corrections`
+```json
+{ "id": "uuid", "field": "name|address|location|hours|category|closed|duplicate", "value": "≤ 200 chars", "note": "≤ 280 chars" }
+```
+Goes to the moderation queue; the place changes only after a moderator accepts it. → `201 { "id", "moderation": "pending" }`
+
+### Place objects: optional `sources`
+`"sources": [{ "provider": "osm|geoapify|menu|yatra|user", "id": "provider's id", "name": "name in that source", "label": "attribution text" }]`.
+The app shows them under "Sources" and also merges duplicates itself (`src/utils/placeIdentity.js`); a backend
+that already returns one canonical place per real place with all its sources is preferred.
+
+## Menus, prices and AI (v1.24.0, team backend, live)
+
+Implemented in the team backend; full rules in the repo `README.md`.
+
+- `GET /api/pricing/benchmark?item=` adds `match_type` (`exact` | `family`), `sufficient`, `indicative`, `portion`,
+  `observed_from`, `observed_to`, `min_observed_inr`, `max_observed_inr`, `fair_max_inr`, `note`. `min_fair_inr`/`max_fair_inr`
+  are null below 3 comparable prices.
+- `POST /api/scan-pay/analyze` adds `currency`, `charges {items_total_inr, tax_inr, service_charge_inr, grand_total_inr, adds_up}`,
+  `review_status` (`auto_checked` | `needs_review`), `review_reasons[]`, `extraction {upload_id, extraction_version, prompt_version, model, extracted_at}`;
+  each item adds `sample_size`, `median_inr`, `indicative`, `portion`. 503 when the reader is busy.
+- `POST /api/menus/ingest` multipart `file` (PDF, JPEG, PNG, WebP, text), `place_id`, `source_type`, `usage_rights`, `source_url?`
+  → `{published, needs_review, rejected, items: [NormalizedMenuItem]}`. 10 per hour per IP.
+- `POST /api/menus/{place_id}/corrections` `{id, issue, item_name?, correct_price_inr?, note?, reporter_role}` → 201 `{id, review_status, duplicate}`. 20 per day per IP.
+- `POST /api/access/summary` `{place_id, attributes?, reports[]}` → `{summary, sentences[{text, report_ids, citations[{report_id, observed_at}]}], facts[], insufficient, method}`.
+
+## Eat guide (behind `EAT_GUIDE_ENABLED`, default off; 404 when off)
+
+- `GET /api/eat/restaurants?city=chennai&limit=20` → `{city, source_label: "IndiaRestros", source_url, status: ok|unavailable,
+  checked, left_out_without_menu, items: [{id, name, city, area, address, lat, lng, cuisines[], cost_for_two|null,
+  source_label, source_url, as_of, verification, dishes: [{name, price|null, veg|null, category}]}]}`. Only restaurants
+  with 3+ priced dishes. Cached 6 h (`INDIARESTROS_CACHE_TTL`). No phone numbers.
+- `GET /api/eat/dishes?q=dosa&city=chennai` → `{city, q, status, items: [{dish, price, veg, restaurant}]}`, cheapest first,
+  unpriced rows dropped.
+- Bad city or query: 422. IndiaRestros unreachable: `status: "unavailable"`, `items: []` (never another city's data).
+
+## Regions (Tamil Nadu item 1, behind `REGIONS_ENABLED`, default off)
+
+- `GET /api/regions/` → `{schema_version, updated_at, default_region: "puducherry", count, items: [{id, name, status:
+  live|planned, kind, district, state, pack_version, map: {center, zoom, bounds}, coverage: {<dataset>: verification}}]}`
+- `GET /api/regions/{id}` → the whole pack (`regions/<id>/region.json`). Both are 404 while the flag is off.
+- Optional `region` (query, or form field on `/api/scan-pay/analyze`) on `/api/places/`, `/api/menus/{place_id}`,
+  `/api/pricing/benchmark`. Absent or `puducherry`: the answer is byte-identical to before. A planned region:
+  `count: 0`, `items: []`, `verification: "not_known"`; the benchmark keeps its keys with every price `null`,
+  `sample_count: 0` and a note starting "Not known"; a scan compares against nothing. Never another region's data.
+  Unknown id, or any other region with the flag off: 404.
+
+## Rate limits (improvement 1, behind flags)
+
+Any endpoint may answer **429 Too Many Requests** when `RATE_LIMITS_ENABLED` is on (and the v1.24 per-route limits
+always): headers `Retry-After` (seconds), `X-RateLimit-Limit`, `X-RateLimit-Remaining`; body
+`{"detail": "...", "retry_after": 42, "limit": "3 per minute"}`. CORS must expose `Retry-After`.
+Successful answers carry `X-RateLimit-Limit` / `X-RateLimit-Remaining` when global limits are on.
+`GET /health/limits` → `{"global_limits": bool, "storage": "memory" | "redis"}`.
+
+App side (`VITE_FEATURE_RATE_LIMIT_UI=true`): one calm banner with a countdown, Try again held until the wait ends,
+reads never swap in sample data on a 429, reports made while limited are kept and sent by the outbox after `Retry-After`.

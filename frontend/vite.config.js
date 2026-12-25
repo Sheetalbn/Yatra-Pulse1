@@ -15,5 +15,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), tailwindcss()],
     base: './',
+    // Region packs live in the repo-root regions/ folder, one level above frontend/.
+    server: { fs: { allow: ['..'] } },
   }
 })

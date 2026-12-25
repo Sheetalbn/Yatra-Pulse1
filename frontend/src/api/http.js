@@ -10,17 +10,20 @@
 // Every call records where its data came from (live / sample / error), which the
 // "Data source" pill in the navbar shows, so sample data is never passed off as real.
 
-import { API_URL, API_MODE } from '../config/env.js'
+import { API_URL, API_MODE, FEATURES } from '../config/env.js'
+import { parseRetryAfter, noteRateLimit, waitText } from '../state/rateLimit.js'
 
 const TIMEOUT_MS = 8000
 const DOWN_RETRY_MS = 30000
 
 export class ApiError extends Error {
-  constructor(message, { status = 0, path = '', network = false } = {}) {
+  constructor(message, { status = 0, path = '', network = false, retryAfter = null } = {}) {
     super(message)
     this.status = status
     this.path = path
     this.network = network
+    this.retryAfter = retryAfter // seconds, on a 429 answer
+    this.rateLimited = status === 429
   }
 }
 
@@ -74,7 +77,7 @@ function authHeader() {
   }
 }
 
-export async function http(path, { method = 'GET', body, form, timeout = TIMEOUT_MS } = {}) {
+export async function http(path, { method = 'GET', body, form, timeout = TIMEOUT_MS, idempotencyKey } = {}) {
   const ctrl = new AbortController()
   const t = setTimeout(() => ctrl.abort(), timeout)
   let res
@@ -82,7 +85,7 @@ export async function http(path, { method = 'GET', body, form, timeout = TIMEOUT
     res = await fetch(`${API_URL}${path}`, {
       method,
       signal: ctrl.signal,
-      headers: { ...(form ? { Accept: 'application/json' } : { 'Content-Type': 'application/json', Accept: 'application/json' }), ...authHeader() },
+      headers: { ...(form ? { Accept: 'application/json' } : { 'Content-Type': 'application/json', Accept: 'application/json' }), ...authHeader(), ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}) },
       body: form || (body !== undefined ? JSON.stringify(body) : undefined),
     })
   } catch (e) {
@@ -96,6 +99,12 @@ export async function http(path, { method = 'GET', body, form, timeout = TIMEOUT
       const j = await res.json()
       detail = typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail ?? j)
     } catch { /* not JSON */ }
+    if (res.status === 429 && FEATURES.rateLimitUi) {
+      // Improvement 1: a calm message with the wait, instead of the server's text.
+      const wait = parseRetryAfter(res.headers.get('Retry-After'))
+      noteRateLimit(wait)
+      throw new ApiError(`Lots of requests right now. Please try again in ${waitText(wait)}.`, { status: 429, path, retryAfter: wait })
+    }
     throw new ApiError(detail || `Server error ${res.status}`, { status: res.status, path })
   }
   if (res.status === 204) return null
@@ -166,6 +175,11 @@ export async function withFallback(key, live, sample) {
     } else if (e.status >= 500) {
       // Server crashed: keep the app usable with sample data, but flag it clearly.
       mark(key, 'sample', `Backend error ${e.status}: ${e.message}`)
+    } else if (e.status === 429) {
+      // Rate limited: never swap in sample data silently; show the wait instead. With the friendly
+      // 429 state on, the server is busy, not broken, so the "Server problem" pill is left alone.
+      if (!FEATURES.rateLimitUi) mark(key, 'error', e.message)
+      throw e
     } else {
       // 400/401/403/409/422…: the backend answered and refused — show that to the user.
       mark(key, 'error', e.message)

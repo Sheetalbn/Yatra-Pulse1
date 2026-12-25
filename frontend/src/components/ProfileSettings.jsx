@@ -9,12 +9,15 @@ import {
 import {
   useSession, loadProfile, updateProfile, verifyPhone, changePassword, linkProvider, unlinkProvider, resizePhoto, deleteAccount, signOut, isEmail, normalizePhone,
 } from '../api/auth.js'
-import { socialConfigured, prepareGoogle, prepareFacebook } from '../api/social.js'
+import { socialConfigured, prepareGoogle } from '../api/social.js'
 import { useApp } from '../state/AppContext.jsx'
 import { NEEDS } from '../utils/needs.js'
 import { FOOD_TIERS } from '../utils/tripRules.js'
 import { SectionTitle, errorText } from './ui.jsx'
 import { THEMES, useTheme, setTheme } from '../state/theme.js'
+import AccessibilitySettings from './AccessibilitySettings.jsx'
+import { FEATURES } from '../config/env.js'
+import { getHomeTown, setHomeTown, TOWNS } from '../state/trip.js'
 
 const card = 'card-surface rounded-3xl bg-white p-5 sm:p-6'
 const input = 'mt-1 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-900 outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-300'
@@ -36,7 +39,7 @@ function useStatus() {
 
 function Status({ st }) {
   if (!st.kind) return null
-  if (st.kind === 'busy') return <p role="status" className="mt-3 flex items-center gap-2 text-sm text-slate-600"><Loader2 size={15} className="animate-spin" aria-hidden /> Saving…</p>
+  if (st.kind === 'busy') return <p role="status" className="mt-3 flex items-center gap-2 text-sm text-slate-600"><Loader2 size={15} className="animate-spin" aria-hidden /> Saving</p>
   if (st.kind === 'ok') return <p role="status" className="mt-3 flex items-center gap-2 text-sm font-semibold text-brand-700"><Check size={16} aria-hidden /> {st.text || 'Saved'}</p>
   if (st.kind === 'info') return <p role="status" className="mt-3 rounded-xl bg-gold-100 p-3 text-sm text-brand-900 ring-1 ring-gold-300">{st.text}</p>
   return <p role="alert" className="mt-3 rounded-xl bg-rose-50 p-3 text-sm text-[#8c2f39] ring-1 ring-rose-200">{st.text}</p>
@@ -59,7 +62,6 @@ export default function ProfileSettings() {
     if (!isUser) return
     loadProfile().catch(setLoadErr)
     prepareGoogle().catch(() => {})
-    prepareFacebook().catch(() => {})
   }, [isUser])
 
   if (!isUser) {
@@ -68,8 +70,13 @@ export default function ProfileSettings() {
         <SectionTitle icon={UserRound} title="Profile settings" />
         <div className={`${card} text-center`}>
           <p className="text-lg font-semibold text-brand-900">You’re exploring as a guest</p>
-          <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Create an account or sign in with Google or Facebook to keep your saved places, trip plans and preferences on every device.</p>
-          <button type="button" onClick={signOut} className={`${primary} mt-4`}>Sign in or create an account</button>
+          <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Sign in to keep your places and plans on every device.</p>
+          <button type="button" onClick={signOut} className={`${primary} mt-4`}>Sign in</button>
+        </div>
+        {FEATURES.tripSuggest && <GuestHomeTown />}
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <AccessibilitySettings />
+          <Appearance />
         </div>
       </div>
     )
@@ -93,6 +100,7 @@ export default function ProfileSettings() {
         <Contact user={user} sample={session.sample} />
         <SignInMethods user={user} sample={session.sample} />
         <Preferences user={user} />
+        <AccessibilitySettings />
         <Appearance />
         <DangerZone />
       </div>
@@ -218,8 +226,8 @@ function PersonalDetails({ user }) {
             </select>
           </label>
         </div>
-        <label className={`${label} block`}>Home city
-          <input aria-label="Home city" value={f.home_city} onChange={set('home_city')} placeholder="e.g. Chennai" autoComplete="address-level2" className={input} />
+        <label className={`${label} block`}>Home town (native place)
+          <input aria-label="Home town (native place)" value={f.home_city} onChange={set('home_city')} placeholder="e.g. Chennai" autoComplete="address-level2" className={input} />
         </label>
         <fieldset className="rounded-2xl bg-ivory/70 p-3 ring-1 ring-gold-200">
           <legend className="flex items-center gap-1.5 px-1 text-sm font-semibold text-slate-800"><LifeBuoy size={15} className="text-gold-600" aria-hidden /> Emergency contact</legend>
@@ -300,7 +308,7 @@ function Contact({ user, sample }) {
           </span>
           <button type="submit" disabled={(normalizePhone(phone) ?? phone) === user.phone} className={`${primary} mt-1`}>Save</button>
         </div>
-        <p className="mt-1 text-xs text-slate-500">Indian numbers get +91 automatically. Leave empty and save to remove it.</p>
+        <p className="mt-1 text-xs text-slate-500">+91 is added for Indian numbers. Clear it and save to remove.</p>
       </form>
 
       {awaitingCode && (
@@ -321,7 +329,6 @@ function Contact({ user, sample }) {
 
 const PROVIDERS = [
   { id: 'google', label: 'Google' },
-  { id: 'facebook', label: 'Facebook' },
 ]
 
 function SignInMethods({ user, sample }) {
@@ -353,7 +360,7 @@ function SignInMethods({ user, sample }) {
   }
 
   return (
-    <Section id="pf-signin" icon={ShieldCheck} title="Sign-in methods" hint="Connect Google or Facebook to sign in with one tap.">
+    <Section id="pf-signin" icon={ShieldCheck} title="Sign-in methods" hint="Connect Google to sign in with one tap.">
       <ul className="space-y-2">
         {PROVIDERS.map((p) => {
           const on = user.providers.includes(p.id)
@@ -500,7 +507,7 @@ function DangerZone() {
         <p className="flex items-center gap-2 font-semibold text-[#8c2f39]"><Trash2 size={16} aria-hidden /> Delete account</p>
         <p className="mt-1 text-sm text-slate-600">Removes your profile, saved places and trip plans. Your community reports stay, without your name. This can’t be undone.</p>
         {!open ? (
-          <button type="button" onClick={() => setOpen(true)} className="mt-3 min-h-11 rounded-xl px-4 text-sm font-bold text-[#8c2f39] ring-1 ring-rose-300 hover:bg-rose-50">Delete my account…</button>
+          <button type="button" onClick={() => setOpen(true)} className="mt-3 min-h-11 rounded-xl px-4 text-sm font-bold text-[#8c2f39] ring-1 ring-rose-300 hover:bg-rose-50">Delete my account</button>
         ) : (
           <form onSubmit={del} className="mt-3 flex flex-wrap gap-2">
             <input value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Type DELETE" aria-label="Type DELETE to confirm" className={`${input} max-w-[200px]`} />
@@ -511,5 +518,29 @@ function DangerZone() {
       </div>
       <Status st={st} />
     </Section>
+  )
+}
+
+/** Guests keep their home town on this device (accounts keep it in Personal details). */
+function GuestHomeTown() {
+  const [town, setTown] = useState(getHomeTown())
+  const [msg, setMsg] = useState('')
+  const save = async (e) => {
+    e.preventDefault()
+    await setHomeTown(town)
+    setMsg(town.trim() ? 'Home town saved on this device.' : 'Home town cleared.')
+  }
+  return (
+    <form onSubmit={save} aria-label="Home town" className={`${card} mt-4`}>
+      <label htmlFor="guest-home" className="block text-sm font-semibold text-brand-900">Home town (native place)</label>
+      <p className="text-xs text-slate-600">The starting point of every trip you plan.</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <input id="guest-home" list="guest-home-towns" value={town} onChange={(e) => { setTown(e.target.value); setMsg('') }} placeholder="e.g. Chennai"
+          className="min-h-11 min-w-0 flex-1 rounded-xl bg-ivory px-3 ring-1 ring-gold-200 focus:outline-none focus:ring-2 focus:ring-brand-600" />
+        <datalist id="guest-home-towns">{TOWNS.map((t) => <option key={t} value={t} />)}</datalist>
+        <button type="submit" className={primary}>Save</button>
+      </div>
+      {msg && <p role="status" className="mt-2 text-sm font-semibold text-emerald-800">{msg}</p>}
+    </form>
   )
 }

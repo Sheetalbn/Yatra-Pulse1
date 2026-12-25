@@ -1,29 +1,19 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Navigation, Heart, MapPin, Trash2, Toilet, Droplets, Sun, AlertTriangle, Compass, Wallet, ShieldCheck } from 'lucide-react'
+import { Navigation, Heart, MapPin, Trash2, Toilet, Droplets, Sun, AlertTriangle, Compass, Route } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { getSavedPlaces, getFacilities } from '../api/client.js'
 import { comfortScore, placeMeetsProfile } from '../utils/mobilityRules.js'
-import { needsLabel, isStandard, hasNeed } from '../utils/needs.js'
+import { isStandard } from '../utils/needs.js'
 import { walkDistance, formatWalk } from '../utils/geo.js'
-import { SectionTitle, DataBadge, inr, spendLabel, CATEGORY_LABEL, ErrorState, LoadingState, errorText, EmeraldPanel } from './ui.jsx'
+import { SectionTitle, DataBadge, placeSpend, CATEGORY_LABEL, ErrorState, LoadingState, errorText, EmeraldPanel } from './ui.jsx'
 import { CATEGORY_ICON } from './SwipeCard.jsx'
 import ReportHistory from './ReportHistory.jsx'
-import { History } from 'lucide-react'
+import { History, Clock3, WifiOff } from 'lucide-react'
+import { useRecentPlaces, clearRecent } from '../state/placeMemory.js'
+import { VALUE_LABEL, FRESHNESS } from '../utils/accessFacts.js'
 import { usePlacePhoto } from '../api/photos.js'
-
-function ScoreRing({ score }) {
-  const r = 42
-  const c = 2 * Math.PI * r
-  const color = score >= 75 ? '#059669' : score >= 45 ? '#d97706' : '#dc2626'
-  return (
-    <svg viewBox="0 0 100 100" className="h-28 w-28 shrink-0" role="img" aria-label={`Comfort Score ${score} out of 100`}>
-      <circle cx="50" cy="50" r={r} fill="none" stroke="#e2e8f0" strokeWidth="10" />
-      <circle cx="50" cy="50" r={r} fill="none" stroke={color} strokeWidth="10" strokeLinecap="round"
-        strokeDasharray={c} strokeDashoffset={c - (c * score) / 100} transform="rotate(-90 50 50)" />
-      <text x="50" y="50" textAnchor="middle" dominantBaseline="central" className="fill-slate-900" fontSize="26" fontWeight="800">{score}</text>
-    </svg>
-  )
-}
+import DayPlanner from './DayPlanner.jsx'
+import { FEATURES } from '../config/env.js'
 
 function TripView() {
   const { savedIds, toggleSave, profile, focusFacilityOnMap, setActiveTab, userLocation, announce, reportsVersion } = useApp()
@@ -47,22 +37,22 @@ function TripView() {
   }, [savedIds, reportsVersion, dataVersion, tries])
 
   const comfort = useMemo(() => (places ? comfortScore(places, facilities, profile) : null), [places, facilities, profile])
-  const totals = useMemo(
-    () => (places || []).reduce((t, p) => ({ min: t.min + (p.est_spend_inr?.min || 0), max: t.max + (p.est_spend_inr?.max || 0) }), { min: 0, max: 0 }),
-    [places],
-  )
-  const presetLabel = needsLabel(profile)
 
   if (error) return <ErrorState title="Couldn't load your saved trip" message={errorText(error)} onRetry={() => setTries((t) => t + 1)} />
-  if (!places) return <LoadingState label="Loading your trip…" />
+  if (!places) return <LoadingState label="Loading your trip" />
 
   if (!places.length) {
     return (
       <div>
         <SectionTitle icon={Heart} title="Saved trip" />
-        <EmeraldPanel Icon={Heart} title="Nothing saved yet" className="min-h-[62vh]"
-          action={<button type="button" onClick={() => setActiveTab('discover')} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold-500 px-6 font-semibold text-brand-900"><Compass size={18} aria-hidden /> Start discovering</button>}>
-          Swipe right on places you love. Your trip appears here with a Comfort Score, total budget and the nearest toilets and water at every stop.
+        <EmeraldPanel Icon={Heart} title="Nothing saved yet" className="min-h-80"
+          action={(
+            <div className="flex flex-wrap justify-center gap-2">
+              <button type="button" onClick={() => setActiveTab('discover')} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold-500 px-6 font-semibold text-brand-900"><Compass size={18} aria-hidden /> Start discovering</button>
+              <button type="button" onClick={() => setActiveTab('plan')} className="inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold text-gold-100 ring-1 ring-gold-200/30 hover:bg-white/10"><Route size={18} aria-hidden /> Plan a trip</button>
+            </div>
+          )}>
+          Swipe right on places you like. They show here with nearby toilets and water.
         </EmeraldPanel>
       </div>
     )
@@ -72,25 +62,7 @@ function TripView() {
 
   return (
     <div>
-      <SectionTitle icon={Heart} title="Saved trip" subtitle={`${places.length} stop${places.length === 1 ? '' : 's'} · scored for ${presetLabel}`} />
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <section className="card-surface flex items-center gap-4 rounded-3xl bg-white p-5 ring-1 ring-slate-200">
-          <ScoreRing score={comfort.score} />
-          <div>
-            <h2 className="flex items-center gap-1.5 text-lg font-bold text-slate-900"><ShieldCheck size={20} className="text-brand-700" aria-hidden />Comfort Score</h2>
-            <p className="mt-1 text-sm text-slate-600">How many stops have a working {hasNeed(profile, 'wheelchair') ? 'accessible ' : ''}toilet and drinking water within 5 min, plus shade or a rest spot nearby.</p>
-          </div>
-        </section>
-        <section className="card-surface flex items-center gap-4 rounded-3xl bg-white p-5 ring-1 ring-slate-200">
-          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-800"><Wallet size={30} aria-hidden /></span>
-          <div>
-            <h2 className="text-lg font-bold text-slate-900">Estimated spend</h2>
-            <p className="text-2xl font-black text-slate-900">{inr(totals.min)} to {inr(totals.max)}</p>
-            <p className="text-xs text-slate-500">Estimated cost at your stops. Travel isn’t included.</p>
-          </div>
-        </section>
-      </div>
+      <SectionTitle icon={Heart} title="Saved trip" subtitle={`${places.length} stop${places.length === 1 ? '' : 's'}`} />
 
       {comfort.weakest.length > 0 && (
         <section className="mt-4 rounded-3xl bg-amber-50 p-4 ring-1 ring-amber-200">
@@ -108,6 +80,8 @@ function TripView() {
         </section>
       )}
 
+      {FEATURES.dayPlan && <DayPlanner places={places} />}
+
       <ol className="mt-4 space-y-3">
         {places.map((p, i) => {
           const s = stopById[p.id]
@@ -119,9 +93,9 @@ function TripView() {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-bold text-slate-900">{p.name}</h3>
-                  <DataBadge status={p.data_status} compact />
+                  <DataBadge status={p.data_status} compact hideVerified />
                 </div>
-                <p className="text-sm text-slate-600">{CATEGORY_LABEL[p.category]} · {spendLabel(p.est_spend_inr)} · {formatWalk(walkDistance(userLocation, p), profile)} from you</p>
+                <p className="text-sm text-slate-600">{p.stay_type || p.collections?.[0] || CATEGORY_LABEL[p.category]}, {placeSpend(p)}, {formatWalk(walkDistance(userLocation, p), profile)} from you</p>
                 {p.community_closed && <p className="mt-1 text-sm font-semibold text-rose-700">⚠ Reported closed by the community</p>}
                 {p.report_count > 0 && !p.community_closed && <p className="mt-1 text-xs text-slate-600">{p.report_count} community report{p.report_count === 1 ? '' : 's'} pending</p>}
                 {!isStandard(profile) && !fit.ok && <p className="mt-1 text-sm font-medium text-rose-700">⚠ {fit.reason}</p>}
@@ -157,8 +131,8 @@ export default function SavedItinerary() {
   const { savedView, setSavedView } = useApp()
   return (
     <div>
-      <div role="tablist" aria-label="Saved" className="mb-4 grid max-w-md grid-cols-2 gap-1 rounded-2xl bg-slate-200/70 p-1">
-        {[{ id: 'trip', label: 'My trip', Icon: Heart }, { id: 'history', label: 'Report history', Icon: History }].map(({ id, label, Icon }) => (
+      <div role="tablist" aria-label="Saved" className="mb-4 grid max-w-xl grid-cols-3 gap-1 rounded-2xl bg-slate-200/70 p-1">
+        {[{ id: 'trip', label: 'My trip', Icon: Heart }, { id: 'recent', label: 'Recently viewed', Icon: Clock3 }, { id: 'history', label: 'Report history', Icon: History }].map(({ id, label, Icon }) => (
           <button key={id} role="tab" type="button" aria-selected={savedView === id} onClick={() => setSavedView(id)}
             className={`flex min-h-12 items-center justify-center gap-2 rounded-xl text-sm font-bold ${savedView === id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`}>
             <Icon size={18} aria-hidden /> {label}
@@ -170,7 +144,7 @@ export default function SavedItinerary() {
           <SectionTitle icon={History} title="Report history" />
           <ReportHistory />
         </>
-      ) : <TripView />}
+      ) : savedView === 'recent' ? <RecentView /> : <TripView />}
     </div>
   )
 }
@@ -187,6 +161,50 @@ function SavedThumb({ place, Icon, n }) {
         <Icon size={15} aria-label={CATEGORY_LABEL[place.category]} />
       </span>
       <span className="absolute bottom-1.5 left-1.5 grid h-6 min-w-6 place-items-center rounded-full bg-gold-500 px-1.5 text-[11px] font-bold text-brand-900" aria-label={`Stop ${n}`}>{n}</span>
+    </div>
+  )
+}
+
+/** Places opened on the map, with the accessibility facts as they were then. Works offline (§4.2). */
+function RecentView() {
+  const recent = useRecentPlaces()
+  const { focusFacilityOnMap } = useApp()
+  return (
+    <div>
+      <SectionTitle icon={Clock3} title="Recently viewed" subtitle="The last 20 places you opened on the map. Works offline." />
+      {!recent.length ? (
+        <p className="rounded-3xl bg-white p-6 text-slate-700 ring-1 ring-slate-200">Nothing yet. Open a place on the map.</p>
+      ) : (
+        <>
+          <ul className="space-y-2.5" data-testid="recent-places">
+            {recent.map((r) => {
+              const known = r.facts.filter((f) => f.value !== 'unknown')
+              return (
+                <li key={r.id} className="card-surface rounded-3xl bg-white p-4 ring-1 ring-slate-200">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-slate-900">{r.name}</h3>
+                      {r.address && <p className="text-sm text-slate-600">{r.address}{r.location_approx ? ' (approximate)' : ''}</p>}
+                      <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500"><WifiOff size={12} aria-hidden /> Facts as of {new Date(r.viewed_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
+                    </div>
+                    <button type="button" onClick={() => focusFacilityOnMap(r.id)} className="inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-brand-800 ring-1 ring-slate-300"><MapPin size={16} aria-hidden /> Map</button>
+                  </div>
+                  {known.length ? (
+                    <ul className="mt-2 flex flex-wrap gap-1.5 text-xs">
+                      {known.map((f) => (
+                        <li key={f.key} className={`rounded-full px-2 py-0.5 font-semibold ${f.value === 'yes' ? 'bg-emerald-50 text-emerald-800' : f.value === 'no' ? 'bg-rose-50 text-rose-800' : 'bg-amber-50 text-amber-900'}`}>
+                          {f.label}: {VALUE_LABEL[f.value]}{f.status && f.status !== 'current' ? ` (${FRESHNESS[f.status]?.label.toLowerCase()})` : ''}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : <p className="mt-2 text-sm text-slate-600">No accessibility facts were known for this place.</p>}
+                </li>
+              )
+            })}
+          </ul>
+          <button type="button" onClick={clearRecent} className="mt-3 inline-flex min-h-12 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-slate-700 ring-1 ring-slate-300"><Trash2 size={16} aria-hidden /> Clear this list</button>
+        </>
+      )}
     </div>
   )
 }

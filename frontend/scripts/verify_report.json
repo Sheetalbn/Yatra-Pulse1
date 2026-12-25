@@ -1,0 +1,3101 @@
+[
+ {
+  "id": "ch-san-thome-basilica",
+  "region": "chennai",
+  "name": "San Thome Basilica",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 2.5",
+  "failed": []
+ },
+ {
+  "id": "ch-fort-st-george",
+  "region": "chennai",
+  "name": "Fort St. George",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ch-marina-beach",
+  "region": "chennai",
+  "name": "Marina Beach",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 2.5",
+  "failed": []
+ },
+ {
+  "id": "ch-guindy-national-park",
+  "region": "chennai",
+  "name": "Guindy National Park",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.2 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "ch-kapaleeshwarar-temple",
+  "region": "chennai",
+  "name": "Kapaleeshwarar Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 2.0",
+  "failed": []
+ },
+ {
+  "id": "ch-madras-observatory",
+  "region": "chennai",
+  "name": "Madras Observatory",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ch-parthasarathy-temple",
+  "region": "chennai",
+  "name": "Parthasarathy Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ch-government-museum-chennai",
+  "region": "chennai",
+  "name": "Government Museum, Chennai",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ch-puzhal-lake",
+  "region": "chennai",
+  "name": "Puzhal Lake",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ch-thousand-lights-mosque",
+  "region": "chennai",
+  "name": "Thousand Lights Mosque",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 2.0",
+  "failed": []
+ },
+ {
+  "id": "ch-st-marys-church-chennai",
+  "region": "chennai",
+  "name": "St. Mary's Church, Chennai",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ch-armenian-church-chennai",
+  "region": "chennai",
+  "name": "Armenian Church, Chennai",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ch-triplicane-big-mosque",
+  "region": "chennai",
+  "name": "Triplicane Big Mosque",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ch-hafiz-ahmad-khan-mosque",
+  "region": "chennai",
+  "name": "Hafiz Ahmad Khan Mosque",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ch-st-georges-cathedral",
+  "region": "chennai",
+  "name": "St. George's Cathedral",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ch-marundeeswarar-temple",
+  "region": "chennai",
+  "name": "Marundeeswarar Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ch-iskcon-temple-chennai",
+  "region": "chennai",
+  "name": "ISKCON Temple Chennai",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ch-kalikambal-temple",
+  "region": "chennai",
+  "name": "Kalikambal Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ch-masjid-o-anwari",
+  "region": "chennai",
+  "name": "Masjid-o-Anwari",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "ch-triumph-of-labour",
+  "region": "chennai",
+  "name": "Triumph of Labour",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ch-dharma-kidangu-mosque",
+  "region": "chennai",
+  "name": "Dharma Kidangu Mosque",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "ch-bahram-jung-mosque",
+  "region": "chennai",
+  "name": "Bahram Jung Mosque",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": []
+ },
+ {
+  "id": "ch-thyagaraja-temple-tiruvottiyur",
+  "region": "chennai",
+  "name": "Thyagaraja Temple, Tiruvottiyur",
+  "verified": true,
+  "position": "matches the Wikipedia article (1.2 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ch-anna-centenary-library",
+  "region": "chennai",
+  "name": "Anna Centenary Library",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ch-edward-elliots-beach",
+  "region": "chennai",
+  "name": "Edward Elliot's Beach",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "ch-connemara-public-library",
+  "region": "chennai",
+  "name": "Connemara Public Library",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ch-chetput-lake",
+  "region": "chennai",
+  "name": "Chetput Lake",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ch-adyar-library",
+  "region": "chennai",
+  "name": "Adyar Library",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "ch-birla-planetarium",
+  "region": "chennai",
+  "name": "Birla Planetarium",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "cb-gass-forest-museum",
+  "region": "coimbatore",
+  "name": "Gass Forest Museum",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "cb-maruthamalai-marudhachalamurthy-temple",
+  "region": "coimbatore",
+  "name": "Maruthamalai Marudhachalamurthy Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "cb-athar-jamad-masjid",
+  "region": "coimbatore",
+  "name": "Athar Jamad Masjid",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "cb-arulmigu-koniamman-temple",
+  "region": "coimbatore",
+  "name": "Arulmigu Koniamman Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.4 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "cb-kottaimedu-mosque",
+  "region": "coimbatore",
+  "name": "Kottaimedu Mosque",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "cb-perur-pateeswarar-temple",
+  "region": "coimbatore",
+  "name": "Perur Pateeswarar Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "cb-ukkadam-lake",
+  "region": "coimbatore",
+  "name": "Ukkadam Lake",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "cb-eachanari-vinayagar-temple",
+  "region": "coimbatore",
+  "name": "Eachanari Vinayagar Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "cb-singanallur-lake",
+  "region": "coimbatore",
+  "name": "Singanallur Lake",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "cb-voc-park-and-zoo",
+  "region": "coimbatore",
+  "name": "VOC park and zoo",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 3.0",
+  "failed": []
+ },
+ {
+  "id": "cb-valankulam-lake",
+  "region": "coimbatore",
+  "name": "Valankulam Lake",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "cb-gedee-car-museum",
+  "region": "coimbatore",
+  "name": "Gedee Car Museum",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "cb-theneeswarar-temple",
+  "region": "coimbatore",
+  "name": "Theneeswarar Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "cb-vellalore-lake",
+  "region": "coimbatore",
+  "name": "Vellalore Lake",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "cb-tamil-nadu-police-museum",
+  "region": "coimbatore",
+  "name": "Tamil Nadu Police Museum",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (coimbatore.nic.in) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "cb-manikoondu",
+  "region": "coimbatore",
+  "name": "Manikoondu (Town Hall Clock Tower)",
+  "verified": false,
+  "position": "matches the Wikipedia article 'Victoria Town Hall, Coimbatore' (0.2 km)",
+  "text": "source page not reachable",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "text"
+  ]
+ },
+ {
+  "id": "cb-nehru-stadium",
+  "region": "coimbatore",
+  "name": "Nehru Stadium",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Jawaharlal Nehru Stadium (Coimbatore)' (0.0 km)",
+  "text": "the source page (www.ccmc.gov.in) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "cb-brookefields-mall",
+  "region": "coimbatore",
+  "name": "Brookefields Mall",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Brookefields Mall' (0.1 km)",
+  "text": "the source page (www.brookefields.com) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "cb-government-museum-coimbatore",
+  "region": "coimbatore",
+  "name": "Government Museum, Coimbatore",
+  "verified": true,
+  "position": "checked by hand: three geotagged Commons photos 'Government Museum, Coimbatore July 2022' (one shows its signboard) within 400 m of the Wikidata pin",
+  "text": "the source page (coimbatore.nic.in) names the place",
+  "photo": "Commons file, CC0",
+  "failed": []
+ },
+ {
+  "id": "cb-gandhi-park",
+  "region": "coimbatore",
+  "name": "Gandhi Park",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (coimbatore.nic.in) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "cb-bharathi-park",
+  "region": "coimbatore",
+  "name": "Bharathi Park",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page does not name the place",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "cb-lakshmi-mills-junction",
+  "region": "coimbatore",
+  "name": "Lakshmi Mills Junction",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page does not name the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "cb-puliakulam-vinayagar-temple",
+  "region": "coimbatore",
+  "name": "Puliakulam Vinayagar Temple",
+  "verified": true,
+  "position": "checked by hand: Wikidata Q12977683 (Puliyakulam Vinayagar Temple Coimbatore) is 20 m from the OpenStreetMap pin",
+  "text": "the source page (www.incredibleindia.gov.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "cb-tnau-insect-museum",
+  "region": "coimbatore",
+  "name": "TNAU Insect Museum",
+  "verified": true,
+  "position": "17 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "the source page (tnau.ac.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "cb-tnau-botanical-garden",
+  "region": "coimbatore",
+  "name": "TNAU Botanical Garden",
+  "verified": true,
+  "position": "17 geotagged Commons photos of it taken here (nearest 0.2 km)",
+  "text": "the source page (coimbatore.nic.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "cb-fun-republic-mall",
+  "region": "coimbatore",
+  "name": "Fun Republic Mall",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Fun Republic Mall (Coimbatore)' (0.0 km)",
+  "text": "the source page (www.incredibleindia.gov.in) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "cb-mahatma-gandhi-memorial-podanur",
+  "region": "coimbatore",
+  "name": "Mahatma Gandhi Memorial, Podanur",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (coimbatore.nic.in) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "cb-thandu-mariamman-temple",
+  "region": "coimbatore",
+  "name": "Thandu Mariamman Temple",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page does not name the place",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "cb-st-michaels-cathedral-coimbatore",
+  "region": "coimbatore",
+  "name": "St. Michael's Cathedral, Coimbatore",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page does not name the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "cb-saradambal-temple",
+  "region": "coimbatore",
+  "name": "Saradambal Temple",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page does not name the place",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "cb-kamatchi-amman-temple",
+  "region": "coimbatore",
+  "name": "Kamatchi Amman Temple",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page does not name the place",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "cb-st-antonys-church-puliakulam",
+  "region": "coimbatore",
+  "name": "St. Antony's Church, Puliakulam",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (www.ccmc.gov.in) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "cb-saibaba-temple",
+  "region": "coimbatore",
+  "name": "Saibaba Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Saibaba Colony Bus Terminus' (0.3 km)",
+  "text": "the source page (www.ccmc.gov.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "cb-immanuel-church-coimbatore",
+  "region": "coimbatore",
+  "name": "Immanuel Church, Coimbatore",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page does not name the place",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "ct-kasi-viswanathar-temple-tenkasi",
+  "region": "courtallam",
+  "name": "Kasi Viswanathar temple, Tenkasi",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ct-thirukutralam",
+  "region": "courtallam",
+  "name": "Thirukutralam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ct-coutrallam-falls",
+  "region": "courtallam",
+  "name": "Coutrallam Falls",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.3 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ct-thirumalaikoil",
+  "region": "courtallam",
+  "name": "Thirumalaikoil",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "ct-valivalam-manathunainathar-temple",
+  "region": "courtallam",
+  "name": "Valivalam Manathunainathar Temple",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "ct-aintharuvi",
+  "region": "courtallam",
+  "name": "Aintharuvi",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ct-ayikudi-balasubramanya-swami-temple",
+  "region": "courtallam",
+  "name": "Ayikudi Balasubramanya Swami Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "ct-tiger-falls",
+  "region": "courtallam",
+  "name": "Tiger falls",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "ct-old-falls-courtallam",
+  "region": "courtallam",
+  "name": "Old Falls, Courtallam",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "ct-five-falls",
+  "region": "courtallam",
+  "name": "Five Falls",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "ct-rajathottam-view-point",
+  "region": "courtallam",
+  "name": "Rajathottam view Point",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "kk-vivekananda-rock-memorial",
+  "region": "kanyakumari",
+  "name": "Vivekananda Rock Memorial",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "kk-kanyakumari-lighthouse",
+  "region": "kanyakumari",
+  "name": "Kanyakumari Lighthouse",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "kk-our-lady-of-ransom-church",
+  "region": "kanyakumari",
+  "name": "Our Lady of Ransom Church",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "kk-gandhi-mandapam",
+  "region": "kanyakumari",
+  "name": "Gandhi Mandapam",
+  "verified": true,
+  "position": "matches OpenStreetMap (1.0 km)",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kk-kamarajar-mani-mandapam",
+  "region": "kanyakumari",
+  "name": "Kamarajar Mani Mandapam",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "kk-kumari-amman-temple",
+  "region": "kanyakumari",
+  "name": "Kumari Amman Temple",
+  "verified": true,
+  "position": "checked by hand: OpenStreetMap way 104700736 (Kumari Temple) is 30 m from the Wikidata pin",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kk-triveni-sangam",
+  "region": "kanyakumari",
+  "name": "Triveni Sangam",
+  "verified": true,
+  "position": "6 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC0",
+  "failed": []
+ },
+ {
+  "id": "kk-thiruvalluvar-statue",
+  "region": "kanyakumari",
+  "name": "Thiruvalluvar Statue",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "kk-sunset-point",
+  "region": "kanyakumari",
+  "name": "Sunset Point",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "kk-vattakottai-fort",
+  "region": "kanyakumari",
+  "name": "Vattakottai Fort",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "kk-swamithope-pathi",
+  "region": "kanyakumari",
+  "name": "Swamithope Pathi",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.9 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kk-thanumalayan-temple",
+  "region": "kanyakumari",
+  "name": "Thanumalayan Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kk-sanguthurai-beach",
+  "region": "kanyakumari",
+  "name": "Sanguthurai Beach",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "kk-st-francis-xaviers-cathedral-kottar",
+  "region": "kanyakumari",
+  "name": "St. Francis Xavier's Cathedral, Kottar",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "short note; the linked Wikipedia article is about this place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "kk-nagaraja-temple-nagercoil",
+  "region": "kanyakumari",
+  "name": "Nagaraja Temple, Nagercoil",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "kk-vattaparai-falls",
+  "region": "kanyakumari",
+  "name": "Vattaparai Falls",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "short note; the linked Wikipedia article is about this place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "kk-udayagiri-fort",
+  "region": "kanyakumari",
+  "name": "Udayagiri Fort",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kk-padmanabhapuram-palace",
+  "region": "kanyakumari",
+  "name": "Padmanabhapuram Palace",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kk-mathur-aqueduct",
+  "region": "kanyakumari",
+  "name": "Mathur Aqueduct",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "kk-chitharal-jain-monuments",
+  "region": "kanyakumari",
+  "name": "Chitharal Jain Monuments",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kk-thirparappu-falls",
+  "region": "kanyakumari",
+  "name": "Thirparappu Falls",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Thirparappu' (0.0 km)",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": []
+ },
+ {
+  "id": "kd-kodaikanal-lake",
+  "region": "kodaikanal",
+  "name": "Kodaikanal Lake",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.1 km)",
+  "text": "the source page (www.tnurbantree.tn.gov.in) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kd-bryant-park",
+  "region": "kodaikanal",
+  "name": "Bryant Park",
+  "verified": true,
+  "position": "2 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "the source page (www.tnurbantree.tn.gov.in) names the place",
+  "photo": "Commons file, CC BY 3.0",
+  "failed": []
+ },
+ {
+  "id": "kd-coakers-walk",
+  "region": "kodaikanal",
+  "name": "Coaker's Walk",
+  "verified": true,
+  "position": "17 geotagged Commons photos of it taken here (nearest 0.2 km)",
+  "text": "the source page (www.tnurbantree.tn.gov.in) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kd-green-valley-view",
+  "region": "kodaikanal",
+  "name": "Green Valley View",
+  "verified": true,
+  "position": "3 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (www.tnurbantree.tn.gov.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "kd-dolphins-nose",
+  "region": "kodaikanal",
+  "name": "Dolphin's Nose",
+  "verified": true,
+  "position": "checked by hand: geotagged Commons photos 'Dolphin Nose, Kodaikanal' (30 m) and 'Kodaikanal mountain dolphin pint' (360 m)",
+  "text": "the source page (www.tamilnadutourism.com) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kd-silver-cascade-falls",
+  "region": "kodaikanal",
+  "name": "Silver Cascade Falls",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "checked by hand: the Kodaikanal municipality page (tnurbantree.tn.gov.in) lists 'Silver Cascade' (read by hand; it does not answer scripts)",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kd-pillar-rocks",
+  "region": "kodaikanal",
+  "name": "Pillar Rocks",
+  "verified": true,
+  "position": "10 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (kodaikanalwildlifesanctuary.com) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kd-pine-forest",
+  "region": "kodaikanal",
+  "name": "Pine Forest",
+  "verified": true,
+  "position": "3 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "the source page (kodaikanalwildlifesanctuary.com) names the place",
+  "failed": []
+ },
+ {
+  "id": "kd-guna-caves",
+  "region": "kodaikanal",
+  "name": "Guna Caves (Devil's Kitchen)",
+  "verified": true,
+  "position": "3 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "the source page (kodaikanalwildlifesanctuary.com) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kd-moir-point",
+  "region": "kodaikanal",
+  "name": "Moir Point",
+  "verified": true,
+  "position": "12 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (kodaikanalwildlifesanctuary.com) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kd-pambar-falls",
+  "region": "kodaikanal",
+  "name": "Pambar Falls (Liril Falls)",
+  "verified": false,
+  "position": "the pin is approximate",
+  "text": "the source page does not name the place",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "kd-bear-shola-falls",
+  "region": "kodaikanal",
+  "name": "Bear Shola Falls",
+  "verified": true,
+  "position": "9 geotagged Commons photos of it taken here (nearest 1.5 km)",
+  "text": "the source page (www.tnurbantree.tn.gov.in) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "kd-upper-lake-view",
+  "region": "kodaikanal",
+  "name": "Upper Lake View",
+  "verified": true,
+  "position": "3 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "checked by hand: the Kodaikanal municipality page (tnurbantree.tn.gov.in) lists 'Upper Lake View' (read by hand)",
+  "failed": []
+ },
+ {
+  "id": "kd-shenbaganur-museum-of-natural-history",
+  "region": "kodaikanal",
+  "name": "Shenbaganur Museum of Natural History",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.2 km)",
+  "text": "checked by hand: the Kodaikanal municipality page (tnurbantree.tn.gov.in) lists 'Shenbaganur Museum' (read by hand)",
+  "failed": []
+ },
+ {
+  "id": "kd-vattakanal",
+  "region": "kodaikanal",
+  "name": "Vattakanal",
+  "verified": false,
+  "position": "3 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "the source page does not name the place",
+  "failed": [
+   "text"
+  ]
+ },
+ {
+  "id": "kd-kodaikanal-solar-observatory",
+  "region": "kodaikanal",
+  "name": "Kodaikanal Solar Observatory",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.5",
+  "failed": []
+ },
+ {
+  "id": "kd-fairy-falls",
+  "region": "kodaikanal",
+  "name": "Fairy Falls",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "source page not reachable",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "kd-chettiar-park",
+  "region": "kodaikanal",
+  "name": "Chettiar Park",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (www.tnurbantree.tn.gov.in) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "kd-kurinji-andavar-temple",
+  "region": "kodaikanal",
+  "name": "Kurinji Andavar Temple",
+  "verified": true,
+  "position": "2 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "checked by hand: the Kodaikanal municipality page (tnurbantree.tn.gov.in) lists 'Arulmigu Kurunji Andavar Temple' (read by hand)",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kd-silent-valley-view",
+  "region": "kodaikanal",
+  "name": "Silent Valley View",
+  "verified": true,
+  "position": "14 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "checked by hand: the Kodaikanal municipality page (tnurbantree.tn.gov.in) lists 'Silent Valley View' (read by hand)",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kd-poombarai-village",
+  "region": "kodaikanal",
+  "name": "Poombarai Village",
+  "verified": false,
+  "position": "matches the Wikipedia article 'Poombarai' (0.2 km)",
+  "text": "the source page does not name the place",
+  "photo": "Commons file, CC0",
+  "failed": [
+   "text"
+  ]
+ },
+ {
+  "id": "kd-berijam-lake",
+  "region": "kodaikanal",
+  "name": "Berijam Lake",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.4 km)",
+  "text": "the source page (kodaikanalwildlifesanctuary.com) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "kd-perumal-peak",
+  "region": "kodaikanal",
+  "name": "Perumal Peak",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (www.tamilnadutourism.com) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "kd-mannavanur-lake",
+  "region": "kodaikanal",
+  "name": "Mannavanur Lake",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Sheep Research Center (Mannavanur)' (1.0 km)",
+  "text": "the source page (kodaikanalwildlifesanctuary.com) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "md-meenakshi-temple",
+  "region": "madurai",
+  "name": "Meenakshi Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 4.0",
+  "failed": []
+ },
+ {
+  "id": "md-thirumalai-nayakkar-mahal",
+  "region": "madurai",
+  "name": "Thirumalai Nayakkar Mahal",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "md-kazimar-big-mosque",
+  "region": "madurai",
+  "name": "Kazimar Big Mosque",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "md-sungam-mosque",
+  "region": "madurai",
+  "name": "Sungam Mosque",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "md-st-marys-cathedral-madurai",
+  "region": "madurai",
+  "name": "St. Mary's Cathedral, Madurai",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "md-thiru-aappanoor",
+  "region": "madurai",
+  "name": "Thiru Aappanoor",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "md-goripalayam-mosque",
+  "region": "madurai",
+  "name": "Goripalayam Mosque",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "md-tamukkam-palace",
+  "region": "madurai",
+  "name": "Tamukkam Palace",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "md-gandhi-memorial-museum",
+  "region": "madurai",
+  "name": "Gandhi Memorial Museum",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC0",
+  "failed": []
+ },
+ {
+  "id": "md-koodal-azhagar-temple",
+  "region": "madurai",
+  "name": "Koodal Azhagar Temple",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "md-prasanna-venkatachalapathy-temple-tallakulam",
+  "region": "madurai",
+  "name": "Prasanna Venkatachalapathy Temple, Tallakulam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "md-kovalanpottal",
+  "region": "madurai",
+  "name": "Kovalanpottal",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "md-vandiyur-mariamman-temple",
+  "region": "madurai",
+  "name": "Vandiyur Mariamman Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "md-sri-pandi-muneeswarar-temple",
+  "region": "madurai",
+  "name": "Sri Pandi Muneeswarar Temple (Pandi Kovil)",
+  "verified": true,
+  "position": "checked by hand: OpenStreetMap node 12496025402 (Arulmigu Sri Pandi Muneeswaran Temple) is 40 m from the Wikidata pin",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "md-subramaniya-swamy-temple-thiruparankundram",
+  "region": "madurai",
+  "name": "Subramaniya Swamy Temple, Thiruparankundram",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "md-thirupparankundram-rock-cut-cave-and-inscription",
+  "region": "madurai",
+  "name": "Thirupparankundram Rock-cut Cave and Inscription",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "md-thiruparankundram-dargah",
+  "region": "madurai",
+  "name": "Thiruparankundram Dargah",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "md-samanar-hills",
+  "region": "madurai",
+  "name": "Samanar Hills",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.3 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "md-narasingam-yoga-narasimha-perumal-temple",
+  "region": "madurai",
+  "name": "Narasingam Yoga Narasimha Perumal Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "md-keeladi-excavation-site",
+  "region": "madurai",
+  "name": "Keeladi excavation site",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "md-yanaimalai",
+  "region": "madurai",
+  "name": "Yanaimalai",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.4 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "md-thirumohoor-kalamegaperumal-temple",
+  "region": "madurai",
+  "name": "Thirumohoor Kalamegaperumal Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "md-athisayam",
+  "region": "madurai",
+  "name": "Athisayam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "md-pushpavaneswarar-temple",
+  "region": "madurai",
+  "name": "Pushpavaneswarar temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "md-shri-pathirakali-mariamman-temple",
+  "region": "madurai",
+  "name": "Shri Pathirakali Mariamman Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "md-kallazhagar-temple",
+  "region": "madurai",
+  "name": "Kallazhagar Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "md-pazhamudircholai-murugan-temple",
+  "region": "madurai",
+  "name": "Pazhamudircholai Murugan Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "mb-shore-temple",
+  "region": "mahabalipuram",
+  "name": "Shore Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Shore Temple' (0.1 km)",
+  "text": "the source page (www.laurewanders.com) names the place",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": []
+ },
+ {
+  "id": "mb-pancha-rathas",
+  "region": "mahabalipuram",
+  "name": "Pancha Rathas",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Pancha Rathas' (0.0 km)",
+  "text": "the source page (www.laurewanders.com) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "mb-arjunas-penance",
+  "region": "mahabalipuram",
+  "name": "Arjuna's Penance",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Arjuna Ratha' (1.0 km)",
+  "text": "the source page (www.laurewanders.com) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "mb-krishnas-butterball",
+  "region": "mahabalipuram",
+  "name": "Krishna's Butterball",
+  "verified": true,
+  "position": "matches the Wikipedia article \"Krishna's Butterball\" (0.0 km)",
+  "text": "the source page (www.laurewanders.com) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "mb-krishna-mandapam",
+  "region": "mahabalipuram",
+  "name": "Krishna Mandapam",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Krishna Mandapam, Mahabalipuram' (0.1 km)",
+  "text": "the source page (www.trawell.in) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "mb-varaha-cave-temple",
+  "region": "mahabalipuram",
+  "name": "Varaha Cave Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Varaha Cave Temple' (0.7 km)",
+  "text": "the source page (www.laurewanders.com) names the place",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": []
+ },
+ {
+  "id": "mb-mahishasuramardini-cave",
+  "region": "mahabalipuram",
+  "name": "Mahishasuramardini Cave",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "source page not reachable",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "mb-lighthouse",
+  "region": "mahabalipuram",
+  "name": "Lighthouse",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (www.veenaworld.com) names the place",
+  "photo": "Commons file, CC BY 4.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-mahabalipuram-beach",
+  "region": "mahabalipuram",
+  "name": "Mahabalipuram Beach",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (www.trawell.in) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-ganesha-ratha",
+  "region": "mahabalipuram",
+  "name": "Ganesha Ratha",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Ganesha Ratha' (0.0 km)",
+  "text": "the source page (www.indiancolumbusheritage.com) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "mb-india-seashell-museum",
+  "region": "mahabalipuram",
+  "name": "India Seashell Museum",
+  "verified": true,
+  "position": "10 geotagged Commons photos of it taken here (nearest 0.2 km)",
+  "text": "checked by hand: the MakeMyTrip Mahabalipuram page names the India Seashell Museum (read by hand)",
+  "failed": []
+ },
+ {
+  "id": "mb-mukunda-nayanar-temple",
+  "region": "mahabalipuram",
+  "name": "Mukunda Nayanar Temple",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "source page not reachable",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "mb-valayankuttai-ratha",
+  "region": "mahabalipuram",
+  "name": "Valayankuttai Ratha",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Ganesha Ratha' (0.6 km)",
+  "text": "the source page (puratattva.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "mb-pidari-rathas",
+  "region": "mahabalipuram",
+  "name": "Pidari Rathas",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Pancha Rathas' (1.3 km)",
+  "text": "the source page (veludharan.blogspot.com) names the place",
+  "failed": []
+ },
+ {
+  "id": "mb-adi-varaha-cave-temple",
+  "region": "mahabalipuram",
+  "name": "Adi Varaha Cave Temple",
+  "verified": false,
+  "position": "the pin is approximate",
+  "text": "the source page (adyartimes.in) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-koneri-cave-temple",
+  "region": "mahabalipuram",
+  "name": "Koneri Cave Temple",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "source page not reachable",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "mb-ramanuja-mandapam",
+  "region": "mahabalipuram",
+  "name": "Ramanuja Mandapam",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Krishna Mandapam, Mahabalipuram' (0.0 km)",
+  "text": "the source page (www.indiancolumbusheritage.com) names the place",
+  "failed": []
+ },
+ {
+  "id": "mb-dharmaraja-mandapam",
+  "region": "mahabalipuram",
+  "name": "Dharmaraja Mandapam",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Krishna Mandapam, Mahabalipuram' (0.2 km)",
+  "text": "the source page (www.indiancolumbusheritage.com) names the place",
+  "failed": []
+ },
+ {
+  "id": "mb-gopis-churn",
+  "region": "mahabalipuram",
+  "name": "Gopi's Churn",
+  "verified": false,
+  "position": "the pin is approximate",
+  "text": "the source page (www.travellingcamera.com) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-iswara-temple-hillock",
+  "region": "mahabalipuram",
+  "name": "Iswara Temple hillock",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (www.travellingcamera.com) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-tiger-cave",
+  "region": "mahabalipuram",
+  "name": "Tiger Cave",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Tiger Cave (India)' (1.3 km)",
+  "text": "the source page (www.veenaworld.com) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "mb-atiranachanda-cave-temple",
+  "region": "mahabalipuram",
+  "name": "Atiranachanda Cave Temple",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (www.indiancolumbusheritage.com) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-subramanya-temple-remains",
+  "region": "mahabalipuram",
+  "name": "Subramanya Temple remains",
+  "verified": false,
+  "position": "the pin is approximate",
+  "text": "the source page (discoverindiasite.wordpress.com) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-kadambadi-village",
+  "region": "mahabalipuram",
+  "name": "Kadambadi village",
+  "verified": false,
+  "position": "the pin is approximate",
+  "text": "source page not reachable",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "mb-mudaliarkuppam-backwaters",
+  "region": "mahabalipuram",
+  "name": "Mudaliarkuppam backwaters",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "source page not reachable",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "mb-sadras-dutch-fort",
+  "region": "mahabalipuram",
+  "name": "Sadras Dutch Fort",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (myholidayhappiness.com) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-alamparai-fort",
+  "region": "mahabalipuram",
+  "name": "Alamparai Fort",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "the source page (www.bizreviews.in) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "mb-crocodile-bank",
+  "region": "mahabalipuram",
+  "name": "Crocodile Bank",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.1 km)",
+  "text": "the source page (www.bizreviews.in) names the place",
+  "photo": "Commons file, CC BY 3.0",
+  "failed": []
+ },
+ {
+  "id": "mb-dakshinachitra",
+  "region": "mahabalipuram",
+  "name": "DakshinaChitra",
+  "verified": true,
+  "position": "75 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (www.veenaworld.com) names the place",
+  "failed": []
+ },
+ {
+  "id": "mb-covelong-kovalam-beach",
+  "region": "mahabalipuram",
+  "name": "Covelong (Kovalam) Beach",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Covelong' (0.2 km)",
+  "text": "the source page (www.trawell.in) names the place",
+  "photo": "Commons file, CC BY 3.0",
+  "failed": []
+ },
+ {
+  "id": "mb-trimurti-cave",
+  "region": "mahabalipuram",
+  "name": "Trimurti Cave",
+  "verified": true,
+  "position": "12 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (www.trawell.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "mb-sculpture-museum",
+  "region": "mahabalipuram",
+  "name": "Sculpture Museum",
+  "verified": false,
+  "position": "the pin is approximate",
+  "text": "the source page (www.trawell.in) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-sthala-sayana-perumal-temple",
+  "region": "mahabalipuram",
+  "name": "Sthala Sayana Perumal Temple",
+  "verified": true,
+  "position": "12 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (indiancolumbus.blogspot.com) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "mb-draupadis-bath",
+  "region": "mahabalipuram",
+  "name": "Draupadi's Bath",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "source page not reachable",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "mb-dharmarajas-throne",
+  "region": "mahabalipuram",
+  "name": "Dharmaraja's Throne",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "source page not reachable",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "mb-rayar-gopuram",
+  "region": "mahabalipuram",
+  "name": "Rayar Gopuram",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "source page not reachable",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "mb-kodikkal-mandapam",
+  "region": "mahabalipuram",
+  "name": "Kodikkal Mandapam",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Krishna Mandapam, Mahabalipuram' (0.3 km)",
+  "text": "the source page (www.trawell.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "mb-maritime-heritage-museum",
+  "region": "mahabalipuram",
+  "name": "Maritime Heritage Museum",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (www.trawell.in) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-elephant-monkey-and-peacock-rock",
+  "region": "mahabalipuram",
+  "name": "Elephant, monkey and peacock rock",
+  "verified": false,
+  "position": "the pin is approximate",
+  "text": "the source page (wanderingheritager.blogspot.com) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-monkey-group-sculpture",
+  "region": "mahabalipuram",
+  "name": "Monkey group sculpture",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (richardarunachala.wordpress.com) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-unfinished-arjunas-penance-relief",
+  "region": "mahabalipuram",
+  "name": "Unfinished Arjuna's Penance relief",
+  "verified": true,
+  "position": "7 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "the source page (www.scribd.com) names the place",
+  "failed": []
+ },
+ {
+  "id": "mb-dolotsava-mandapam",
+  "region": "mahabalipuram",
+  "name": "Dolotsava Mandapam",
+  "verified": false,
+  "position": "6 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "source page not reachable",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "text"
+  ]
+ },
+ {
+  "id": "mb-sculpture-college-and-carving-workshops",
+  "region": "mahabalipuram",
+  "name": "Sculpture college and carving workshops",
+  "verified": false,
+  "position": "the pin is approximate",
+  "text": "the source page (www.scribd.com) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-thirukazhukundram-temple",
+  "region": "mahabalipuram",
+  "name": "Thirukazhukundram temple",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.5 km)",
+  "text": "the source page (www.trawell.in) names the place",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": []
+ },
+ {
+  "id": "mb-nithya-kalyana-perumal-temple-thiruvidandai",
+  "region": "mahabalipuram",
+  "name": "Nithya Kalyana Perumal Temple, Thiruvidandai",
+  "verified": true,
+  "position": "2 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "the source page (en.wikipedia.org) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "mb-muttukadu-backwaters",
+  "region": "mahabalipuram",
+  "name": "Muttukadu backwaters",
+  "verified": true,
+  "position": "33 geotagged Commons photos of it taken here (nearest 0.2 km)",
+  "text": "the source page (www.trawell.in) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "mb-kalpakkam-shoreline",
+  "region": "mahabalipuram",
+  "name": "Kalpakkam shoreline",
+  "verified": false,
+  "position": "the pin is approximate",
+  "text": "the source page (myholidayhappiness.com) names the place",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-vedanthangal-bird-sanctuary",
+  "region": "mahabalipuram",
+  "name": "Vedanthangal Bird Sanctuary",
+  "verified": true,
+  "position": "65 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (www.trawell.in) names the place",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "mb-vgp-golden-beach",
+  "region": "mahabalipuram",
+  "name": "VGP Golden Beach",
+  "verified": false,
+  "position": "the pin is approximate",
+  "text": "the source page (www.trawell.in) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-eri-katha-ramar-temple",
+  "region": "mahabalipuram",
+  "name": "Eri Katha Ramar Temple",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (www.trawell.in) names the place",
+  "photo": "Commons file, Public domain",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "mb-kanchipuram",
+  "region": "mahabalipuram",
+  "name": "Kanchipuram",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.7 km)",
+  "text": "the source page (www.trawell.in) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "ot-government-botanical-garden",
+  "region": "ooty",
+  "name": "Government Botanical Garden",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ot-ooty-lake",
+  "region": "ooty",
+  "name": "Ooty Lake",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "ot-thread-garden",
+  "region": "ooty",
+  "name": "Thread Garden",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "ot-toda-mund-toda-settlement-heritage",
+  "region": "ooty",
+  "name": "Toda Mund / Toda settlement heritage",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page does not name the place",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "ot-st-stephens-church-udhagamandalam",
+  "region": "ooty",
+  "name": "St. Stephen's Church, Udhagamandalam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "ot-government-rose-garden",
+  "region": "ooty",
+  "name": "Government Rose Garden",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ot-the-fernhills-palace-ooty",
+  "region": "ooty",
+  "name": "The Fernhills Palace, Ooty",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "ot-stone-house-ooty",
+  "region": "ooty",
+  "name": "Stone House, Ooty",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ot-tea-museum",
+  "region": "ooty",
+  "name": "Tea Museum",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "ot-ketti-valley-view-point",
+  "region": "ooty",
+  "name": "Ketti Valley View Point",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page does not name the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "ot-doddabetta",
+  "region": "ooty",
+  "name": "Doddabetta",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "ot-pine-forest",
+  "region": "ooty",
+  "name": "Pine Forest",
+  "verified": false,
+  "position": "5 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page does not name the place",
+  "failed": [
+   "text"
+  ]
+ },
+ {
+  "id": "ot-kamaraj-sagar-dam",
+  "region": "ooty",
+  "name": "Kamaraj Sagar Dam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ot-kalhatty-falls",
+  "region": "ooty",
+  "name": "Kalhatty Falls",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.2 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "ot-pykara",
+  "region": "ooty",
+  "name": "Pykara",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC0",
+  "failed": []
+ },
+ {
+  "id": "ot-emerald-lake-ooty",
+  "region": "ooty",
+  "name": "Emerald Lake, Ooty",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "ot-nilgiri-mountain-railway",
+  "region": "ooty",
+  "name": "Nilgiri Mountain Railway",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.5",
+  "failed": []
+ },
+ {
+  "id": "ot-sims-park-coonoor",
+  "region": "ooty",
+  "name": "Sim's Park, Coonoor",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "ot-avalanche-lake-nilgiris",
+  "region": "ooty",
+  "name": "Avalanche Lake, Nilgiris",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": []
+ },
+ {
+  "id": "ot-lambs-rock",
+  "region": "ooty",
+  "name": "Lamb's Rock",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "ot-catherine-falls",
+  "region": "ooty",
+  "name": "Catherine Falls",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "ot-dolphins-nose-coonoor",
+  "region": "ooty",
+  "name": "Dolphin's Nose, Coonoor",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "ot-kinnakorai-village",
+  "region": "ooty",
+  "name": "Kinnakorai Village",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Kinnakorai' (0.7 km)",
+  "text": "the source page (www.tamilnadutourism.com) names the place",
+  "failed": []
+ },
+ {
+  "id": "ot-needle-rock-view-point",
+  "region": "ooty",
+  "name": "Needle Rock View Point",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "ot-upper-bhavani-lake-viewpoint",
+  "region": "ooty",
+  "name": "Upper Bhavani Lake / Viewpoint",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page does not name the place",
+  "failed": [
+   "position",
+   "text"
+  ]
+ },
+ {
+  "id": "ot-mukurthi-national-park",
+  "region": "ooty",
+  "name": "Mukurthi National Park",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "ot-mudumalai-national-park",
+  "region": "ooty",
+  "name": "Mudumalai National Park",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "rm-ramanathaswamy-temple",
+  "region": "rameswaram",
+  "name": "Ramanathaswamy Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "rm-lakshmana-theertham",
+  "region": "rameswaram",
+  "name": "Lakshmana Theertham",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "rm-house-of-kalam",
+  "region": "rameswaram",
+  "name": "House of Kalam",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "rm-gurudwara-guru-nanak-dham",
+  "region": "rameswaram",
+  "name": "Gurudwara Guru Nanak Dham",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "still the opening of the Wikipedia article",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "rm-agni-tirtham",
+  "region": "rameswaram",
+  "name": "Agni Tirtham",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "rm-gandhamadhana-parvatham",
+  "region": "rameswaram",
+  "name": "Gandhamadhana Parvatham",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "rm-jada-theertham",
+  "region": "rameswaram",
+  "name": "Jada Theertham",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "rm-apj-abdul-kalam-memorial",
+  "region": "rameswaram",
+  "name": "Dr. A.P.J. Abdul Kalam Memorial",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "rm-villoondi-theertham",
+  "region": "rameswaram",
+  "name": "Villoondi Theertham",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "rm-kothandaramaswamy-temple",
+  "region": "rameswaram",
+  "name": "Kothandaramaswamy Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "rm-pamban-lighthouse",
+  "region": "rameswaram",
+  "name": "Pamban Lighthouse",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "rm-dhanushkodi-beach",
+  "region": "rameswaram",
+  "name": "Dhanushkodi Beach",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "rm-new-pamban-bridge",
+  "region": "rameswaram",
+  "name": "New Pamban Bridge",
+  "verified": false,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "no longer matches the Wikipedia article",
+  "failed": [
+   "text"
+  ]
+ },
+ {
+  "id": "rm-pamban-bridge",
+  "region": "rameswaram",
+  "name": "Pamban Bridge",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.2 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "rm-dhanushkodi-railway-station",
+  "region": "rameswaram",
+  "name": "Dhanushkodi railway station",
+  "verified": true,
+  "position": "24 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "rm-dhanushkodi",
+  "region": "rameswaram",
+  "name": "Dhanushkodi",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "rm-arichal-munai",
+  "region": "rameswaram",
+  "name": "Arichal Munai",
+  "verified": true,
+  "position": "checked by hand: Wikidata Q133031487 (Arichal Munai) is 10 m from the OpenStreetMap pin",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-servarayan-hills",
+  "region": "yercaud",
+  "name": "Servarayan Hills",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-kiliyur-falls",
+  "region": "yercaud",
+  "name": "Kiliyur Falls",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": []
+ },
+ {
+  "id": "yc-holy-trinity-church-yercaud",
+  "region": "yercaud",
+  "name": "Holy Trinity Church, Yercaud",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "yc-yercaud-lake",
+  "region": "yercaud",
+  "name": "Yercaud Lake",
+  "verified": true,
+  "position": "checked by hand: geotagged Commons photos by three photographers within 160 m: 'Boat House at Yercaud Lake', 'Yercaud lake,tamilnadu - panoramio', 'Indian pond heron-6-yercaud lake'",
+  "text": "the source page (salem.nic.in) names the place",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "yc-anna-park",
+  "region": "yercaud",
+  "name": "Anna Park",
+  "verified": true,
+  "position": "42 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (salem.nic.in) names the place",
+  "photo": "Commons file, CC BY 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-servarayan-temple",
+  "region": "yercaud",
+  "name": "Servarayan Temple",
+  "verified": true,
+  "position": "checked by hand: OpenStreetMap node 4229411192 (chevarayan temple), mapped separately, is 30 m away; over ten geotagged 'Shervaroyan temple' Commons photos within 30 m",
+  "text": "the source page (salem.nic.in) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-rose-garden-yercaud",
+  "region": "yercaud",
+  "name": "Rose Garden, Yercaud",
+  "verified": true,
+  "position": "15 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (salem.nic.in) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-seritourism-centre-silk-farm",
+  "region": "yercaud",
+  "name": "Seritourism Centre & Silk Farm",
+  "verified": true,
+  "position": "14 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (tnsericulture.tn.gov.in) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-ladys-seat",
+  "region": "yercaud",
+  "name": "Lady's Seat",
+  "verified": true,
+  "position": "59 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-salem-view",
+  "region": "yercaud",
+  "name": "Salem view",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "yc-pagoda-point",
+  "region": "yercaud",
+  "name": "Pagoda Point",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "yc-manjakuttai-view-point",
+  "region": "yercaud",
+  "name": "Manjakuttai view point",
+  "verified": true,
+  "position": "50 geotagged Commons photos of it taken here (nearest 0.7 km)",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": []
+ },
+ {
+  "id": "yc-manjakuttai-sunrise-view-point",
+  "region": "yercaud",
+  "name": "Manjakuttai Sunrise View Point",
+  "verified": true,
+  "position": "57 geotagged Commons photos of it taken here (nearest 0.2 km)",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-karadiyur-view-point",
+  "region": "yercaud",
+  "name": "Karadiyur View Point",
+  "verified": false,
+  "position": "9 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page does not name the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "text"
+  ]
+ },
+ {
+  "id": "tj-prahadisvarar-temple",
+  "region": "thanjavur",
+  "name": "Prahadisvarar Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": []
+ },
+ {
+  "id": "tj-saraswathi-mahal-library",
+  "region": "thanjavur",
+  "name": "Saraswathi Mahal Library",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-thanjavur-maratha-palace",
+  "region": "thanjavur",
+  "name": "Thanjavur Maratha Palace",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": []
+ },
+ {
+  "id": "tj-odhanavaneswarar-temple-tiruchotruturai",
+  "region": "thanjavur",
+  "name": "Odhanavaneswarar Temple, Tiruchotruturai",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-neyyadiappar-temple",
+  "region": "thanjavur",
+  "name": "Neyyadiappar Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-apathsahayar-temple-thirupazhanam",
+  "region": "thanjavur",
+  "name": "Apathsahayar Temple, Thirupazhanam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-vedapuriswarar-temple-thiruvedhikudi",
+  "region": "thanjavur",
+  "name": "Vedapuriswarar Temple, Thiruvedhikudi",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-thirukkandiyur-siva-temple",
+  "region": "thanjavur",
+  "name": "Thirukkandiyur Siva Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-pushpavananathar-temple-tiruppoonturutti",
+  "region": "thanjavur",
+  "name": "Pushpavananathar Temple, Tiruppoonturutti",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-aiyarappar-temple",
+  "region": "thanjavur",
+  "name": "Aiyarappar temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-kailasanthar-temple-thingalur",
+  "region": "thanjavur",
+  "name": "Kailasanthar Temple,Thingalur",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-thirumalapadi-siva-temple",
+  "region": "thanjavur",
+  "name": "Thirumalapadi Siva Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-dayanidheeswarar-temple",
+  "region": "thanjavur",
+  "name": "Dayanidheeswarar Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-thanjai-mamani-koil",
+  "region": "thanjavur",
+  "name": "Thanjai Mamani Koil",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "tj-chakravageswarar-temple",
+  "region": "thanjavur",
+  "name": "Chakravageswarar Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.3 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-schwartz-church",
+  "region": "thanjavur",
+  "name": "Schwartz Church",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-kallaperambur-lake-bird-sanctuary",
+  "region": "thanjavur",
+  "name": "Kallaperambur Lake Bird Sanctuary",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "failed": []
+ },
+ {
+  "id": "tj-sivaganga-park-and-tank",
+  "region": "thanjavur",
+  "name": "Sivaganga Park and Tank",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Sivaganga Park' (0.1 km)",
+  "text": "the source page (thanjavur.nic.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "tj-rajarajan-mani-mandapam",
+  "region": "thanjavur",
+  "name": "Rajarajan Mani Mandapam",
+  "verified": true,
+  "position": "3 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "the source page (thanjavur.nic.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "tj-punnainallur-mariamman-temple",
+  "region": "thanjavur",
+  "name": "Punnainallur Mariamman Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-hara-saabha-vimochana-perumal-temple",
+  "region": "thanjavur",
+  "name": "Hara Saabha Vimochana Perumal Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-thyagaraja-samadhi-thiruvaiyaru",
+  "region": "thanjavur",
+  "name": "Thyagaraja Samadhi, Thiruvaiyaru",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Thiruvaiyaru' (1.0 km)",
+  "text": "its map / Wikidata entry is still there",
+  "failed": []
+ },
+ {
+  "id": "tj-sri-maha-ganapathi-temple-ganapathi-agraharam",
+  "region": "thanjavur",
+  "name": "Sri Maha Ganapathi Temple, Ganapathi Agraharam",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Ganapathi Agraharam' (0.1 km)",
+  "text": "the source page (thanjavurtourism.org) names the place",
+  "failed": []
+ },
+ {
+  "id": "tj-garbharakshambigai-temple-thirukarukavur",
+  "region": "thanjavur",
+  "name": "Garbharakshambigai Temple, Thirukarukavur",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-palaivananathar-temple-papanasam",
+  "region": "thanjavur",
+  "name": "Palaivananathar Temple, Papanasam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-poondi-matha-basilica",
+  "region": "thanjavur",
+  "name": "Poondi Matha Basilica",
+  "verified": true,
+  "position": "17 geotagged Commons photos of it taken here (nearest 0.4 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-dhenupureeswarar-temple-patteeswaram",
+  "region": "thanjavur",
+  "name": "Dhenupureeswarar Temple, Patteeswaram",
+  "verified": true,
+  "position": "2 geotagged Commons photos of it taken here (nearest 0.9 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-swaminatha-swamy-temple-swamimalai",
+  "region": "thanjavur",
+  "name": "Swaminatha Swamy Temple, Swamimalai",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-airavatesvara-temple",
+  "region": "thanjavur",
+  "name": "Airavatesvara Temple",
+  "verified": true,
+  "position": "172 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-abathsahayeswarar-temple-alangudi",
+  "region": "thanjavur",
+  "name": "Abathsahayeswarar Temple, Alangudi",
+  "verified": true,
+  "position": "2 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-adi-kumbeswarar-temple-kumbakonam",
+  "region": "thanjavur",
+  "name": "Adi Kumbeswarar Temple, Kumbakonam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": []
+ },
+ {
+  "id": "tj-ramaswamy-temple-kumbakonam",
+  "region": "thanjavur",
+  "name": "Ramaswamy Temple, Kumbakonam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-chakrapani-temple-kumbakonam",
+  "region": "thanjavur",
+  "name": "Chakrapani Temple, Kumbakonam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-mahamaham-tank-kumbakonam",
+  "region": "thanjavur",
+  "name": "Mahamaham Tank, Kumbakonam",
+  "verified": true,
+  "position": "129 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-sarangapani-temple-kumbakonam",
+  "region": "thanjavur",
+  "name": "Sarangapani Temple, Kumbakonam",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.8 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-nageswaraswamy-temple-kumbakonam",
+  "region": "thanjavur",
+  "name": "Nageswaraswamy Temple, Kumbakonam",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "tj-kallanai",
+  "region": "thanjavur",
+  "name": "Kallanai (Grand Anicut)",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-oppiliappan-temple",
+  "region": "thanjavur",
+  "name": "Oppiliappan Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-kampaheswarar-temple-thirubuvanam",
+  "region": "thanjavur",
+  "name": "Kampaheswarar Temple, Thirubuvanam",
+  "verified": true,
+  "position": "146 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-naganathaswamy-temple-thirunageswaram",
+  "region": "thanjavur",
+  "name": "Naganathaswamy Temple, Thirunageswaram",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "tj-mahalingeswarar-temple-thiruvidaimarudur",
+  "region": "thanjavur",
+  "name": "Mahalingeswarar Temple, Thiruvidaimarudur",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Mahalingeswarar Temple, Thiruvidaimarudur' (0.2 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-pandurangan-temple-govindapuram",
+  "region": "thanjavur",
+  "name": "Pandurangan Temple, Govindapuram",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (thanjavurtourism.org) names the place",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "tj-suryanar-kovil",
+  "region": "thanjavur",
+  "name": "Suryanar Kovil",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-agneeswarar-temple-kanjanur",
+  "region": "thanjavur",
+  "name": "Agneeswarar Temple, Kanjanur",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-manora-fort",
+  "region": "thanjavur",
+  "name": "Manora Fort",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-rajagopal-cannon",
+  "region": "thanjavur",
+  "name": "Rajagopal Cannon",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "still the opening of the Wikipedia article",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "tj-rice-granary-thirupalathurai",
+  "region": "thanjavur",
+  "name": "Rice Granary, Thirupalathurai",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (thanjavurtourism.org) names the place",
+  "failed": [
+   "position"
+  ]
+ }
+]

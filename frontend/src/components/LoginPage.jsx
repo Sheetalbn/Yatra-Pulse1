@@ -1,76 +1,54 @@
-// Sign in / Create account — sliding-panel layout (reference: the team's video template),
-// in Yatra Pulse's emerald + #F8C42E. Desktop: two forms side by side with an emerald
-// panel that slides over one of them. Phone: one card with a Sign in / Create account switch.
+// Sign in (no account creation in the app: team decision, 24 Dec 2026), in Yatra Pulse's emerald + #F8C42E.
+// Desktop: sign-in form beside an emerald panel. Phone: one card. Guests can always continue without an account.
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Mail, Lock, User, Eye, EyeOff, Loader2, ArrowRight, Compass } from 'lucide-react'
-import { signIn, signUp, forgotPassword, socialSignIn, continueAsGuest, validate } from '../api/auth.js'
-import { prepareGoogle, prepareFacebook } from '../api/social.js'
+import BrandMark from './BrandMark.jsx'
+import { motion } from 'motion/react'
+import { Mail, Lock, Eye, EyeOff, Loader2, ArrowRight } from 'lucide-react'
+import { signIn, forgotPassword, socialSignIn, continueAsGuest, validate } from '../api/auth.js'
+import { prepareGoogle } from '../api/social.js'
 import { errorText } from './ui.jsx'
 import { DEMO_MODE } from '../config/env.js'
 
-const SLIDE = { type: 'spring', stiffness: 170, damping: 24 }
-
 export default function LoginPage({ onDone }) {
-  const [mode, setMode] = useState('signin') // 'signin' | 'signup'
-  const signup = mode === 'signup'
   const guest = () => { continueAsGuest(); onDone?.() }
-  // Load the Google / Facebook SDKs now, so their pop-up opens straight from the click.
-  useEffect(() => { prepareGoogle().catch(() => {}); prepareFacebook().catch(() => {}) }, [])
+  // Load Google's sign-in script now, so its pop-up opens straight from the click.
+  useEffect(() => { prepareGoogle().catch(() => {}) }, [])
 
   return (
     <div className="relative grid min-h-screen place-items-center overflow-hidden bg-brand-900 px-4 py-8 font-display">
       <BackdropCompass />
       <div className="relative z-10 w-full max-w-[940px]">
         <div className="mb-5 flex items-center justify-center gap-2 text-gold-100">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold-500 text-brand-900"><Compass size={22} aria-hidden /></span>
+          <BrandMark className="h-10 w-10" />
           <span className="font-serif text-2xl text-white">Yatra Pulse</span>
         </div>
 
-        {/* ---------- Desktop: sliding panel ---------- */}
-        <div className="relative hidden h-[580px] overflow-hidden rounded-[28px] bg-white shadow-[0_30px_80px_rgba(0,0,0,.45)] md:block">
-          <FormPane visible={!signup} side="left"><SignInForm onDone={onDone} /></FormPane>
-          <FormPane visible={signup} side="right"><SignUpForm onDone={onDone} /></FormPane>
-
-          <motion.div className="absolute inset-y-0 left-1/2 z-20 w-1/2 overflow-hidden bg-brand-800 text-center text-gold-100"
-            animate={{ x: signup ? '-100%' : '0%' }} transition={SLIDE}>
+        {/* ---------- Desktop: sign-in form beside the emerald panel ---------- */}
+        <div className="relative hidden h-[560px] overflow-hidden rounded-[28px] bg-white shadow-[0_30px_80px_rgba(0,0,0,.45)] md:grid md:grid-cols-2">
+          <div className="flex items-center justify-center px-12"><div className="w-full max-w-sm"><SignInForm onDone={onDone} /></div></div>
+          <div className="relative overflow-hidden bg-brand-800 text-center text-gold-100">
             <PanelPattern />
-            <AnimatePresence mode="wait" initial={false}>
-              {signup ? (
-                <PanelText key="to-signin" title="Welcome back" text="Already have an account? Sign in to see your saved places and trip plans."
-                  cta="Sign in" onClick={() => setMode('signin')} />
-              ) : (
-                <PanelText key="to-signup" title="Hello, traveller" text="New here? Create an account to keep your saved places, trip plans and reports on every device."
-                  cta="Create account" onClick={() => setMode('signup')} />
-              )}
-            </AnimatePresence>
-          </motion.div>
+            <PanelText title="Hello, traveller" text="Sign in to keep your places and plans on every device, or continue as a guest."
+              cta="Continue as guest" onClick={guest} />
+          </div>
         </div>
 
         {/* ---------- Phone: one card ---------- */}
         <div className="overflow-hidden rounded-[26px] bg-white shadow-[0_24px_60px_rgba(0,0,0,.45)] md:hidden">
           <div className="relative overflow-hidden bg-brand-800 px-5 pb-5 pt-6 text-center text-gold-100">
             <PanelPattern />
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={mode} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }} className="relative">
-                <h1 className="font-serif text-2xl text-white">{signup ? 'Create your account' : 'Welcome back'}</h1>
-                <p className="mt-1 text-sm text-gold-100/85">{signup ? 'Keep saved places and trip plans on every device.' : 'Sign in to see your saved places and trips.'}</p>
-              </motion.div>
-            </AnimatePresence>
-            <div role="tablist" aria-label="Sign in or create an account" className="relative mx-auto mt-4 grid max-w-xs grid-cols-2 rounded-full bg-black/25 p-1 text-sm font-bold">
-              {[['signin', 'Sign in'], ['signup', 'Create account']].map(([id, label]) => (
-                <button key={id} type="button" role="tab" aria-selected={mode === id} onClick={() => setMode(id)}
-                  className={`min-h-10 rounded-full transition ${mode === id ? 'bg-gold-500 text-brand-900' : 'text-gold-100'}`}>{label}</button>
-              ))}
+            <div className="relative">
+              <h1 className="font-serif text-2xl text-white">Welcome back</h1>
+              <p className="mt-1 text-sm text-gold-100/85">Sign in to see your saved places and trips.</p>
             </div>
           </div>
           <div className="px-5 py-6">
-            {signup ? <SignUpForm compact onDone={onDone} /> : <SignInForm compact onDone={onDone} />}
+            <SignInForm compact onDone={onDone} />
           </div>
         </div>
 
         <div className="mt-5 flex flex-col items-center gap-2 text-center">
-          <button type="button" onClick={guest} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-gold-200 hover:text-white">
+          <button type="button" onClick={guest} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-gold-200 hover:text-white md:hidden">
             Continue as guest <ArrowRight size={16} aria-hidden />
           </button>
           <p className="max-w-md text-xs text-gold-100/55">
@@ -85,21 +63,6 @@ export default function LoginPage({ onDone }) {
 }
 
 /* ------------------------------ layout bits ------------------------------ */
-
-function FormPane({ visible, side, children }) {
-  return (
-    <motion.div
-      className={`absolute inset-y-0 ${side === 'left' ? 'left-0' : 'right-0'} z-10 flex w-1/2 items-center justify-center px-12`}
-      animate={{ opacity: visible ? 1 : 0, x: visible ? 0 : side === 'left' ? 40 : -40 }}
-      transition={{ duration: 0.35, delay: visible ? 0.18 : 0 }}
-      style={{ pointerEvents: visible ? 'auto' : 'none' }}
-      aria-hidden={!visible}
-      inert={!visible}
-    >
-      <div className="w-full max-w-sm">{children}</div>
-    </motion.div>
-  )
-}
 
 function PanelText({ title, text, cta, onClick }) {
   return (
@@ -148,16 +111,17 @@ function GoogleMark() {
   )
 }
 
-function FacebookMark() {
+/** "Sign in with Google" button. Runs Google's pop-up straight from the click. (Facebook sign-in is
+ * still in src/api/social.js but not shown: the team has no Facebook App ID.) */
+/** "or" divider between the email form and Google sign-in. */
+function OrLine() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
-      <path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z" />
-      <path fill="#fff" d="m16.7 15.5.5-3.5h-3.4V9.8c0-1 .5-1.9 2-1.9h1.5v-3s-1.4-.2-2.7-.2c-2.7 0-4.5 1.7-4.5 4.7V12h-3v3.5h3v8.4a12 12 0 0 0 3.7 0v-8.4z" />
-    </svg>
+    <div className="flex items-center gap-3 py-1 text-xs text-slate-500" aria-hidden>
+      <span className="h-px flex-1 bg-slate-300" /> or <span className="h-px flex-1 bg-slate-300" />
+    </div>
   )
 }
 
-/** Google / Facebook buttons. Runs the provider's pop-up straight from the click. */
 export function Social({ onMessage, onDone }) {
   const [busy, setBusy] = useState('')
   const go = async (provider) => {
@@ -173,14 +137,11 @@ export function Social({ onMessage, onDone }) {
       setBusy('')
     }
   }
-  const btn = 'flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800 transition hover:border-gold-500 hover:bg-gold-100 disabled:opacity-60'
+  const btn = 'flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:border-gold-500 hover:bg-gold-100 disabled:opacity-60'
   return (
-    <div className="mt-4 flex gap-2.5">
+    <div className="flex">
       <button type="button" className={btn} onClick={() => go('google')} disabled={Boolean(busy)}>
-        {busy === 'google' ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <GoogleMark />} Google
-      </button>
-      <button type="button" className={btn} onClick={() => go('facebook')} disabled={Boolean(busy)}>
-        {busy === 'facebook' ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <FacebookMark />} Facebook
+        {busy === 'google' ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <GoogleMark />} Continue with Google
       </button>
     </div>
   )
@@ -244,8 +205,6 @@ function SignInForm({ onDone, compact = false }) {
   return (
     <form onSubmit={submit} noValidate className="space-y-3 text-center" aria-label="Sign in">
       {!compact && <h1 className="font-serif text-[34px] text-brand-900">Sign in</h1>}
-      <Social onDone={onDone} onMessage={(e, m) => { setError(e); setInfo(m) }} />
-      <p className="pb-1 text-xs text-slate-500">or use your email and password</p>
       <Field id={`${p}-in-email`} label="Email" icon={Mail} type="email" value={email} onChange={setEmail} autoComplete="email" />
       <PasswordField id={`${p}-in-password`} value={password} onChange={setPassword} autoComplete="current-password" />
       <button type="button" onClick={forgot} className="min-h-9 text-sm font-semibold text-brand-700 hover:underline">Forgot password?</button>
@@ -253,40 +212,8 @@ function SignInForm({ onDone, compact = false }) {
       <button type="submit" disabled={busy} className={submitBtn}>
         {busy && <Loader2 size={16} className="animate-spin" aria-hidden />} Sign in
       </button>
-    </form>
-  )
-}
-
-function SignUpForm({ onDone, compact = false }) {
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const [info, setInfo] = useState('')
-  const p = compact ? 'm' : 'd'
-
-  const submit = async (e) => {
-    e.preventDefault()
-    setInfo('')
-    const v = validate({ mode: 'signup', name, email, password })
-    if (v) return setError(v)
-    setBusy(true); setError('')
-    try { await signUp({ name, email, password }); onDone?.() } catch (err) { setError(err.status === 409 ? 'An account with this email already exists. Try signing in.' : errorText(err)) } finally { setBusy(false) }
-  }
-
-  return (
-    <form onSubmit={submit} noValidate className="space-y-3 text-center" aria-label="Create account">
-      {!compact && <h1 className="font-serif text-[34px] text-brand-900">Create account</h1>}
+      <OrLine />
       <Social onDone={onDone} onMessage={(e, m) => { setError(e); setInfo(m) }} />
-      <p className="pb-1 text-xs text-slate-500">or register with your email</p>
-      <Field id={`${p}-up-name`} label="Your name" icon={User} value={name} onChange={setName} autoComplete="name" />
-      <Field id={`${p}-up-email`} label="Email" icon={Mail} type="email" value={email} onChange={setEmail} autoComplete="email" />
-      <PasswordField id={`${p}-up-password`} value={password} onChange={setPassword} autoComplete="new-password" label="Password (8+ characters)" />
-      <Notice error={error} info={info} />
-      <button type="submit" disabled={busy} className={`${submitBtn} mt-3`}>
-        {busy && <Loader2 size={16} className="animate-spin" aria-hidden />} Create account
-      </button>
     </form>
   )
 }

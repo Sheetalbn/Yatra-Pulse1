@@ -1,16 +1,23 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { CITY, SUPABASE_ENABLED, SUPABASE_URL, SUPABASE_ANON_KEY } from '../config/env.js'
+import { CITY, FEATURES } from '../config/env.js'
+import { supabaseOn, currentQueue } from '../data/repo.js'
+import { createDecisions, guestPayload } from '../data/decisions.js'
+import { adoptSupabaseSession } from '../api/auth.js'
 import { LS, loadSavedIds, persistSavedIds } from '../api/client.js'
 import { toNeeds } from '../utils/needs.js'
+import { currentRegion, useRegion } from '../regions/current.js'
 
 const AppContext = createContext(null)
-const TABS = ['discover', 'price', 'plan', 'ask', 'access', 'saved', 'profile']
+// 'explore' (region picker) exists only with VITE_FEATURE_REGIONS on; 'eat' only with VITE_FEATURE_EAT_GUIDE on.
+const TABS = ['discover', 'price', 'plan', 'access', 'saved', 'profile', ...(FEATURES.regions ? ['explore'] : []), ...(FEATURES.eatGuide ? ['eat'] : []), ...(FEATURES.safety ? ['safety'] : [])]
 
 export function AppProvider({ children }) {
   /* ---------- section 8 contract ---------- */
   // profile = array of access needs, e.g. ['wheelchair', 'parent']; [] = Standard
   const [profile, setProfileState] = useState(() => toNeeds(LS.get('profile', [])))
-  const [userLocation, setUserLocation] = useState(CITY.center)
+  // Start at the region's centre (Puducherry: the Promenade, as before).
+  const [userLocation, setUserLocation] = useState(() => currentRegion()?.map.center || CITY.center)
+  const region = useRegion()
   const [savedIds, setSavedIds] = useState(() => loadSavedIds())
   const [group, setGroup] = useState(null)
 
@@ -46,7 +53,7 @@ export function AppProvider({ children }) {
   const [mapFocus, setMapFocus] = useState(null) // { id, nonce }
   const [gpsStatus, setGpsStatus] = useState('default') // default | locating | on | denied
   const [announcement, setAnnouncement] = useState('')
-  const [user, setUser] = useState({ name: 'Guest', isGuest: true })
+  const [user] = useState({ name: 'Guest', isGuest: true }) // legacy field; the real account comes from api/auth.js useSession()
   const announceTimer = useRef(null)
 
   const setProfile = useCallback((p) => {
@@ -126,35 +133,75 @@ export function AppProvider({ children }) {
   }, [])
 
   const resetLocation = useCallback(() => {
-    setUserLocation(CITY.center)
+    setUserLocation(currentRegion()?.map.center || CITY.center)
     setGpsStatus('default')
   }, [])
 
-  // Optional Supabase auth — Guest mode when keys are missing; never crash.
+  // Switching region (only possible with VITE_FEATURE_REGIONS): start from that region's centre.
+  const firstRegion = useRef(region?.id)
   useEffect(() => {
-    if (!SUPABASE_ENABLED) return
-    let cancelled = false
-    import('@supabase/supabase-js')
-      .then(({ createClient }) => createClient(SUPABASE_URL, SUPABASE_ANON_KEY).auth.getSession())
-      .then(({ data }) => {
-        const u = data?.session?.user
-        if (!cancelled && u) setUser({ name: u.email || 'Traveller', isGuest: false })
+    if (region?.id === firstRegion.current) return
+    firstRegion.current = region?.id
+    setUserLocation(region?.map.center || CITY.center)
+    setGpsStatus('default')
+  }, [region?.id]) // eslint-disable-line react-hooks/exhaustive-deps -- only a change of region matters
+
+  // ---- one path for every swipe decision (drag, button, keyboard): optimistic, queued, undoable
+  const savedRef = useRef(savedIds)
+  savedRef.current = savedIds
+  const decisionsRef = useRef(null)
+  if (!decisionsRef.current) decisionsRef.current = createDecisions({ getSaved: () => savedRef.current, setSaved: setSavedIds })
+  const [canUndo, setCanUndo] = useState(() => decisionsRef.current.canUndo())
+  const decide = useCallback((placeId, decision) => {
+    const e = decisionsRef.current.decide(placeId, decision)
+    setCanUndo(true)
+    return e
+  }, [])
+  const undoDecision = useCallback(() => {
+    const e = decisionsRef.current.undo()
+    setCanUndo(decisionsRef.current.canUndo())
+    return e
+  }, [])
+  const [syncState, setSyncState] = useState({ pending: 0, error: null })
+
+  // ---- Supabase accounts (VITE_FEATURE_SUPABASE): session, guest data hand-over, queue, sync on reconnect
+  useEffect(() => {
+    if (!supabaseOn()) return undefined
+    let stop = () => {}
+    let alive = true
+    const onOnline = () => currentQueue()?.flush({ force: true })
+    window.addEventListener('online', onOnline)
+    import('../data/supabaseAuth.js').then(async (m) => {
+      if (!alive) return
+      stop = await m.watchAuth(async (session) => {
+        adoptSupabaseSession(session, m.toUser)
+        if (!session) return
+        const q = m.queueFor(session.user.id, {
+          onChange: (items) => setSyncState((s) => ({ ...s, pending: items.length })),
+          onReject: (item, err) => {
+            setSyncState((s) => ({ ...s, error: err.message }))
+            // a save the server refused: take it back off the device copy too
+            if (item.type === 'swipe' && item.payload.decision === 'save') setSavedIds((ids) => ids.filter((x) => x !== item.payload.destination_id))
+          },
+        })
+        await m.adoptGuestData(() => guestPayload(), (ids) => setSavedIds((cur) => [...new Set([...ids, ...cur])]))
+        LS.set('swipes', [])
+        q.flush()
       })
-      .catch(() => {})
-    return () => {
-      cancelled = true
-    }
+    }).catch(() => {})
+    return () => { alive = false; stop(); window.removeEventListener('online', onOnline) }
   }, [])
 
   const value = useMemo(
     () => ({
       profile, setProfile, userLocation, setUserLocation, savedIds, toggleSave, openReport, focusFacilityOnMap, group, setGroup,
+      decide, undoDecision, canUndo, syncState,
       // extras
       immersive, setImmersive, darkPage, setDarkPage, dataVersion, savedView, setSavedView, openHistory, toggleNeed, reportsVersion, bumpReports, saveOnly, activeTab, setActiveTab, reportTarget, closeReport, mapFocus, gpsStatus, useGps, resetLocation,
       announcement, announce, user,
     }),
     [immersive, darkPage, dataVersion, savedView, openHistory, profile, setProfile, toggleNeed, reportsVersion, bumpReports, userLocation, savedIds, toggleSave, openReport, focusFacilityOnMap, group, saveOnly, activeTab,
-      reportTarget, closeReport, mapFocus, gpsStatus, useGps, resetLocation, announcement, announce, user],
+      reportTarget, closeReport, mapFocus, gpsStatus, useGps, resetLocation, announcement, announce, user, decide, undoDecision, canUndo, syncState],
   )
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>

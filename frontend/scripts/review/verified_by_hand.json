@@ -1,0 +1,19 @@
+{
+ "about": "Checks done by hand on 25 Dec 2026 where scripts/verify_places.py could not find a second source by itself. Each entry names the independent source that was looked at. verify_places.py uses an entry only for the check it names; the place's other checks still run as usual.",
+ "places": {
+  "rm-arichal-munai": {"position": "Wikidata Q133031487 (Arichal Munai) is 10 m from the OpenStreetMap pin"},
+  "cb-puliakulam-vinayagar-temple": {"position": "Wikidata Q12977683 (Puliyakulam Vinayagar Temple Coimbatore) is 20 m from the OpenStreetMap pin"},
+  "kk-kumari-amman-temple": {"position": "OpenStreetMap way 104700736 (Kumari Temple) is 30 m from the Wikidata pin"},
+  "md-sri-pandi-muneeswarar-temple": {"position": "OpenStreetMap node 12496025402 (Arulmigu Sri Pandi Muneeswaran Temple) is 40 m from the Wikidata pin"},
+  "yc-yercaud-lake": {"position": "geotagged Commons photos by three photographers within 160 m: 'Boat House at Yercaud Lake', 'Yercaud lake,tamilnadu - panoramio', 'Indian pond heron-6-yercaud lake'"},
+  "yc-servarayan-temple": {"position": "OpenStreetMap node 4229411192 (chevarayan temple), mapped separately, is 30 m away; over ten geotagged 'Shervaroyan temple' Commons photos within 30 m"},
+  "cb-government-museum-coimbatore": {"position": "three geotagged Commons photos 'Government Museum, Coimbatore July 2022' (one shows its signboard) within 400 m of the Wikidata pin"},
+  "kd-dolphins-nose": {"position": "geotagged Commons photos 'Dolphin Nose, Kodaikanal' (30 m) and 'Kodaikanal mountain dolphin pint' (360 m)"},
+  "kd-silver-cascade-falls": {"text": "the Kodaikanal municipality page (tnurbantree.tn.gov.in) lists 'Silver Cascade' (read by hand; it does not answer scripts)"},
+  "kd-upper-lake-view": {"text": "the Kodaikanal municipality page (tnurbantree.tn.gov.in) lists 'Upper Lake View' (read by hand)"},
+  "kd-shenbaganur-museum-of-natural-history": {"text": "the Kodaikanal municipality page (tnurbantree.tn.gov.in) lists 'Shenbaganur Museum' (read by hand)"},
+  "kd-kurinji-andavar-temple": {"text": "the Kodaikanal municipality page (tnurbantree.tn.gov.in) lists 'Arulmigu Kurunji Andavar Temple' (read by hand)"},
+  "kd-silent-valley-view": {"text": "the Kodaikanal municipality page (tnurbantree.tn.gov.in) lists 'Silent Valley View' (read by hand)"},
+  "mb-india-seashell-museum": {"text": "the MakeMyTrip Mahabalipuram page names the India Seashell Museum (read by hand)"}
+ }
+}
