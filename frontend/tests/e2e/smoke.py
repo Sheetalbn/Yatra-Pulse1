@@ -248,9 +248,20 @@ async def run():
         await page.get_by_placeholder("e.g. 150").fill("400")
         await page.get_by_role("button", name="Check this price").click()
         await step("food price verdict shows source", expect(page.get_by_text(re.compile("Based on \\d+ price"))).to_be_visible(timeout=8000))
-        await step("Fair Price has no Scan Bill", expect(page.get_by_role("tab", name="Scan Bill")).to_have_count(0))
-        await step("no bill upload on Fair Price", expect(page.locator("input[type=file]")).to_have_count(0))
-        await shot(page, "fairprice")
+        await page.get_by_role("tab", name="Scan Bill").click()
+        await page.get_by_text("Seaside dinner").click()
+        await step("sample bill flags service charge", expect(page.get_by_text(re.compile("Service charge: Optional"))).to_be_visible(timeout=10000))
+        await step("sample bill flags inflated line", expect(page.get_by_text("Above usual").first).to_be_visible())
+        await page.locator('input[type=file]:not([capture])').set_input_files("tests/e2e/fixtures/bill.jpg")
+        await step("uploaded photo shows EXIF-stripped preview", expect(page.get_by_text(re.compile("EXIF stripped"))).to_be_visible(timeout=10000))
+        reading = "Read from your photo" if ARGS.expect == "live" else "Example reading"
+        await step(f"uploaded bill is read ({reading})", expect(page.get_by_text(re.compile(reading)).first).to_be_visible(timeout=15000))
+        await page.get_by_role("button", name="Type the bill in myself").click()
+        await page.get_by_label("Item name").first.fill("Filter Coffee")
+        await page.get_by_label("Amount in rupees").first.fill("200")
+        await page.wait_for_timeout(1200)
+        await step("typed bill line is checked", expect(page.get_by_text("Above usual").first).to_be_visible(timeout=8000))
+        await shot(page, "bill")
 
         # ---------- navigation ----------
         await page.go_back()
