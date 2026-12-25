@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { History, Compass, IndianRupee, MapPinned, Heart, Flag, LocateFixed, Loader2, MapPin, Route, Map as MapIcon, UtensilsCrossed } from 'lucide-react'
+import { History, Compass, IndianRupee, MapPinned, Heart, Flag, LocateFixed, Loader2, MapPin, Route, Map as MapIcon, UtensilsCrossed, ShieldAlert } from 'lucide-react'
 import BrandMark from './BrandMark.jsx'
 import { FEATURES } from '../config/env.js'
 import { useRegion } from '../regions/current.js'
@@ -84,6 +84,9 @@ export function PresetBar({ dark = false }) {
   )
 }
 
+// Phones: Travel Safety sits in the floating tab bar, so emergency help is one tap away on every screen (Discover too).
+const MOBILE_TABS = FEATURES.safety ? [...TABS, { id: 'safety', label: 'Travel Safety', Icon: ShieldAlert, safety: true }] : TABS
+
 export default function Navbar({ immersive = false }) {
   const { activeTab, setActiveTab, openReport, savedIds, openHistory, savedView } = useApp()
   const region = useRegion()
@@ -122,6 +125,12 @@ export default function Navbar({ immersive = false }) {
           <button type="button" onClick={() => setActiveTab('explore')} aria-current={activeTab === 'explore' ? 'page' : undefined}
             className={`mt-1 flex min-h-12 items-center gap-3 rounded-xl px-3 text-left text-[15px] font-semibold ${activeTab === 'explore' ? 'bg-gold-500 text-brand-900 hc-dark-bg' : 'text-gold-100/85 hover:bg-white/[.06]'}`}>
             <MapIcon size={20} aria-hidden /> Explore regions
+          </button>
+        )}
+        {FEATURES.safety && (
+          <button type="button" onClick={() => setActiveTab('safety')} aria-current={activeTab === 'safety' ? 'page' : undefined} data-testid="nav-safety"
+            className={`mt-1 flex min-h-12 items-center gap-3 rounded-xl px-3 text-left text-[15px] font-semibold ${activeTab === 'safety' ? 'bg-gold-500 text-brand-900 hc-dark-bg' : 'text-gold-100/85 hover:bg-white/[.06]'}`}>
+            <ShieldAlert size={20} aria-hidden /> Travel Safety
           </button>
         )}
         <div className="mt-auto flex flex-col gap-2">
@@ -164,7 +173,7 @@ export default function Navbar({ immersive = false }) {
         className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-2 pb-[calc(env(safe-area-inset-bottom)+12px)] md:hidden"
       >
         <div className="flex items-center gap-1 rounded-full bg-[#06201a]/88 p-1.5 shadow-[0_18px_40px_-12px_rgba(6,32,26,.6)] ring-1 ring-gold-500/25 backdrop-blur-xl">
-          {TABS.map(({ id, label, Icon }) => {
+          {MOBILE_TABS.map(({ id, label, Icon, safety }) => {
             const on = activeTab === id
             return (
               <button
@@ -173,8 +182,9 @@ export default function Navbar({ immersive = false }) {
                 onClick={() => setActiveTab(id)}
                 aria-current={on ? 'page' : undefined}
                 aria-label={label}
-                className={`relative grid ${TABS.length > 6 ? 'h-11 w-11' : 'h-12 w-12'} place-items-center rounded-full transition ${
-                  on ? 'bg-white/[.10] text-gold-300' : 'text-gold-100/70 hover:bg-white/[.06]'
+                data-testid={safety ? 'nav-safety-mobile' : undefined}
+                className={`relative grid ${MOBILE_TABS.length > 6 ? 'h-11 w-11' : 'h-12 w-12'} place-items-center rounded-full transition ${
+                  on ? 'bg-white/[.10] text-gold-300' : safety ? 'text-rose-300 hover:bg-white/[.06]' : 'text-gold-100/70 hover:bg-white/[.06]'
                 }`}
               >
                 <Icon size={22} aria-hidden strokeWidth={on ? 2.3 : 1.9} />

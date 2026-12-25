@@ -44,7 +44,8 @@ export const FEATURES = {
   dayPlan: flag('VITE_FEATURE_DAY_PLAN'), // Saved: "Plan my day" by part of day and weather, with packing tips
   tripSuggest: flag('VITE_FEATURE_TRIP_SUGGEST'), // home town step, From → To trip start, suggestions by likes, time and weather
   supabase: flag('VITE_FEATURE_SUPABASE'), // accounts, saved places, swipes, trips and groups stored in Supabase (needs URL + anon key)
-  orderApps: flag('VITE_FEATURE_ORDER_APPS'), // Eat: place the table's order through a food app (delivery / takeaway / dine-in)
+  orderApps: flag('VITE_FEATURE_ORDER_APPS'),
+  safety: flag('VITE_FEATURE_SAFETY'), // Travel Safety: emergency numbers, location (current / last known), WhatsApp sharing, trusted contacts, nearby services // Eat: place the table's order through a food app (delivery / takeaway / dine-in)
 }
 
 // Pilot city: now read from the Puducherry region pack (regions/puducherry/region.json), same values as

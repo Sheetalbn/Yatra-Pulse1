@@ -84,7 +84,13 @@ serve dist-test-trip 4307
 run "trip suggestions, flag on" python3 tests/e2e/trip.py --url http://127.0.0.1:4307 --flag on $CHROME_ARG
 run "trip suggestions, flag off" python3 tests/e2e/trip.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
 
-rm -rf dist-test-dest dist-test-sw dist-test-dp dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat dist-test-trip
+# Travel Safety: numbers, location (current / last known), sharing, contacts, nearby services (OSM answers faked in the test)
+VITE_FEATURE_SAFETY=true build mock dist-test-sf
+serve dist-test-sf 4312
+run "travel safety, flag on" python3 tests/e2e/safety.py --url http://127.0.0.1:4312 --flag on $CHROME_ARG
+run "travel safety, flag off" python3 tests/e2e/safety.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
+
+rm -rf dist-test-sf dist-test-dest dist-test-sw dist-test-dp dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat dist-test-trip
 echo
 if [ "$FAILED" -eq 0 ]; then echo "ALL TEST RUNS PASSED"; else echo "$FAILED TEST RUN(S) FAILED"; fi
 exit "$FAILED"

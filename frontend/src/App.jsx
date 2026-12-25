@@ -27,6 +27,7 @@ const TripPlanner = lazy(() => import('./components/TripPlanner.jsx'))
 const ProfileSettings = lazy(() => import('./components/ProfileSettings.jsx'))
 const ExploreRegions = lazy(() => import('./components/ExploreRegions.jsx'))
 const EatGuide = lazy(() => import('./components/EatGuide.jsx'))
+const SafetyCenter = lazy(() => import('./components/SafetyCenter.jsx'))
 const loadMap = () => import('./components/AccessMap.jsx')
 const AccessMap = lazy(loadMap)
 
@@ -51,6 +52,7 @@ const SCREENS = {
   profile: ProfileSettings,
   explore: ExploreRegions,
   eat: EatGuide,
+  safety: SafetyCenter,
 }
 
 function Shell() {

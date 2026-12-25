@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { WifiOff, CloudUpload } from 'lucide-react'
 import { useOutbox, pendingCount } from '../state/outbox.js'
 
-function useOnline() {
+export function useOnline() {
   const [online, setOnline] = useState(typeof navigator === 'undefined' || navigator.onLine !== false)
   const [since, setSince] = useState(null)
   useEffect(() => {
