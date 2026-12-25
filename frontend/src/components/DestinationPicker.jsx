@@ -57,7 +57,7 @@ export default function DestinationPicker() {
             )
           })}
         </ul>
-        <p className="mt-6 text-center text-xs text-gold-100/55">You can change the place any time from Trip Plan or the place menu at the top.</p>
+        <p className="mt-6 text-center text-xs text-gold-100/55">Change it any time from the place menu at the top.</p>
       </div>
     </div>
   )

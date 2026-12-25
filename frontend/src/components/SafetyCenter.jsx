@@ -51,7 +51,7 @@ function Helplines({ state }) {
       <details className="mt-3 text-xs text-slate-600">
         <summary className="cursor-pointer font-semibold">Where these numbers come from</summary>
         <ul className="mt-1 space-y-0.5">{list.map((h) => <li key={h.id}>{h.number}: <a className="underline" href={h.url} target="_blank" rel="noopener noreferrer">{h.source}</a></li>)}</ul>
-        <p className="mt-1">Calls go through your phone, not through Yatra Pulse. On a computer, use your phone to call.</p>
+        <p className="mt-1">Calls use your phone. On a computer, dial from your phone.</p>
       </details>
     </section>
   )
@@ -71,7 +71,7 @@ function LocationCard({ fix, live, status, error, keepOn, setKeepOn, onLocate, o
         {!online && (
           <p className="mt-2 flex items-start gap-2 rounded-2xl bg-amber-50 p-3 text-sm text-amber-950 ring-1 ring-amber-200" data-testid="loc-offline">
             <WifiOff size={16} className="mt-0.5 shrink-0" aria-hidden />
-            No internet. Showing your last known location; it is not live. Updates and sharing resume when you're back online.
+            No internet. Showing your last known location, not live. Sharing resumes when you’re back online.
           </p>
         )}
         {fix ? (
@@ -84,7 +84,7 @@ function LocationCard({ fix, live, status, error, keepOn, setKeepOn, onLocate, o
             <a className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-800 underline" href={mapLink(fix)} target="_blank" rel="noopener noreferrer">Open on a map <ExternalLink size={13} aria-hidden /></a>
           </div>
         ) : status !== 'locating' && (
-          <p className="mt-2 text-sm text-slate-600" data-testid="loc-none">No location yet. Press the button and allow location when your browser asks.</p>
+          <p className="mt-2 text-sm text-slate-600" data-testid="loc-none">No location yet. Tap the button and allow location.</p>
         )}
         {error && <p role="alert" className="mt-2 rounded-2xl bg-rose-50 p-3 text-sm text-rose-900 ring-1 ring-rose-200" data-testid="loc-error">{errorText(error)}{fix ? ' Showing your last known location instead.' : ''}</p>}
       </div>
@@ -100,7 +100,7 @@ function LocationCard({ fix, live, status, error, keepOn, setKeepOn, onLocate, o
         {fix && <button type="button" onClick={onClear} className="min-h-12 px-2 text-sm font-semibold text-slate-600 underline">Forget saved location</button>}
       </div>
       <p className="mt-3 flex items-start gap-1.5 text-xs text-slate-600"><Info size={14} className="mt-0.5 shrink-0" aria-hidden />
-        Your location is read only when you ask, or while “Keep updating” is on and this screen is open. It stops when you leave this screen or switch apps. It is saved only on this device.
+        Location is read only when you ask, or while this screen is open with “Keep updating” on. It stays on this device.
       </p>
     </section>
   )
@@ -179,9 +179,9 @@ function ShareCard({ fix, live, contacts, online, announce }) {
       <details className="mt-3 text-xs text-slate-600">
         <summary className="cursor-pointer font-semibold">What sharing can and can't do</summary>
         <ul className="mt-1 list-disc space-y-1 pl-4">
-          <li>Each button opens WhatsApp with the message filled in. You press Send in WhatsApp; Yatra Pulse never sends messages for you. WhatsApp opens one chat at a time, so press each contact's button.</li>
-          <li>The message holds one position with its time. It is not a live tracker. For live tracking, open the chat in WhatsApp and use Attach › Location › Share live location.</li>
-          <li>Sending needs internet on your phone. Browsers can't read your location in the background, so “Keep updating” only works while this screen is open.</li>
+          <li>Each button opens WhatsApp with the message ready. You press Send; we never send for you. One chat at a time.</li>
+          <li>It sends one position and its time, not live tracking. For live tracking, use WhatsApp: Attach › Location › Share live location.</li>
+          <li>Needs internet. “Keep updating” works only while this screen is open.</li>
         </ul>
       </details>
     </section>
@@ -370,7 +370,7 @@ export default function SafetyCenter() {
   return (
     <section aria-labelledby="safety-title" className="mx-auto max-w-5xl space-y-4 pb-28 lg:pb-0" data-testid="safety-center">
       <div id="safety-title">
-        <SectionTitle icon={ShieldAlert} title="Travel Safety" subtitle={`Emergency help${region ? ` in ${region.name}` : ''}: numbers, your location, trusted contacts and nearby services.`} />
+        <SectionTitle icon={ShieldAlert} title="Travel Safety" subtitle={`Emergency numbers, your location and trusted contacts${region ? ` in ${region.name}` : ''}.`} />
       </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="min-w-0 space-y-4">

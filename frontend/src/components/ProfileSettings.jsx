@@ -70,7 +70,7 @@ export default function ProfileSettings() {
         <SectionTitle icon={UserRound} title="Profile settings" />
         <div className={`${card} text-center`}>
           <p className="text-lg font-semibold text-brand-900">You’re exploring as a guest</p>
-          <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Sign in with your email or Google to keep your saved places, trip plans and preferences on every device.</p>
+          <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">Sign in to keep your places and plans on every device.</p>
           <button type="button" onClick={signOut} className={`${primary} mt-4`}>Sign in</button>
         </div>
         {FEATURES.tripSuggest && <GuestHomeTown />}
@@ -308,7 +308,7 @@ function Contact({ user, sample }) {
           </span>
           <button type="submit" disabled={(normalizePhone(phone) ?? phone) === user.phone} className={`${primary} mt-1`}>Save</button>
         </div>
-        <p className="mt-1 text-xs text-slate-500">Indian numbers get +91 automatically. Leave empty and save to remove it.</p>
+        <p className="mt-1 text-xs text-slate-500">+91 is added for Indian numbers. Clear it and save to remove.</p>
       </form>
 
       {awaitingCode && (

@@ -248,7 +248,7 @@ export default function AccessMap() {
   return (
     <div>
       <SectionTitle icon={MapPinned} title="Yatra Access" subtitle={region?.status === 'live' && region.id === 'puducherry'
-        ? 'Pilot city Puducherry. Wheelchair access first; other needs through your accessibility profile.'
+        ? 'Accessible places, toilets, water and ramps near you.'
         : `${region?.name}. Wheelchair access first; other needs through your accessibility profile.`} />
 
       {/* Filters */}
@@ -309,7 +309,7 @@ export default function AccessMap() {
             // Planned region: the map opens on it, but nothing is listed until it is surveyed.
             <div className="absolute inset-x-2 top-2 z-[500] rounded-2xl bg-brand-900/95 p-3 text-gold-100 shadow-lg ring-1 ring-gold-500/30 backdrop-blur" role="status" data-testid="region-not-surveyed">
               <p className="text-sm font-bold">{region?.name} · Not surveyed yet</p>
-              <p className="mt-0.5 text-sm text-gold-100/80">0 places surveyed. Accessibility: Not surveyed. Missing data never means a place is accessible.</p>
+              <p className="mt-0.5 text-sm text-gold-100/80">0 places surveyed. Accessibility: Not surveyed. Missing data never means accessible.</p>
             </div>
           )}
           <MapContainer center={[view.center.lat, view.center.lng]} zoom={view.zoom} className={`h-full w-full ${NO_TILES ? 'yp-gridmap' : ''}`} zoomControl={false} attributionControl={false}
@@ -410,7 +410,7 @@ export default function AccessMap() {
                 <button type="button" onClick={() => select({ kind: 'place', id: nearbyAsk.p.id }, nearbyAsk.p)} className="min-h-12 rounded-xl bg-brand-800 px-4 text-sm font-bold text-gold-100">Check the facts</button>
                 <button type="button" onClick={() => dismissNearby(nearbyAsk.p.id)} className="min-h-12 rounded-xl px-4 text-sm font-semibold text-brand-800 ring-1 ring-gold-400">Not now</button>
               </div>
-              <p className="mt-2 text-xs text-slate-600">You turned this on in Profile › Accessibility. Your position is not saved.</p>
+              <p className="mt-2 text-xs text-slate-600">On from Profile › Accessibility. Your position isn’t saved.</p>
             </section>
           )}
           {route && !route.loading && <RouteSteps route={route} profile={profile} barriers={routeBarriers} />}
@@ -430,8 +430,8 @@ export default function AccessMap() {
           </div>
 
           <p className="text-xs text-slate-600" data-testid="estimate-note">
-            Walk times are estimates: straight-line distance × {DETOUR_FACTOR} at {WALK_M_PER_MIN} m a minute ({SENIOR_WALK_M_PER_MIN} with Senior assist). They don't know about steps, crossings, crowds or heat.
-            {fitsOnly && requirements.length ? ' "Fits my needs" hides only places where a need is known not to be met; "not known" places stay.' : ''}
+            <span title={`Straight-line distance × ${DETOUR_FACTOR} at ${WALK_M_PER_MIN} m a minute (${SENIOR_WALK_M_PER_MIN} with Senior assist)`}>Walk times are rough estimates. They don't count steps, crossings, crowds or heat.</span>
+            {fitsOnly && requirements.length ? ' "Fits my needs" hides only places known not to fit. "Not known" places stay.' : ''}
           </p>
           <ul ref={listRef} className="max-h-[52vh] space-y-2 overflow-y-auto pr-1">
             {loadError ? (
@@ -451,7 +451,7 @@ export default function AccessMap() {
           <section className="card-surface rounded-3xl bg-white p-4 ring-1 ring-slate-200" aria-label="Recent community reports">
             <h2 className="text-sm font-bold uppercase tracking-wide text-slate-600">Recent community reports ({recent.length})</h2>
             {recent.length === 0 ? (
-              <p className="mt-1 text-sm text-slate-600">No reports yet. Use “Report issue” on any place or facility.</p>
+              <p className="mt-1 text-sm text-slate-600">No reports yet.</p>
             ) : (
               <ul className="mt-2 space-y-2">
                 {recent.map((r) => {
@@ -651,7 +651,7 @@ function RouteSteps({ route, profile, barriers = [] }) {
       <h2 className="flex items-center gap-1.5 font-bold text-slate-900"><Navigation size={18} className="text-brand-700" aria-hidden />Walking directions</h2>
       <p className="mt-1 text-sm text-slate-700">≈ {route.duration_min} min · {formatDistance(route.distance_m)} · {route.provider}</p>
       {route.note && <p className="mt-2 rounded-xl bg-amber-50 p-2.5 text-sm text-amber-950 ring-1 ring-amber-200">{route.note}</p>}
-      <p className="mt-2 text-xs text-slate-600">The route and the destination are rated separately: the place's own accessibility facts do not tell you about the street on the way.</p>
+      <p className="mt-2 text-xs text-slate-600">Route and place are rated separately. A place’s facts don’t cover the street to it.</p>
       <div className="mt-3 rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200" data-testid="route-barriers">
         <h3 className="text-sm font-bold text-slate-900">On the way: reported barriers ({barriers.length})</h3>
         <p className={`mt-1 text-sm ${verdict.level === 'warn' ? 'font-semibold text-rose-800' : 'text-slate-700'}`}>{verdict.text}</p>

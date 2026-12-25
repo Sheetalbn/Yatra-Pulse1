@@ -37,7 +37,7 @@ function HowItWorks() {
   const steps = [
     ['Pick what you\'re paying for', 'Transport, food & drink or rentals.'],
     ['Enter the trip and the price', 'Where from and to, and what you were quoted.'],
-    ['See if it\'s fair', 'The usual local range, how many prices it\'s based on, and a polite way to ask.'],
+    ['See if it\'s fair', 'The usual local price and a polite way to ask.'],
   ]
   return (
     <section aria-label="How Fair Price works" className="relative overflow-hidden rounded-3xl bg-linear-to-br from-brand-700 via-brand-800 to-brand-900 p-6 text-gold-100 ring-1 ring-gold-500/30 lg:sticky lg:top-24">
@@ -248,7 +248,7 @@ function QuickCheck() {
 
         {loadError && <ErrorState compact title="Couldn't load price ranges" message={errorText(loadError)} onRetry={() => setTries((t) => t + 1)} />}
         {checkError && <ErrorState compact title="Couldn't check this price" message={errorText(checkError)} />}
-        {isAuto && distMode === 'places' && (!from || !to) && <p className="text-sm text-slate-600">Pick where you're going from and to, so we can measure the trip.</p>}
+        {isAuto && distMode === 'places' && (!from || !to) && <p className="text-sm text-slate-600">Pick From and To to measure the trip.</p>}
         <button type="submit" disabled={busy || !quoted || loadError || (isAuto && distMode === 'places' && (!trip || trip.loading))} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-700 text-base font-bold text-white hover:bg-brand-800 disabled:opacity-50">
           {busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <IndianRupee size={18} aria-hidden />} Check this price
         </button>

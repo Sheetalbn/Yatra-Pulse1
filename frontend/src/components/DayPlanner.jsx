@@ -117,7 +117,7 @@ export default function DayPlanner({ places }) {
 
           <p className="mt-3 text-xs text-slate-500">
             Times are a guide: visit lengths and travel are estimates (walks up to 1.2 km, rides beyond), and opening hours aren&apos;t checked.
-            {state.forecast.unknown ? ` Weather: ${state.forecast.reason}` : ` Weather: Open-Meteo, ${new Date(state.forecast.fetched_at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}.`}
+            {state.forecast.unknown ? ` Weather not known: ${state.forecast.reason}` : ` Weather: Open-Meteo, ${new Date(state.forecast.fetched_at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}.`}
             {state.notes.method === 'ai' ? ' Notes worded by AI from the plan\u2019s facts; the plan itself is the app\u2019s rules.' : ''}
           </p>
         </div>

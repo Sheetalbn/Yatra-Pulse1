@@ -58,6 +58,8 @@ export default function AccessFacts({ place, className = '' }) {
   // Your requirements first, then anything known; the rest only on "Show all".
   const visible = showAll ? facts : facts.filter((f) => requirements.includes(f.key) || f.value !== 'unknown')
 
+  const statusLines = new Set(visible.filter((f) => f.value !== 'unknown').map((f) => `${FRESHNESS[f.status].label} · ${f.confidence_label} confidence`))
+  const sharedStatus = statusLines.size === 1 ? [...statusLines][0] : null
   return (
     <section className={`rounded-2xl bg-white p-3 ring-1 ring-slate-200 ${className}`} aria-label={`Accessibility facts for ${place.name}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -67,7 +69,7 @@ export default function AccessFacts({ place, className = '' }) {
         </p>
       </div>
       <p className="mt-0.5 text-xs text-slate-600">
-        {known} of {facts.length} facts known. Team estimates and traveller reports, not an official certification. Check anything important before you go.
+        {known} of {facts.length} facts known. From our team and travellers, not official. Check before you go.
       </p>
 
       {(() => {
@@ -100,9 +102,12 @@ export default function AccessFacts({ place, className = '' }) {
               </li>
             ))}
           </ul>
-          <p className="mt-1 text-xs text-slate-500">Summarised by fixed rules from the reports listed, not by AI. The facts below are what counts.</p>
+          <p className="mt-1 text-xs text-slate-500">Summary made by fixed rules, not AI.</p>
         </div>
       )}
+
+      {/* One status line when every known fact shares it, instead of repeating it on each row. */}
+      {sharedStatus && <p className="mt-2 text-xs font-semibold text-slate-600" data-testid="facts-shared-status">All known facts: {sharedStatus}</p>}
 
       {ATTRIBUTE_GROUPS.map((group) => {
         const rows = visible.filter((f) => f.group === group)
@@ -111,7 +116,7 @@ export default function AccessFacts({ place, className = '' }) {
           <div key={group} className="mt-3">
             <h4 className="text-xs font-bold uppercase tracking-wide text-slate-600">{group}</h4>
             <ul className="mt-1 divide-y divide-slate-100">
-              {rows.map((f) => <FactRow key={f.key} fact={f} place={place} mine={requirements.includes(f.key)} />)}
+              {rows.map((f) => <FactRow key={f.key} fact={f} place={place} mine={requirements.includes(f.key)} sharedStatus={sharedStatus} />)}
             </ul>
           </div>
         )
@@ -125,7 +130,7 @@ export default function AccessFacts({ place, className = '' }) {
   )
 }
 
-function FactRow({ fact: f, place, mine }) {
+function FactRow({ fact: f, place, mine, sharedStatus }) {
   const [open, setOpen] = useState(false)
   const status = FRESHNESS[f.status]
   const id = `fact-${place.id}-${f.key}`
@@ -137,7 +142,8 @@ function FactRow({ fact: f, place, mine }) {
           <span className="block text-sm font-semibold text-slate-900">
             {f.label}{mine && <span className="ml-1.5 rounded bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-brand-800">Your need</span>}
           </span>
-          <span className={`block text-xs ${STATUS_CLS[f.status]}`}>
+          {/* When the panel already shows the shared status, keep it for screen readers only. */}
+          <span className={sharedStatus && f.value !== 'unknown' ? 'sr-only' : `block text-xs ${STATUS_CLS[f.status]}`}>
             {f.value === 'unknown' ? 'Not reported yet' : `${status.label} · ${f.confidence_label} confidence`}
           </span>
         </span>
@@ -182,7 +188,7 @@ function FactDetail({ id, fact: f, place }) {
     if (!res.ok) return setErr(res.reason)
     const review = res.obs.moderation === 'pending'
     const msg = kind === 'confirm' ? 'Thanks. Your confirmation is saved.'
-      : review ? 'Thanks. Your report is saved and sent to a moderator for review, because it changes an important access fact. The earlier value stays until it is checked.'
+      : review ? 'Thanks, saved. A moderator will check this change. The current value stays until then.'
         : f.value === 'unknown' ? 'Thanks. Your report is saved. It shows as unverified until others confirm it.' : 'Thanks. Your report is saved and the earlier value is kept in the history.'
     setDone(`${msg} It will be sent when the server can take it.`)
     announce?.(msg)
@@ -199,7 +205,7 @@ function FactDetail({ id, fact: f, place }) {
       {f.detail && <p>{f.detail}</p>}
       {f.pending_review && <p className="text-xs font-semibold text-amber-900">Waiting for moderator review.</p>}
       {f.value === 'unknown' ? (
-        <p>Nobody has reported this yet. Missing information does not mean it is accessible or not accessible.</p>
+        <p>Not reported yet. Unknown doesn’t mean accessible or not.</p>
       ) : (
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
           <dt className="font-semibold">Status</dt><dd>{FRESHNESS[f.status].label}: {FRESHNESS[f.status].help}</dd>
@@ -306,7 +312,7 @@ function FactDetail({ id, fact: f, place }) {
               </div>
             )}
           </div>
-          {SAFETY_CRITICAL.has(f.key) && <p className="text-xs text-amber-900">Changes to this fact are checked by a moderator before they replace the current value.</p>}
+          {SAFETY_CRITICAL.has(f.key) && <p className="text-xs text-amber-900">A moderator checks changes to this fact first.</p>}
           <p className="text-xs text-slate-600">Please report only what you saw yourself. No names or faces.</p>
           <div className="flex gap-2">
             <button type="submit" disabled={!value || busy} className="min-h-11 rounded-xl bg-brand-700 px-4 text-sm font-bold text-white disabled:opacity-50">Send report</button>

@@ -28,8 +28,8 @@ export function clearLastKnown() {
 export function errorText(code) {
   return {
     unsupported: 'This browser can’t read your location.',
-    denied: 'Location permission is off for this site. Turn it on in your browser’s site settings, then try again.',
-    unavailable: 'Your device couldn’t get a GPS fix just now. Move to an open area or turn on location services, then try again.',
+    denied: 'Location is off for this site. Turn it on in browser settings and try again.',
+    unavailable: 'Couldn’t get GPS. Move to an open area or turn on location, then try again.',
     timeout: 'Getting your location took too long. Try again, ideally near a window or outdoors.',
     insecure: 'Location only works on a secure (https) page.',
   }[code] || 'Your location couldn’t be read.'

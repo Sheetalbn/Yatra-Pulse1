@@ -78,7 +78,7 @@ async def run():
                 mode["v"] = "down"
                 await dp.get_by_test_id("dayplan-go").click()
                 await expect(dp.get_by_test_id("dayplan-tips").locator("[data-kind=unknown]")).to_be_visible()
-                await expect(dp).to_contain_text("could not be reached")
+                await expect(dp).to_contain_text("unreachable")
                 await expect(dp.get_by_test_id("dayplan-slot-morning")).to_be_visible()
             await step("weather service down: honest 'no forecast', plan still made", down())
 

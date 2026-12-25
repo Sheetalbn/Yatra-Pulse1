@@ -175,7 +175,7 @@ const SwipeCard = forwardRef(function SwipeCard(
             <span className="absolute inset-x-4 bottom-3 block">
               <span className="font-serif-display block text-[28px] leading-[1.05] text-[#fbf6ea] drop-shadow-md">{place.name}</span>
               <span className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
-                <RotateCw size={12} aria-hidden /> Tap to flip · reports & info
+                <RotateCw size={12} aria-hidden /> Tap for details
               </span>
             </span>
 
@@ -293,7 +293,7 @@ export function CardBack({ place, history, flipped, flip, openReport, onDetails,
         {!history ? (
           <p className="mt-2 text-sm text-slate-300">Loading…</p>
         ) : history.length === 0 ? (
-          <p className="mt-2 rounded-xl bg-white/5 p-3 text-sm text-slate-300">No problems reported here or at nearby toilets, ramps or water points. Be the first to help.</p>
+          <p className="mt-2 rounded-xl bg-white/5 p-3 text-sm text-slate-300">No problems reported yet.</p>
         ) : (
           <ol className="relative mt-3 space-y-3 border-l-2 border-white/15 pl-4">
             {history.map((r) => (

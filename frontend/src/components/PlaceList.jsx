@@ -30,7 +30,7 @@ export default function PlaceList({ feed, loading, mode, setMode, categories, to
           <LayoutGrid size={16} aria-hidden /> Switch to cards
         </button>
       </div>
-      <p className="mt-1 text-sm text-slate-600">List view. Save places with the Save button. You can turn this on or off in Profile, Accessibility.</p>
+      <p className="mt-1 text-sm text-slate-600">List view. Turn it off in Profile › Accessibility.</p>
 
       <div role="radiogroup" aria-label="Order" className="mt-3 grid grid-cols-2 gap-1 rounded-2xl bg-slate-100 p-1">
         {[{ id: 'popular', label: 'Most Popular' }, { id: 'quiet', label: 'Quiet & Local' }].map((m) => (

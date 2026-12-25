@@ -116,7 +116,7 @@ function TripSummary({ trip, onEdit, picker = false }) {
 
 function WeatherLine({ weather, slot }) {
   if (!weather) return <p className="flex items-center gap-2 text-sm text-slate-600"><Loader2 size={15} className="animate-spin" aria-hidden /> Checking the forecast…</p>
-  if (weather.unknown) return <p className="flex items-center gap-2 text-sm text-slate-600"><Info size={15} aria-hidden /> Weather: not known. {weather.reason} Suggestions use your saved places and the {SLOT_LABEL[slot]} start.</p>
+  if (weather.unknown) return <p className="flex items-center gap-2 text-sm text-slate-600"><Info size={15} aria-hidden /> Weather: not known. {weather.reason}</p>
   const Icon = weather.rain_chance >= 60 ? CloudRain : weather.rain_chance >= 30 ? CloudSun : Sun
   return (
     <p className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
@@ -167,8 +167,8 @@ function Suggestions({ trip, pack }) {
       <h2 className="flex items-center gap-2 text-2xl text-brand-900"><Sparkles size={22} className="text-gold-600" aria-hidden /> Suggested for you</h2>
       <p className="mt-1 text-sm text-slate-600">
         {result?.basis.liked
-          ? `Picked from the ${result.basis.liked} place${result.basis.liked > 1 ? 's' : ''} you saved, your ${SLOT_LABEL[result.basis.slot]} start and the weather.`
-          : `You haven’t saved any places yet, so these lean on what visitors like most, your ${SLOT_LABEL[slotOf(hour)]} start and the weather. Save places on Discover to make them yours.`}
+          ? `Based on your ${result.basis.liked} saved place${result.basis.liked > 1 ? 's' : ''}, ${SLOT_LABEL[result.basis.slot]} start and the weather.`
+          : `Based on popular places, your ${SLOT_LABEL[slotOf(hour)]} start and the weather. Save places on Discover to make it yours.`}
       </p>
       <div className="mt-3 rounded-2xl bg-ivory px-4 py-3 ring-1 ring-gold-200"><WeatherLine weather={weather} slot={slotOf(hour)} /></div>
       {!result ? (
@@ -183,7 +183,7 @@ function Suggestions({ trip, pack }) {
           ))}
         </ul>
       )}
-      <p className="mt-4 text-xs text-slate-500">Places are ranked by fixed rules, the same way every time. {reasons.method === 'ai' ? 'Lines marked “AI-written” were reworded by AI from those same facts.' : 'Each line lists the facts behind the pick.'}</p>
+      <p className="mt-4 text-xs text-slate-500">Ranked by fixed rules. {reasons.method === 'ai' ? '“AI-written” lines were reworded by AI from the same facts.' : 'Each line shows why.'}</p>
     </div>
   )
 }

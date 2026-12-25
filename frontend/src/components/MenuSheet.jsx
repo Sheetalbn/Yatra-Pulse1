@@ -101,7 +101,7 @@ export default function MenuSheet({ menu, onClose }) {
         <MenuProblem menu={menu} />
         <footer className="border-t border-slate-100 px-5 py-3 text-[11px] leading-snug text-slate-500">
           Prices: {MENUS_SOURCE}. Dine-in prices and what&apos;s available can differ.
-          Photos show a similar dish from Wikimedia Commons, not this restaurant&apos;s food.
+          Photos show a similar dish (Wikimedia Commons), not this restaurant&apos;s.
           {menu.source_url && <> <a href={menu.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 underline">Full menu online</a></>}
         </footer>
       </motion.div>

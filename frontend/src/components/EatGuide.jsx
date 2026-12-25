@@ -129,7 +129,7 @@ function SpinningTable({ picks, cityName, count, onOpenMenu, onAddToTable }) {
             <span className="text-base font-semibold text-white/85">at {pick.restaurant.name}{pick.restaurant.area ? `, ${pick.restaurant.area}` : ''}</span>
           </p>
           <p className="mt-1.5 text-sm text-white/70">
-            {chapterLabel(pick.dish.chapter)} · their own online-menu price
+            {chapterLabel(pick.dish.chapter)} · menu price
             {pick.alsoListedBy > 0 ? ` · also on ${pick.alsoListedBy} other menu${pick.alsoListedBy > 1 ? 's' : ''}` : ''}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
@@ -170,7 +170,7 @@ function SpinningTable({ picks, cityName, count, onOpenMenu, onAddToTable }) {
           </div>
         </div>
       </div>
-      <p className="px-5 pb-4 text-[11px] text-white/55 md:px-12">Photos show a similar dish from Wikimedia Commons, not this restaurant&apos;s plate.</p>
+      <p className="px-5 pb-4 text-[11px] text-white/55 md:px-12">Photos show a similar dish (Wikimedia Commons), not this restaurant&apos;s.</p>
     </section>
   )
 }
@@ -221,7 +221,7 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
               </div>
             )
           })}
-          {!placed.length && <p className="absolute inset-0 grid place-items-center px-10 text-center text-sm font-semibold text-[var(--eat-deep)]/60">Tap + on a dish to put it on the table</p>}
+          {!placed.length && <p className="absolute inset-0 grid place-items-center px-10 text-center text-sm font-semibold text-[var(--eat-deep)]/60">Tap + to add a dish</p>}
         </div>
 
         <div className="min-w-0">
@@ -269,7 +269,7 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
             <span className="text-sm font-semibold">Menu total</span>
             <span className="eat-wide text-2xl tabular-nums text-[var(--eat-sun)]" data-testid="eat-total">{ticket.estimated ? '≈ ' : ''}{rupees(ticket.total || 0)}</span>
           </div>
-          {ticket.estimated && <p className="mt-1 text-xs text-white/70">Includes estimated prices (≈), worked out from this restaurant&apos;s own menu.</p>}
+          {ticket.estimated && <p className="mt-1 text-xs text-white/70">≈ prices are estimated from this menu.</p>}
           {ticket.unpriced.length > 0 && <p className="mt-1 text-xs text-white/70">Not counted (price not known): {ticket.unpriced.join(', ')}.</p>}
           <p className="mt-2 text-[11px] leading-snug text-white/60">Tax, service charge and dine-in prices can differ.</p>
           {FEATURES.orderApps && ticket.lines.length > 0 && (
@@ -537,7 +537,7 @@ function Moods({ restaurants, onMenu }) {
           </ul>
         </div>
       )}
-      <p className="mt-4 px-5 text-[11px] text-white/60 md:px-10">Card photos show a similar dish from Wikimedia Commons.</p>
+      <p className="mt-4 px-5 text-[11px] text-white/60 md:px-10">Photos show a similar dish (Wikimedia Commons).</p>
     </section>
   )
 }
@@ -639,7 +639,7 @@ function FoodSpots({ data, cityName }) {
     <section aria-labelledby="eat-spots-h" data-testid="eat-spots" className="rounded-[2rem] bg-[radial-gradient(circle_at_85%_10%,#2a8670,var(--eat-crimson)_40%,var(--eat-deep))] px-5 py-8 text-white md:rounded-[2.5rem] md:px-10 md:py-12">
       <Eyebrow light>Where to eat in {cityName}</Eyebrow>
       <h2 id="eat-spots-h" className="eat-wide mt-2 text-3xl uppercase md:text-5xl">Food spots</h2>
-      <p className="mt-2 max-w-2xl text-sm text-white/80">What each place is known for and its usual price. No full menus yet, so these are not in the menu book or the table.</p>
+      <p className="mt-2 max-w-2xl text-sm text-white/80">Known dishes and usual prices. Full menus aren’t available yet.</p>
       <div role="radiogroup" aria-label="Show" className="mt-5 flex flex-wrap gap-1.5">
         {SPOT_LISTS.map((l) => (
           <button key={l.id} type="button" role="radio" aria-checked={list === l.id} onClick={() => setList(l.id)}

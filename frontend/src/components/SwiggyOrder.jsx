@@ -115,7 +115,7 @@ export default function SwiggyOrder() {
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--eat-crimson)]">Order to your door</p>
           <h2 id="eat-swiggy-h" className="eat-wide mt-2 text-3xl uppercase text-[var(--eat-deep)] md:text-5xl">Order with Swiggy</h2>
-          <p className="mt-2 max-w-xl text-sm text-[var(--eat-deep)]/80">Ask in your own words. AI reads what you want; every dish, price and restaurant comes from Swiggy.</p>
+          <p className="mt-2 max-w-xl text-sm text-[var(--eat-deep)]/80">Ask in your own words. AI reads your request; dishes and prices come from Swiggy.</p>
         </div>
         {mock ? (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 ring-1 ring-amber-300" data-testid="swiggy-demo-badge"><FlaskConical size={14} aria-hidden />Demo mode: not real orders</span>
@@ -128,7 +128,7 @@ export default function SwiggyOrder() {
 
       {!st.connected ? (
         <div className="mt-5 rounded-3xl bg-[var(--eat-cream)] p-5">
-          <p className="text-sm text-[var(--eat-deep)]">Connect your Swiggy account to search menus near you and order. You log in on Swiggy&apos;s own page with your phone number; Yatra Pulse never sees your OTP.</p>
+          <p className="text-sm text-[var(--eat-deep)]">Connect Swiggy to search menus near you and order. You log in on Swiggy&apos;s page; we never see your OTP.</p>
           <button type="button" onClick={async () => { try { window.location.assign((await swiggy.connect()).authorize_url) } catch (e) { fail(e) } }}
             className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--eat-deep)] px-6 font-bold text-white"><LogIn size={18} aria-hidden />Connect Swiggy</button>
         </div>
@@ -294,7 +294,7 @@ function OrderCard({ o, refresh }) {
       {typeof o.progress === 'number' && <div className="mt-2 h-2 overflow-hidden rounded-full bg-white" role="progressbar" aria-valuenow={o.progress} aria-valuemin={0} aria-valuemax={100} aria-label="Delivery progress"><div className="h-full rounded-full bg-[var(--eat-deep)]" style={{ width: `${o.progress}%` }} /></div>}
       {o.status === 'PENDING_PAYMENT' && (
         <div className="mt-2 text-sm">
-          <p>Not placed yet. Complete the payment in your UPI app; we check with Swiggy automatically.</p>
+          <p>Not placed yet. Finish paying in your UPI app; we’ll check with Swiggy.</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {o.payment?.upiIntentUrl && <a href={o.payment.upiIntentUrl} className="inline-flex min-h-11 items-center rounded-full bg-[var(--eat-deep)] px-4 font-bold text-white">Open UPI app</a>}
             <button type="button" onClick={refresh} className="min-h-11 rounded-full px-4 font-semibold ring-1 ring-[var(--eat-deep)]/30">I&apos;ve paid, check now</button>

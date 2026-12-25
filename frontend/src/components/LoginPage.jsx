@@ -28,7 +28,7 @@ export default function LoginPage({ onDone }) {
           <div className="flex items-center justify-center px-12"><div className="w-full max-w-sm"><SignInForm onDone={onDone} /></div></div>
           <div className="relative overflow-hidden bg-brand-800 text-center text-gold-100">
             <PanelPattern />
-            <PanelText title="Hello, traveller" text="Sign in to keep your saved places, trip plans and reports on every device, or explore as a guest."
+            <PanelText title="Hello, traveller" text="Sign in to keep your places and plans on every device, or continue as a guest."
               cta="Continue as guest" onClick={guest} />
           </div>
         </div>

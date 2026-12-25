@@ -208,11 +208,11 @@ async def run():
         # ---------- 3c. Structured accessibility facts (plan §1.2–1.4) ----------
         facts = page.get_by_role("region", name="Accessibility facts for Atherai Veg Restaurant")
         await step("place shows an accessibility facts panel", expect(facts).to_be_visible(timeout=5000))
-        await step("facts panel shows last confirmed date and is not a certification", expect(facts).to_contain_text(re.compile(r"Last confirmed:[\s\S]*not an official certification")))
+        await step("facts panel shows last confirmed date and is not a certification", expect(facts).to_contain_text(re.compile(r"Last confirmed:[\s\S]*not official")))
         await facts.get_by_role("button", name=re.compile("^Show all 12 facts")).click()
         await step("unknown facts are shown as Not known", expect(facts.get_by_role("button", name=re.compile(r"^Lift \(and working\)[\s\S]*Not known"))).to_be_visible())
         await facts.get_by_role("button", name=re.compile(r"^Lift \(and working\)")).click()
-        await step("unknown fact explains missing data is not a verdict", expect(facts).to_contain_text("does not mean it is accessible or not accessible"))
+        await step("unknown fact explains missing data is not a verdict", expect(facts).to_contain_text(re.compile("doesn.t mean accessible or not")))
         await facts.get_by_role("button", name="I know this").click()
         await facts.get_by_role("radio", name="No", exact=True).check()
         await facts.get_by_placeholder(re.compile("ramp is steep")).fill("E2E: no lift")

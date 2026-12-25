@@ -144,7 +144,7 @@ export default function ReportModal() {
             <p className="mt-1 text-sm text-slate-600">
               {done.verified
                 ? 'Enough trusted reports agree. The map now shows this for everyone.'
-                : `${done.remaining_reports} more report${done.remaining_reports === 1 ? '' : 's'} will verify this. We weigh reports by how recent they are, the reporter's trust score and whether others agree.`}
+                : `${done.remaining_reports} more report${done.remaining_reports === 1 ? '' : 's'} needed to verify this.`}
             </p>
             <div className="mx-auto mt-4 max-w-xs text-left">
               <div className="mb-1 flex justify-between text-xs font-semibold text-slate-700">
@@ -152,7 +152,7 @@ export default function ReportModal() {
                 <span>{done.progress}% verified</span>
               </div>
               <VerifyBar progress={done.progress} verified={done.verified} />
-              <p className="mt-2 text-xs text-slate-500">It now shows on the back of the city card, on the map and in Report history.</p>
+              <p className="mt-2 text-xs text-slate-500">It now shows on the card, the map and in Report history.</p>
             </div>
             <button type="button" onClick={closeReport} className="mt-5 min-h-12 w-full rounded-xl bg-brand-700 font-bold text-white">Done</button>
             <button type="button" onClick={() => { closeReport(); openHistory() }} className="mt-2 min-h-12 w-full rounded-xl font-semibold text-brand-800 hover:bg-brand-50">See report history</button>

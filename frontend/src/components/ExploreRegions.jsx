@@ -79,8 +79,7 @@ export default function ExploreRegions() {
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Region packs · {REGION_INDEX.regions.length} destinations</p>
         <h1 id="explore-title" className="mt-1 font-serif-display text-3xl leading-tight text-brand-900 sm:text-4xl">Explore Tamil Nadu &amp; Puducherry</h1>
         <p className="mt-2 text-[15px] leading-relaxed text-slate-700">
-          Choose where you're travelling. Each region opens once our team has surveyed its places, prices and access.
-          Until then it says <b>Not surveyed</b> or <b>Not known</b>: we never fill gaps with another region's data or with guesses.
+          Choose where you’re going. Missing data shows as <b>Not known</b>, never a guess.
         </p>
       </header>
 
@@ -97,9 +96,7 @@ export default function ExploreRegions() {
       <aside className="mt-10 flex gap-3 rounded-2xl bg-ivory p-4 text-sm text-slate-700 ring-1 ring-gold-200">
         <Info size={18} className="mt-0.5 shrink-0 text-gold-700" aria-hidden />
         <p>
-          Map centres for new regions come from Wikidata (CC0 licence) and show a viewing window around each place, not
-          an official boundary. Puducherry is a Union Territory, listed here because many trips combine it with Tamil Nadu.
-          Region packs live in the project's <code className="rounded bg-white px-1">regions/</code> folder, each with its sources and dates.{' '}
+          Map centres come from Wikidata (CC0). They are not official boundaries. Puducherry is a Union Territory, included because trips often combine it with Tamil Nadu.{' '}
           <a href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 font-semibold text-brand-800 underline">
             Wikidata licence <ExternalLink size={12} aria-hidden />
           </a>

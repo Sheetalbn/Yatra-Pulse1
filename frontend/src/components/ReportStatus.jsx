@@ -59,7 +59,7 @@ export default function ReportStatus({ targetId, targetType, targetName, baseCou
       </div>
 
       {status.issues.length === 0 ? (
-        <p className="mt-1 text-sm text-slate-600">{baseCount ? 'Earlier reports are already reflected above.' : 'No reports yet. Seen a problem? Let others know.'}</p>
+        <p className="mt-1 text-sm text-slate-600">{baseCount ? 'Earlier reports are already reflected above.' : 'No reports yet.'}</p>
       ) : (
         <ul className="mt-2 space-y-2">
           {status.issues.map((i) => (

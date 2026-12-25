@@ -71,7 +71,7 @@ function TripView() {
               <button type="button" onClick={() => setActiveTab('plan')} className="inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold text-gold-100 ring-1 ring-gold-200/30 hover:bg-white/10"><Route size={18} aria-hidden /> Plan a trip</button>
             </div>
           )}>
-          Swipe right on places you love. Your trip appears here with a Comfort Score, total budget and the nearest toilets and water at every stop.
+          Swipe right on places you like. They show here with the total cost and nearby toilets and water.
         </EmeraldPanel>
       </div>
     )
@@ -208,9 +208,9 @@ function RecentView() {
   const { focusFacilityOnMap } = useApp()
   return (
     <div>
-      <SectionTitle icon={Clock3} title="Recently viewed" subtitle="The last 20 places you opened on the map. Saved on this device, so they open without a connection." />
+      <SectionTitle icon={Clock3} title="Recently viewed" subtitle="The last 20 places you opened on the map. Works offline." />
       {!recent.length ? (
-        <p className="rounded-3xl bg-white p-6 text-slate-700 ring-1 ring-slate-200">Nothing yet. Open a place on the Yatra Access map and it appears here.</p>
+        <p className="rounded-3xl bg-white p-6 text-slate-700 ring-1 ring-slate-200">Nothing yet. Open a place on the map.</p>
       ) : (
         <>
           <ul className="space-y-2.5" data-testid="recent-places">

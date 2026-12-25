@@ -87,7 +87,7 @@ function GroupSetup({ defaultPreset, onReady }) {
           className="min-h-12 w-32 rounded-xl border border-slate-300 px-3 text-center font-mono text-lg tracking-[0.3em]" />
         <button type="button" onClick={() => start(code)} className="min-h-12 flex-1 rounded-xl bg-slate-900 font-bold text-white hc-dark-bg">Join group</button>
       </div>
-      <p className="text-xs text-slate-500">Tip: open this site in a second browser tab and join with the same code. Swipes sync between tabs on this device.</p>
+      <p className="text-xs text-slate-500">Tip: join with the same code in another tab. Swipes sync on this device.</p>
     </div>
   )
 }

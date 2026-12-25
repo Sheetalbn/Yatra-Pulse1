@@ -13,7 +13,7 @@ export default function RateLimitBanner() {
       {/* Screen readers hear this sentence once; the ticking countdown is visual only. */}
       <p role="status" className="sr-only">Lots of people are using Yatra Pulse right now. Please wait a moment before trying again.</p>
       <p aria-hidden="true" className="mx-auto w-full max-w-6xl">
-        Lots of people are using Yatra Pulse right now. Please wait {waitText(wait)} before trying again. Nothing you entered is lost, and reports waiting to send will go by themselves.
+        Lots of people are using Yatra Pulse right now. Please wait {waitText(wait)} and try again. Nothing you entered is lost.
       </p>
     </div>
   )

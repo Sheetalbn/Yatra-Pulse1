@@ -178,13 +178,13 @@ function TripPlannerLive() {
                 ))}
               </div>
             </div>
-            <p className="mt-2 text-sm text-slate-600">Prices change with your group size: an auto fits 3, a cab 4, an SUV 6. Bus and food are per person.</p>
+            <p className="mt-2 text-sm text-slate-600">An auto fits 3, a cab 4, an SUV 6. Bus and food are per person.</p>
           </section>
 
           {/* ---------------- Food budget ---------------- */}
           <section aria-labelledby="tp-food" className="card-surface rounded-3xl bg-white p-4 sm:p-5">
             <h2 id="tp-food" className="flex items-center gap-2 text-xl text-brand-900"><UtensilsCrossed size={20} className="text-gold-600" aria-hidden /> How much would you like to spend on food?</h2>
-            <p className="mt-1 text-sm text-slate-600">Per person, per meal. We’ll suggest restaurants at each stop where you eat.</p>
+            <p className="mt-1 text-sm text-slate-600">Per person, per meal. Used to suggest places to eat.</p>
             <div role="radiogroup" aria-label="Food budget" className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {FOOD_TIERS.map((t) => {
                 const on = !budget.amount && budget.tier === t.id
@@ -324,7 +324,7 @@ function StopCard({ i, stop, me, people, budget, data, last, onChange, onRemove 
               ))}
             </ul>
           ) : (
-            <p className="mt-2 rounded-2xl bg-ivory/70 p-3 text-sm text-slate-700 ring-1 ring-gold-200">No restaurants in our list near this stop for that budget yet. Try another budget, or check the must-try foods above.</p>
+            <p className="mt-2 rounded-2xl bg-ivory/70 p-3 text-sm text-slate-700 ring-1 ring-gold-200">No restaurants near this stop for this budget. Try another budget.</p>
           )}
         </div>
       )}
@@ -474,7 +474,7 @@ function RideApps({ leg, people, needs }) {
         {!rows.length && <li className="p-3 text-sm text-slate-600">No rides of this type.</li>}
       </ul>
       <p className="mt-2 text-xs text-slate-600">
-        {anyLive ? 'Live quotes from the Yatra Pulse server where shown; others are estimates.' : 'Our estimate from typical app rates, not live prices. Busy-time surge can raise them; open the app to see the real fare.'}
+        {anyLive ? 'Live quotes from the Yatra Pulse server where shown; others are estimates.' : 'Estimate, not a live price. Surge can raise it; check the app for the real fare.'}
       </p>
     </div>
   )
@@ -490,7 +490,7 @@ function Summary({ totals, people, stops, legs }) {
         <Sparkles className="text-gold-300" size={22} aria-hidden />
         <h2 className="mt-2 text-2xl text-white">Your trip total</h2>
         <p className="mt-2 text-sm text-gold-100/85">
-          {missing ? `Pick ${missing === 1 ? 'one more place' : `${missing} more places`} and we’ll add up travel, waiting, time at each stop and food for your group.`
+          {missing ? `Pick ${missing === 1 ? 'one more place' : `${missing} more places`} to see the total time and cost.`
             : legs.some((l) => l.loading) ? 'Working out distances…' : 'Add a second stop to see the total.'}
         </p>
       </div>

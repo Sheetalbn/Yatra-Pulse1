@@ -43,7 +43,7 @@ function AccessProfile() {
   const toggle = (k) => setDraft((d) => (d.includes(k) ? d.filter((x) => x !== k) : [...d, k]))
   return (
     <Section id="pf-access" icon={Accessibility} title="Accessibility profile"
-      hint="Optional. Choose what matters to you and we will show those facts first on every place, with how many are met, not met or not known. Saved on this device only, never shared. Change or delete it any time.">
+      hint="Optional. Pick what matters to you and we’ll show it first on every place. Saved only on this device.">
       {ATTRIBUTE_GROUPS.map((g) => (
         <fieldset key={g} className="mt-3 first:mt-0">
           <legend className="text-sm font-bold text-slate-800">{g}</legend>
@@ -85,9 +85,9 @@ function DisplaySettings() {
           ))}
         </div>
       </fieldset>
-      <Toggle id="pref-motion" label="Reduce motion" hint="Stops card flings, the spinning pin and other animation." checked={p.reduceMotion} onChange={(v) => setA11yPref('reduceMotion', v)} />
+      <Toggle id="pref-motion" label="Reduce motion" hint="Turns off most animation." checked={p.reduceMotion} onChange={(v) => setA11yPref('reduceMotion', v)} />
       <Toggle id="pref-list" label="Show Discover as a list" hint="Browse and save places with buttons instead of swiping." checked={p.listView} onChange={(v) => setA11yPref('listView', v)} />
-      <Toggle id="pref-nearby" label="Ask me to reconfirm places I'm next to" hint="Off by default. Only works while you share your location on the map. Your position is checked on this device and never saved or sent."
+      <Toggle id="pref-nearby" label="Ask me to reconfirm places I'm next to" hint="Works only while you share your location on the map. Your position never leaves this device."
         checked={p.nearbyPrompts} onChange={(v) => setA11yPref('nearbyPrompts', v)} />
     </Section>
   )
@@ -163,7 +163,7 @@ function YourData() {
 
   return (
     <Section id="pf-data" icon={CloudUpload} title="Your data and offline reports"
-      hint="Reports you make are saved on this device first and sent when the server can take them, even if you were offline.">
+      hint="Reports are saved here first and sent when you’re online.">
       <ul className="space-y-1 text-sm text-slate-800" data-testid="outbox-status">
         <li><strong>{waiting}</strong> waiting to send</li>
         <li><strong>{deviceOnly}</strong> kept on this device only (the server can't take them yet)</li>
@@ -184,7 +184,7 @@ function YourData() {
           <Trash2 size={16} aria-hidden /> Delete history and route reports
         </button>
       </div>
-      <p className="mt-3 text-xs text-slate-600">Precise location is only used when you allow it, to sort nearby places. You can always pick an area by hand instead.</p>
+      <p className="mt-3 text-xs text-slate-600">Precise location is used only if you allow it. You can pick an area by hand instead.</p>
       {msg && <p role="status" className="mt-2 text-sm font-semibold text-brand-700">{msg}</p>}
     </Section>
   )

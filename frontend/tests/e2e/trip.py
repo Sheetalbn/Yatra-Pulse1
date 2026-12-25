@@ -115,7 +115,7 @@ async def run():
                 first = page.get_by_test_id("suggestion").first
                 await expect(first).to_contain_text("Beach", timeout=8000)
                 await expect(first).to_contain_text("You saved 2 beaches")
-                await expect(page.get_by_text(re.compile("Picked from the 2 places you saved"))).to_be_visible()
+                await expect(page.get_by_text(re.compile("Based on your 2 saved places"))).to_be_visible()
             await step("saved beaches + dry evening → a beach first, reason says why", liked_evening())
 
             async def down():

@@ -27,7 +27,7 @@ export default function OfflineBanner() {
       <p className="mx-auto w-full max-w-6xl">
         {online
           ? `${waiting} report${waiting === 1 ? '' : 's'} waiting to send. We'll keep trying.`
-          : `You're offline${since ? ` since ${hhmm(since)}` : ''}. You're seeing saved data, which may be out of date. Reports you make are kept and sent when you're back online${waiting ? ` (${waiting} waiting)` : ''}.`}
+          : `You're offline${since ? ` since ${hhmm(since)}` : ''}. Showing saved data that may be out of date. Reports send when you’re back online${waiting ? ` (${waiting} waiting)` : ''}.`}
       </p>
     </div>
   )

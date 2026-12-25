@@ -99,7 +99,7 @@ async def run():
 
             async def denied():
                 await page.get_by_test_id("locate").click()
-                await expect(page.get_by_test_id("loc-error")).to_contain_text("permission is off")
+                await expect(page.get_by_test_id("loc-error")).to_contain_text("Location is off")
                 assert await page.get_by_test_id("loc-coords").count() == 0
                 await expect(page.get_by_test_id("safety-share")).to_contain_text("Get your location first")
             await step("permission denied: plain explanation, no position shown or invented", denied())

@@ -46,7 +46,7 @@ export default function BusBooking({ className = '', compact = false }) {
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-[11px] text-slate-500">Live prices, times and seats are shown on the booking site. Yatra Pulse doesn’t sell tickets or take any commission.</p>
+      <p className="mt-2 text-[11px] text-slate-500">Prices and seats are on the booking site. We don’t sell tickets or take commission.</p>
     </section>
   )
 }

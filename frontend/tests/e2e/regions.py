@@ -69,7 +69,7 @@ async def run():
                     await expect(root.get_by_role("button", name=f"Explore {n}")).to_be_visible()
                 await expect(root.get_by_text("You're exploring Puducherry")).to_be_visible()
                 await expect(root.get_by_text("18 of 75 places")).to_be_visible()
-                assert await root.get_by_text("Not surveyed").count() == 1   # only the page's own explanation: every place is surveyed now
+                assert await root.get_by_text("Not surveyed").count() == 0   # every region is surveyed now
                 # Mahabalipuram 53, Madurai 27, Rameswaram 17, Kanyakumari 21 and Coimbatore 21, Ooty 31, Kodaikanal 24,
                 # Chennai 29, Thanjavur 17, Yercaud 8, Courtallam 11
                 for n, times in {53: 1, 27: 1, 17: 1, 47: 1, 21: 1, 36: 1, 31: 1, 24: 1, 29: 1, 14: 1, 11: 1}.items():

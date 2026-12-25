@@ -38,7 +38,7 @@ export async function getForecast({ lat, lng, date, hour, timezone = 'Asia/Kolka
     if (!Number.isFinite(temp) || !Number.isFinite(rain)) throw new Error('no data')
     return { rain_chance: Math.round(rain), temp_c: temp, hour: h, source: 'Open-Meteo', fetched_at: new Date().toISOString() }
   } catch {
-    return { unknown: true, reason: 'The weather service could not be reached.' }
+    return { unknown: true, reason: 'The service is unreachable.' }
   }
 }
 
@@ -91,6 +91,6 @@ export async function getDayForecast({ lat, lng, date, timezone = 'Asia/Kolkata'
     if (hours.length < 12) throw new Error('no data')
     return { hours, source: 'Open-Meteo', fetched_at: new Date().toISOString() }
   } catch {
-    return { unknown: true, reason: 'The weather service could not be reached.' }
+    return { unknown: true, reason: 'The service is unreachable.' }
   }
 }

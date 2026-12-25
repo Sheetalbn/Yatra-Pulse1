@@ -27,7 +27,7 @@ export default function HomeTownStep() {
           <div className="bg-brand-800 px-6 pb-5 pt-6 text-center text-gold-100">
             <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-gold-500 text-brand-900"><Home size={22} aria-hidden /></span>
             <h1 className="mt-3 font-serif text-[28px] leading-tight text-white">Where are you from?</h1>
-            <p className="mt-1 text-sm text-gold-100/85">Your home town is the starting point of every trip you plan. You can change it any time in Profile settings.</p>
+            <p className="mt-1 text-sm text-gold-100/85">Every trip starts here. Change it any time in Profile.</p>
           </div>
           <div className="space-y-3 px-6 py-6">
             <label htmlFor="home-town" className="block text-sm font-semibold text-brand-900">Home town (native place)</label>

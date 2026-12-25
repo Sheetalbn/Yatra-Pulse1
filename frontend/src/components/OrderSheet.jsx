@@ -99,7 +99,7 @@ export default function OrderSheet({ restaurant: r, order, onClose }) {
               ))}
             </ul>
           ) : (
-            <p className="rounded-2xl bg-white p-4 text-sm ring-1 ring-black/10">We don&apos;t have this restaurant&apos;s page on a food app yet, so it can&apos;t be ordered from here.</p>
+            <p className="rounded-2xl bg-white p-4 text-sm ring-1 ring-black/10">This restaurant isn&apos;t on a food app yet, so it can&apos;t be ordered here.</p>
           ))}
 
           {step === 3 && (
