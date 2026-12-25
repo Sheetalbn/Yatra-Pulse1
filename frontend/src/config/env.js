@@ -45,6 +45,7 @@ export const FEATURES = {
   tripSuggest: flag('VITE_FEATURE_TRIP_SUGGEST'), // home town step, From → To trip start, suggestions by likes, time and weather
   supabase: flag('VITE_FEATURE_SUPABASE'), // accounts, saved places, swipes, trips and groups stored in Supabase (needs URL + anon key)
   orderApps: flag('VITE_FEATURE_ORDER_APPS'),
+  sosKeyword: flag('VITE_FEATURE_SOS_KEYWORD'), // Travel Safety: emergency keyword → siren, GPS, Call 112 button, ready messages (needs safety)
   safety: flag('VITE_FEATURE_SAFETY'), // Travel Safety: emergency numbers, location (current / last known), WhatsApp sharing, trusted contacts, nearby services // Eat: place the table's order through a food app (delivery / takeaway / dine-in)
 }
 

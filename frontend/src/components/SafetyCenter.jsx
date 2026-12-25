@@ -18,6 +18,8 @@ import { locationMessage, whatsappLink, mapLink, directionsLinks, canShareNative
 import { useContacts, addContact, removeContact, formatPhone, MAX_CONTACTS } from '../safety/contacts.js'
 import { KINDS, findNearby, distanceText } from '../safety/nearby.js'
 import { useApp } from '../state/AppContext.jsx'
+import { FEATURES } from '../config/env.js'
+import SosPanel from './SosPanel.jsx'
 
 const card = 'card-surface rounded-3xl bg-white p-4 ring-1 ring-slate-200 sm:p-5'
 const h2 = 'flex items-center gap-2 text-lg font-bold text-slate-900'
@@ -372,6 +374,7 @@ export default function SafetyCenter() {
       <div id="safety-title">
         <SectionTitle icon={ShieldAlert} title="Travel Safety" subtitle={`Emergency numbers, your location and trusted contacts${region ? ` in ${region.name}` : ''}.`} />
       </div>
+      {FEATURES.sosKeyword && <SosPanel contacts={contacts} />}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="min-w-0 space-y-4">
           <Helplines state={region?.state} />
