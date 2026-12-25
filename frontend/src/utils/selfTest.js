@@ -39,6 +39,9 @@ import dishPhotoCredits from '../data/img/dishes/credits.json' with { type: 'jso
 import placePhotoCreditsJson from '../data/img/places/credits.json' with { type: 'json' }
 import { ENTRANCE, entranceFor } from '../data/entranceFees.js'
 import { suggestPlaces, slotOf, exposure } from './suggest.js'
+import { MENU_SNAPSHOT_INFO } from '../data/menus/index.js'
+import { indiaRestrosCity } from '../eat/eatData.js'
+import { readFileSync } from 'node:fs'
 
 const PROMENADE = { lat: 11.9338, lng: 79.8342 }
 
@@ -369,6 +372,12 @@ export function runSelfTest() {
   check('Thanjavur district sheet: 30 places added, Wikipedia text credited where used, palace museums not repeated',
     tj.length === 47 && tjTeam.length === 30 && tjTeam.filter((p) => /^Wikipedia/.test(p.source_label)).every((p) => /^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website))
     && !tj.some((p) => /royal palace museum|sangeetha/i.test(p.name)), `${tj.length}/${tjTeam.length}`)
+  const snaps = Object.keys(MENU_SNAPSHOT_INFO).map((id) => [id, JSON.parse(readFileSync(new URL(`../data/menus/${id}.json`, import.meta.url)))])
+  check('Menu copies: one per region, its own city only, every restaurant with 3+ priced dishes and its IndiaRestros page; Kanyakumari asks for "kanniyakumari"',
+    snaps.length >= 9 && !snaps.some(([id]) => id === 'puducherry') && indiaRestrosCity('kanyakumari') === 'kanniyakumari' && indiaRestrosCity('madurai') === 'madurai'
+    && snaps.every(([id, d]) => d.region === id && d.city === indiaRestrosCity(id) && d.items.length === MENU_SNAPSHOT_INFO[id].restaurants && /^\d{4}-\d{2}-\d{2}$/.test(d.as_of)
+      && d.items.every((r) => r.city === d.city && /^https:\/\/indiarestros\.com\//.test(r.source_url) && r.dishes.filter((x) => x.price != null).length >= 3 && !('phone' in r))),
+    snaps.map(([id, d]) => `${id}:${d.items.length}`).join(' '))
   const allIds = new Set(allRegionPlaces().map((p) => p.id))
   check('Verification ledger: every entry is a real place with a date and passed position + text checks; verified places carry it',
     Object.entries(VERIFIED).every(([id, v]) => allIds.has(id) && /^\d{4}-\d{2}-\d{2}$/.test(v.checked) && v.position && v.text)

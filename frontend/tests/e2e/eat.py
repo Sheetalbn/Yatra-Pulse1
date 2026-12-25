@@ -139,13 +139,23 @@ async def run():
             async def chennai():
                 await page.goto(A.url + "/#explore"); await page.wait_for_timeout(600)
                 await page.get_by_role("button", name="Explore Chennai").click()
+                await page.goto(A.url + "/#eat"); await page.wait_for_timeout(1500)
+                await expect(page.get_by_test_id("eat-guide")).to_be_visible()
+                await expect(page.get_by_test_id("eat-saved-copy")).to_contain_text("Saved copy of Chennai menus from IndiaRestros")
+                await expect(page.get_by_test_id("eat-credit").first).to_contain_text("IndiaRestros")
+                assert await page.get_by_text("Bistro Restaurant").count() == 0
+            await step("Chennai: live source unreachable → its dated IndiaRestros copy, said so, no Puducherry data", chennai())
+
+            async def yercaud():
+                await page.goto(A.url + "/#explore"); await page.wait_for_timeout(600)
+                await page.get_by_role("button", name="Explore Yercaud").click()
                 await page.goto(A.url + "/#eat"); await page.wait_for_timeout(1000)
                 await expect(page.get_by_test_id("eat-empty")).to_be_visible()
                 await expect(page.get_by_test_id("eat-empty")).to_contain_text("Not known")
                 assert await page.get_by_text("Bistro Restaurant").count() == 0
                 await page.get_by_role("button", name="See Puducherry menus").click()
                 await expect(page.get_by_test_id("eat-guide")).to_be_visible()
-            await step("Chennai without menus: honest empty state, no Puducherry data", chennai())
+            await step("Yercaud without menus anywhere: honest empty state, no Puducherry data", yercaud())
 
             async def ooty():
                 await page.goto(A.url + "/#explore"); await page.wait_for_timeout(600)
@@ -155,13 +165,13 @@ async def run():
                 await expect(page.get_by_test_id("eat-spot")).to_have_count(19)
                 await page.get_by_role("radio", name="Budget").click()
                 await expect(page.get_by_test_id("eat-spot")).to_have_count(4)
-                await expect(page.get_by_test_id("eat-no-menus")).to_contain_text("Not known")
+                await expect(page.get_by_test_id("eat-saved-copy")).to_contain_text("Ooty menus")
                 assert await page.get_by_text("Bistro Restaurant").count() == 0
                 assert await page.get_by_text("I'm travelling with").count() == 0
                 await page.goto(A.url + "/#explore"); await page.wait_for_timeout(500)
                 await page.get_by_role("button", name="Explore Puducherry").click()
                 await page.goto(A.url + "/#eat"); await page.wait_for_timeout(800)
-            await step("Ooty: 19 food spots (4 budget), no Puducherry menus, no travelling-with bar", ooty())
+            await step("Ooty: saved menus + 19 food spots (4 budget), no Puducherry menus, no travelling-with bar", ooty())
 
             async def phone():
                 await page.set_viewport_size({"width": 360, "height": 740})

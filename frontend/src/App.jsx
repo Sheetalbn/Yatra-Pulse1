@@ -58,6 +58,8 @@ function Shell() {
   useEffect(() => { checkHealth() }, []) // find out early whether the FastAPI backend is up
   const region = useRegion()
   const Screen = SCREENS[activeTab] || SwipeDeck
+  // Every screen but Discover (which has its own emerald stage) gets the frosted-glass look over a soft backdrop.
+  const glass = activeTab !== 'discover' && !darkPage
 
   return (
     <div className="min-h-full">
@@ -66,7 +68,8 @@ function Shell() {
       </a>
       <Navbar immersive={immersive} />
 
-      <div className={`min-h-screen overflow-x-clip md:pl-64 ${darkPage ? 'md:bg-brand-900' : ''}`}>
+      <div className={`relative isolate min-h-screen overflow-x-clip md:pl-64 ${darkPage ? 'md:bg-brand-900' : ''} ${glass ? 'glass-stage' : ''}`}>
+        {glass && <div className="glass-ambient pointer-events-none fixed inset-0 -z-10 md:left-64" aria-hidden data-testid="glass-ambient" />}
         <div className={`${immersive ? 'max-md:hidden' : ''} sticky top-[65px] z-20 border-b ${darkPage ? 'md:border-gold-500/15 md:bg-brand-900/90' : ''} border-gold-200/60 bg-ivory/90 px-3 backdrop-blur md:top-0 md:px-8`}>
           <div className="mx-auto flex max-w-6xl items-center gap-3 py-1.5">
             <RegionChip dark={darkPage} />

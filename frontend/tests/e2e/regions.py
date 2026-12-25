@@ -102,6 +102,21 @@ async def run():
                 await expect(page.get_by_role("heading", name="Discover Puducherry")).to_be_visible()
             await step("switching back to Puducherry restores the city", back())
 
+            async def glass():
+                # Discover keeps its own emerald stage; every other screen gets the frosted backdrop + see-through cards
+                assert await page.get_by_test_id("glass-ambient").count() == 0
+                await page.goto(A.url + "/#explore"); await page.wait_for_timeout(800)
+                await expect(page.get_by_test_id("glass-ambient")).to_have_count(1)
+                card = page.get_by_test_id("explore-regions").locator("li").first
+                alpha = lambda: card.evaluate("e => { const m = getComputedStyle(e).backgroundColor.match(/[\\d.]+/g); return m.length > 3 ? +m[3] : 1 }")
+                blur = await card.evaluate("e => getComputedStyle(e).backdropFilter")
+                assert await alpha() < 0.8 and "blur" in blur, (await alpha(), blur)
+                # Light theme (high contrast) and the high-contrast setting keep solid cards
+                await page.evaluate("document.documentElement.dataset.theme = 'light'"); await page.wait_for_timeout(600)
+                assert await alpha() == 1, await alpha()
+                await page.evaluate("delete document.documentElement.dataset.theme")
+            await step("glass look on every screen but Discover; solid cards in the Light theme", glass())
+
             async def phone():
                 await page.set_viewport_size({"width": 360, "height": 740})
                 for tab in ("explore",):

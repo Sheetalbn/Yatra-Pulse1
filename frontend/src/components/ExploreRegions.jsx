@@ -7,12 +7,13 @@ import { useRegion, setRegion } from '../regions/current.js'
 import { regionData } from '../regions/data.js'
 import { placeFacts } from '../utils/accessFacts.js'
 import { useApp } from '../state/AppContext.jsx'
+import { MENU_SNAPSHOT_INFO } from '../data/menus/index.js'
 
 
 function coverage(pack) {
   const d = regionData(pack.id)
   const surveyed = d.places.filter((p) => placeFacts(p, []).some((f) => f.value !== 'unknown')).length
-  return { places: d.places.length, surveyed, facilities: d.facilities.length, menus: d.menus.length, busRoutes: d.busRoutes.length }
+  return { places: d.places.length, surveyed, facilities: d.facilities.length, menus: d.menus.length || MENU_SNAPSHOT_INFO[pack.id]?.restaurants || 0, busRoutes: d.busRoutes.length }
 }
 
 function Row({ Icon, label, value, muted }) {

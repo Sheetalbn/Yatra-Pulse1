@@ -1,12 +1,14 @@
 // Where the Eat guide's restaurants come from. Only restaurants with a menu are ever returned.
 //   Puducherry: the team's menu file bundled in the app (public online menus, Dec 2026), works offline.
 //   Other regions: our backend's /api/eat/restaurants, which reads IndiaRestros (free public API) and
-//   keeps only restaurants with menus. If the backend or IndiaRestros can't be reached the guide says so;
-//   it never shows another city's restaurants instead.
+//   keeps only restaurants with menus. If the backend or IndiaRestros can't be reached, the guide uses the
+//   region's dated copy of the same IndiaRestros menus (scripts/snapshot_menus.py) and says how old it is.
+//   No copy either: the guide says so. It never shows another city's restaurants instead.
 import { http } from '../api/http.js'
 import { API_MODE } from '../config/env.js'
 import { restaurantMenus, MENUS_SOURCE, MENUS_UPDATED } from '../data/restaurantMenus.js'
 import { fromBundled, normDish, withMenus } from './eatModel.js'
+import { loadMenuSnapshot } from '../data/menus/index.js'
 import { ootyFoodSpots, OOTY_SPOTS_SOURCE, OOTY_SPOTS_UPDATED } from '../data/ootyFoodSpots.js'
 
 export const BUNDLED_REGION = 'puducherry'
@@ -33,18 +35,38 @@ export function fromApi(r) {
   }
 }
 
-/** → { status: 'ok' | 'unavailable', live, source_label, source_url, as_of, restaurants[] } */
+// IndiaRestros files some towns under another name than our region id.
+export const INDIARESTROS_CITY = { kanyakumari: 'kanniyakumari' }
+export const indiaRestrosCity = (regionId) => INDIARESTROS_CITY[regionId] || regionId
+
+/** The region's dated copy of its IndiaRestros menus, or null. */
+export async function snapshotGuide(regionId) {
+  const load = loadMenuSnapshot[regionId]
+  if (!load) return null
+  try {
+    const snap = await load()
+    const restaurants = withMenus((snap?.items || []).filter((r) => r.city === snap.city).map(fromApi))
+    if (!restaurants.length) return null
+    return { status: 'ok', live: false, saved_copy: true, source_label: 'IndiaRestros', source_url: snap.source_url || 'https://indiarestros.com',
+      as_of: snap.as_of || null, restaurants, left_out: snap.left_out_without_menu ?? 0 }
+  } catch {
+    return null
+  }
+}
+
+/** → { status: 'ok' | 'unavailable', live, saved_copy?, source_label, source_url, as_of, restaurants[] } */
 export async function getEatGuide(regionId = BUNDLED_REGION) {
   if (regionId === BUNDLED_REGION) return bundledGuide()
   const none = { status: 'unavailable', live: true, source_label: 'IndiaRestros', source_url: 'https://indiarestros.com', as_of: null, restaurants: [] }
-  if (API_MODE === 'mock') return none
+  if (API_MODE === 'mock') return (await snapshotGuide(regionId)) || none
   try {
-    const body = await http(`/api/eat/restaurants?city=${encodeURIComponent(regionId)}&limit=20`, { timeout: 30000 })
+    const body = await http(`/api/eat/restaurants?city=${encodeURIComponent(indiaRestrosCity(regionId))}&limit=20`, { timeout: 30000 })
     // withMenus also prices each unpriced dish from the same menu (marked ≈ estimate) or drops it
     const restaurants = withMenus((body?.items || []).map(fromApi))
-    return { ...none, status: body?.status === 'ok' ? 'ok' : 'unavailable', restaurants, left_out: body?.left_out_without_menu ?? 0 }
+    if (restaurants.length) return { ...none, status: body?.status === 'ok' ? 'ok' : 'unavailable', restaurants, left_out: body?.left_out_without_menu ?? 0 }
+    return (await snapshotGuide(regionId)) || { ...none, status: body?.status === 'ok' ? 'ok' : 'unavailable', left_out: body?.left_out_without_menu ?? 0 }
   } catch {
-    return none
+    return (await snapshotGuide(regionId)) || none
   }
 }
 

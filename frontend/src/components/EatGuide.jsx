@@ -748,6 +748,11 @@ export default function EatGuide() {
   return (
     <div className="eat mx-auto max-w-6xl space-y-6 pb-28 md:space-y-8 lg:pb-8" data-testid="eat-guide">
       <h1 className="sr-only">Eat in {cityName}: restaurants and menus</h1>
+      {state.saved_copy && (
+        <p className="rounded-2xl bg-[var(--eat-linen)] px-4 py-2.5 text-sm text-[var(--eat-deep)]" data-testid="eat-saved-copy">
+          Saved copy of {cityName} menus from IndiaRestros{shortDate(state.as_of) ? `, ${shortDate(state.as_of)}` : ''}: the live source couldn't be reached. Prices may have changed.
+        </p>
+      )}
       {picks.length >= 3 && <SpinningTable picks={picks} cityName={cityName} count={restaurants.length} onOpenMenu={openMenu} onAddToTable={addToTable} />}
       <SetYourTable restaurants={restaurants} tableId={tableId || restaurants[0].id} setTableId={setTableId} order={order} setOrder={setOrder} goPrice={() => setActiveTab('price')} />
       {FEATURES.swiggy && <SwiggyOrder />}
