@@ -6,7 +6,6 @@ export { NEEDS, toNeeds, hasNeed, isStandard, needsLabel } from './needs.js'
 
 export const FACILITY_TYPES = {
   toilet: { label: 'Toilet', color: '#2f5d8a' },
-  wheelchair_toilet: { label: 'Accessible toilet', color: '#5b4a8b' },
   water: { label: 'Drinking water', color: '#2a7f8f' },
   hospital: { label: 'Hospital', color: '#9b2f3a' },
   parking: { label: 'Parking', color: '#5c5548' },
@@ -16,7 +15,7 @@ export const FACILITY_TYPES = {
   ramp: { label: 'Ramp', color: '#b0602c' },
 }
 
-const TOILET_TYPES = ['toilet', 'wheelchair_toilet']
+const TOILET_TYPES = ['toilet']
 const isToiletType = (t) => TOILET_TYPES.includes(t)
 
 /** Types that may replace each other when suggesting an alternative. */

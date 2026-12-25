@@ -177,12 +177,14 @@ async def run():
         await step("Get there opens the map tab", expect(page).to_have_url(re.compile("#access$")))
         await step("walking directions panel shown", expect(page.get_by_role("region", name="Directions")).to_be_visible(timeout=10000))
         await step("dark map shows route info (time, distance, arrive)", expect(page.get_by_text("Arrive", exact=True)).to_be_visible(timeout=8000))
-        await step("map credit is under the map, not on it", expect(page.locator("main").get_by_text(re.compile("(Powered by Geoapify|Map data) .*© OpenStreetMap contributors"))).to_be_visible())
+        await step("map credit is a small corner label", expect(page.get_by_test_id("map-credit")).to_contain_text("© OpenStreetMap"))
+        await page.get_by_role("button", name="Show map credits").click()
+        await step("ⓘ shows the full map credit", expect(page.get_by_test_id("map-credit")).to_contain_text(re.compile("(Powered by Geoapify|Map data) .*© OpenStreetMap contributors")))
         await step("no Leaflet / Geoapify words on the map", expect(page.locator(".leaflet-control-attribution")).to_have_count(0))
         await step("route can be cleared from the map", expect(page.get_by_role("button", name="Clear route")).to_be_visible())
         await shot(page, "route")
         await page.get_by_role("tab", name=re.compile("^Facilities")).click()
-        await page.get_by_role("button", name=re.compile("Accessible Toilet, Bharathi Park")).first.click()
+        await page.get_by_role("button", name=re.compile("Pay-and-use Toilet, Beach Road South")).first.click()
         await page.wait_for_timeout(1000)
         await step("closed facility shows reroute banner", expect(page.get_by_role("button", name="Route to alternative")).to_be_visible())
         await page.get_by_role("button", name="Route to alternative").click()
@@ -209,7 +211,7 @@ async def run():
         facts = page.get_by_role("region", name="Accessibility facts for Atherai Veg Restaurant")
         await step("place shows an accessibility facts panel", expect(facts).to_be_visible(timeout=5000))
         await step("facts panel shows last confirmed date and is not a certification", expect(facts).to_contain_text(re.compile(r"Last confirmed:[\s\S]*not official")))
-        await facts.get_by_role("button", name=re.compile("^Show all 12 facts")).click()
+        await facts.get_by_role("button", name=re.compile("^Show all 11 facts")).click()
         await step("unknown facts are shown as Not known", expect(facts.get_by_role("button", name=re.compile(r"^Lift \(and working\)[\s\S]*Not known"))).to_be_visible())
         await facts.get_by_role("button", name=re.compile(r"^Lift \(and working\)")).click()
         await step("unknown fact explains missing data is not a verdict", expect(facts).to_contain_text(re.compile("doesn.t mean accessible or not")))
@@ -242,7 +244,8 @@ async def run():
         # ---------- Saved trip ----------
         await page.get_by_role("tab", name="My trip").click()
         await page.wait_for_timeout(1200)
-        await step("saved trip shows Comfort Score", expect(page.get_by_text("Comfort Score")).to_be_visible(timeout=8000))
+        await step("saved trip lists its stops, no Comfort Score or spend card", expect(page.get_by_text(re.compile(r"^\d+ stops?$"))).to_be_visible(timeout=8000))
+        assert await page.get_by_text("Comfort Score").count() == 0 and await page.get_by_text("Estimated spend").count() == 0
         await step("saved places show a photo with the category symbol", expect(page.locator("li img[src*='/assets/'], li img[src*='upload.wikimedia.org']").first).to_be_visible(timeout=8000))
 
         # ---------- 2. Scan Before You Pay ----------

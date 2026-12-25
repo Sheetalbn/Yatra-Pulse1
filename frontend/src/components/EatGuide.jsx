@@ -170,7 +170,6 @@ function SpinningTable({ picks, cityName, count, onOpenMenu, onAddToTable }) {
           </div>
         </div>
       </div>
-      <p className="px-5 pb-4 text-[11px] text-white/55 md:px-12">Photos show a similar dish (Wikimedia Commons), not this restaurant&apos;s.</p>
     </section>
   )
 }
@@ -310,7 +309,6 @@ function Strip({ r, open, onOpen, onMenu, wide }) {
           <p className="mt-1 text-sm text-white/85">{[r.area, r.cuisines.slice(0, 3).join(', ')].filter(Boolean).join(' · ')}</p>
           <p className="mt-1 text-sm text-white/85">{r.cost_for_two != null ? `About ${rupees(r.cost_for_two)} for two · ` : ''}{priced.length} dishes priced</p>
           <button type="button" onClick={onMenu} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--eat-sun)] px-4 font-bold text-[var(--eat-night)]"><BookOpen size={16} aria-hidden /> Open the menu</button>
-          {photo && <p className="mt-2 text-[10px] text-white/55">Photo: a similar {lead.name}, Wikimedia Commons</p>}
           {r.menu_source && <SourceCredit r={r} />}
         </div>
       )}
@@ -537,7 +535,6 @@ function Moods({ restaurants, onMenu }) {
           </ul>
         </div>
       )}
-      <p className="mt-4 px-5 text-[11px] text-white/60 md:px-10">Photos show a similar dish (Wikimedia Commons).</p>
     </section>
   )
 }
@@ -649,7 +646,7 @@ function FoodSpots({ data, cityName }) {
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((s, i) => <SpotCard key={s.id} s={s} i={i} />)}
       </ul>
-      <p className="mt-5 text-[11px] text-white/60">Source: {data.source_label}; checked spots name their public source. Photos show a similar dish from Wikimedia Commons.</p>
+      <p className="mt-5 text-[11px] text-white/60">Source: {data.source_label}; checked spots name their public source.</p>
     </section>
   )
 }
@@ -660,7 +657,7 @@ function PhotoCredits() {
   if (!list.length) return null
   return (
     <details data-testid="eat-photo-credits">
-      <summary className="cursor-pointer font-semibold text-[var(--eat-sun)]">Photo credits ({list.length})</summary>
+      <summary className="cursor-pointer text-xs text-white/60"><span className="font-semibold text-[var(--eat-sun)]">Photo credits</span> · dish photos are examples, not the restaurant&apos;s food</summary>
       <ul className="mt-2 grid gap-1 text-xs text-white/75 sm:grid-cols-2">
         {list.map((c) => (
           <li key={c.kind} className="min-w-0 truncate">
@@ -762,7 +759,7 @@ export default function EatGuide() {
       <Moods restaurants={restaurants} onMenu={openMenu} />
       <DishReel restaurants={restaurants} cityName={cityName} onMenu={openMenu} />
       {/* Photo licences (CC BY / BY-SA) require the authors to be credited, so this small list stays. */}
-      <footer className="rounded-3xl bg-[var(--eat-night)] px-6 py-4 text-sm text-white/80 md:px-8">
+      <footer className="rounded-2xl bg-[var(--eat-night)] px-5 py-2.5 text-sm text-white/80">
         <PhotoCredits />
       </footer>
     </div>

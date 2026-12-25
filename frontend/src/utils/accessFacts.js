@@ -18,7 +18,6 @@ export const ACCESS_ATTRIBUTES = [
   { key: 'lift', label: 'Lift (and working)', group: 'Inside', temporary: true, help: 'Is there a lift, and is it working now?' },
   { key: 'circulation', label: 'Room to move inside', group: 'Inside', temporary: false, help: 'Level paths and enough space to turn a wheelchair.' },
   { key: 'seating', label: 'Seating or accessible tables', group: 'Inside', temporary: false, help: 'Places to sit, or tables/counters at wheelchair height.' },
-  { key: 'accessible_toilet', label: 'Accessible toilet', group: 'Facilities', temporary: true, help: 'Step-free toilet with grab bars and space to turn.' },
   { key: 'shade', label: 'Shade', group: 'Facilities', temporary: false, help: 'Shade to rest out of the sun.' },
   { key: 'visual_support', label: 'Visual support', group: 'Senses and understanding', temporary: false, help: 'Tactile paths, braille, large print or good lighting.' },
   { key: 'hearing_support', label: 'Hearing support', group: 'Senses and understanding', temporary: false, help: 'Written or visual information, induction loop, quiet area.' },
@@ -116,7 +115,6 @@ export function factsFromLegacy(place = {}) {
       out[key] = { key, value: 'yes', detail: detail || '', source_type: 'estimate', source_label: place.source_label || SOURCE_LABEL.estimate, observed_at: seen, confirmations: 0, disputes: 0, history: [] }
     }
     if (a.wheelchair) yes('step_free_entrance')
-    if (a.wheelchair && place.type === 'wheelchair_toilet') yes('accessible_toilet')
     if (a.seating) yes('seating')
     if (a.shaded) yes('shade')
     if (a.audio_or_tactile) yes('visual_support', 'Audio or tactile information')
@@ -216,12 +214,11 @@ export const DETAIL_FIELDS = {
   ],
   door_width: [{ key: 'width_cm', label: 'Door width (cm)', type: 'number' }],
   lift: [{ key: 'status', label: 'Lift status', options: ['Working', 'Out of order', 'No lift'] }],
-  accessible_toilet: [{ key: 'details', label: 'Details', options: ['Grab bars', 'Room to turn', 'Both', 'Neither'] }],
 }
 export const detailText = (d) => (d && typeof d === 'object' ? Object.entries(d).filter(([, v]) => v !== '' && v != null).map(([k, v]) => `${k.replace('_cm', '').replace('_', ' ')}: ${v}${k.endsWith('_cm') ? ' cm' : ''}`).join(' · ') : '')
 
 /** Facts that can strand someone if wrong: a change to these goes to a moderator first (plan §1.4). */
-export const SAFETY_CRITICAL = new Set(['step_free_entrance', 'ramp', 'door_width', 'lift', 'accessible_toilet'])
+export const SAFETY_CRITICAL = new Set(['step_free_entrance', 'ramp', 'door_width', 'lift'])
 export const needsModeration = (attribute, kind, currentValue) =>
   kind === 'change' && (SAFETY_CRITICAL.has(attribute) || (currentValue && currentValue !== 'unknown'))
 
@@ -256,7 +253,7 @@ export function makeObservation({ placeId, attribute, value, kind = 'change', no
 
 /** Requirement presets for the quick need chips, so the chips and the detailed profile agree. */
 export const NEED_REQUIREMENTS = {
-  wheelchair: ['step_free_entrance', 'ramp', 'door_width', 'accessible_toilet', 'circulation'],
+  wheelchair: ['step_free_entrance', 'ramp', 'door_width', 'circulation'],
   senior_visual: ['seating', 'visual_support', 'shade'],
   parent: ['step_free_entrance', 'circulation', 'shade'],
 }

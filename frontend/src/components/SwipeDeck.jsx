@@ -404,7 +404,7 @@ export function PlaceDetails({ place, compact = false }) {
     let alive = true
     setFacilities(null)
     setFacError(null)
-    getNearbyFacilities({ lat: place.lat, lng: place.lng }, profile, ['toilet', 'wheelchair_toilet', 'water'])
+    getNearbyFacilities({ lat: place.lat, lng: place.lng }, profile, ['toilet', 'water'])
       .then((list) => alive && setFacilities(list))
       .catch((e) => alive && (setFacError(e), setFacilities([])))
     getBenchmarks().then((b) => alive && setBenchmarks(b)).catch(() => alive && setBenchmarks([]))

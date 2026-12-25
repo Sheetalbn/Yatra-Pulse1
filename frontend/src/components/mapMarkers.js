@@ -8,7 +8,7 @@ import {
 import { FACILITY_TYPES } from '../utils/mobilityRules.js'
 
 export const FAC_ICON_NODE = {
-  toilet: Toilet, wheelchair_toilet: Accessibility, water: Droplets, hospital: Hospital, parking: CircleParking,
+  toilet: Toilet, water: Droplets, hospital: Hospital, parking: CircleParking,
   rest_area: Armchair, baby_care: Baby, bus_stop: Bus, ramp: TrendingUp,
 }
 export const PLACE_ICON_NODE = {

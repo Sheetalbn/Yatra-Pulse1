@@ -52,9 +52,9 @@ export function runSelfTest() {
     console.log(`${cond ? 'PASS' : 'FAIL'}  ${label}`, detail ?? '')
   }
 
-  check('Seed counts', places.length >= 12 && facilities.length === 12 && benchmarks.length >= 15 && sampleBills.length === 2,
+  check('Seed counts', places.length >= 12 && facilities.length === 10 && benchmarks.length >= 15 && sampleBills.length === 2,
     { places: places.length, facilities: facilities.length, benchmarks: benchmarks.length })
-  check('≥2 closed facilities', facilities.filter((f) => !f.is_open).length >= 2)
+  check('≥1 closed facility', facilities.filter((f) => !f.is_open).length >= 1)
   check('3 places with a story', places.filter((p) => p.story).length === 3)
 
   const fair = evaluateFairPrice('filter_coffee', 30, {}, benchmarks)
@@ -78,9 +78,9 @@ export function runSelfTest() {
 
   const ranked = rankFacilities(facilities, PROMENADE, 'wheelchair')
   check('Wheelchair ranking puts an open accessible place first', ranked[0].is_open && ranked[0].meets_profile, ranked[0].name)
-  const closedWc = ranked.find((f) => f.id === 'fac-wctoilet-01')
-  const alt = recommendedAlternative(closedWc, ranked)
-  check('Closed accessible toilet has an alternative', alt?.id === 'fac-wctoilet-02', alt?.name)
+  const closedToilet = rankFacilities(facilities, PROMENADE, []).find((f) => f.id === 'fac-toilet-02')
+  const alt = recommendedAlternative(closedToilet, rankFacilities(facilities, PROMENADE, []))
+  check('Closed toilet has an open toilet as alternative', alt?.type === 'toilet' && alt.is_open, alt?.name)
 
   const saved = places.filter((p) => ['arikamedu', 'serenity-beach', 'bharathi-park'].includes(p.id))
   const comfort = comfortScore(saved, facilities, 'wheelchair')
@@ -169,7 +169,7 @@ export function runSelfTest() {
   const NOW = new Date('2026-12-18T12:00:00Z').getTime()
   const promenade = places.find((p) => p.id === 'promenade-beach') || places[0]
   const pf = placeFacts(promenade, [], NOW)
-  check('Facts: 12 attributes, missing ones stay "unknown"', pf.length === 12 && pf.find((f) => f.key === 'lift').value === 'unknown' && pf.find((f) => f.key === 'accessible_toilet').value === 'unknown')
+  check('Facts: 11 attributes, missing ones stay "unknown"', pf.length === 11 && pf.find((f) => f.key === 'lift').value === 'unknown' && pf.find((f) => f.key === 'hearing_support').value === 'unknown')
   check('Facts: seed estimates are Unverified, never Current', pf.filter((f) => f.value !== 'unknown').every((f) => f.status === 'unverified'))
   const toilet = facilities.find((f) => f.type === 'toilet' && !f.accessibility.wheelchair)
   check('Facts: a facility\'s default "false" is not turned into "No"', placeFacts(toilet, [], NOW).every((f) => f.value !== 'no'))
@@ -185,7 +185,7 @@ export function runSelfTest() {
   const confirm = makeObservation({ placeId: 'x', attribute: 'ramp', value: 'yes', kind: 'confirm', now: new Date('2026-12-18T09:00:00Z') })
   const ramp2 = placeFacts(p2, [confirm], NOW).find((f) => f.key === 'ramp')
   check('Confirmation raises confidence and sets last confirmed', ramp2.confirmations === 2 && ramp2.confidence > placeFacts(p2, [], NOW).find((f) => f.key === 'ramp').confidence && lastConfirmed([ramp2]).startsWith('2026-12-18'))
-  const m = matchRequirements(pf, ['step_free_entrance', 'lift', 'accessible_toilet'])
+  const m = matchRequirements(pf, ['step_free_entrance', 'lift', 'hearing_support'])
   check('Requirements: unknowns are counted as "not known", not as met or not met', m.total === 3 && m.unknown.length === 2)
 
   // price fairness wording (plan §5.3–5.4)

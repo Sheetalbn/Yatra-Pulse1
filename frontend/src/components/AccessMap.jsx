@@ -30,7 +30,7 @@ import { CATEGORY_ICON } from './SwipeCard.jsx'
 import ReportStatus, { ISSUE_LABEL, timeAgo, VerifyBar } from './ReportStatus.jsx'
 
 const FAC_ICON = {
-  toilet: Toilet, wheelchair_toilet: Accessibility, water: Droplets, hospital: Hospital, parking: ParkingCircle,
+  toilet: Toilet, water: Droplets, hospital: Hospital, parking: ParkingCircle,
   rest_area: Armchair, baby_care: Baby, bus_stop: Bus, ramp: TrendingUp,
 }
 
@@ -43,7 +43,7 @@ import { facilityIcon, placeIcon, userIcon, routeStartIcon, routeEndIcon, PLACE_
 // Light street map. Geoapify "osm-bright" (key 1 = VITE_GEOAPIFY_TILES_KEY) at @2x on 512-px tiles:
 // street names render twice as large and crisp, and each tile covers 4x the area (fewer credits).
 // A touch of extra contrast in CSS (.yp-tiles) darkens street names. Without a key: CARTO Voyager (light).
-// The required credit is shown in small text UNDER the map (MAP_CREDIT), not on it.
+// The required credit (MAP_CREDIT) sits in a small corner label on the map; ⓘ shows the full line.
 const GEO_TILES = GEOAPIFY_TILES_KEY
   ? `https://maps.geoapify.com/v1/tile/osm-bright/{z}/{x}/{y}@2x.png?apiKey=${GEOAPIFY_TILES_KEY}`
   : null
@@ -54,6 +54,19 @@ const NO_TILES = import.meta.env.VITE_HOSTED_PREVIEW === 'true'
 export const MAP_CREDIT = GEO_TILES
   ? 'Powered by Geoapify · © OpenMapTiles · © OpenStreetMap contributors · Routes: Geoapify, OpenRouteService'
   : 'Map data © OpenStreetMap contributors · Map style © CARTO · Routes: Geoapify, OpenRouteService, OSRM'
+
+/** Licence credit for the map data and tiles: short in the corner, full text on ⓘ. */
+function MapCredit() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="absolute bottom-1.5 right-1.5 z-[500] flex max-w-[calc(100%-12px)] items-end justify-end" data-testid="map-credit">
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? 'Hide map credits' : 'Show map credits'}
+        className="rounded-md bg-white/80 px-1.5 py-0.5 text-left text-[10px] leading-snug text-slate-600 backdrop-blur hover:bg-white">
+        {open ? MAP_CREDIT : '© OpenStreetMap · ⓘ'}
+      </button>
+    </div>
+  )
+}
 
 /* ---------------- geofenced reconfirm prompt: dismissals ---------------- */
 const NEARBY_M = 75
@@ -312,6 +325,7 @@ export default function AccessMap() {
               <p className="mt-0.5 text-sm text-gold-100/80">0 places surveyed. Accessibility: Not surveyed. Missing data never means accessible.</p>
             </div>
           )}
+          <MapCredit />
           <MapContainer center={[view.center.lat, view.center.lng]} zoom={view.zoom} className={`h-full w-full ${NO_TILES ? 'yp-gridmap' : ''}`} zoomControl={false} attributionControl={false}
             preferCanvas maxBounds={view.bounds} maxBoundsViscosity={0.8} minZoom={12} maxZoom={19}>
             {NO_TILES ? null : GEO_TILES ? (
@@ -477,7 +491,6 @@ export default function AccessMap() {
           </section>
         </div>
       </div>
-      <p className="mt-2 text-[11px] text-slate-500">{MAP_CREDIT}</p>
     </div>
   )
 }

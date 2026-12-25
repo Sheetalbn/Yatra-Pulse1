@@ -897,16 +897,6 @@ export const facilities = [
     accessibility: acc({ baby_change: true }), reliability_score: 0.7, last_verified_at: '2026-12-08', report_count: 0, ...demo(),
   },
   {
-    id: 'fac-wctoilet-01', name: 'Accessible Toilet, Bharathi Park', type: 'wheelchair_toilet',
-    lat: 11.9341, lng: 79.8346, is_open: false, hours: '6 AM to 8 PM', is_free: true, fee_inr: 0,
-    accessibility: acc({ wheelchair: true, seating: true, shaded: true }), reliability_score: 0.55, last_verified_at: '2026-12-13', report_count: 3, ...demo(),
-  },
-  {
-    id: 'fac-wctoilet-02', name: 'Accessible Toilet, Old Port Pier', type: 'wheelchair_toilet',
-    lat: 11.9318, lng: 79.8360, is_open: true, hours: '6 AM to 10 PM', is_free: true, fee_inr: 0,
-    accessibility: acc({ wheelchair: true, baby_change: true, audio_or_tactile: true, seating: true }), reliability_score: 0.9, last_verified_at: '2026-12-11', report_count: 0, ...demo(),
-  },
-  {
     id: 'fac-water-01', name: 'Drinking Water Point, Promenade North', type: 'water',
     lat: 11.9362, lng: 79.8362, is_open: true, hours: '24 hours', is_free: true, fee_inr: 0,
     accessibility: acc({ wheelchair: true }), reliability_score: 0.8, last_verified_at: '2026-12-09', report_count: 0, ...demo(),

@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Navigation, Heart, MapPin, Trash2, Toilet, Droplets, Sun, AlertTriangle, Compass, Wallet, ShieldCheck, Route } from 'lucide-react'
+import { Navigation, Heart, MapPin, Trash2, Toilet, Droplets, Sun, AlertTriangle, Compass, Route } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { getSavedPlaces, getFacilities } from '../api/client.js'
 import { comfortScore, placeMeetsProfile } from '../utils/mobilityRules.js'
-import { needsLabel, isStandard, hasNeed } from '../utils/needs.js'
+import { isStandard } from '../utils/needs.js'
 import { walkDistance, formatWalk } from '../utils/geo.js'
-import { SectionTitle, DataBadge, inr, placeSpend, CATEGORY_LABEL, ErrorState, LoadingState, errorText, EmeraldPanel } from './ui.jsx'
+import { SectionTitle, DataBadge, placeSpend, CATEGORY_LABEL, ErrorState, LoadingState, errorText, EmeraldPanel } from './ui.jsx'
 import { CATEGORY_ICON } from './SwipeCard.jsx'
 import ReportHistory from './ReportHistory.jsx'
 import { History, Clock3, WifiOff } from 'lucide-react'
@@ -14,20 +14,6 @@ import { VALUE_LABEL, FRESHNESS } from '../utils/accessFacts.js'
 import { usePlacePhoto } from '../api/photos.js'
 import DayPlanner from './DayPlanner.jsx'
 import { FEATURES } from '../config/env.js'
-
-function ScoreRing({ score }) {
-  const r = 42
-  const c = 2 * Math.PI * r
-  const color = score >= 75 ? '#059669' : score >= 45 ? '#d97706' : '#dc2626'
-  return (
-    <svg viewBox="0 0 100 100" className="h-28 w-28 shrink-0" role="img" aria-label={`Comfort Score ${score} out of 100`}>
-      <circle cx="50" cy="50" r={r} fill="none" stroke="#e2e8f0" strokeWidth="10" />
-      <circle cx="50" cy="50" r={r} fill="none" stroke={color} strokeWidth="10" strokeLinecap="round"
-        strokeDasharray={c} strokeDashoffset={c - (c * score) / 100} transform="rotate(-90 50 50)" />
-      <text x="50" y="50" textAnchor="middle" dominantBaseline="central" className="fill-slate-900" fontSize="26" fontWeight="800">{score}</text>
-    </svg>
-  )
-}
 
 function TripView() {
   const { savedIds, toggleSave, profile, focusFacilityOnMap, setActiveTab, userLocation, announce, reportsVersion } = useApp()
@@ -51,11 +37,6 @@ function TripView() {
   }, [savedIds, reportsVersion, dataVersion, tries])
 
   const comfort = useMemo(() => (places ? comfortScore(places, facilities, profile) : null), [places, facilities, profile])
-  const totals = useMemo(
-    () => (places || []).reduce((t, p) => ({ min: t.min + (p.est_spend_inr?.min || 0), max: t.max + (p.est_spend_inr?.max || 0) }), { min: 0, max: 0 }),
-    [places],
-  )
-  const presetLabel = needsLabel(profile)
 
   if (error) return <ErrorState title="Couldn't load your saved trip" message={errorText(error)} onRetry={() => setTries((t) => t + 1)} />
   if (!places) return <LoadingState label="Loading your trip…" />
@@ -71,7 +52,7 @@ function TripView() {
               <button type="button" onClick={() => setActiveTab('plan')} className="inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold text-gold-100 ring-1 ring-gold-200/30 hover:bg-white/10"><Route size={18} aria-hidden /> Plan a trip</button>
             </div>
           )}>
-          Swipe right on places you like. They show here with the total cost and nearby toilets and water.
+          Swipe right on places you like. They show here with nearby toilets and water.
         </EmeraldPanel>
       </div>
     )
@@ -81,25 +62,7 @@ function TripView() {
 
   return (
     <div>
-      <SectionTitle icon={Heart} title="Saved trip" subtitle={`${places.length} stop${places.length === 1 ? '' : 's'} · scored for ${presetLabel}`} />
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <section className="card-surface flex items-center gap-4 rounded-3xl bg-white p-5 ring-1 ring-slate-200">
-          <ScoreRing score={comfort.score} />
-          <div>
-            <h2 className="flex items-center gap-1.5 text-lg font-bold text-slate-900"><ShieldCheck size={20} className="text-brand-700" aria-hidden />Comfort Score</h2>
-            <p className="mt-1 text-sm text-slate-600">How many stops have a working {hasNeed(profile, 'wheelchair') ? 'accessible ' : ''}toilet and drinking water within 5 min, plus shade or a rest spot nearby.</p>
-          </div>
-        </section>
-        <section className="card-surface flex items-center gap-4 rounded-3xl bg-white p-5 ring-1 ring-slate-200">
-          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-800"><Wallet size={30} aria-hidden /></span>
-          <div>
-            <h2 className="text-lg font-bold text-slate-900">Estimated spend</h2>
-            <p className="text-2xl font-black text-slate-900">{inr(totals.min)} to {inr(totals.max)}</p>
-            <p className="text-xs text-slate-500">Estimated cost at your stops. Travel isn’t included.</p>
-          </div>
-        </section>
-      </div>
+      <SectionTitle icon={Heart} title="Saved trip" subtitle={`${places.length} stop${places.length === 1 ? '' : 's'}`} />
 
       {comfort.weakest.length > 0 && (
         <section className="mt-4 rounded-3xl bg-amber-50 p-4 ring-1 ring-amber-200">
