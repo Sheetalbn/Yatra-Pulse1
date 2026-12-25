@@ -364,3 +364,23 @@ html.yp-reduce-motion .yp-sos-flash { animation: none; }
 
 /* An open place search (LocationPicker) must sit above the cards that follow it, or they cover its list. */
 .card-surface:has([role="listbox"]):not(.fixed, .absolute, .sticky) { position: relative; z-index: 40; }
+
+/* ---------- Yatra Access maps view (flag VITE_FEATURE_MAPS_UI) ---------- */
+.yp-gm-chips > div { margin: 0; padding-bottom: 6px; }
+.yp-gm-chips button { box-shadow: 0 1px 4px rgba(0,0,0,.22); min-height: 38px; font-size: 13px; }
+.yp-gm-chips button[aria-pressed="false"], .yp-gm-chips button:not([aria-pressed]) { background-color: #fff !important; backdrop-filter: none; }
+.yp-gm .yp-legend { top: 166px; right: 12px; }
+.yp-gm-locate { bottom: 120px; }
+.yp-gm [data-testid="map-3d-toggle"] { left: auto; right: 12px; top: auto; bottom: 176px; }
+.yp-gm .leaflet-top.leaflet-left { top: auto; bottom: 176px; left: auto; right: 0; }
+.yp-gm .maplibregl-ctrl-bottom-right { bottom: 230px !important; }
+.yp-gm .maplibregl-ctrl-bottom-left { bottom: 108px !important; }
+.yp-gm .leaflet-bottom.leaflet-left { bottom: 104px; }
+@media (min-width: 1024px) {
+  .yp-gm .yp-legend { top: 112px; }
+  .yp-gm-locate { bottom: 24px; }
+  .yp-gm [data-testid="map-3d-toggle"] { bottom: 80px; }
+  .yp-gm .leaflet-top.leaflet-left { bottom: 80px; }
+  .yp-gm .maplibregl-ctrl-bottom-right { bottom: 136px !important; }
+  .yp-gm .maplibregl-ctrl-bottom-left, .yp-gm .leaflet-bottom.leaflet-left { bottom: 8px !important; left: 420px; }
+}

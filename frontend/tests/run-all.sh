@@ -115,6 +115,12 @@ run "place pop-up, 3D map" python3 tests/e2e/placepop.py --url http://127.0.0.1:
 run "place pop-up, flat map" python3 tests/e2e/placepop.py --url http://127.0.0.1:4331 --map flat --flag on $CHROME_ARG
 run "place pop-up, flag off" python3 tests/e2e/placepop.py --url http://127.0.0.1:4301 --map flat --flag off $CHROME_ARG
 
+# Yatra Access as a full-screen maps view, flag on and off
+VITE_FEATURE_MAPS_UI=true VITE_FEATURE_MAP3D=true VITE_FEATURE_PLACE_POP=true build mock dist-test-mapsui
+serve dist-test-mapsui 4360
+run "maps view, flag on" python3 tests/e2e/mapsui.py --url http://127.0.0.1:4360 --flag on $CHROME_ARG
+run "maps view, flag off" python3 tests/e2e/mapsui.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
+
 rm -rf dist-test-sf dist-test-sos dist-test-3d dist-test-dest dist-test-sw dist-test-dp dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat dist-test-trip
 echo
 if [ "$FAILED" -eq 0 ]; then echo "ALL TEST RUNS PASSED"; else echo "$FAILED TEST RUN(S) FAILED"; fi

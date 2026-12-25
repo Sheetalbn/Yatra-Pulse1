@@ -61,7 +61,7 @@ function paint(el, m) {
 }
 const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
-export default function Map3D({ regionId, center, zoom, bounds, minZoom = 12, maxZoom = 19, markers = [], lines = [], circle, flyTarget, fit, pop, onZoom, onFail, onReady }) {
+export default function Map3D({ regionId, center, zoom, bounds, minZoom = 12, maxZoom = 19, markers = [], lines = [], circle, flyTarget, fit, pop, viewPadding, onZoom, onFail, onReady }) {
   const box = useRef(null)
   const wrap = useRef(null)
   const mapRef = useRef(null)
@@ -229,6 +229,13 @@ export default function Map3D({ regionId, center, zoom, bounds, minZoom = 12, ma
     if (!ready || !map || !flyTarget) return
     map.flyTo({ center: [flyTarget.lng, flyTarget.lat], zoom: Math.max(map.getZoom(), 17), duration: 900, essential: true })
   }, [flyTarget?.lat, flyTarget?.lng, flyTarget?.nonce, ready]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Panels over the map (maps view): keep the centre of attention in the part of the map you can see.
+  useEffect(() => {
+    const map = mapRef.current
+    if (!ready || !map || !viewPadding) return
+    map.easeTo({ padding: viewPadding, duration: 300 })
+  }, [ready, viewPadding?.top, viewPadding?.bottom, viewPadding?.left, viewPadding?.right]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const map = mapRef.current

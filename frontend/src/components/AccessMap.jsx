@@ -4,7 +4,7 @@ import { MapContainer, TileLayer, Marker, Polyline, Circle, Tooltip, useMap, use
 import L from 'leaflet'
 import {
   Accessibility, MapPinned, Toilet, Droplets, Hospital, ParkingCircle, Armchair, Baby, Bus, TrendingUp, MapPin, X, Flag, Navigation, AlertTriangle,
-  ShieldCheck, Clock, Store, Landmark, Layers, Loader2, Heart, PencilLine, ListChecks, BellRing,
+  ShieldCheck, Clock, Store, Landmark, Layers, Loader2, Heart, PencilLine, ListChecks, BellRing, LocateFixed, Search,
   Route as RouteIcon,
 } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
@@ -120,7 +120,7 @@ function FitTo({ points, nonce, roomTop = 80 }) {
 /* ================================ Component ================================ */
 
 export default function AccessMap() {
-  const { profile, userLocation, mapFocus, openReport, reportsVersion, dataVersion, savedIds, toggleSave, announce, gpsStatus } = useApp()
+  const { profile, userLocation, mapFocus, openReport, reportsVersion, dataVersion, savedIds, toggleSave, announce, gpsStatus, useGps } = useApp()
   const observations = useObservations()
   const savedReqs = useRequirements()
   const prefs = useA11yPrefs()
@@ -286,12 +286,28 @@ export default function AccessMap() {
 
   const toggleType = (t) => setTypes((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]))
 
-  return (
-    <div>
-      <SectionTitle icon={MapPinned} title="Yatra Access" subtitle={region?.status === 'live' && region.id === 'puducherry'
-        ? 'Accessible places, toilets, water and ramps near you.'
-        : `${region?.name}. Wheelchair access first; other needs through your accessibility profile.`} />
+  // Maps view (flag): which size the panel is on phones.
+  const gm = Boolean(FEATURES.mapsUi)
+  const [sheet, setSheet] = useState('peek') // peek | half | full
+  useEffect(() => { if (gm && (selected || route)) setSheet((v) => (v === 'peek' ? 'half' : v)) }, [gm, selected, route])
+  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(min-width: 1024px)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia?.('(min-width: 1024px)')
+    if (!mq) return undefined
+    const on = () => setWide(mq.matches)
+    mq.addEventListener?.('change', on)
+    return () => mq.removeEventListener?.('change', on)
+  }, [])
+  const viewPadding = gm ? (wide ? { top: 60, bottom: 20, left: 420, right: 20 }
+    : { top: 150, bottom: sheet === 'peek' ? 110 : sheet === 'half' ? Math.round((typeof window !== 'undefined' ? window.innerHeight - 232 : 600) * 0.5) : 60, left: 0, right: 0 }) : undefined
+  const locateMe = () => {
+    if (gpsStatus === 'on' && Number.isFinite(userLocation.lat)) setFlyTarget({ lat: userLocation.lat, lng: userLocation.lng, nonce: Date.now() })
+    else useGps()
+  }
+  useEffect(() => { if (gm && gpsStatus === 'on' && Number.isFinite(userLocation.lat)) setFlyTarget({ lat: userLocation.lat, lng: userLocation.lng, nonce: Date.now() }) }, [gm, gpsStatus]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const filtersEl = (
+    <>
       {/* Filters */}
       <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
         <Chip active={layers.tourist} onClick={() => setLayers((l) => ({ ...l, tourist: !l.tourist }))}><span className="inline-flex items-center gap-1.5"><Landmark size={16} aria-hidden />Tourist spots</span></Chip>
@@ -323,9 +339,12 @@ export default function AccessMap() {
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
+    </>
+  )
+  const mapEl = (
+    <>
         {/* Map */}
-        <div className="yp-lightmap relative isolate min-w-0 h-[58vh] min-h-[380px] overflow-hidden rounded-3xl bg-[#f2eee4] shadow-xl ring-1 ring-gold-300/60 lg:h-[calc(100vh-260px)]">
+        <div className={gm ? 'yp-lightmap absolute inset-0 isolate overflow-hidden bg-[#f2eee4]' : 'yp-lightmap relative isolate min-w-0 h-[58vh] min-h-[380px] overflow-hidden rounded-3xl bg-[#f2eee4] shadow-xl ring-1 ring-gold-300/60 lg:h-[calc(100vh-260px)]'}>
           {/* Reroute banner */}
           {needsAlternative && (
             <div className="absolute inset-x-2 top-2 z-[500] rounded-2xl bg-[#8c2f39] p-3 text-white shadow-lg" role="alert">
@@ -369,6 +388,7 @@ export default function AccessMap() {
             <Suspense fallback={<p className="grid h-full place-items-center text-sm font-semibold text-slate-600">Loading 3D map</p>}>
               <Map3D key={region?.id || 'default'} regionId={region?.id || 'puducherry'} center={view.center} zoom={view.zoom} bounds={view.bounds} onZoom={setZoom} onFail={(why) => { console.warn('3D map off:', why); setFlat2d(true) }}
                 flyTarget={flyTarget}
+                viewPadding={viewPadding}
                 fit={flyBounds && (!route || flyBounds.nonce > (route.nonce || 0)) ? flyBounds : route && !popActive ? { points: route.coords || [[route.from.lat, route.from.lng], [route.to.lat, route.to.lng]], nonce: route.nonce } : null}
                 pop={popActive ? { lat: popFor.target.lat, lng: popFor.target.lng, nonce: popFor.nonce, node: popNode, fitPoints: route.coords || null } : null}
                 circle={userLocation.accuracy ? { lat: userLocation.lat, lng: userLocation.lng, radius: userLocation.accuracy } : null}
@@ -493,6 +513,10 @@ export default function AccessMap() {
           {route && <RouteHud route={route} profile={profile} barriers={routeBarriers} onClear={() => setRoute(null)} />}
         </div>
 
+    </>
+  )
+  const sideEl = (
+    <>
         {/* Side: selected details + synced list */}
         <div className="min-w-0 space-y-3">
           {nearbyAsk && !route && (
@@ -569,7 +593,88 @@ export default function AccessMap() {
             )}
           </section>
         </div>
+    </>
+  )
+
+  // Maps view (flag VITE_FEATURE_MAPS_UI): full-screen map, search box and filter chips floating on it, and the
+  // details and lists in a panel (bottom sheet on phones, left panel on wide screens), like a phone maps app.
+  if (gm) {
+    return (
+      <div className="yp-gm relative -mx-4 -mt-2 h-[calc(100dvh-232px)] min-h-[460px] overflow-hidden sm:mx-0 sm:rounded-3xl sm:shadow-xl sm:ring-1 sm:ring-gold-300/60 md:h-[calc(100dvh-120px)]" data-testid="maps-view" data-sheet={sheet}>
+        <h1 className="sr-only">Yatra Access map</h1>
+        {mapEl}
+        <div className="absolute left-3 right-3 top-3 z-[700] lg:right-auto lg:w-[400px]">
+          <MapSearch places={visiblePlaces} facilities={layers.facilities ? visibleFacilities : []} regionName={region?.name || 'the map'}
+            onPick={(kind, obj) => { select({ kind, id: obj.id }, obj); setSheet('half') }} />
+        </div>
+        <div className="yp-gm-chips no-glass absolute left-0 right-0 top-[66px] z-[650] px-3 lg:left-[424px] lg:top-3">{filtersEl}</div>
+        <button type="button" onClick={locateMe} data-testid="gm-locate" aria-label={gpsStatus === 'on' ? 'Show my location' : 'Find my location'}
+          className={`yp-gm-locate absolute right-3 z-[640] grid h-12 w-12 place-items-center rounded-full bg-white shadow-lg ring-1 ring-black/10 ${gpsStatus === 'on' ? 'text-[#1a73e8]' : 'text-slate-700'}`}>
+          {gpsStatus === 'locating' ? <Loader2 size={20} className="animate-spin" aria-hidden /> : <LocateFixed size={20} aria-hidden />}
+        </button>
+        <section aria-label="Places and details" data-testid="gm-sheet"
+          className={`no-glass absolute inset-x-0 bottom-0 z-[680] flex flex-col rounded-t-3xl bg-white shadow-[0_-8px_30px_rgba(0,0,0,.18)] transition-[height] duration-300 lg:inset-x-auto lg:bottom-3 lg:left-3 lg:top-[72px] lg:!h-auto lg:w-[400px] lg:rounded-3xl ${sheet === 'peek' ? 'h-[104px]' : sheet === 'half' ? 'h-[50%]' : 'h-[88%]'}`}>
+          <button type="button" onClick={() => setSheet((v) => (v === 'peek' ? 'half' : v === 'half' ? 'full' : 'peek'))} data-testid="gm-sheet-handle"
+            aria-label={sheet === 'full' ? 'Make the panel smaller' : 'Make the panel bigger'} className="shrink-0 px-4 pb-1 pt-2 text-left lg:hidden">
+            <span className="mx-auto block h-1.5 w-10 rounded-full bg-slate-300" aria-hidden />
+            <span className={`mt-2 block text-sm font-bold text-slate-900 ${sheet === 'peek' ? '' : 'sr-only'}`}>{selFacility?.name || selPlace?.name || (route ? 'Your route' : `${visiblePlaces.length} places, ${layers.facilities ? visibleFacilities.length : 0} facilities nearby`)}</span>
+          </button>
+          <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 lg:pt-3">{sideEl}</div>
+        </section>
       </div>
+    )
+  }
+
+  return (
+    <div>
+      <SectionTitle icon={MapPinned} title="Yatra Access" subtitle={region?.status === 'live' && region.id === 'puducherry'
+        ? 'Accessible places, toilets, water and ramps near you.'
+        : `${region?.name}. Wheelchair access first; other needs through your accessibility profile.`} />
+
+      {filtersEl}
+      <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
+        {mapEl}
+        {sideEl}
+      </div>
+    </div>
+  )
+}
+
+/* ---------------- maps view: search box ---------------- */
+
+/** Search the places and facilities on the map by name; picking one opens it, like a maps app's search. */
+function MapSearch({ places, facilities, regionName, onPick }) {
+  const [q, setQ] = useState('')
+  const [open, setOpen] = useState(false)
+  const k = q.trim().toLowerCase()
+  const hits = k.length < 2 ? [] : [
+    ...places.filter((p) => p.name.toLowerCase().includes(k)).map((p) => ({ kind: 'place', obj: p, sub: CATEGORY_LABEL[p.category] || 'Place' })),
+    ...facilities.filter((f) => f.name.toLowerCase().includes(k)).map((f) => ({ kind: 'facility', obj: f, sub: FACILITY_TYPES[f.type]?.label || 'Facility' })),
+  ].slice(0, 8)
+  const pick = (h) => { onPick(h.kind, h.obj); setQ(''); setOpen(false) }
+  return (
+    <div className="no-glass relative" data-testid="gm-search">
+      <label className="relative block">
+        <span className="sr-only">Search places and facilities</span>
+        <Search size={18} aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+        <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true) }} onFocus={() => setOpen(true)}
+          onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); if (e.key === 'Enter' && hits[0]) pick(hits[0]) }}
+          placeholder={`Search ${regionName}`} role="combobox" aria-expanded={open && hits.length > 0} aria-controls="gm-search-list" autoComplete="off"
+          className="min-h-12 w-full rounded-full border-0 bg-white pl-11 pr-11 text-[15px] font-medium text-slate-900 shadow-lg ring-1 ring-black/10" />
+        {q && <button type="button" onClick={() => { setQ(''); setOpen(false) }} aria-label="Clear search" className="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-slate-500 hover:bg-slate-100"><X size={16} aria-hidden /></button>}
+      </label>
+      {open && k.length >= 2 && (
+        <ul id="gm-search-list" role="listbox" className="mt-2 max-h-[50vh] overflow-y-auto rounded-2xl bg-white p-1 shadow-xl ring-1 ring-black/10">
+          {hits.length ? hits.map((h) => (
+            <li key={`${h.kind}-${h.obj.id}`} role="option" aria-selected={false}>
+              <button type="button" onClick={() => pick(h)} className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left hover:bg-slate-50">
+                <MapPin size={16} className="shrink-0 text-slate-500" aria-hidden />
+                <span className="min-w-0"><span className="block break-words text-sm font-bold text-slate-900">{h.obj.name}</span><span className="block text-xs text-slate-500">{h.sub}</span></span>
+              </button>
+            </li>
+          )) : <li className="px-3 py-2 text-sm text-slate-500">No places with that name on the map.</li>}
+        </ul>
+      )}
     </div>
   )
 }
@@ -906,7 +1011,7 @@ function MapLegend({ facilitiesOn }) {
   const spots = [['beach', 'Beach'], ['heritage', 'Heritage'], ['spiritual', 'Spiritual'], ['nature', 'Nature'], ['hidden_gem', 'Hidden gem'], ['stay', 'Where to stay'], ['experience', 'Experiences']]
   const stores = [['food', 'Food & eateries'], ['market', 'Markets & stores']]
   return (
-    <div className="absolute right-2 top-2 z-[450]">
+    <div className="yp-legend absolute right-2 top-2 z-[450]">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
         className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-gold-500/30 bg-[#0b1512]/85 px-3 text-xs font-bold text-gold-100 shadow-md backdrop-blur-md">
         <Layers size={14} aria-hidden /> {open ? 'Hide key' : 'Map key'}

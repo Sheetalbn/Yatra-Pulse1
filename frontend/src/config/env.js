@@ -51,6 +51,7 @@ export const FEATURES = {
   sosKeyword: flag('VITE_FEATURE_SOS_KEYWORD'), // Travel Safety: emergency keyword → siren, GPS, Call 112 button, ready messages (needs safety)
   liveNav: flag('VITE_FEATURE_LIVE_NAV'), // Yatra Access: live Mapbox 3D map, live traffic, your moving location, turn-by-turn navigation (needs VITE_MAPBOX_TOKEN)
   placePop: flag('VITE_FEATURE_PLACE_POP'), // Yatra Access: after Route here / Navigate, the map flies to the place, lifts its building in 3D and shows a pop-up card
+  mapsUi: flag('VITE_FEATURE_MAPS_UI'), // Yatra Access as a full-screen maps app: floating search and chips, bottom sheet / side panel, locate button
   safety: flag('VITE_FEATURE_SAFETY'), // Travel Safety: emergency numbers, location (current / last known), WhatsApp sharing, trusted contacts, nearby services // Eat: place the table's order through a food app (delivery / takeaway / dine-in)
 }
 
