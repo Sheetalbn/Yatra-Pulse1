@@ -54,6 +54,10 @@ async def run():
             assert await page.get_by_role("heading", name="Where’s this trip?").count() == 0, "the form is still on Trip Plan"
             assert await page.get_by_role("form", name="Plan a new trip").count() == 0
             await expect(page.get_by_text(re.compile("Suggested for you", re.I)).first).to_be_visible()
+            hs = await page.evaluate("[...document.querySelectorAll('main h1, main h2')].map(h => h.textContent.trim())")
+            want = ["Trip Plan", "How much would you like to spend on food?", "Who’s going?", "Your route", "Suggested for you"]
+            idx = [next(i for i, h in enumerate(hs) if h == w) for w in want]
+            assert idx == sorted(idx), hs
         await step("Trip Plan: no 'Where's this trip?' form; trip and suggestions for the chosen place", plan())
 
         async def change():

@@ -59,15 +59,12 @@ export default function TripPlanner() {
   // A region without surveyed places or transport data has nothing to plan with: say so honestly.
   const live = useRegion()?.status === 'live'
   if (!FEATURES.tripSuggest) return live ? <TripPlannerLive /> : <RegionComingSoon screen="plan" />
-  return (
-    <>
-      <TripStart />
-      {live ? <TripPlannerLive /> : <RegionComingSoon screen="plan" />}
-    </>
-  )
+  if (!live) return <><TripStart /><RegionComingSoon screen="plan" /></>
+  // Order: Trip Plan (with the trip bar), food budget, the rest of the plan, and "Suggested for you" last.
+  return <TripPlannerLive header={<TripStart part="header" />} footer={<TripStart part="suggestions" />} />
 }
 
-function TripPlannerLive() {
+function TripPlannerLive({ header = null, footer = null }) {
   const { profile, userLocation, gpsStatus, announce } = useApp()
   const startPlace = regionLabel(useRegion(), 'start_place') // Puducherry: "Promenade"
   const me = { id: 'me', name: gpsStatus === 'on' ? 'My current location (GPS)' : `My location (${startPlace})`, lat: userLocation.lat, lng: userLocation.lng }
@@ -154,33 +151,15 @@ function TripPlannerLive() {
   }
   const reset = () => setPlan({ ...loadPlan(me), stops: [{ key: 'start', loc: me, stay_min: 0, eat: false }, { key: newKey(), loc: null, stay_min: 60, eat: false }], legModes: {} })
 
-  if (data.loading) return <div><Title /><LoadingState label="Loading fares, restaurants and area guides…" /></div>
-  if (data.error) return <div><Title /><ErrorState title="Couldn’t load the trip planner" message={errorText(data.error)} onRetry={() => { setData((d) => ({ ...d, loading: true })); setReload((n) => n + 1) }} /></div>
+  if (data.loading) return <div><Title />{header}<LoadingState label="Loading fares, restaurants and area guides…" /></div>
+  if (data.error) return <div><Title />{header}<ErrorState title="Couldn’t load the trip planner" message={errorText(data.error)} onRetry={() => { setData((d) => ({ ...d, loading: true })); setReload((n) => n + 1) }} /></div>
 
   return (
     <div>
       <Title />
+      {header}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-4">
-          {/* ---------------- Who's going ---------------- */}
-          <section aria-labelledby="tp-people" className="card-surface rounded-3xl bg-white p-4 sm:p-5">
-            <h2 id="tp-people" className="flex items-center gap-2 text-xl text-brand-900"><Users size={20} className="text-gold-600" aria-hidden /> Who’s going?</h2>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-1 rounded-2xl bg-ivory p-1 ring-1 ring-gold-200">
-                <button type="button" onClick={() => setPeople(people - 1)} disabled={people <= 1} aria-label="One person fewer" className="grid h-11 w-11 place-items-center rounded-xl text-brand-900 hover:bg-white disabled:opacity-40"><Minus size={18} aria-hidden /></button>
-                <output aria-live="polite" aria-label="Number of people" className="min-w-16 text-center text-lg font-bold text-brand-900">{people} {people > 1 ? 'people' : 'person'}</output>
-                <button type="button" onClick={() => setPeople(people + 1)} disabled={people >= 20} aria-label="One more person" className="grid h-11 w-11 place-items-center rounded-xl text-brand-900 hover:bg-white disabled:opacity-40"><Plus size={18} aria-hidden /></button>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {GROUP_PRESETS.map((g) => (
-                  <button key={g.n} type="button" onClick={() => setPeople(g.n)} aria-pressed={people === g.n}
-                    className={`min-h-11 rounded-full px-4 text-sm font-semibold ring-1 ${people === g.n ? 'bg-brand-800 text-gold-100 ring-brand-800' : 'bg-white text-slate-700 ring-slate-300 hover:ring-gold-400'}`}>{g.label}</button>
-                ))}
-              </div>
-            </div>
-            <p className="mt-2 text-sm text-slate-600">An auto fits 3, a cab 4, an SUV 6. Bus and food are per person.</p>
-          </section>
-
           {/* ---------------- Food budget ---------------- */}
           <section aria-labelledby="tp-food" className="card-surface rounded-3xl bg-white p-4 sm:p-5">
             <h2 id="tp-food" className="flex items-center gap-2 text-xl text-brand-900"><UtensilsCrossed size={20} className="text-gold-600" aria-hidden /> How much would you like to spend on food?</h2>
@@ -224,6 +203,25 @@ function TripPlannerLive() {
             {budget.amount ? <p className="mt-2 text-sm text-slate-600">{inr(budget.amount)} per person fits <b>{FOOD_TIERS.find((t) => t.id === tierForAmount(budget.amount)).label}</b> places. We’ll show restaurants that start at or below it.</p> : null}
           </section>
 
+          {/* ---------------- Who's going ---------------- */}
+          <section aria-labelledby="tp-people" className="card-surface rounded-3xl bg-white p-4 sm:p-5">
+            <h2 id="tp-people" className="flex items-center gap-2 text-xl text-brand-900"><Users size={20} className="text-gold-600" aria-hidden /> Who’s going?</h2>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-1 rounded-2xl bg-ivory p-1 ring-1 ring-gold-200">
+                <button type="button" onClick={() => setPeople(people - 1)} disabled={people <= 1} aria-label="One person fewer" className="grid h-11 w-11 place-items-center rounded-xl text-brand-900 hover:bg-white disabled:opacity-40"><Minus size={18} aria-hidden /></button>
+                <output aria-live="polite" aria-label="Number of people" className="min-w-16 text-center text-lg font-bold text-brand-900">{people} {people > 1 ? 'people' : 'person'}</output>
+                <button type="button" onClick={() => setPeople(people + 1)} disabled={people >= 20} aria-label="One more person" className="grid h-11 w-11 place-items-center rounded-xl text-brand-900 hover:bg-white disabled:opacity-40"><Plus size={18} aria-hidden /></button>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {GROUP_PRESETS.map((g) => (
+                  <button key={g.n} type="button" onClick={() => setPeople(g.n)} aria-pressed={people === g.n}
+                    className={`min-h-11 rounded-full px-4 text-sm font-semibold ring-1 ${people === g.n ? 'bg-brand-800 text-gold-100 ring-brand-800' : 'bg-white text-slate-700 ring-slate-300 hover:ring-gold-400'}`}>{g.label}</button>
+                ))}
+              </div>
+            </div>
+            <p className="mt-2 text-sm text-slate-600">An auto fits 3, a cab 4, an SUV 6. Bus and food are per person.</p>
+          </section>
+
           {/* ---------------- Route ---------------- */}
           <section aria-labelledby="tp-route" className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -257,6 +255,8 @@ function TripPlannerLive() {
           <Summary totals={totals} people={people} stops={stops} legs={legs} />
         </aside>
       </div>
+
+      {footer && <div className="mt-6" data-testid="trip-suggestions-last">{footer}</div>}
 
       {/* phone: total always in view, above the tab bar */}
       {totals && (

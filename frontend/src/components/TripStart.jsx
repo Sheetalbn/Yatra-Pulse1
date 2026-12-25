@@ -19,7 +19,11 @@ const field = 'min-h-12 w-full rounded-2xl bg-ivory px-4 text-[15px] text-brand-
 const fmtDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })
 const fmtTime = (t) => { const h = hourOf(t); const hh = Math.floor(h); const mm = Math.round((h - hh) * 60); return `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'}` }
 
-export default function TripStart() {
+/**
+ * part: 'all' (trip bar + suggestions), 'header' (trip bar or the trip form only) or 'suggestions' (only the
+ * "Suggested for you" card, once a trip is set). Trip Plan shows the header first and the suggestions last.
+ */
+export default function TripStart({ part = 'all' }) {
   useTripStore()
   const region = useRegion()
   const trip = getTrip()
@@ -27,10 +31,19 @@ export default function TripStart() {
   if (FEATURES.destPicker) {
     // The place is chosen on the page after login; Trip Plan only shows the trip and its suggestions.
     const t = { ...(trip || blankTrip(region?.id)), to: region?.id || trip?.to, started: true }
-    return <TripSummary trip={t} onEdit={reopenDestination} picker />
+    if (part === 'suggestions') return <TripSuggestionsFor trip={t} />
+    return <TripSummary trip={t} onEdit={reopenDestination} picker showSuggestions={part === 'all'} />
   }
+  if (part === 'suggestions') return trip?.started ? <TripSuggestionsFor trip={trip} /> : null
   if (!trip?.started || editing) return <TripForm initial={trip?.started ? trip : blankTrip(region?.id)} onDone={() => setEditing(false)} />
-  return <TripSummary trip={trip} onEdit={() => setEditing(true)} />
+  return <TripSummary trip={trip} onEdit={() => setEditing(true)} showSuggestions={part === 'all'} />
+}
+
+function TripSuggestionsFor({ trip }) {
+  const pack = getPack(trip.to)
+  return isLive(pack) ? <Suggestions trip={trip} pack={pack} /> : (
+    <p className="card-surface rounded-3xl bg-white p-5 text-sm text-slate-700">Suggestions for {pack?.name || 'this place'} come once its places are added. {allPacks().filter(isLive).map((p) => p.name).join(', ')} have them today.</p>
+  )
 }
 
 function TripForm({ initial, onDone }) {
@@ -79,7 +92,7 @@ function TripForm({ initial, onDone }) {
   )
 }
 
-function TripSummary({ trip, onEdit, picker = false }) {
+function TripSummary({ trip, onEdit, picker = false, showSuggestions = true }) {
   const pack = getPack(trip.to)
   const newTrip = () => { clearTrip() }
   const setWhen = (k) => (e) => e.target.value && saveTrip({ ...trip, [k]: e.target.value })
@@ -107,9 +120,7 @@ function TripSummary({ trip, onEdit, picker = false }) {
           {!picker && <button type="button" onClick={newTrip} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-gold-500 px-4 text-sm font-bold text-brand-900 hover:bg-gold-400"><RotateCcw size={14} aria-hidden /> New trip</button>}
         </div>
       </div>
-      {isLive(pack) ? <Suggestions trip={trip} pack={pack} /> : (
-        <p className="card-surface rounded-3xl bg-white p-5 text-sm text-slate-700">Suggestions for {pack?.name || 'this place'} come once its places are added. {allPacks().filter(isLive).map((p) => p.name).join(', ')} have them today.</p>
-      )}
+      {showSuggestions && <TripSuggestionsFor trip={trip} />}
     </section>
   )
 }
