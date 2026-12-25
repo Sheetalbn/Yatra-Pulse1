@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { MapContainer, TileLayer, Marker, Polyline, Circle, Tooltip, useMap, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
 import {
@@ -35,9 +35,12 @@ const FAC_ICON = {
 }
 
 import { walkOrder, routeLengthM } from '../utils/walkRoute.js'
+import { FEATURES } from '../config/env.js'
 import { facilityIcon, placeIcon, userIcon, routeStartIcon, routeEndIcon, PLACE_COLOR, isStore, clusterIcon, barrierIcon, walkStopIcon } from './mapMarkers.js'
 
 /* ---------------- custom L.divIcon markers (never default PNGs) ---------------- */
+// 3D map (VITE_FEATURE_MAP3D): MapLibre, loaded only when used; the flat Leaflet map stays the fallback.
+const Map3D = lazy(() => import('./Map3D.jsx'))
 
 /* ---------------- base map tiles ---------------- */
 // Light street map. Geoapify "osm-bright" (key 1 = VITE_GEOAPIFY_TILES_KEY) at @2x on 512-px tiles:
@@ -215,6 +218,8 @@ export default function AccessMap() {
     })
   }, [visiblePlaces, zoom, selected?.id, walkIds])
   const clustered = useMemo(() => new Set(clusters.flatMap((c) => c.ids)), [clusters])
+  const [flat2d, setFlat2d] = useState(false) // the 3D map could not start here: show the flat map
+  const use3d = FEATURES.map3d && !flat2d
 
   // Barriers reported on the current route (§4.1).
   const routeBarriers = useMemo(() => (route?.coords ? barriersOnRoute(route.coords, barriers) : []), [route, barriers])
@@ -325,8 +330,42 @@ export default function AccessMap() {
               <p className="mt-0.5 text-sm text-gold-100/80">0 places surveyed. Accessibility: Not surveyed. Missing data never means accessible.</p>
             </div>
           )}
-          <MapCredit />
-          <MapContainer center={[view.center.lat, view.center.lng]} zoom={view.zoom} className={`h-full w-full ${NO_TILES ? 'yp-gridmap' : ''}`} zoomControl={false} attributionControl={false}
+          {!use3d && <MapCredit />}
+          {use3d && (
+            <Suspense fallback={<p className="grid h-full place-items-center text-sm font-semibold text-slate-600">Loading 3D map…</p>}>
+              <Map3D center={view.center} zoom={view.zoom} bounds={view.bounds} onZoom={setZoom} onFail={() => setFlat2d(true)}
+                flyTarget={flyTarget}
+                fit={flyBounds && (!route || flyBounds.nonce > (route.nonce || 0)) ? flyBounds : route ? { points: route.coords || [[route.from.lat, route.from.lng], [route.to.lat, route.to.lng]], nonce: route.nonce } : null}
+                circle={userLocation.accuracy ? { lat: userLocation.lat, lng: userLocation.lng, radius: userLocation.accuracy } : null}
+                lines={[
+                  ...(walkOn ? [{ id: 'walk', coords: walkStops.map((p) => [p.lat, p.lng]), strokes: [{ color: '#0F3D33', width: 9, opacity: 0.55 }, { color: '#F3C75F', width: 5 }] }] : []),
+                  ...(route?.coords ? [{ id: 'route', coords: route.coords, strokes: [
+                    { color: '#f8c42e', width: 18, opacity: 0.28 }, { color: '#ffffff', width: 10, opacity: 0.95 },
+                    { color: '#0a5c48', width: 6, dash: route.approximate ? [2, 1.5] : null }, { color: '#f8c42e', width: 2, dash: route.approximate ? [6, 4.5] : null }] }] : []),
+                ]}
+                markers={[
+                  { key: 'me', lat: userLocation.lat, lng: userLocation.lng, icon: userIcon, title: 'You are here', z: 1000 },
+                  ...clusters.map((c) => ({ key: c.key, lat: c.lat, lng: c.lng, icon: clusterIcon(c.ids.length), z: 50,
+                    title: `${c.ids.length} places here. Zoom in to see them.`, onClick: () => setFlyBounds({ points: c.members.map((m) => [m.lat, m.lng]), nonce: Date.now() }),
+                    tooltip: { text: `${c.ids.length} places: ${c.members.slice(0, 3).map((m) => m.name).join(', ')}${c.ids.length > 3 ? '…' : ''}` } })),
+                  ...visiblePlaces.filter((p) => !clustered.has(p.id) && !walkIds.has(p.id)).map((p) => ({ key: p.id, lat: p.lat, lng: p.lng, icon: placeIcon(p, selected?.id === p.id), title: p.name,
+                    z: selected?.id === p.id ? 900 : 0, onClick: () => select({ kind: 'place', id: p.id }, p),
+                    tooltip: selected?.id === p.id ? { text: p.name, permanent: true } : zoom >= (isStore(p) ? 17 : 15) ? { kind: 'name', text: p.name, permanent: true, small: isStore(p) } : { text: p.name } })),
+                  ...(layers.facilities ? visibleFacilities.map((f) => ({ key: f.id, lat: f.lat, lng: f.lng, icon: facilityIcon(f, selected?.id === f.id), title: f.name,
+                    z: selected?.id === f.id ? 900 : 100, onClick: () => select({ kind: 'facility', id: f.id }, f),
+                    tooltip: selected?.id === f.id ? { text: `${f.name}${f.is_open ? '' : ' · closed'}`, permanent: true } : zoom >= 17 ? { kind: 'name', text: `${f.name}${f.is_open ? '' : ' · closed'}`, permanent: true, small: true } : { text: `${f.name}${f.is_open ? '' : ' · closed'}` } })) : []),
+                  ...(walkOn ? walkStops.map((p) => ({ key: `walk-${p.id}`, lat: p.lat, lng: p.lng, icon: walkStopIcon(p.stop, selected?.id === p.id), title: `Stop ${p.stop}: ${p.name}`,
+                    z: selected?.id === p.id ? 950 : 600, onClick: () => select({ kind: 'place', id: p.id }, p), tooltip: { text: `${p.stop}. ${p.name}`, permanent: selected?.id === p.id } })) : []),
+                  ...routeBarriers.map((b) => ({ key: b.id, lat: b.lat, lng: b.lng, icon: barrierIcon(b), title: `Barrier: ${BARRIER_TYPES[b.type]?.label}`, z: 1050,
+                    tooltip: { text: `${b.sample ? 'Sample · ' : ''}${BARRIER_TYPES[b.type]?.label}${b.stale ? ' · old report' : ''}` } })),
+                  ...(route?.coords ? [
+                    { key: 'route-start', lat: route.coords[0][0], lng: route.coords[0][1], icon: routeStartIcon, title: 'Route start', z: 1100 },
+                    { key: 'route-end', lat: route.coords.at(-1)[0], lng: route.coords.at(-1)[1], icon: routeEndIcon, title: 'Route end', z: 1200 },
+                  ] : []),
+                ]} />
+            </Suspense>
+          )}
+          {!use3d && <MapContainer center={[view.center.lat, view.center.lng]} zoom={view.zoom} className={`h-full w-full ${NO_TILES ? 'yp-gridmap' : ''}`} zoomControl={false} attributionControl={false}
             preferCanvas maxBounds={view.bounds} maxBoundsViscosity={0.8} minZoom={12} maxZoom={19}>
             {NO_TILES ? null : GEO_TILES ? (
               <TileLayer url={GEO_TILES} tileSize={512} zoomOffset={-1} maxNativeZoom={20} maxZoom={19} className="yp-tiles"
@@ -398,8 +437,8 @@ export default function AccessMap() {
                 <Marker position={route.coords.at(-1)} icon={routeEndIcon} interactive={false} keyboard={false} zIndexOffset={1200} />
               </>
             )}
-          </MapContainer>
-          {NO_TILES && (
+          </MapContainer>}
+          {NO_TILES && !use3d && (
             <p className="pointer-events-none absolute bottom-3 left-3 z-[500] max-w-[70%] rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-medium text-gold-100/90 ring-1 ring-white/10 backdrop-blur">
               Preview copy: the street map background is off here. Pins, names and routes still work.
             </p>

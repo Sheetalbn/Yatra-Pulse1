@@ -93,8 +93,13 @@ VITE_FEATURE_SAFETY=true VITE_FEATURE_SOS_KEYWORD=true build mock dist-test-sos
 serve dist-test-sos 4313
 run "emergency keyword (SOS), flag on" python3 tests/e2e/sos.py --url http://127.0.0.1:4313 --flag on $CHROME_ARG
 run "emergency keyword (SOS), flag off" python3 tests/e2e/sos.py --url http://127.0.0.1:4312 --flag off $CHROME_ARG
+# 3D map (MapLibre; map style faked inside the test, so it runs offline)
+VITE_FEATURE_MAP3D=true build mock dist-test-3d
+serve dist-test-3d 4314
+run "3D map, flag on" python3 tests/e2e/map3d.py --url http://127.0.0.1:4314 --flag on $CHROME_ARG
+run "3D map, flag off" python3 tests/e2e/map3d.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
 
-rm -rf dist-test-sf dist-test-sos dist-test-dest dist-test-sw dist-test-dp dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat dist-test-trip
+rm -rf dist-test-sf dist-test-sos dist-test-3d dist-test-dest dist-test-sw dist-test-dp dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat dist-test-trip
 echo
 if [ "$FAILED" -eq 0 ]; then echo "ALL TEST RUNS PASSED"; else echo "$FAILED TEST RUN(S) FAILED"; fi
 exit "$FAILED"

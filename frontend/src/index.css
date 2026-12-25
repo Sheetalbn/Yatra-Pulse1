@@ -318,3 +318,18 @@ html.yp-reduce-motion .yp-toast { animation: none; }
 .yp-sos-flash { animation: yp-sos-flash 1.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .yp-sos-flash { animation: none; } }
 html.yp-reduce-motion .yp-sos-flash { animation: none; }
+
+/* 3D map (Yatra Access): marker labels, same look as the flat map's */
+.yp3d { background: #efe9dc; isolation: isolate; }
+.yp3d-marker { position: relative; }
+.yp3d-marker:focus-visible { outline: 3px solid #f8c42e; outline-offset: 3px; border-radius: 50%; }
+.yp3d-tip, .yp3d-name { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); white-space: nowrap; pointer-events: none; }
+.yp3d-tip { display: none; background: #06201a; color: #fff; border-radius: 999px; padding: 4px 10px; font: 600 12px/1.3 "Plus Jakarta Sans Variable", system-ui, sans-serif; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+.yp3d-marker:hover .yp3d-tip, .yp3d-marker:focus-visible .yp3d-tip, .yp3d-tip.yp3d-on { display: block; }
+.yp3d-name { left: calc(100% + 4px); bottom: auto; top: -2px; transform: none; color: #06261f; font: 800 12.5px/1.2 var(--font-sans);
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px #fff, 0 1px 6px rgba(255,255,255,.95); }
+.yp3d-name.yp3d-sm { font-size: 11px; font-weight: 700; color: #6b4a00; }
+.yp3d .maplibregl-ctrl-group { border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.yp3d .maplibregl-ctrl-group button { width: 38px; height: 38px; }
+/* Phones: lift the 3D map's corner controls above the floating tab bar */
+@media (max-width: 767px) { .yp3d .maplibregl-ctrl-bottom-right, .yp3d .maplibregl-ctrl-bottom-left { margin-bottom: 76px; } }
