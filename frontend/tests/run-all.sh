@@ -121,6 +121,12 @@ serve dist-test-mapsui 4360
 run "maps view, flag on" python3 tests/e2e/mapsui.py --url http://127.0.0.1:4360 --flag on $CHROME_ARG
 run "maps view, flag off" python3 tests/e2e/mapsui.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
 
+# Saved trip as a pin board, flag on and off
+VITE_FEATURE_SAVED_BOARD=true VITE_FEATURE_DAY_PLAN=true build mock dist-test-board
+serve dist-test-board 4390
+run "saved pin board, flag on" python3 tests/e2e/savedboard.py --url http://127.0.0.1:4390 --flag on $CHROME_ARG
+run "saved pin board, flag off" python3 tests/e2e/savedboard.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
+
 rm -rf dist-test-sf dist-test-sos dist-test-3d dist-test-dest dist-test-sw dist-test-dp dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat dist-test-trip
 echo
 if [ "$FAILED" -eq 0 ]; then echo "ALL TEST RUNS PASSED"; else echo "$FAILED TEST RUN(S) FAILED"; fi

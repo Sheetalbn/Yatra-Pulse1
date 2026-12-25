@@ -13,6 +13,7 @@ import { useRecentPlaces, clearRecent } from '../state/placeMemory.js'
 import { VALUE_LABEL, FRESHNESS } from '../utils/accessFacts.js'
 import { usePlacePhoto } from '../api/photos.js'
 import DayPlanner from './DayPlanner.jsx'
+import SavedBoard from './SavedBoard.jsx'
 import { FEATURES } from '../config/env.js'
 
 function TripView() {
@@ -37,6 +38,10 @@ function TripView() {
   }, [savedIds, reportsVersion, dataVersion, tries])
 
   const comfort = useMemo(() => (places ? comfortScore(places, facilities, profile) : null), [places, facilities, profile])
+  // Pin board or list (flag VITE_FEATURE_SAVED_BOARD); the choice is remembered in this browser.
+  const [layout, setLayout] = useState(() => { try { return localStorage.getItem('yp:saved-layout') || 'board' } catch { return 'board' } })
+  const pickLayout = (v) => { setLayout(v); try { localStorage.setItem('yp:saved-layout', v) } catch { /* private mode */ } }
+  const boardOn = FEATURES.savedBoard && layout === 'board'
 
   if (error) return <ErrorState title="Couldn't load your saved trip" message={errorText(error)} onRetry={() => setTries((t) => t + 1)} />
   if (!places) return <LoadingState label="Loading your trip" />
@@ -63,8 +68,21 @@ function TripView() {
   return (
     <div>
       <SectionTitle icon={Heart} title="Saved trip" subtitle={`${places.length} stop${places.length === 1 ? '' : 's'}`} />
+      {FEATURES.savedBoard && (
+        <div role="radiogroup" aria-label="Show saved places as" className="inline-flex gap-1 rounded-full bg-slate-200/70 p-1" data-testid="saved-layout">
+          {[['board', 'Pin board'], ['list', 'List']].map(([v, label]) => (
+            <button key={v} type="button" role="radio" aria-checked={layout === v} onClick={() => pickLayout(v)}
+              className={`min-h-10 rounded-full px-4 text-sm font-bold ${layout === v ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`}>{label}</button>
+          ))}
+        </div>
+      )}
+      {boardOn && (
+        <SavedBoard places={places} profile={profile} userLocation={userLocation}
+          onDirections={(p) => focusFacilityOnMap(p.id, { route: true })} onShowOnMap={(p) => focusFacilityOnMap(p.id)}
+          onRemove={(p) => { toggleSave(p.id); announce(`Removed ${p.name}`) }} />
+      )}
 
-      {comfort.weakest.length > 0 && (
+      {!boardOn && comfort.weakest.length > 0 && (
         <section className="mt-4 rounded-3xl bg-amber-50 p-4 ring-1 ring-amber-200">
           <h2 className="flex items-center gap-1.5 font-bold text-amber-950"><AlertTriangle size={18} aria-hidden />Weakest stops</h2>
           <ul className="mt-2 space-y-1.5">
@@ -82,7 +100,7 @@ function TripView() {
 
       {FEATURES.dayPlan && <DayPlanner places={places} />}
 
-      <ol className="mt-4 space-y-3">
+      {!boardOn && <ol className="mt-4 space-y-3">
         {places.map((p, i) => {
           const s = stopById[p.id]
           const Icon = CATEGORY_ICON[p.category] || Compass
@@ -113,7 +131,7 @@ function TripView() {
             </li>
           )
         })}
-      </ol>
+      </ol>}
     </div>
   )
 }
