@@ -64,7 +64,7 @@ export const ootyFoodSpots = [
 export function spotPrice(s) {
   const r = (n) => `₹${Number(n).toLocaleString('en-IN')}`
   if (s.for_two) return `About ${r(s.for_two)} for two`
-  if (s.price) return `${r(s.price.min)} – ${r(s.price.max)}${s.from ? ` · from ${r(s.from)}` : ''}`
+  if (s.price) return `${r(s.price.min)} – ${r(s.price.max)}${s.from ? `, from ${r(s.from)}` : ''}`
   if (s.from) return `From ${r(s.from)}`
   return 'Price not known'
 }

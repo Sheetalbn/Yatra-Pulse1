@@ -93,7 +93,7 @@ export function DataBadge({ status = 'demo', updatedAt, sourceLabel, compact = f
     <SourceInfo status={status} sourceLabel={sourceLabel} updatedAt={updatedAt}>
       <s.Icon size={12} aria-hidden />
       {s.label}
-      {!compact && updatedAt && <span className="opacity-75">· {formatDate(updatedAt)}</span>}
+      {!compact && updatedAt && <span className="opacity-75">{formatDate(updatedAt)}</span>}
     </SourceInfo>
   )
 }
@@ -244,7 +244,7 @@ export function ErrorState({ title = 'Something went wrong', message, onRetry, d
 }
 
 /** Standard loading block. */
-export function LoadingState({ label = 'Loading…', dark = false }) {
+export function LoadingState({ label = 'Loading', dark = false }) {
   return (
     <div role="status" className={`flex items-center justify-center gap-2 p-6 text-sm ${dark ? 'text-[#b7c6bd]' : 'text-slate-600'}`}>
       <Loader2 size={20} className={`animate-spin ${dark ? 'text-gold-500' : 'text-brand-700'}`} aria-hidden /> {label}
@@ -279,7 +279,7 @@ export function AddressLine({ place, glass = false, className = '', enabled = tr
   return (
     <p className={`flex items-start gap-1.5 text-[13px] leading-snug ${glass ? 'text-white/90' : 'text-slate-600'} ${className}`} data-testid="place-address">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-      <span><span className="sr-only">Address: </span>{text}{checked ? '' : <span className={glass ? 'text-white/60' : 'text-slate-400'}> · approx. street</span>}</span>
+      <span><span className="sr-only">Address: </span>{text}{checked ? '' : <span className={glass ? 'text-white/60' : 'text-slate-400'}>, approx. street</span>}</span>
     </p>
   )
 }
@@ -294,7 +294,7 @@ export function WebsiteLink({ place, glass = false, className = '' }) {
       title={place.website_label || 'Official website'}
       className={`inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full px-3 text-xs font-semibold ${glass ? 'bg-black/30 text-white ring-1 ring-white/25 backdrop-blur-md hover:bg-black/45' : 'bg-white text-brand-800 ring-1 ring-gold-300 hover:bg-gold-100'} ${className}`}>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
-      <span className="truncate">{place.website_kind === 'source' ? 'Read more' : 'Official site'} · {host}</span>
+      <span className="break-words">{place.website_kind === 'source' ? 'Read more' : 'Official site'}: {host}</span>
     </a>
   )
 }

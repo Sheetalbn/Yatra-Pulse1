@@ -27,7 +27,7 @@ export default function RegionChip({ variant = 'bar', dark = false, className = 
     >
       <span className="inline-flex min-w-0 items-center gap-1.5">
         <MapPin size={variant === 'glass' ? 13 : 16} className={dark || variant !== 'bar' ? 'text-gold-300' : 'text-gold-600'} aria-hidden />
-        <span className="truncate">{region.name}</span>
+        <span className="overflow-hidden whitespace-nowrap">{region.name}</span>
         {soon && <span className="rounded-full bg-gold-500/90 px-1.5 text-[10px] font-bold uppercase tracking-wide text-brand-900">Soon</span>}
       </span>
       <ChevronDown size={variant === 'glass' ? 13 : 15} className="shrink-0 opacity-70" aria-hidden />

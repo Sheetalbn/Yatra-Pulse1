@@ -46,7 +46,7 @@ export default function DestinationPicker() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-serif text-2xl leading-tight text-white">{p.name}</span>
-                    <span className="mt-0.5 block truncate text-xs text-gold-100/65">{p.district} · {p.state}</span>
+                    <span className="mt-0.5 block break-words text-xs text-gold-100/65">{p.district}, {p.state}</span>
                     <span className={`mt-2 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${live ? 'bg-gold-500 text-brand-900' : 'bg-white/10 text-gold-100/80'}`}>
                       {live ? `${n} places to explore` : 'Not surveyed yet'}
                     </span>

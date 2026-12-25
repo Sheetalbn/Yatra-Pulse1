@@ -161,6 +161,16 @@ export function menuChapters(r) {
 }
 
 /** Live ticket for "Set your own table": only priced dishes count; anything unpriced is listed apart. */
+/**
+ * A restaurant's diet from its own menu: 'veg' when every dish is marked veg, 'nonveg' when any dish is marked
+ * non-veg, null when the menu doesn't say for every dish (shown only under "All", never guessed).
+ */
+export function dietOf(r) {
+  const flags = (r?.dishes || []).map((d) => d.veg)
+  if (flags.includes(false)) return 'nonveg'
+  return flags.length && flags.every((f) => f === true) ? 'veg' : null
+}
+
 export function tableTicket(order) {
   const lines = Object.values(order).filter((l) => l.qty > 0)
   const priced = lines.filter((l) => l.dish.price != null)

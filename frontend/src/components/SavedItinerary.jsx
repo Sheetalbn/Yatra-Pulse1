@@ -39,7 +39,7 @@ function TripView() {
   const comfort = useMemo(() => (places ? comfortScore(places, facilities, profile) : null), [places, facilities, profile])
 
   if (error) return <ErrorState title="Couldn't load your saved trip" message={errorText(error)} onRetry={() => setTries((t) => t + 1)} />
-  if (!places) return <LoadingState label="Loading your trip…" />
+  if (!places) return <LoadingState label="Loading your trip" />
 
   if (!places.length) {
     return (
@@ -95,7 +95,7 @@ function TripView() {
                   <h3 className="font-bold text-slate-900">{p.name}</h3>
                   <DataBadge status={p.data_status} compact hideVerified />
                 </div>
-                <p className="text-sm text-slate-600">{p.stay_type || p.collections?.[0] || CATEGORY_LABEL[p.category]} · {placeSpend(p)} · {formatWalk(walkDistance(userLocation, p), profile)} from you</p>
+                <p className="text-sm text-slate-600">{p.stay_type || p.collections?.[0] || CATEGORY_LABEL[p.category]}, {placeSpend(p)}, {formatWalk(walkDistance(userLocation, p), profile)} from you</p>
                 {p.community_closed && <p className="mt-1 text-sm font-semibold text-rose-700">⚠ Reported closed by the community</p>}
                 {p.report_count > 0 && !p.community_closed && <p className="mt-1 text-xs text-slate-600">{p.report_count} community report{p.report_count === 1 ? '' : 's'} pending</p>}
                 {!isStandard(profile) && !fit.ok && <p className="mt-1 text-sm font-medium text-rose-700">⚠ {fit.reason}</p>}

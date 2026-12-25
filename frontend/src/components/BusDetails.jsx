@@ -31,12 +31,12 @@ export default function BusDetails({ plan, people = 1, className = '' }) {
                       <span className="text-slate-600">towards {s.towards}</span>
                     </p>
                     <p className="mt-0.5 font-semibold text-slate-900">{s.from.name} → {s.to.name}</p>
-                    <p className="text-xs text-slate-600">{s.km} km · about {s.minutes} min on the bus · {range(s.fare_pp)} a ticket{people > 1 ? ` × ${people}` : ''}</p>
+                    <p className="text-xs text-slate-600">{s.km} km, about {s.minutes} min on the bus, {range(s.fare_pp)} a ticket{people > 1 ? ` × ${people}` : ''}</p>
                     <p className={`mt-1 flex items-start gap-1 text-xs ${s.timing.available ? 'text-brand-800' : 'font-semibold text-[#8c2f39]'}`}><Clock size={12} className="mt-0.5 shrink-0" aria-hidden /> {s.timing.text}</p>
                     {s.note && <p className="text-xs text-slate-500">{s.note}</p>}
                   </>
                 ) : (
-                  <p className="text-slate-800">{s.text}{s.minutes ? <span className="text-slate-500"> · {s.minutes} min</span> : null}{s.cost?.max ? <span className="text-slate-500"> · {range(s.cost)}</span> : null}</p>
+                  <p className="text-slate-800">{s.text}{s.minutes ? <span className="text-slate-500">, {s.minutes} min</span> : null}{s.cost?.max ? <span className="text-slate-500">, {range(s.cost)}</span> : null}</p>
                 )}
               </div>
             </li>

@@ -36,7 +36,7 @@ function GpsButton({ compact = false }) {
   const { gpsStatus, useGps, resetLocation } = useApp()
   const start = regionLabel(useRegion(), 'start_place') // Puducherry: "Promenade"
   const label =
-    gpsStatus === 'on' ? 'Using your GPS' : gpsStatus === 'locating' ? 'Locating…' : gpsStatus === 'denied' ? `GPS off · ${start}` : 'Use my GPS'
+    gpsStatus === 'on' ? 'Using your GPS' : gpsStatus === 'locating' ? 'Locating' : gpsStatus === 'denied' ? `GPS off, ${start}` : 'Use my GPS'
   return (
     <button
       type="button"
@@ -145,7 +145,7 @@ export default function Navbar({ immersive = false }) {
           >
             <Flag size={18} aria-hidden /> Report an issue
           </button>
-          <p className="mt-2 text-xs text-gold-100/50">{regionLabel(region, 'pilot_note')} · Map © OpenStreetMap contributors</p>
+          <p className="mt-2 text-xs text-gold-100/50">{regionLabel(region, 'pilot_note')}, Map © OpenStreetMap contributors</p>
         </div>
         {/* Tablet rail: the same actions as icon buttons (theme lives in Profile settings) */}
         <div className="mt-auto flex flex-col items-center gap-2 pt-4 lg:hidden">
@@ -232,8 +232,8 @@ function AccountBox() {
       <button type="button" onClick={() => setActiveTab('profile')} aria-current={here ? 'page' : undefined} className="flex w-full items-center gap-2.5 text-left">
         <Initial user={user} className="h-9 w-9 shrink-0" />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-semibold text-gold-100">{user ? user.name : 'Guest'}</span>
-          <span className="block truncate text-[11px] text-gold-100/60">{user ? (s.sample ? 'Sample account' : user.email) : 'Not signed in'}</span>
+          <span className="block break-words text-sm font-semibold text-gold-100">{user ? user.name : 'Guest'}</span>
+          <span className="block break-words text-[11px] text-gold-100/60">{user ? (s.sample ? 'Sample account' : user.email) : 'Not signed in'}</span>
         </span>
       </button>
       <div className="mt-2 flex gap-1.5">
@@ -272,8 +272,8 @@ function AccountButton() {
       </button>
       {open && (
         <div className="absolute right-0 top-14 z-50 w-60 rounded-2xl bg-brand-900 p-3 text-gold-100 shadow-2xl ring-1 ring-gold-500/30">
-          <p className="truncate font-semibold">{user ? user.name : 'Guest'}</p>
-          <p className="truncate text-xs text-gold-100/60">{user ? (s.sample ? 'Sample account · saved on this device only' : user.email) : 'Sign in to keep trips on every device'}</p>
+          <p className="break-words font-semibold">{user ? user.name : 'Guest'}</p>
+          <p className="break-words text-xs text-gold-100/60">{user ? (s.sample ? 'Sample account, saved on this device only' : user.email) : 'Sign in to keep trips on every device'}</p>
           <div className="mt-3"><ThemeSwitch /></div>
           <button type="button" onClick={() => { setOpen(false); setActiveTab('profile') }}
             className="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-gold-500 text-sm font-bold text-brand-900">Profile settings</button>

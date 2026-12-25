@@ -20,7 +20,8 @@ import { bundledDishPhoto, dishCredits } from '../eat/dishPhotos.js'
 import OrderSheet from './OrderSheet.jsx'
 import SwiggyOrder from './SwiggyOrder.jsx'
 import { FEATURES } from '../config/env.js'
-import { signatureDishes, menuChapters, chapterLabel, tableTicket, moods, dishOffers, MIN_FOR_TYPICAL } from '../eat/eatModel.js'
+import { famousFoodsFor, onMenus, FAMOUS_FOODS_CHECKED } from '../data/famousFoods.js'
+import { signatureDishes, menuChapters, chapterLabel, tableTicket, moods, dishOffers, MIN_FOR_TYPICAL, dietOf } from '../eat/eatModel.js'
 
 const rupees = (n) => (n == null ? 'Not known' : `₹${Number(n).toLocaleString('en-IN')}`)
 /** A dish's price: real, or "≈ ₹X est." when estimated from the same restaurant's menu. */
@@ -50,6 +51,24 @@ function Plate({ name, size = 120, className = '', ring = false }) {
       {photo
         ? <img src={photo.url} alt="" title={photo.credit ? `Similar dish photo: ${photo.credit}` : undefined} loading="lazy" draggable="false" className="h-full w-full object-cover" />
         : <span className="grid h-full w-full place-items-center rounded-full bg-[var(--eat-linen)] text-[var(--eat-crimson)]" aria-hidden><UtensilsCrossed size={Math.round(size / 4)} /></span>}
+    </div>
+  )
+}
+
+/** All / Veg / Non-veg for every section of the Eat page. */
+function DietSwitch({ diet, onPick, count, empty }) {
+  const opts = [{ id: 'all', label: 'All' }, { id: 'veg', label: 'Veg', veg: true }, { id: 'nonveg', label: 'Non-veg', veg: false }]
+  return (
+    <div className="sticky top-[calc(env(safe-area-inset-top)+64px)] z-20 md:top-3" data-testid="eat-diet">
+      <div role="radiogroup" aria-label="Food type" className="inline-flex gap-1 rounded-full bg-white/95 p-1 shadow-md ring-1 ring-[var(--eat-linen)] backdrop-blur">
+        {opts.map((o) => (
+          <button key={o.id} type="button" role="radio" aria-checked={diet === o.id} onClick={() => onPick(o.id)} data-diet={o.id}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-bold ${diet === o.id ? 'bg-[var(--eat-deep)] text-white' : 'text-[var(--eat-deep)] hover:bg-[var(--eat-cream)]'}`}>
+            {o.veg != null && <span className="grid place-items-center rounded-[4px] bg-white p-[2px]"><VegMark veg={o.veg} /></span>}{o.label} <span className={diet === o.id ? 'text-white/70' : 'text-[var(--eat-deep)]/55'}>{count[o.id]}</span>
+          </button>
+        ))}
+      </div>
+      {empty && <p className="mt-2 rounded-2xl bg-white px-4 py-2 text-sm text-[var(--eat-deep)] ring-1 ring-[var(--eat-linen)]" role="status">No {diet === 'veg' ? 'veg' : 'non-veg'} restaurants with menus here. Showing all.</p>}
     </div>
   )
 }
@@ -122,15 +141,15 @@ function SpinningTable({ picks, cityName, count, onOpenMenu, onAddToTable, onOrd
       className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_80%_30%,#2a8670,var(--eat-crimson)_35%,var(--eat-deep)_70%,var(--eat-night))] text-white md:rounded-[2.5rem]">
       <div className="grid items-center gap-4 px-5 pb-6 pt-7 md:grid-cols-[1fr_auto] md:gap-8 md:px-12 md:py-14">
         <div className="relative z-10 min-w-0 md:max-w-[34rem]">
-          <Eyebrow light>Eat in {cityName} · {count} kitchens with menus</Eyebrow>
+          <Eyebrow light>Eat in {cityName}, {count} kitchens with menus</Eyebrow>
           <p className="eat-poster mt-3 break-words text-[2.9rem] text-[var(--eat-sun)] md:text-[5.2rem]" aria-live="polite" data-testid="eat-hero-dish">{pick.dish.name}</p>
           <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="eat-wide text-3xl text-white md:text-4xl">{rupees(pick.dish.price)}</span>
             <span className="text-base font-semibold text-white/85">at {pick.restaurant.name}{pick.restaurant.area ? `, ${pick.restaurant.area}` : ''}</span>
           </p>
           <p className="mt-1.5 text-sm text-white/70">
-            {chapterLabel(pick.dish.chapter)} · menu price
-            {pick.alsoListedBy > 0 ? ` · also on ${pick.alsoListedBy} other menu${pick.alsoListedBy > 1 ? 's' : ''}` : ''}
+            {chapterLabel(pick.dish.chapter)}, menu price
+            {pick.alsoListedBy > 0 ? `, also on ${pick.alsoListedBy} other menu${pick.alsoListedBy > 1 ? 's' : ''}` : ''}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
             <button type="button" onClick={() => onOpenMenu(pick.restaurant.id)}
@@ -203,7 +222,7 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
       <label className="mt-5 block max-w-md text-sm font-semibold text-[var(--eat-deep)]">Restaurant
         <select value={r.id} onChange={(e) => { setTableId(e.target.value); setOrder({}) }}
           className="mt-1 min-h-12 w-full rounded-2xl border-2 border-[var(--eat-linen)] bg-[var(--eat-cream)]/40 px-3 text-base font-semibold text-[var(--eat-ink)]">
-          {restaurants.map((x) => <option key={x.id} value={x.id}>{x.name}{x.area ? ` · ${x.area}` : ''}</option>)}
+          {restaurants.map((x) => <option key={x.id} value={x.id}>{x.name}{x.area ? `, ${x.area}` : ''}</option>)}
         </select>
       </label>
 
@@ -240,7 +259,7 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
                 <li key={d.name} className="flex items-center gap-3 py-2.5">
                   <Plate name={d.name} size={52} />
                   <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-1.5 font-semibold leading-snug"><VegMark veg={d.veg} /><span className="truncate">{d.name}</span></p>
+                    <p className="flex items-center gap-1.5 font-semibold leading-snug"><VegMark veg={d.veg} /><span className="break-words">{d.name}</span></p>
                     <p title={EST_TITLE(d)} className={`text-sm font-bold ${d.price == null || d.estimate ? 'text-slate-500' : 'text-[var(--eat-crimson)]'}`}>{dishPrice(d)}</p>
                   </div>
                   <div className="flex items-center gap-1">
@@ -261,7 +280,7 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
           <p className="text-xs text-white/65">{r.name}</p>
           <ul className="mt-3 space-y-1.5 text-sm">
             {ticket.lines.map((l) => (
-              <li key={l.dish.name} className="flex gap-2"><span className="min-w-0 flex-1 truncate">{l.qty} × {l.dish.name}</span><span className="tabular-nums">{l.dish.price == null ? 'Not known' : `${l.dish.estimate ? '≈ ' : ''}${rupees(l.dish.price * l.qty)}`}</span></li>
+              <li key={l.dish.name} className="flex gap-2"><span className="min-w-0 flex-1 break-words">{l.qty} × {l.dish.name}</span><span className="tabular-nums">{l.dish.price == null ? 'Not known' : `${l.dish.estimate ? '≈ ' : ''}${rupees(l.dish.price * l.qty)}`}</span></li>
             ))}
             {!ticket.lines.length && <li className="text-white/60">Nothing yet.</li>}
           </ul>
@@ -302,13 +321,13 @@ function Strip({ r, open, onOpen, onMenu, onOrder, wide }) {
         className="absolute inset-0 z-10 text-left focus-visible:outline focus-visible:outline-4 focus-visible:outline-[var(--eat-sun)]">
         {!open && (wide
           ? <span className="eat-poster absolute bottom-5 left-1/2 origin-bottom-left -translate-x-[-0.6em] -rotate-90 whitespace-nowrap text-2xl text-white">{r.name}</span>
-          : <span className="eat-poster absolute bottom-4 left-5 right-5 truncate text-2xl text-white">{r.name}</span>)}
+          : <span className="eat-poster absolute bottom-4 left-5 right-5 break-words text-2xl text-white">{r.name}</span>)}
       </button>
       {open && (
         <div className="absolute inset-x-0 bottom-0 z-20 p-5 text-white">
           <p className="eat-poster text-3xl text-[var(--eat-sun)] md:text-4xl">{r.name}</p>
-          <p className="mt-1 text-sm text-white/85">{[r.area, r.cuisines.slice(0, 3).join(', ')].filter(Boolean).join(' · ')}</p>
-          <p className="mt-1 text-sm text-white/85">{r.cost_for_two != null ? `About ${rupees(r.cost_for_two)} for two · ` : ''}{priced.length} dishes priced</p>
+          <p className="mt-1 text-sm text-white/85">{[r.area, r.cuisines.slice(0, 3).join(', ')].filter(Boolean).join(', ')}</p>
+          <p className="mt-1 text-sm text-white/85">{r.cost_for_two != null ? `About ${rupees(r.cost_for_two)} for two, ` : ''}{priced.length} dishes priced</p>
           <button type="button" onClick={onMenu} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--eat-sun)] px-4 font-bold text-[var(--eat-night)]"><BookOpen size={16} aria-hidden /> Open the menu</button>
           {onOrder && <button type="button" onClick={onOrder} data-testid="strip-order" className="ml-2 mt-3 inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-bold text-white ring-1 ring-white/50 hover:bg-white/10"><ShoppingBag size={16} aria-hidden /> Order</button>}
           {r.menu_source && <SourceCredit r={r} />}
@@ -328,8 +347,8 @@ function SourceCredit({ r }) {
   return (
     <p className="mt-1.5 text-[10px] text-white/60" data-testid="eat-credit">
       Menu: {src.url ? <a className={link} href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a> : src.label}{when ? `, ${when}` : ''}
-      {' · via '}{r.source_url ? <a className={link} href={r.source_url} target="_blank" rel="noopener noreferrer">IndiaRestros</a> : 'IndiaRestros'}
-      {' · prices may have changed'}
+      {', via '}{r.source_url ? <a className={link} href={r.source_url} target="_blank" rel="noopener noreferrer">IndiaRestros</a> : 'IndiaRestros'}
+      {', prices may have changed'}
     </p>
   )
 }
@@ -389,7 +408,7 @@ function CoverPage({ r }) {
     <div className="eat-cover flex h-full flex-col items-center justify-center rounded-r-2xl p-8 text-center text-white">
       <p className="eat-wide text-[11px] uppercase tracking-[0.3em] text-[var(--eat-sun)]">The menu</p>
       <p className="eat-poster mt-4 text-5xl text-[var(--eat-sun)] md:text-6xl">{r.name}</p>
-      <p className="mt-3 text-sm text-white/80">{[r.area, r.cuisines.slice(0, 3).join(' · ')].filter(Boolean).join(' — ')}</p>
+      <p className="mt-3 text-sm text-white/80">{[r.area, r.cuisines.slice(0, 3).join(', ')].filter(Boolean).join(', ')}</p>
       {r.cost_for_two != null && <p className="mt-1 text-sm text-white/80">About {rupees(r.cost_for_two)} for two</p>}
       <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Turn the page →</p>
     </div>
@@ -585,7 +604,7 @@ function DishReel({ restaurants, cityName, onMenu, onOrder }) {
                 <p className="eat-poster text-6xl text-[var(--eat-sun)]">{String(i + 1).padStart(2, '0')}</p>
                 <p className="mt-3 flex items-center gap-1.5 font-semibold"><VegMark veg={o.dish.veg} />{o.dish.name}</p>
                 <p className="eat-wide mt-1 text-3xl tabular-nums">{rupees(o.dish.price)}</p>
-                <p className="mt-2 text-sm text-white/80">{o.restaurant.name}{o.restaurant.area ? ` · ${o.restaurant.area}` : ''}</p>
+                <p className="mt-2 text-sm text-white/80">{o.restaurant.name}{o.restaurant.area ? `, ${o.restaurant.area}` : ''}</p>
                 <button type="button" onClick={() => onMenu(o.restaurant.id)} className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-bold ring-1 ring-white/30 hover:bg-white/20"><BookOpen size={15} aria-hidden /> Menu</button>
                 {onOrder && <button type="button" onClick={() => onOrder(o.restaurant.id, o.dish)} data-testid="reel-order" className="ml-2 mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--eat-sun)] px-4 text-sm font-bold text-[var(--eat-night)]"><ShoppingBag size={16} aria-hidden /> Order</button>}
               </li>
@@ -601,6 +620,50 @@ function DishReel({ restaurants, cityName, onMenu, onOrder }) {
   )
 }
 
+
+/* =============================== Famous foods of the place =============================== */
+
+/** Dishes the place is known for, each with its public source, and where it shows up on the menus here. */
+function FamousFoods({ regionId, cityName, diet, restaurants, onMenu, onOrder }) {
+  const foods = famousFoodsFor(regionId, diet)
+  const any = famousFoodsFor(regionId).length
+  if (!any) return null
+  return (
+    <section aria-labelledby="eat-famous-h" data-testid="eat-famous" className="rounded-[2rem] bg-[var(--eat-sun)] px-5 py-8 text-[var(--eat-night)] md:px-10 md:py-12">
+      <Eyebrow>Known for</Eyebrow>
+      <h2 id="eat-famous-h" className="eat-wide mt-2 text-3xl uppercase text-[var(--eat-deep)] md:text-5xl">Famous foods of {cityName}</h2>
+      {!foods.length ? (
+        <p className="mt-4 text-sm font-semibold" role="status" data-testid="eat-famous-none">No {diet === 'veg' ? 'veg' : 'non-veg'} famous foods listed for {cityName}. Pick All to see them.</p>
+      ) : (
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {foods.map((f, i) => {
+            const m = onMenus(f, restaurants)
+            return (
+              <li key={f.name} data-testid="eat-famous-card" className="flex flex-col rounded-3xl bg-white p-5 shadow-lg ring-1 ring-black/5">
+                <p className="eat-poster text-4xl text-[var(--eat-crimson)]">{String(i + 1).padStart(2, '0')}</p>
+                <p className="mt-2 flex items-center gap-2 text-lg font-bold text-[var(--eat-deep)]"><VegMark veg={f.veg} />{f.name}</p>
+                <p className="mt-1 text-sm leading-snug text-slate-700">{f.why}</p>
+                <p className="mt-3 text-sm font-semibold text-[var(--eat-deep)]" data-testid="eat-famous-menus">
+                  {!restaurants.length ? 'On menus here: Not known'
+                    : !m.count ? 'Not on the menus we have'
+                      : `On ${m.count} menu${m.count > 1 ? 's' : ''} here${m.best ? `, from ${rupees(m.best.price)}` : ''}`}
+                </p>
+                {m.best && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button type="button" onClick={() => onMenu(m.best.restaurant.id)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--eat-cream)] px-4 text-sm font-bold text-[var(--eat-deep)]"><BookOpen size={15} aria-hidden /> {m.best.restaurant.name}</button>
+                    {onOrder && <button type="button" onClick={() => onOrder(m.best.restaurant.id, m.best.restaurant.dishes.find((d) => d.name === m.best.dish))} data-testid="famous-order" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--eat-crimson)] px-4 text-sm font-bold text-white"><ShoppingBag size={15} aria-hidden /> Order</button>}
+                  </div>
+                )}
+                <a href={f.source.url} target="_blank" rel="noopener noreferrer" className="mt-auto pt-3 text-[11px] text-slate-500 underline">Source: {f.source.label}</a>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      <p className="mt-5 text-[11px] text-[var(--eat-night)]/70">From public sources, checked {shortDate(FAMOUS_FOODS_CHECKED) || FAMOUS_FOODS_CHECKED}. Not checked by our team.</p>
+    </section>
+  )
+}
 
 /* =============================== Food spots (no menus) =============================== */
 
@@ -661,12 +724,12 @@ function PhotoCredits() {
   if (!list.length) return null
   return (
     <details data-testid="eat-photo-credits">
-      <summary className="cursor-pointer text-xs text-white/60"><span className="font-semibold text-[var(--eat-sun)]">Photo credits</span> · dish photos are examples, not the restaurant&apos;s food</summary>
+      <summary className="cursor-pointer text-xs text-white/60"><span className="font-semibold text-[var(--eat-sun)]">Photo credits</span>, dish photos are examples, not the restaurant&apos;s food</summary>
       <ul className="mt-2 grid gap-1 text-xs text-white/75 sm:grid-cols-2">
         {list.map((c) => (
-          <li key={c.kind} className="min-w-0 truncate">
+          <li key={c.kind} className="min-w-0 break-words">
             <a href={c.source_url} target="_blank" rel="noopener noreferrer" className="underline">{c.file}</a>
-            {' · '}{c.author}{' · '}
+            {', '}{c.author}{', '}
             {c.licence_url ? <a href={c.licence_url} target="_blank" rel="noopener noreferrer" className="underline">{c.licence}</a> : c.licence}
           </li>
         ))}
@@ -692,7 +755,19 @@ export default function EatGuide() {
     return () => { alive = false }
   }, [region?.id])
 
-  const restaurants = useMemo(() => state.restaurants || [], [state.restaurants])
+  const allRestaurants = useMemo(() => state.restaurants || [], [state.restaurants])
+  // Veg / Non-veg: from each restaurant's own menu (every dish veg → Veg; any non-veg dish → Non-veg).
+  const [diet, setDiet] = useState(() => { try { return sessionStorage.getItem('yp:eat-diet') || 'all' } catch { return 'all' } })
+  const pickDiet = (d) => {
+    setDiet(d)
+    try { sessionStorage.setItem('yp:eat-diet', d) } catch { /* private mode */ }
+    const keep = (id) => d === 'all' || dietOf(allRestaurants.find((r) => r.id === id)) === d
+    if (tableId && !keep(tableId)) { setTableId(null); setOrder({}) }
+    if (bookId && !keep(bookId)) setBookId(null)
+  }
+  const dietCount = useMemo(() => ({ all: allRestaurants.length, veg: allRestaurants.filter((r) => dietOf(r) === 'veg').length, nonveg: allRestaurants.filter((r) => dietOf(r) === 'nonveg').length }), [allRestaurants])
+  const filtered = useMemo(() => (diet === 'all' ? allRestaurants : allRestaurants.filter((r) => dietOf(r) === diet)), [allRestaurants, diet])
+  const restaurants = filtered.length ? filtered : allRestaurants
   const picks = useMemo(() => signatureDishes(restaurants, 8), [restaurants])
   const cityName = region?.name || 'Puducherry'
   const spots = foodSpotsFor(region?.id)
@@ -716,13 +791,14 @@ export default function EatGuide() {
   }
 
   if (state.loading) {
-    return <div className="eat grid min-h-[50vh] place-items-center" role="status"><span className="inline-flex items-center gap-2 font-semibold text-[var(--eat-deep)]"><Loader2 className="animate-spin" size={20} aria-hidden /> Loading menus…</span></div>
+    return <div className="eat grid min-h-[50vh] place-items-center" role="status"><span className="inline-flex items-center gap-2 font-semibold text-[var(--eat-deep)]"><Loader2 className="animate-spin" size={20} aria-hidden /> Loading menus</span></div>
   }
 
-  if (!restaurants.length && spots) {
+  if (!allRestaurants.length && spots) {
     return (
       <div className="eat mx-auto max-w-6xl space-y-6 pb-28 md:space-y-8 lg:pb-8" data-testid="eat-guide">
         <h1 className="sr-only">Eat in {cityName}: food spots</h1>
+        <FamousFoods regionId={region?.id} cityName={cityName} diet="all" restaurants={[]} onMenu={() => {}} onOrder={null} />
         <FoodSpots data={spots} cityName={cityName} />
         <p className="rounded-3xl bg-white p-5 text-sm text-[var(--eat-deep)] ring-1 ring-[var(--eat-linen)]" data-testid="eat-no-menus">
           Menus with dish prices for {cityName}: Not known yet. We only build the menu book and “Set your own table” from real menus.
@@ -731,7 +807,7 @@ export default function EatGuide() {
     )
   }
 
-  if (!restaurants.length) {
+  if (!allRestaurants.length) {
     return (
       <div className="eat mx-auto max-w-2xl pb-28 lg:pb-0" data-testid="eat-empty">
         <section className="rounded-[2rem] bg-[var(--eat-crimson)] p-7 text-white md:p-10">
@@ -747,6 +823,7 @@ export default function EatGuide() {
             <button type="button" onClick={() => setRegion('puducherry')} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--eat-sun)] px-5 font-bold text-[var(--eat-night)]">See Puducherry menus</button>
           )}
         </section>
+        <div className="mt-6"><FamousFoods regionId={region?.id} cityName={cityName} diet="all" restaurants={[]} onMenu={() => {}} onOrder={null} /></div>
       </div>
     )
   }
@@ -759,7 +836,9 @@ export default function EatGuide() {
           Saved copy of {cityName} menus from IndiaRestros{shortDate(state.as_of) ? `, ${shortDate(state.as_of)}` : ''}: the live source couldn't be reached. Prices may have changed.
         </p>
       )}
+      <DietSwitch diet={diet} onPick={pickDiet} count={dietCount} empty={!filtered.length} />
       {picks.length >= 3 && <SpinningTable picks={picks} cityName={cityName} count={restaurants.length} onOpenMenu={openMenu} onAddToTable={addToTable} onOrder={openOrder} />}
+      <FamousFoods regionId={region?.id || 'puducherry'} cityName={cityName} diet={diet} restaurants={restaurants} onMenu={openMenu} onOrder={openOrder} />
       <SetYourTable restaurants={restaurants} tableId={tableId || restaurants[0].id} setTableId={setTableId} order={order} setOrder={setOrder} goPrice={() => setActiveTab('price')} regionId={region?.id} cityName={cityName} />
       {FEATURES.swiggy && <SwiggyOrder />}
       <DiningStrips restaurants={restaurants} cityName={cityName} onMenu={openMenu} onOrder={openOrder} />

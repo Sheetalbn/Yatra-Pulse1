@@ -19,7 +19,7 @@ export const places = [
   "address": "Seafront, Mahabalipuram",
   "short_desc": "Pallava stone temple by the sea.",
   "website": "https://www.laurewanders.com/places-to-visit-in-mahabalipuram/",
-  "website_label": "Read more · laurewanders.com",
+  "website_label": "Read more: laurewanders.com",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 40,
@@ -76,7 +76,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Group of monolithic chariot-shaped shrines.",
   "website": "https://www.laurewanders.com/places-to-visit-in-mahabalipuram/",
-  "website_label": "Read more · laurewanders.com",
+  "website_label": "Read more: laurewanders.com",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 40,
@@ -133,7 +133,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Huge open-air carving.",
   "website": "https://www.laurewanders.com/places-to-visit-in-mahabalipuram/",
-  "website_label": "Read more · laurewanders.com",
+  "website_label": "Read more: laurewanders.com",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 0,
@@ -190,7 +190,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Giant boulder balanced on a slope.",
   "website": "https://www.laurewanders.com/places-to-visit-in-mahabalipuram/",
-  "website_label": "Read more · laurewanders.com",
+  "website_label": "Read more: laurewanders.com",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 0,
@@ -247,7 +247,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Carved rock-cut hall.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 0,
@@ -304,7 +304,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Rock-cut sculpture panels.",
   "website": "https://www.laurewanders.com/places-to-visit-in-mahabalipuram/",
-  "website_label": "Read more · laurewanders.com",
+  "website_label": "Read more: laurewanders.com",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 0,
@@ -361,7 +361,7 @@ export const places = [
   "address": "Hill, Mahabalipuram",
   "short_desc": "Carved panels; look for the pillared hall.",
   "website": "https://www.mahabalipuram.co.in/best-hidden-places-to-visit-in-mahabalipuram.php",
-  "website_label": "Read more · mahabalipuram.co.in",
+  "website_label": "Read more: mahabalipuram.co.in",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 0,
@@ -418,7 +418,7 @@ export const places = [
   "address": "Hill, Mahabalipuram",
   "short_desc": "Views over town and sea.",
   "website": "https://www.veenaworld.com/blog/things-to-do-mahabalipuram",
-  "website_label": "Read more · veenaworld.com",
+  "website_label": "Read more: veenaworld.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -472,7 +472,7 @@ export const places = [
   "address": "Seafront, Mahabalipuram",
   "short_desc": "Beach near the Shore Temple.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -525,7 +525,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Well-finished single-rock shrine.",
   "website": "https://www.indiancolumbusheritage.com/2012/04/mamallapuram-complete-travel-guide.html",
-  "website_label": "Read more · indiancolumbusheritage.com",
+  "website_label": "Read more: indiancolumbusheritage.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -579,7 +579,7 @@ export const places = [
   "address": "Outskirts, Mahabalipuram",
   "short_desc": "Large shell and fossil collection.",
   "website": "https://www.makemytrip.com/tripideas/places-to-visit-in-mahabalipuram",
-  "website_label": "Read more · makemytrip.com",
+  "website_label": "Read more: makemytrip.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -632,7 +632,7 @@ export const places = [
   "address": "North of town, Mahabalipuram",
   "short_desc": "Small, partly sand-buried temple.",
   "website": "https://asichennai.gov.in/mamallapuram_sub_circle.html",
-  "website_label": "Read more · asichennai.gov.in",
+  "website_label": "Read more: asichennai.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -685,7 +685,7 @@ export const places = [
   "address": "Near Buckingham Canal, Mahabalipuram",
   "short_desc": "Unfinished single-rock shrine beside a pond.",
   "website": "https://puratattva.in/mamallapuram-other-rathas/",
-  "website_label": "Read more · puratattva.in",
+  "website_label": "Read more: puratattva.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -738,7 +738,7 @@ export const places = [
   "address": "Town edge, Mahabalipuram",
   "short_desc": "Pair of small unfinished rathas.",
   "website": "https://veludharan.blogspot.com/2023/04/valiyan-kuttai-pidari-rathas-unesco.html",
-  "website_label": "Read more · veludharan.blogspot.com",
+  "website_label": "Read more: veludharan.blogspot.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -791,7 +791,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Listed among lesser-known monuments.",
   "website": "https://adyartimes.in/brochure-on-lesser-known-monuments-of-mamallapuram-launched-by-ecr-riders/",
-  "website_label": "Read more · adyartimes.in",
+  "website_label": "Read more: adyartimes.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -842,7 +842,7 @@ export const places = [
   "address": "Off the main route, Mahabalipuram",
   "short_desc": "Quiet, with detailed carvings.",
   "website": "https://www.mahabalipuram.co.in/best-hidden-places-to-visit-in-mahabalipuram.php",
-  "website_label": "Read more · mahabalipuram.co.in",
+  "website_label": "Read more: mahabalipuram.co.in",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 0,
@@ -898,7 +898,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Little-known, damaged but fine monument.",
   "website": "https://www.indiancolumbusheritage.com/2012/04/mamallapuram-complete-travel-guide.html",
-  "website_label": "Read more · indiancolumbusheritage.com",
+  "website_label": "Read more: indiancolumbusheritage.com",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 0,
@@ -954,7 +954,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Small three-shrine cave.",
   "website": "https://www.indiancolumbusheritage.com/2012/04/mamallapuram-complete-travel-guide.html",
-  "website_label": "Read more · indiancolumbusheritage.com",
+  "website_label": "Read more: indiancolumbusheritage.com",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 0,
@@ -1010,7 +1010,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Small feature that is easy to miss.",
   "website": "https://www.travellingcamera.com/2026/09/mahabalipuram-tourism-in-tamilnadu-places-to-explore.html",
-  "website_label": "Read more · travellingcamera.com",
+  "website_label": "Read more: travellingcamera.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1063,7 +1063,7 @@ export const places = [
   "address": "Hill, Mahabalipuram",
   "short_desc": "Higher view; may be the Olakkannesvara temple site.",
   "website": "https://www.travellingcamera.com/2026/09/mahabalipuram-tourism-in-tamilnadu-places-to-explore.html",
-  "website_label": "Read more · travellingcamera.com",
+  "website_label": "Read more: travellingcamera.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1115,7 +1115,7 @@ export const places = [
   "address": "Saluvankuppam, about 5 km, Mahabalipuram",
   "short_desc": "Tiger-head carvings in a park setting.",
   "website": "https://www.veenaworld.com/blog/things-to-do-mahabalipuram",
-  "website_label": "Read more · veenaworld.com",
+  "website_label": "Read more: veenaworld.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1167,7 +1167,7 @@ export const places = [
   "address": "Saluvankuppam, Mahabalipuram",
   "short_desc": "Quiet Shiva cave temple.",
   "website": "https://www.indiancolumbusheritage.com/2012/04/mamallapuram-complete-travel-guide.html",
-  "website_label": "Read more · indiancolumbusheritage.com",
+  "website_label": "Read more: indiancolumbusheritage.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1219,7 +1219,7 @@ export const places = [
   "address": "Saluvankuppam, Mahabalipuram",
   "short_desc": "Excavated temple near Tiger Cave.",
   "website": "https://discoverindiasite.wordpress.com/2018/12/02/the-tiger-cave-mahabalipuram/",
-  "website_label": "Read more · discoverindiasite.wordpress.com",
+  "website_label": "Read more: discoverindiasite.wordpress.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1270,7 +1270,7 @@ export const places = [
   "address": "Just outside town, Mahabalipuram",
   "short_desc": "Rural walks and cycling.",
   "website": "https://www.mahabalipuram.co.in/best-hidden-places-to-visit-in-mahabalipuram.php",
-  "website_label": "Read more · mahabalipuram.co.in",
+  "website_label": "Read more: mahabalipuram.co.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1321,7 +1321,7 @@ export const places = [
   "address": "Drive from town, Mahabalipuram",
   "short_desc": "Kayaking and calm water.",
   "website": "https://www.mahabalipuram.co.in/best-hidden-places-to-visit-in-mahabalipuram.php",
-  "website_label": "Read more · mahabalipuram.co.in",
+  "website_label": "Read more: mahabalipuram.co.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1372,7 +1372,7 @@ export const places = [
   "address": "Outside town, Mahabalipuram",
   "short_desc": "17th-century Dutch ruins.",
   "website": "https://myholidayhappiness.com/blog/offbeat-places-near-mahabalipuram-for-quiet-travelers",
-  "website_label": "Read more · myholidayhappiness.com",
+  "website_label": "Read more: myholidayhappiness.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1424,7 +1424,7 @@ export const places = [
   "address": "About 1 hour away, Mahabalipuram",
   "short_desc": "Seaside fort ruins.",
   "website": "https://www.bizreviews.in/uncovering-the-hidden-gems-lesser-known-tourist-places-in-mahabalipuram",
-  "website_label": "Read more · bizreviews.in",
+  "website_label": "Read more: bizreviews.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1476,7 +1476,7 @@ export const places = [
   "address": "Vada Nemmeli, Mahabalipuram",
   "short_desc": "Reptile conservation centre.",
   "website": "https://www.bizreviews.in/uncovering-the-hidden-gems-lesser-known-tourist-places-in-mahabalipuram",
-  "website_label": "Read more · bizreviews.in",
+  "website_label": "Read more: bizreviews.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1528,7 +1528,7 @@ export const places = [
   "address": "Outside town, Mahabalipuram",
   "short_desc": "Culture and heritage museum.",
   "website": "https://www.veenaworld.com/blog/things-to-do-mahabalipuram",
-  "website_label": "Read more · veenaworld.com",
+  "website_label": "Read more: veenaworld.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1579,7 +1579,7 @@ export const places = [
   "address": "About 23 km, Mahabalipuram",
   "short_desc": "Beach outing.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1631,7 +1631,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Three shrines cut into one rock face.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 0,
@@ -1687,7 +1687,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Over 3,000 sculptures.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1740,7 +1740,7 @@ export const places = [
   "address": "Near bus stand, Mahabalipuram",
   "short_desc": "Working Vishnu temple in the town centre.",
   "website": "https://indiancolumbus.blogspot.com/2012/03/mamallapuram-sthala-sayana-perumal.html",
-  "website_label": "Read more · indiancolumbus.blogspot.com",
+  "website_label": "Read more: indiancolumbus.blogspot.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1794,7 +1794,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Rock-cut cistern.",
   "website": "https://asichennai.gov.in/mamallapuram_sub_circle.html",
-  "website_label": "Read more · asichennai.gov.in",
+  "website_label": "Read more: asichennai.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1848,7 +1848,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Rock-cut couch.",
   "website": "https://asichennai.gov.in/mamallapuram_sub_circle.html",
-  "website_label": "Read more · asichennai.gov.in",
+  "website_label": "Read more: asichennai.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1900,7 +1900,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Unfinished gateway tower with carved panels.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1954,7 +1954,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Early cave temple with guardian figures.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 0,
@@ -2010,7 +2010,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Ship models and navigation tools.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2063,7 +2063,7 @@ export const places = [
   "address": "Behind Trimurti Cave, Mahabalipuram",
   "short_desc": "Animal carvings on a separate boulder.",
   "website": "http://wanderingheritager.blogspot.com/2023/04/rock-cut-sculptures-elephants-monkeys.html",
-  "website_label": "Read more · wanderingheritager.blogspot.com",
+  "website_label": "Read more: wanderingheritager.blogspot.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2116,7 +2116,7 @@ export const places = [
   "address": "Near Arjuna's Penance, Mahabalipuram",
   "short_desc": "Monkeys grooming and nursing.",
   "website": "https://richardarunachala.wordpress.com/2008/08/12/mamallapuram-ancient-rock-carvings/",
-  "website_label": "Read more · richardarunachala.wordpress.com",
+  "website_label": "Read more: richardarunachala.wordpress.com",
   "website_kind": "source",
   "est_spend_inr": {
    "min": 0,
@@ -2172,7 +2172,7 @@ export const places = [
   "address": "Near the lighthouse, Mahabalipuram",
   "short_desc": "Half-done carving that shows the method.",
   "website": "https://www.scribd.com/document/764161505/Monuments-Chennai-Circle",
-  "website_label": "Read more · scribd.com",
+  "website_label": "Read more: scribd.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2223,7 +2223,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Small protected pavilion.",
   "website": "https://asichennai.gov.in/mamallapuram_sub_circle.html",
-  "website_label": "Read more · asichennai.gov.in",
+  "website_label": "Read more: asichennai.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2275,7 +2275,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Eight stone figures on a platform.",
   "website": "https://asichennai.gov.in/mamallapuram_sub_circle.html",
-  "website_label": "Read more · asichennai.gov.in",
+  "website_label": "Read more: asichennai.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2327,7 +2327,7 @@ export const places = [
   "address": "Town, Mahabalipuram",
   "short_desc": "Watch stone carving.",
   "website": "https://www.scribd.com/document/622878676/urn-isbn-978-952-61-2621-0",
-  "website_label": "Read more · scribd.com",
+  "website_label": "Read more: scribd.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2380,7 +2380,7 @@ export const places = [
   "address": "About 14 km, Mahabalipuram",
   "short_desc": "Well-known Shiva temple town.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2432,7 +2432,7 @@ export const places = [
   "address": "About 16 km, on ECR, Mahabalipuram",
   "short_desc": "Old Vishnu temple with a large tank.",
   "website": "https://en.wikipedia.org/wiki/Thiruvidandai",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2484,7 +2484,7 @@ export const places = [
   "address": "Thiruporur, Mahabalipuram",
   "short_desc": "Quiet temple stop.",
   "website": "https://www.makemytrip.com/hotels/p-villas-in-mahabalipuram.html",
-  "website_label": "Read more · makemytrip.com",
+  "website_label": "Read more: makemytrip.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2536,7 +2536,7 @@ export const places = [
   "address": "On ECR, Mahabalipuram",
   "short_desc": "Boating and water sports.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2588,7 +2588,7 @@ export const places = [
   "address": "Kalpakkam, Mahabalipuram",
   "short_desc": "Uncrowded coast for walks and sunsets.",
   "website": "https://myholidayhappiness.com/blog/offbeat-places-near-mahabalipuram-for-quiet-travelers",
-  "website_label": "Read more · myholidayhappiness.com",
+  "website_label": "Read more: myholidayhappiness.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2640,7 +2640,7 @@ export const places = [
   "address": "About 53 km, Mahabalipuram",
   "short_desc": "Water birds.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2692,7 +2692,7 @@ export const places = [
   "address": "About 40 km, Mahabalipuram",
   "short_desc": "Beach and rides.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2743,7 +2743,7 @@ export const places = [
   "address": "Maduranthakam, about 43 km, Mahabalipuram",
   "short_desc": "Rama temple by a lake town.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -2795,7 +2795,7 @@ export const places = [
   "address": "About 65 km",
   "short_desc": "Temple town.",
   "website": "https://www.trawell.in/tamilnadu/mahabalipuram/places-to-visit-things-to-do",
-  "website_label": "Read more · trawell.in",
+  "website_label": "Read more: trawell.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [

@@ -131,7 +131,7 @@ export function legOptions({ km, driveMinutes, people = 1, needs = [], benchmark
     out.push(opt({
       id: 'bus', label: 'Town bus', total: { min: fare.min * n, max: fare.max * n }, minutes: 6 + 12 + Math.round(drive * 1.5), wait_min: 12,
       available: !wheelchair, how: 'Pay the conductor in cash',
-      note: wheelchair ? 'Town buses have steps, not wheelchair friendly' : `${n} ticket${n > 1 ? 's' : ''} · about 12 min wait + 6 min walk to the stop`,
+      note: wheelchair ? 'Town buses have steps, not wheelchair friendly' : `${n} ticket${n > 1 ? 's' : ''}, about 12 min wait + 6 min walk to the stop`,
     }))
   }
 
@@ -161,8 +161,8 @@ export function legOptions({ km, driveMinutes, people = 1, needs = [], benchmark
   out.push(opt({
     id: 'scooter', label: 'Rented scooter', vehicles: scV, total: { min: fuel, max: fuel }, minutes: Math.round(drive * 0.9) + 3, wait_min: 0,
     available: !wheelchair && !needs.includes('parent'), day_rent: { min: t.scooter_day.min * scV, max: t.scooter_day.max * scV },
-    how: 'Licence needed · helmet for both riders',
-    note: wheelchair || needs.includes('parent') ? 'Not suitable for your group' : `${scV} scooter${scV > 1 ? 's' : ''} · fuel only here, day rent added once to the total`,
+    how: 'Licence needed, helmet for both riders',
+    note: wheelchair || needs.includes('parent') ? 'Not suitable for your group' : `${scV} scooter${scV > 1 ? 's' : ''}, fuel only here, day rent added once to the total`,
   }))
 
   // Cab & SUV — cheapest app in that class
@@ -346,7 +346,7 @@ export function busTiming(route, atMin) {
   const wait = Math.max(2, next[0] - t)
   return {
     available: true, known: true, wait, every, next: next.map(clockAt),
-    text: t < first ? `First bus ${clockAt(first)} · then about every ${every} min · ${span}` : `About every ${every} min · next around ${next.map(clockAt).join(', ')} · ${span}`,
+    text: t < first ? `First bus ${clockAt(first)}, then about every ${every} min, ${span}` : `About every ${every} min, next around ${next.map(clockAt).join(', ')}, ${span}`,
   }
 }
 

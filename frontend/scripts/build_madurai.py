@@ -28,21 +28,21 @@ for i, c in enumerate(rows):
     has_photo = os.path.exists(f"src/data/img/places/{sid}.jpg")
     if has_photo:
         p = c["photo"]; artist = re.sub(r"\s*\(talk\)$", "", p["artist"]).strip() or "Unknown author"
-        credits[sid] = {"credit": f"{artist} · {p['licence']}", "link": p["page"]}
+        credits[sid] = {"credit": f"{artist}, {p['licence']}", "link": p["page"]}
     out.append({
         "id": sid, "name": c["name"], "region": "madurai", "category": category, "collections": [category],
         "lat": round(c["lat"], 6), "lng": round(c["lng"], 6), "location_approx": False,
         "location_source": "https://www.wikidata.org/wiki/" + c["q"],
         "address": "Madurai" if c["dist"] <= 8 else f"Near Madurai, about {round(c['dist'])} km from the city centre",
         "short_desc": first_sentence(c.get("extract")) or "Not known",
-        "website": wiki, "website_label": "Read more · en.wikipedia.org", "website_kind": "source",
+        "website": wiki, "website_label": "Read more: en.wikipedia.org", "website_kind": "source",
         "est_spend_inr": None, "tags": [],
         "accessibility": {"wheelchair": "unknown", "step_free_entry": None, "seating": None, "shade": None, "effort": None},
         # Ordering only: nearest to the city centre first. Not a measured popularity or peace score.
         "popularity_score": 80 - i, "peace_score": 5,
         "quiet_hours": "Not listed", "local_vouches": 0, "is_hidden_gem": False, "daily_exposure_cap": None,
         "etiquette_note": None, "story": None, "header_gradient": GRAD[category],
-        "data_status": "unverified", "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata", "updated_at": "2026-12-25",
+        "data_status": "unverified", "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata", "updated_at": "2026-12-25",
         "photo": {**({"file": c["photo"]["file"]} if has_photo else {}), "titles": [unquote(wiki.rsplit("/", 1)[1]).replace("_", " "), c["name"]],
                   "query": f"{c['name']} Madurai", "match": [w for w in re.findall(r"[a-z]+", c["name"].lower()) if len(w) > 3][:1]},
     })

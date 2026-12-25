@@ -104,7 +104,7 @@ async function geoapifyRoute(from, to, mode) {
     steps: (f.properties.legs?.[0]?.steps || [])
       .map((s) => ({ text: s.instruction?.text || 'Continue', distance_m: Math.round(s.distance || 0) }))
       .filter((s, i, arr) => s.distance_m > 0 || i === arr.length - 1),
-    provider: mode === 'walk' ? 'Geoapify · shortest walk' : 'Geoapify · shortest road',
+    provider: mode === 'walk' ? 'Geoapify, shortest walk' : 'Geoapify, shortest road',
   }
 }
 
@@ -122,7 +122,7 @@ async function orsWheelchair(from, to) {
     distance_m: Math.round(f.properties.summary.distance),
     seconds: Math.round(f.properties.summary.duration || 0),
     steps: (f.properties.segments?.[0]?.steps || []).map((s) => ({ text: s.instruction, distance_m: Math.round(s.distance) })),
-    provider: 'OpenRouteService · wheelchair profile (advisory)',
+    provider: 'OpenRouteService, wheelchair profile (advisory)',
   }
 }
 
@@ -176,8 +176,8 @@ export async function getWalkingRoute(from, to, profile = []) {
   if (hit) return { ...hit, duration_min: walkingMinutes(hit.distance_m, profile), cached: true }
 
   const attempts = wheel
-    ? [() => orsWheelchair(from, to), () => geoapifyRoute(from, to, 'walk'), () => osrmRoute(from, to, OSRM_FOOT, 'OSRM · walking')]
-    : [() => geoapifyRoute(from, to, 'walk'), () => osrmRoute(from, to, OSRM_FOOT, 'OSRM · walking')]
+    ? [() => orsWheelchair(from, to), () => geoapifyRoute(from, to, 'walk'), () => osrmRoute(from, to, OSRM_FOOT, 'OSRM, walking')]
+    : [() => geoapifyRoute(from, to, 'walk'), () => osrmRoute(from, to, OSRM_FOOT, 'OSRM, walking')]
   const r = await firstThatWorks(attempts)
 
   if (!r) {
@@ -210,7 +210,7 @@ export async function getDrivingDistance(from, to) {
   const hit = cacheGet(key)
   if (hit) return { ...hit, cached: true }
 
-  const r = await firstThatWorks([() => geoapifyRoute(from, to, 'drive'), () => osrmRoute(from, to, OSRM_CAR, 'OSRM · road')])
+  const r = await firstThatWorks([() => geoapifyRoute(from, to, 'drive'), () => osrmRoute(from, to, OSRM_CAR, 'OSRM, road')])
   if (!r) {
     const km = Math.round(((haversine(from, to) * DETOUR_FACTOR) / 1000) * 10) / 10
     return { km, minutes: null, coords: null, provider: 'Straight-line estimate × 1.3', approximate: true }

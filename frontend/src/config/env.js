@@ -23,6 +23,8 @@ export const SUPABASE_ANON_KEY = raw.VITE_SUPABASE_ANON_KEY || ''
 // Map & routing providers (all optional — the app falls back to free OSM services)
 export const GEOAPIFY_TILES_KEY = raw.VITE_GEOAPIFY_TILES_KEY || ''   // map tiles
 export const GEOAPIFY_API_KEY = raw.VITE_GEOAPIFY_API_KEY || GEOAPIFY_TILES_KEY // search + routes
+// Live map and navigation (VITE_FEATURE_LIVE_NAV). A Mapbox PUBLIC token (pk.), restricted to your site's URLs.
+export const MAPBOX_TOKEN = raw.VITE_MAPBOX_TOKEN || ''
 export const ORS_API_KEY = raw.VITE_ORS_API_KEY || ''                 // step-free wheelchair routes
 // Social sign-in (optional). Create these yourself — see docs/SOCIAL_LOGIN.md.
 // Sign-in IDs: .env first, then src/config/signin.js. The hosted preview page can't load Google's
@@ -47,6 +49,7 @@ export const FEATURES = {
   orderApps: flag('VITE_FEATURE_ORDER_APPS'),
   map3d: flag('VITE_FEATURE_MAP3D'), // Yatra Access: 3D map (MapLibre, OpenFreeMap streets, 3D buildings, terrain); flat map is the fallback
   sosKeyword: flag('VITE_FEATURE_SOS_KEYWORD'), // Travel Safety: emergency keyword → siren, GPS, Call 112 button, ready messages (needs safety)
+  liveNav: flag('VITE_FEATURE_LIVE_NAV'), // Yatra Access: live Mapbox 3D map, live traffic, your moving location, turn-by-turn navigation (needs VITE_MAPBOX_TOKEN)
   safety: flag('VITE_FEATURE_SAFETY'), // Travel Safety: emergency numbers, location (current / last known), WhatsApp sharing, trusted contacts, nearby services // Eat: place the table's order through a food app (delivery / takeaway / dine-in)
 }
 

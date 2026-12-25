@@ -81,7 +81,7 @@ export default function DayPlanner({ places }) {
                 <li key={s.id} data-testid={`dayplan-slot-${s.id}`}>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
                     <h3 className="flex items-center gap-2 font-bold text-slate-900"><Icon size={18} className="text-gold-600" aria-hidden />{s.label}</h3>
-                    {s.weather && <span className="text-xs font-semibold text-slate-600">{s.weather.min_temp}–{s.weather.max_temp}°C · rain {s.weather.max_rain}%</span>}
+                    {s.weather && <span className="text-xs font-semibold text-slate-600">{s.weather.min_temp}–{s.weather.max_temp}°C, rain {s.weather.max_rain}%</span>}
                   </div>
                   <ol className="mt-2 space-y-2">
                     {s.stops.map((st) => {

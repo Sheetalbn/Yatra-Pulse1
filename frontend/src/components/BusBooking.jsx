@@ -39,7 +39,7 @@ export default function BusBooking({ className = '', compact = false }) {
               className="flex min-h-12 items-center justify-between gap-2 rounded-xl bg-ivory px-3 py-2 ring-1 ring-gold-200 hover:bg-gold-100">
               <span className="min-w-0">
                 <span className="block text-sm font-bold text-brand-900">{l.name}</span>
-                <span className="block truncate text-xs text-slate-600">{l.note}</span>
+                <span className="block break-words text-xs text-slate-600">{l.note}</span>
               </span>
               <ExternalLink size={15} className="shrink-0 text-brand-700" aria-hidden />
             </a>

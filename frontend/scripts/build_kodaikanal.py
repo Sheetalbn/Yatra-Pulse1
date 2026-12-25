@@ -31,7 +31,7 @@ for i, it in enumerate(sorted(items, key=rank)):
         meta = FILES[it["file"]]
         if SRC_IMG and not os.path.exists(jpg):
             im = ImageOps.exif_transpose(Image.open(os.path.join(SRC_IMG, os.path.basename(meta["local"])))).convert("RGB"); im.thumbnail((1100, 1100)); im.save(jpg, quality=82)
-        credits[sid] = {"credit": f"{meta['artist'] or 'Unknown author'} · {meta['licence']}", "link": meta["page"]}
+        credits[sid] = {"credit": f"{meta['artist'] or 'Unknown author'}, {meta['licence']}", "link": meta["page"]}
     has_photo = os.path.exists(jpg); hidden = bool(team) and team["category"].startswith("Underrated"); d = dist(it["lat"], it["lng"])
     approx = it["src"] is None
     out.append({
@@ -40,13 +40,13 @@ for i, it in enumerate(sorted(items, key=rank)):
         "address": team["location"] if team else ("Kodaikanal" if d <= 4 else f"About {round(d)} km from Kodaikanal"),
         "short_desc": team["why"].rstrip(".") + "." if team else ex["desc"],
         "website": team["source"] if team else ex["wiki"],
-        "website_label": "Read more · " + urlparse(team["source"] if team else ex["wiki"]).hostname.removeprefix("www."), "website_kind": "source",
+        "website_label": "Read more: " + urlparse(team["source"] if team else ex["wiki"]).hostname.removeprefix("www."), "website_kind": "source",
         "est_spend_inr": None, "tags": (["hidden-gem"] if hidden else ["popular"]) if team else [],
         "accessibility": {"wheelchair": "unknown", "step_free_entry": None, "seating": None, "shade": None, "effort": None},
         "popularity_score": 80 - i, "peace_score": 8 if hidden else 4,
         "quiet_hours": "Not listed", "local_vouches": 0, "is_hidden_gem": hidden, "daily_exposure_cap": None,
         "etiquette_note": team["notes"] if team else None, "story": None, "header_gradient": GRAD[it["cat"]],
-        "data_status": "unverified", "source_label": "Yatra Pulse team list" if team else "Wikipedia (CC BY-SA 4.0) · Wikidata", "updated_at": "2026-12-25",
+        "data_status": "unverified", "source_label": "Yatra Pulse team list" if team else "Wikipedia (CC BY-SA 4.0), Wikidata", "updated_at": "2026-12-25",
         "photo": {**({"file": it["file"]} if has_photo else {}), "titles": [n], "query": f"{n} Kodaikanal",
                   "match": [w for w in re.findall(r"[a-z]+", n.lower()) if len(w) > 3][:1]},
     })

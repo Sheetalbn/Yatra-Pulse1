@@ -44,7 +44,7 @@ function Helplines({ state }) {
         {rest.map((h) => (
           <li key={h.id} className="min-w-0">
             <a href={telHref(h.number)} className="flex min-h-12 items-center justify-between gap-2 rounded-2xl bg-paper px-4 py-2 ring-1 ring-slate-200 hover:ring-gold-400">
-              <span className="min-w-0"><span className="block font-bold text-brand-900">{h.number}{h.alt ? <span className="font-semibold text-slate-600"> · {h.alt}</span> : null}</span><span className="block truncate text-xs text-slate-600">{h.label}</span></span>
+              <span className="min-w-0"><span className="block font-bold text-brand-900">{h.number}{h.alt ? <span className="font-semibold text-slate-600">, {h.alt}</span> : null}</span><span className="block break-words text-xs text-slate-600">{h.label}</span></span>
               <Phone size={16} className="shrink-0 text-brand-700" aria-hidden />
             </a>
           </li>
@@ -66,8 +66,8 @@ function LocationCard({ fix, live, status, error, keepOn, setKeepOn, onLocate, o
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h2 id="sf-loc" className={h2}><MapPin size={20} className="text-brand-700" aria-hidden /> Your location</h2>
         {fix && (live
-          ? <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900" data-testid="loc-badge">Current · {clockText(fix.at)}</span>
-          : <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-950" data-testid="loc-badge">Last known location · {ageText(fix.at)}</span>)}
+          ? <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-900" data-testid="loc-badge">Current, {clockText(fix.at)}</span>
+          : <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-950" data-testid="loc-badge">Last known location, {ageText(fix.at)}</span>)}
       </div>
       <div aria-live="polite">
         {!online && (
@@ -81,7 +81,7 @@ function LocationCard({ fix, live, status, error, keepOn, setKeepOn, onLocate, o
             <p className="font-mono text-sm text-slate-900" data-testid="loc-coords">{fix.lat.toFixed(5)}, {fix.lng.toFixed(5)}</p>
             <p className="mt-0.5 text-sm text-slate-600">
               {live ? 'Recorded' : 'Last recorded'} at {clockText(fix.at)}, {new Date(fix.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
-              {fix.accuracy != null ? ` · accurate to about ${fix.accuracy} m` : ''}
+              {fix.accuracy != null ? `, accurate to about ${fix.accuracy} m` : ''}
             </p>
             <a className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-800 underline" href={mapLink(fix)} target="_blank" rel="noopener noreferrer">Open on a map <ExternalLink size={13} aria-hidden /></a>
           </div>
@@ -93,7 +93,7 @@ function LocationCard({ fix, live, status, error, keepOn, setKeepOn, onLocate, o
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" onClick={onLocate} disabled={status === 'locating'} className={primary} data-testid="locate">
           {status === 'locating' ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <LocateFixed size={18} aria-hidden />}
-          {status === 'locating' ? 'Getting your location…' : fix ? 'Update my location' : 'Get my location'}
+          {status === 'locating' ? 'Getting your location' : fix ? 'Update my location' : 'Get my location'}
         </button>
         <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-paper px-4 text-sm font-semibold text-slate-800 ring-1 ring-slate-200">
           <input type="checkbox" checked={keepOn} onChange={(e) => setKeepOn(e.target.checked)} className="h-5 w-5 accent-[#0a5c48]" data-testid="keep-updating" />
@@ -210,7 +210,7 @@ function ContactsCard({ contacts, announce }) {
           {contacts.map((c) => (
             <li key={c.id} className="flex flex-wrap items-center gap-2 rounded-2xl bg-paper p-3 ring-1 ring-slate-200" data-testid="contact-row">
               <span className="min-w-0 flex-1">
-                <span className="block font-bold text-slate-900">{c.name}{c.relation ? <span className="font-normal text-slate-600"> · {c.relation}</span> : null}</span>
+                <span className="block font-bold text-slate-900">{c.name}{c.relation ? <span className="font-normal text-slate-600">, {c.relation}</span> : null}</span>
                 <span className="block text-sm text-slate-600">{formatPhone(c.phone)}</span>
               </span>
               <a href={telHref(c.phone)} className={`${secondary} px-4`} aria-label={`Call ${c.name}`} data-testid={`call-${c.id}`}><Phone size={16} aria-hidden /> Call</a>
@@ -271,7 +271,7 @@ function NearbyCard({ fix, region, online }) {
             })}
           </div>
           <div aria-live="polite">
-            {state.status === 'loading' && <p className="mt-3 flex items-center gap-2 text-sm text-slate-600" role="status"><Loader2 size={16} className="animate-spin" aria-hidden /> Looking up OpenStreetMap…</p>}
+            {state.status === 'loading' && <p className="mt-3 flex items-center gap-2 text-sm text-slate-600" role="status"><Loader2 size={16} className="animate-spin" aria-hidden /> Looking up OpenStreetMap</p>}
             {state.status === 'unavailable' && (
               <div className="mt-3 rounded-2xl bg-amber-50 p-3 text-sm text-amber-950 ring-1 ring-amber-200" data-testid="near-unavailable">
                 {state.reason === 'offline' ? 'No internet, and no saved list from earlier on this device.' : 'OpenStreetMap could not be reached just now.'} Call 112 in an emergency.
@@ -295,7 +295,7 @@ function NearbyCard({ fix, region, online }) {
                           <div className="min-w-0 flex-1">
                             <p className="font-bold text-slate-900">{p.name || <span className="italic text-slate-600">Name not listed</span>}</p>
                             <p className="text-sm text-slate-600">{p.address || 'Address not listed'}</p>
-                            <p className="text-sm text-slate-700"><span className="font-semibold">{distanceText(p.distance_m)}</span> away in a straight line{p.kind === 'hospital' && p.emergency === true ? ' · has an emergency department' : ''}</p>
+                            <p className="text-sm text-slate-700"><span className="font-semibold">{distanceText(p.distance_m)}</span> away in a straight line{p.kind === 'hospital' && p.emergency === true ? ', has an emergency department' : ''}</p>
                             <div className="mt-2 flex flex-wrap gap-2">
                               {p.phones.length
                                 ? p.phones.map((ph) => <a key={ph} href={telHref(ph)} className={`${secondary} min-h-11 px-4 text-sm`}><Phone size={15} aria-hidden /> {ph}</a>)

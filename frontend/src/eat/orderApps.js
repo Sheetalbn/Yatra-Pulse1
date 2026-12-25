@@ -52,5 +52,5 @@ export function orderText(r, order, mode) {
   const t = tableTicket(order)
   const m = ORDER_MODES.find((x) => x.id === mode)
   const lines = t.lines.map((l) => `${l.qty} × ${l.dish.name}${l.dish.price == null ? ' (price not known)' : ` - ${l.dish.estimate ? '≈ ' : ''}${rupees(l.dish.price * l.qty)}`}`)
-  return [`${r.name}${m ? ` · ${m.label}` : ''}`, ...lines, `Menu total: ${t.estimated ? '≈ ' : ''}${rupees(t.total || 0)}`].join('\n')
+  return [`${r.name}${m ? `, ${m.label}` : ''}`, ...lines, `Menu total: ${t.estimated ? '≈ ' : ''}${rupees(t.total || 0)}`].join('\n')
 }

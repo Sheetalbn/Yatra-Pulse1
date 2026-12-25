@@ -21,7 +21,7 @@ export const places = [
   "address": "About 9 km from Yercaud",
   "short_desc": "The Servarayan hills, with the anglicised name Shevaroy Hills, are a mountain range (1620 m) near the city of Salem, in Tamil Nadu state, southern India.",
   "website": "https://en.wikipedia.org/wiki/Servarayan_Hills",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -42,7 +42,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Servaray hills.jpg",
@@ -71,7 +71,7 @@ export const places = [
   "address": "Yercaud",
   "short_desc": "Kiliyur Falls is a waterfall on the Periyaaru river in the Servarayan hill range in the Eastern Ghats, Tamil Nadu, India.",
   "website": "https://en.wikipedia.org/wiki/Kiliyur_Falls",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -94,7 +94,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Kiliyur waterfalls near Yercaud.jpg",
@@ -123,7 +123,7 @@ export const places = [
   "address": "Yercaud",
   "short_desc": "CSI Holy Trinity Church in Yercaud, Tamil Nadu, India was built in 1834 and was rebuilt in 1853 after a damaging accident.",
   "website": "https://en.wikipedia.org/wiki/Holy_Trinity_Church,_Yercaud",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -144,7 +144,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Holy Trinity Church, Yercaud, India.jpg",
@@ -173,7 +173,7 @@ export const places = [
   "address": "Yercaud",
   "short_desc": "Natural hill lake and the town’s main attraction, with boating and a lakeside promenade.",
   "website": "https://salem.nic.in/tourist-place/images-of-yercaudlake/",
-  "website_label": "Read more · salem.nic.in",
+  "website_label": "Read more: salem.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -225,7 +225,7 @@ export const places = [
   "address": "Yercaud",
   "short_desc": "Landscaped garden known for seasonal flower displays and its Japanese garden section.",
   "website": "https://salem.nic.in/tourist-place/images-of-yercaudlake/",
-  "website_label": "Read more · salem.nic.in",
+  "website_label": "Read more: salem.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -277,7 +277,7 @@ export const places = [
   "address": "About 4 km from Yercaud",
   "short_desc": "Cave temple dedicated to Lord Servarayan; important local religious and cultural site.",
   "website": "https://salem.nic.in/yercaud-tourist-places-salem/",
-  "website_label": "Read more · salem.nic.in",
+  "website_label": "Read more: salem.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -329,7 +329,7 @@ export const places = [
   "address": "Yercaud",
   "short_desc": "Experience linked to mulberry cultivation, silkworm rearing and rose-growing; nursery plants may be available.",
   "website": "https://salem.nic.in/yercaud-tourist-places-salem/",
-  "website_label": "Read more · salem.nic.in",
+  "website_label": "Read more: salem.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -381,7 +381,7 @@ export const places = [
   "address": "Yercaud",
   "short_desc": "Department of Sericulture visitor centre explaining mulberry cultivation, silkworm rearing, cocoon sorting, reeling and weaving.",
   "website": "https://tnsericulture.tn.gov.in/seritourism.html",
-  "website_label": "Read more · tnsericulture.tn.gov.in",
+  "website_label": "Read more: tnsericulture.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -433,7 +433,7 @@ export const places = [
   "address": "Yercaud",
   "short_desc": "A viewpoint in Yercaud, marked on OpenStreetMap.",
   "website": "https://www.openstreetmap.org/way/278149398",
-  "website_label": "Map · openstreetmap.org",
+  "website_label": "Map: openstreetmap.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -456,7 +456,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "OpenStreetMap · lesser-known",
+  "source_label": "OpenStreetMap: lesser-known",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Telescope tower-2-ladys seat-yercaud-salem-India.jpg",
@@ -485,7 +485,7 @@ export const places = [
   "address": "Yercaud",
   "short_desc": "A viewpoint in Yercaud, marked on OpenStreetMap.",
   "website": "https://www.openstreetmap.org/node/354952675",
-  "website_label": "Map · openstreetmap.org",
+  "website_label": "Map: openstreetmap.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -508,7 +508,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "OpenStreetMap · lesser-known",
+  "source_label": "OpenStreetMap: lesser-known",
   "updated_at": "2026-12-25",
   "photo": {
    "titles": [
@@ -536,7 +536,7 @@ export const places = [
   "address": "About 4 km from Yercaud",
   "short_desc": "A viewpoint near Yercaud, marked on OpenStreetMap.",
   "website": "https://www.openstreetmap.org/way/278156043",
-  "website_label": "Map · openstreetmap.org",
+  "website_label": "Map: openstreetmap.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -559,7 +559,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "OpenStreetMap · lesser-known",
+  "source_label": "OpenStreetMap: lesser-known",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Pagoda shaped temple-8-yercaud-salem-India.jpg",
@@ -588,7 +588,7 @@ export const places = [
   "address": "About 5 km from Yercaud",
   "short_desc": "A viewpoint near Yercaud, marked on OpenStreetMap.",
   "website": "https://www.openstreetmap.org/node/354952671",
-  "website_label": "Map · openstreetmap.org",
+  "website_label": "Map: openstreetmap.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -611,7 +611,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "OpenStreetMap · lesser-known",
+  "source_label": "OpenStreetMap: lesser-known",
   "updated_at": "2026-12-25",
   "photo": {
    "titles": [
@@ -639,7 +639,7 @@ export const places = [
   "address": "About 6 km from Yercaud",
   "short_desc": "A viewpoint near Yercaud, marked on OpenStreetMap.",
   "website": "https://www.openstreetmap.org/way/278166885",
-  "website_label": "Map · openstreetmap.org",
+  "website_label": "Map: openstreetmap.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -662,7 +662,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "OpenStreetMap · lesser-known",
+  "source_label": "OpenStreetMap: lesser-known",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Manjakkudai view point-3-yercaud-salem-India.jpg",
@@ -691,7 +691,7 @@ export const places = [
   "address": "About 7 km from Yercaud",
   "short_desc": "Less-commercialised viewpoint with broad valley panoramas.",
   "website": "https://salem.nic.in/yercaud-tourist-places-salem/",
-  "website_label": "Read more · salem.nic.in",
+  "website_label": "Read more: salem.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [

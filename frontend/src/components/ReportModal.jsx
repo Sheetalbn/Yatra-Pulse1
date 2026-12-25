@@ -165,7 +165,7 @@ export default function ReportModal() {
               <label className="block">
                 <span className="text-sm font-semibold text-slate-800">What is this about?</span>
                 <select defaultValue="" onChange={(e) => setTarget(options[Number(e.target.value)])} className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base">
-                  <option value="" disabled>{optionsLoaded ? (options.length ? 'Choose a nearby place…' : 'No places could be loaded') : 'Loading places…'}</option>
+                  <option value="" disabled>{optionsLoaded ? (options.length ? 'Choose a nearby place' : 'No places could be loaded') : 'Loading places'}</option>
                   <optgroup label="Nearby facilities">
                     {options.map((o, i) => o.target_type === 'facility' && <option key={o.target_id} value={i}>{o.name}</option>)}
                   </optgroup>
@@ -189,7 +189,7 @@ export default function ReportModal() {
           </div>
         ) : step === 2 ? (
           <div className="mt-4 space-y-4">
-            <p className="text-sm text-slate-700"><strong>{ISSUES[issue]?.label}</strong> · {target?.name}</p>
+            <p className="text-sm text-slate-700"><strong>{ISSUES[issue]?.label}</strong>, {target?.name}</p>
             <div>
               <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-slate-800 ring-1 ring-slate-300">
                 <Camera size={18} aria-hidden /> {photo ? 'Change photo' : 'Add a photo (optional)'}
@@ -229,7 +229,7 @@ export default function ReportModal() {
             <div className="rounded-2xl bg-slate-50 p-3 text-sm text-slate-700" data-testid="report-location">
               <p className="flex items-center gap-2">
                 <LocateFixed size={16} aria-hidden />
-                {gps.status === 'locating' ? 'Getting your location…' : gps.status === 'on' ? `Your location is added (± ${gps.accuracy} m)` : gps.status === 'off' ? 'Location not available. The map location is used.' : 'Location not added. The map location is used.'}
+                {gps.status === 'locating' ? 'Getting your location' : gps.status === 'on' ? `Your location is added (± ${gps.accuracy} m)` : gps.status === 'off' ? 'Location not available. The map location is used.' : 'Location not added. The map location is used.'}
               </p>
               {gps.status === 'ask' && (
                 <button type="button" onClick={askGps} className="mt-2 inline-flex min-h-12 items-center gap-1.5 rounded-xl px-3 font-semibold text-brand-800 ring-1 ring-slate-300 hover:bg-white">

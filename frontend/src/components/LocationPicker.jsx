@@ -29,7 +29,7 @@ export default function LocationPicker({ label, value, onChange, myLocation, idK
         <span className="text-sm font-semibold text-slate-800">{label}</span>
         <button type="button" onClick={() => setOpen(true)} className="mt-1 flex min-h-12 w-full items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 text-left text-base">
           <MapPin size={18} className="shrink-0 text-brand-700" aria-hidden />
-          <span className="min-w-0 flex-1 truncate font-semibold text-slate-900">{value.name}</span>
+          <span className="min-w-0 flex-1 break-words font-semibold text-slate-900">{value.name}</span>
           <span className="text-sm text-brand-800">Change</span>
         </button>
       </div>
@@ -55,13 +55,13 @@ export default function LocationPicker({ label, value, onChange, myLocation, idK
               <button type="button" onClick={() => pick(r)} className="flex min-h-12 w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm hover:bg-slate-50">
                 <MapPin size={16} className="shrink-0 text-slate-500" aria-hidden />
                 <span className="min-w-0">
-                  <span className="block truncate font-semibold text-slate-900">{r.name}</span>
-                  <span className="block truncate text-xs text-slate-500">{r.source === 'local' ? r.detail : `${r.detail} · ${r.source}`}</span>
+                  <span className="block break-words font-semibold text-slate-900">{r.name}</span>
+                  <span className="block break-words text-xs text-slate-500">{r.source === 'local' ? r.detail : `${r.detail}, ${r.source}`}</span>
                 </span>
               </button>
             </li>
           ))}
-          {loading && <li className="px-3 py-2 text-sm text-slate-500">Searching…</li>}
+          {loading && <li className="px-3 py-2 text-sm text-slate-500">Searching</li>}
           {!loading && q.trim().length >= 3 && results.length === 0 && <li className="px-3 py-2 text-sm text-slate-500">No matches near Puducherry</li>}
           <li>
             <button type="button" onClick={() => setOpen(false)} className="min-h-10 w-full rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-50">Close</button>

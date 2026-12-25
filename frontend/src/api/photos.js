@@ -56,7 +56,7 @@ function fromImageInfo(page) {
   const licence = stripHtml(meta.LicenseShortName?.value) || 'see source'
   return {
     url: ii.thumburl || ii.url,
-    credit: `${author.length > 40 ? `${author.slice(0, 38)}…` : author} · ${licence}`,
+    credit: `${author}, ${licence}`,
     link: ii.descriptionurl,
     source: 'Wikimedia Commons',
   }
@@ -125,7 +125,7 @@ export async function getPlacePhoto(place) {
       try { photo = await fromCommonsSearch(cfg.query, cfg.match) } catch { photo = undefined }
     }
     // A photo of the same kind of place, not this exact one, says so in its credit.
-    if (photo && cfg.similar) photo = { ...photo, credit: `Similar scene · ${photo.credit}` }
+    if (photo && cfg.similar) photo = { ...photo, credit: `Similar scene, ${photo.credit}` }
     // undefined = network failure → don't cache, try again next time
     if (photo !== undefined) cacheSet(`${place.id}:${cfg.file || ''}`, photo)
     inflight.delete(place.id)
@@ -236,7 +236,7 @@ function bundledPhoto(name) {
   if (!b) return null
   const c = b.credit || {}
   const author = c.author || 'Unknown'
-  return { url: b.url, credit: `${author.length > 40 ? `${author.slice(0, 38)}…` : author} · ${c.licence || ''}`, link: c.source_url || '', source: 'Wikimedia Commons', generic: true, bundled: true }
+  return { url: b.url, credit: `${author}, ${c.licence || ''}`, link: c.source_url || '', source: 'Wikimedia Commons', generic: true, bundled: true }
 }
 
 // Bundled photos come first: they work offline and in hosted previews that may not load outside pictures.

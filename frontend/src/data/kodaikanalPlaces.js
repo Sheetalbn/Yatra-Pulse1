@@ -20,7 +20,7 @@ export const places = [
   "address": "Central Kodaikanal",
   "short_desc": "Star-shaped man-made lake and the town’s best-known landmark; walking, cycling, boating and horse rides are popular.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -71,7 +71,7 @@ export const places = [
   "address": "Beside Kodaikanal Lake",
   "short_desc": "Landscaped botanical park known for flower beds, glasshouse and seasonal flower displays.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -122,7 +122,7 @@ export const places = [
   "address": "Near Kodaikanal Lake, town centre",
   "short_desc": "Paved cliffside promenade with wide valley views when the weather is clear.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -173,7 +173,7 @@ export const places = [
   "address": "Near Golf Club, Kodaikanal",
   "short_desc": "High viewpoint overlooking a deep valley and distant plains when visibility allows.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -223,7 +223,7 @@ export const places = [
   "address": "Vattakanal area, roughly 8 km from town",
   "short_desc": "Distinctive rock ledge reached by a downhill walk, with sweeping valley scenery.",
   "website": "https://www.tamilnadutourism.com/destinations/dindigul/kodaikanal",
-  "website_label": "Read more · tamilnadutourism.com",
+  "website_label": "Read more: tamilnadutourism.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -274,7 +274,7 @@ export const places = [
   "address": "Kodaikanal–Dindigul ghat road, about 8 km from town",
   "short_desc": "Roadside waterfall formed by the overflow from Kodaikanal Lake.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -325,7 +325,7 @@ export const places = [
   "address": "About 7–8 km from town",
   "short_desc": "Three towering granite rock pillars and a dramatic valley viewpoint.",
   "website": "https://kodaikanalwildlifesanctuary.com/ecotourism/",
-  "website_label": "Read more · kodaikanalwildlifesanctuary.com",
+  "website_label": "Read more: kodaikanalwildlifesanctuary.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -376,7 +376,7 @@ export const places = [
   "address": "12-Mile Road / forest circuit",
   "short_desc": "Tall pine trees create a distinctive woodland setting and popular photography stop.",
   "website": "https://kodaikanalwildlifesanctuary.com/ecotourism/",
-  "website_label": "Read more · kodaikanalwildlifesanctuary.com",
+  "website_label": "Read more: kodaikanalwildlifesanctuary.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -426,7 +426,7 @@ export const places = [
   "address": "Pillar Rocks Road, forest circuit",
   "short_desc": "Famous cave formations and forest surroundings, widely associated with the film Guna.",
   "website": "https://kodaikanalwildlifesanctuary.com/ecotourism/",
-  "website_label": "Read more · kodaikanalwildlifesanctuary.com",
+  "website_label": "Read more: kodaikanalwildlifesanctuary.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -477,7 +477,7 @@ export const places = [
   "address": "12-Mile Road / forest circuit",
   "short_desc": "Forest-side viewpoint overlooking the surrounding hills and valleys.",
   "website": "https://kodaikanalwildlifesanctuary.com/ecotourism/",
-  "website_label": "Read more · kodaikanalwildlifesanctuary.com",
+  "website_label": "Read more: kodaikanalwildlifesanctuary.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -528,7 +528,7 @@ export const places = [
   "address": "Near Golf Links Road, Kodaikanal",
   "short_desc": "Small stepped waterfall tucked into a green setting, often less of a headline stop than the major viewpoints.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -578,7 +578,7 @@ export const places = [
   "address": "About 1.5 km from Kodaikanal Lake",
   "short_desc": "Small forest waterfall reached by a short walk through a green shola setting.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -629,7 +629,7 @@ export const places = [
   "address": "Upper Lake Road",
   "short_desc": "Elevated viewpoint giving the classic overhead view of Kodaikanal Lake and surrounding hills.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -679,7 +679,7 @@ export const places = [
   "address": "Shenbaganur, around 5 km from town",
   "short_desc": "Museum and orchidarium featuring regional natural history, flora, fauna and archaeological collections.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -729,7 +729,7 @@ export const places = [
   "address": "About 3–4 km from Kodaikanal town",
   "short_desc": "Small hillside settlement near forest trails and Dolphin’s Nose, known for quieter cafés and valley scenery.",
   "website": "https://www.tamilnadutourism.com/destinations/dindigul/kodaikanal",
-  "website_label": "Read more · tamilnadutourism.com",
+  "website_label": "Read more: tamilnadutourism.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -779,7 +779,7 @@ export const places = [
   "address": "Kodaikanal",
   "short_desc": "The Kodaikanal Solar Observatory is a solar observatory owned and operated by the Indian Institute of Astrophysics.",
   "website": "https://en.wikipedia.org/wiki/Kodaikanal_Solar_Observatory",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -800,7 +800,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-amber-300 to-rose-400",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Kodaikanal Solar Observatory-a.jpg",
@@ -828,7 +828,7 @@ export const places = [
   "address": "About 5 km from town",
   "short_desc": "Small scenic waterfall and picnic area in a quieter wooded setting.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -878,7 +878,7 @@ export const places = [
   "address": "On the way to Kurinji Andavar Temple",
   "short_desc": "Small landscaped park on a slope, usually a calmer alternative to the busier central park.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -928,7 +928,7 @@ export const places = [
   "address": "About 4 km from Kodaikanal Lake",
   "short_desc": "Temple dedicated to Lord Murugan with views towards the Palani Hills; associated with the Kurinji flower.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -979,7 +979,7 @@ export const places = [
   "address": "Kodaikanal viewpoint circuit",
   "short_desc": "A quieter valley lookout known for forested hills and misty views.",
   "website": "https://www.tnurbantree.tn.gov.in/kodaikanal/places-of-interest/",
-  "website_label": "Read more · tnurbantree.tn.gov.in",
+  "website_label": "Read more: tnurbantree.tn.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1030,7 +1030,7 @@ export const places = [
   "address": "Around 18 km from Kodaikanal",
   "short_desc": "Picturesque hillside village surrounded by terraced farms, with a traditional rural atmosphere.",
   "website": "https://www.tamilnadutourism.com/destinations/dindigul/kodaikanal",
-  "website_label": "Read more · tamilnadutourism.com",
+  "website_label": "Read more: tamilnadutourism.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1081,7 +1081,7 @@ export const places = [
   "address": "About 21–28 km from town, forest zone",
   "short_desc": "Quiet freshwater reservoir within protected forest, known for birdlife and pristine surroundings.",
   "website": "https://kodaikanalwildlifesanctuary.com/ecotourism/",
-  "website_label": "Read more · kodaikanalwildlifesanctuary.com",
+  "website_label": "Read more: kodaikanalwildlifesanctuary.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1132,7 +1132,7 @@ export const places = [
   "address": "Perumal Malai range, outside town",
   "short_desc": "Mountain peak and trekking destination offering expansive views across the Palani Hills.",
   "website": "https://www.tamilnadutourism.com/destinations/dindigul/kodaikanal",
-  "website_label": "Read more · tamilnadutourism.com",
+  "website_label": "Read more: tamilnadutourism.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1182,7 +1182,7 @@ export const places = [
   "address": "About 35 km from Kodaikanal",
   "short_desc": "High-altitude lake surrounded by broad grasslands and shola forest; quieter rural scenery.",
   "website": "https://kodaikanalwildlifesanctuary.com/ecotourism/",
-  "website_label": "Read more · kodaikanalwildlifesanctuary.com",
+  "website_label": "Read more: kodaikanalwildlifesanctuary.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [

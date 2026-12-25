@@ -63,7 +63,7 @@ const PAID_ACTIVITY = new Set(['mangrove-forest-boating', 'sea-boating', 'cycle-
 
 /**
  * → null (not a sight: show nothing), or { known, free, short, long, note, source }.
- * short: "Free entrance" · "Entrance ₹20" · "Entrance fee not known"
+ * short: "Free entrance", "Entrance ₹20", "Entrance fee not known"
  */
 export function entranceFor(place) {
   if (!place?.id) return null

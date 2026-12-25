@@ -26,7 +26,7 @@ for i, s in enumerate(spots):
         "location_approx": bool(L["approx"]), "location_source": L["loc_src"],
         "address": f"{s['area']}, Mahabalipuram" if s["category"] != "Day trip" else s["area"],
         "short_desc": s["why"].rstrip(".") + ".",
-        "website": s["source"], "website_label": f"Read more · {dom}", "website_kind": "source",
+        "website": s["source"], "website_label": f"Read more: {dom}", "website_kind": "source",
         "est_spend_inr": {"min": 40, "max": 40} if n in TICKETED else {"min": 0, "max": 0} if n in FREE else None,
         "tags": ["hidden-gem"] if hidden else ["popular"],
         "accessibility": {"wheelchair": "unknown", "step_free_entry": None, "seating": None, "shade": None, "effort": None},

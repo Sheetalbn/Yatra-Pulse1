@@ -19,7 +19,7 @@ export const places = [
   "address": "About 4 km from Courtallam",
   "short_desc": "Kasi Viswanathar Temple in Tenkasi, a city in Tenkasi district in the South Indian state of Tamil Nadu, is dedicated to the Hindu god Shiva.",
   "website": "https://en.wikipedia.org/wiki/Kasi_Viswanathar_Temple,_Tenkasi",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -40,7 +40,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "The magnificent Kasi Vishwanathat Temple Rajagopuram.jpg",
@@ -69,7 +69,7 @@ export const places = [
   "address": "Courtallam",
   "short_desc": "Thirukutralam represents one of the five Pancha Sabhas of Nataraja - Chitra Sabhai.",
   "website": "https://en.wikipedia.org/wiki/Thirukutralam",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -90,7 +90,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "The Kutraleeshwarar temple Gopuram.jpg",
@@ -119,7 +119,7 @@ export const places = [
   "address": "Courtallam",
   "short_desc": "Coutrallam Falls (also called Kutralam/Kuttalam Falls) is located in Tenkasi district in the South Indian state of Tamil Nadu bordering Kollam district, Kerala.",
   "website": "https://en.wikipedia.org/wiki/Coutrallam_Falls",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -140,7 +140,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Main Falls From Thalavai House Hotel.jpg",
@@ -169,7 +169,7 @@ export const places = [
   "address": "Courtallam",
   "short_desc": "Thirumalai Kovil is a Hindu temple dedicated to the god Murugan, situated at Panpoli, Sengottai in the Tenkasi district of Tamil Nadu, South India.",
   "website": "https://en.wikipedia.org/wiki/Thirumalai_Kovil",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -190,7 +190,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "THIRUMALAI.jpg",
@@ -219,7 +219,7 @@ export const places = [
   "address": "Courtallam",
   "short_desc": "Valivalam Manathunainathar Temple (வலிவலம் மனத்துணைநாதர் கோயில்) is a Hindu temple located at Valivalam in Nagapattinam district, Tamil Nadu, India.",
   "website": "https://en.wikipedia.org/wiki/Valivalam_Manathunainathar_Temple",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -240,7 +240,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Valivalammanatthunainathartemple1.jpg",
@@ -269,7 +269,7 @@ export const places = [
   "address": "About 5 km from Courtallam",
   "short_desc": "Aintharuvi ( five falls ) is a group of five waterfalls, that is near the Coutrallam Falls of Tamil Nadu, in India.",
   "website": "https://en.wikipedia.org/wiki/Aintharuvi",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -290,7 +290,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "July 24 2014 five falls.JPG",
@@ -319,7 +319,7 @@ export const places = [
   "address": "About 11 km from Courtallam",
   "short_desc": "The Ayikudi Balasubramanya Swami Temple is a small Hindu temple in the village of Ayikudi, Thirunelveli district, Tamil Nadu, India.",
   "website": "https://en.wikipedia.org/wiki/Ayikudi_Balasubramanya_Swami_Temple",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -340,7 +340,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "titles": [
@@ -368,7 +368,7 @@ export const places = [
   "address": "Courtallam",
   "short_desc": "A waterfall in Courtallam, marked on OpenStreetMap.",
   "website": "https://www.openstreetmap.org/node/9983809253",
-  "website_label": "Map · openstreetmap.org",
+  "website_label": "Map: openstreetmap.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -391,7 +391,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "OpenStreetMap · lesser-known",
+  "source_label": "OpenStreetMap: lesser-known",
   "updated_at": "2026-12-25",
   "photo": {
    "titles": [
@@ -419,7 +419,7 @@ export const places = [
   "address": "About 4 km from Courtallam",
   "short_desc": "A waterfall near Courtallam, marked on OpenStreetMap.",
   "website": "https://www.openstreetmap.org/node/7060404843",
-  "website_label": "Map · openstreetmap.org",
+  "website_label": "Map: openstreetmap.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -442,7 +442,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "OpenStreetMap · lesser-known",
+  "source_label": "OpenStreetMap: lesser-known",
   "updated_at": "2026-12-25",
   "photo": {
    "titles": [
@@ -470,7 +470,7 @@ export const places = [
   "address": "About 4 km from Courtallam",
   "short_desc": "A waterfall near Courtallam, marked on OpenStreetMap.",
   "website": "https://www.openstreetmap.org/node/353064222",
-  "website_label": "Map · openstreetmap.org",
+  "website_label": "Map: openstreetmap.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -493,7 +493,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "OpenStreetMap · lesser-known",
+  "source_label": "OpenStreetMap: lesser-known",
   "updated_at": "2026-12-25",
   "photo": {
    "titles": [
@@ -521,7 +521,7 @@ export const places = [
   "address": "About 9 km from Courtallam",
   "short_desc": "A viewpoint near Courtallam, marked on OpenStreetMap.",
   "website": "https://www.openstreetmap.org/node/11337271190",
-  "website_label": "Map · openstreetmap.org",
+  "website_label": "Map: openstreetmap.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -544,7 +544,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "OpenStreetMap · lesser-known",
+  "source_label": "OpenStreetMap: lesser-known",
   "updated_at": "2026-12-25",
   "photo": {
    "titles": [

@@ -167,7 +167,7 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
 
           {photo?.credit && (
             <a href={photo.link || undefined} target="_blank" rel="noopener noreferrer" tabIndex={isTop ? 0 : -1}
-              className="absolute left-4 top-[60px] max-w-[60%] truncate rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-white/75 backdrop-blur-md">
+              className="absolute left-4 top-[60px] max-w-[60%] break-words rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-white/75 backdrop-blur-md">
               Photo: {photo.credit}
             </a>
           )}
@@ -186,7 +186,7 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
           <div className="card-legible pointer-events-none absolute inset-x-0 bottom-0 p-5 pb-4 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_input]:pointer-events-auto">
             <div className="flex items-center justify-between gap-2">
               <p className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-white/85">
-                <MapPin size={14} className="shrink-0" aria-hidden /> <span className="truncate">{area} · {formatWalk(place.distance_m, profile)}</span>
+                <MapPin size={14} className="shrink-0" aria-hidden /> <span className="break-words">{area}, {formatWalk(place.distance_m, profile)}</span>
               </p>
             </div>
             <h2 className="mt-1 flex flex-wrap items-baseline gap-x-2.5 text-[36px] leading-[1.02] text-[#fbf6ea]">

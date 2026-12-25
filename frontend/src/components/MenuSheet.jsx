@@ -21,7 +21,7 @@ export function MenuButton({ restaurant, className = '' }) {
     <>
       <button type="button" onClick={() => setOpen(true)}
         className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-brand-800 px-3.5 text-sm font-bold text-gold-100 hover:bg-brand-900 ${className}`}>
-        <UtensilsCrossed size={15} aria-hidden /> See menu · {menu.dishes.length} dishes
+        <UtensilsCrossed size={15} aria-hidden /> See menu, {menu.dishes.length} dishes
       </button>
       {open && <MenuSheet menu={menu} onClose={() => setOpen(false)} />}
     </>
@@ -66,8 +66,8 @@ export default function MenuSheet({ menu, onClose }) {
               <h2 className="font-serif text-2xl font-bold leading-tight text-brand-900">{menu.name}</h2>
               <AddressLine place={{ address: menu.address, address_verified: true }} className="mt-1" />
               <p className="mt-1 text-sm text-slate-600">
-                {menu.cuisines.slice(0, 3).join(', ')}{menu.cost_for_two ? ` · about ${inr(menu.cost_for_two)} for two` : ''}
-                {prices.length ? ` · dishes ${inr(Math.min(...prices))} to ${inr(Math.max(...prices))}` : ''}
+                {menu.cuisines.slice(0, 3).join(', ')}{menu.cost_for_two ? `, about ${inr(menu.cost_for_two)} for two` : ''}
+                {prices.length ? `, dishes ${inr(Math.min(...prices))} to ${inr(Math.max(...prices))}` : ''}
               </p>
             </div>
             <button ref={closeRef} type="button" onClick={onClose} aria-label="Close menu" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200">
@@ -130,8 +130,8 @@ function DishRow({ dish, menu }) {
         </p>
         {dish.category && <p className="text-xs text-slate-500">{dish.category}</p>}
         {photo?.credit && (
-          <p className="mt-0.5 truncate text-[10px] text-slate-400">
-            Similar dish · <a href={photo.link} target="_blank" rel="noopener noreferrer" className="underline">{photo.credit}</a>
+          <p className="mt-0.5 break-words text-[10px] text-slate-400">
+            Similar dish, <a href={photo.link} target="_blank" rel="noopener noreferrer" className="underline">{photo.credit}</a>
           </p>
         )}
       </div>

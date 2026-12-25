@@ -18,7 +18,7 @@ export const CATEGORY_FILTERS = [
 export const CATEGORY_TIPS = {
   stay: [
     ['Pro hack', 'Stay within 1–2 km of Rock Beach to reach most central sights on foot.'],
-    ['Budget bands', 'Budget ₹1,000–₹2,000 · Mid-range ₹2,000–₹4,000 · Luxury ₹4,000–₹10,000+ a night. Prices are approximate.'],
+    ['Budget bands', 'Budget ₹1,000–₹2,000, Mid-range ₹2,000–₹4,000, Luxury ₹4,000–₹10,000+ a night. Prices are approximate.'],
   ],
   food: [
     ['Food hack', 'Eat at local restaurants and save money for one aesthetic café a day.'],

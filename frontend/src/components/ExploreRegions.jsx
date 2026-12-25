@@ -34,8 +34,8 @@ function RegionCard({ pack, current, onPick }) {
         <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gold-400/15 blur-2xl" aria-hidden />
         <div className="relative flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <h2 className="truncate font-serif-display text-2xl leading-tight">{pack.name}</h2>
-            <p className="mt-0.5 truncate text-xs text-gold-100/70">{pack.district} · {pack.state}</p>
+            <h2 className="break-words font-serif-display text-2xl leading-tight">{pack.name}</h2>
+            <p className="mt-0.5 break-words text-xs text-gold-100/70">{pack.district}, {pack.state}</p>
           </div>
           {live && <span className="shrink-0 rounded-full bg-gold-500 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-900">Live</span>}
         </div>
@@ -76,7 +76,7 @@ export default function ExploreRegions() {
   return (
     <section aria-labelledby="explore-title" className="mx-auto max-w-6xl pb-28 lg:pb-0" data-testid="explore-regions">
       <header className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Region packs · {REGION_INDEX.regions.length} destinations</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Region packs, {REGION_INDEX.regions.length} destinations</p>
         <h1 id="explore-title" className="mt-1 font-serif-display text-3xl leading-tight text-brand-900 sm:text-4xl">Explore Tamil Nadu &amp; Puducherry</h1>
         <p className="mt-2 text-[15px] leading-relaxed text-slate-700">
           Choose where you’re going. Missing data shows as <b>Not known</b>, never a guess.
@@ -88,7 +88,7 @@ export default function ExploreRegions() {
         {live.map((p) => <RegionCard key={p.id} pack={p} current={p.id === region.id} onPick={pick} />)}
       </ul>
 
-      <h2 className="mt-10 text-sm font-bold uppercase tracking-wide text-slate-600">More regions <span className="font-semibold normal-case text-slate-500">· {soon.length}</span></h2>
+      <h2 className="mt-10 text-sm font-bold uppercase tracking-wide text-slate-600">More regions <span className="font-semibold normal-case text-slate-500">({soon.length}</span></h2>
       <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {soon.map((p) => <RegionCard key={p.id} pack={p} current={p.id === region.id} onPick={pick} />)}
       </ul>

@@ -65,7 +65,7 @@ export default function SosPanel({ contacts }) {
     listening: `Listening for “${s.keyword}”. Keep this screen open.`,
     denied: 'Microphone is blocked for this site. Allow it in your browser settings, or use the SOS button.',
     unsupported: "This browser can't listen for a keyword. Use the SOS button or type the keyword below.",
-    error: 'Listening stopped for a moment. Trying again…',
+    error: 'Listening stopped for a moment. Trying again',
     off: null,
   }[mic]
 
@@ -106,7 +106,7 @@ export default function SosPanel({ contacts }) {
       </label>
 
       <p className="mt-3 rounded-2xl bg-slate-50 p-3 text-sm text-slate-700" data-testid="sos-details">
-        In the alert: {user?.name || 'your name'} · {user?.phone ? formatPhone(user.phone) : <span className="font-semibold text-rose-700">mobile number missing</span>} · your GPS location.
+        In the alert: {user?.name || 'your name'}, {user?.phone ? formatPhone(user.phone) : <span className="font-semibold text-rose-700">mobile number missing</span>}, your GPS location.
         {!user?.phone && <> <button type="button" onClick={() => setActiveTab('profile')} className="font-semibold text-brand-800 underline">Add your number in Profile</button></>}
       </p>
       <p className="mt-2 flex items-start gap-1.5 text-xs text-slate-600"><Info size={14} className="mt-0.5 shrink-0" aria-hidden />
@@ -175,7 +175,7 @@ function SosAlert({ contacts, user, silent, onEnd }) {
             </a>
 
             <section className="rounded-2xl bg-black/20 p-4" aria-label="Your location" data-testid="sos-location">
-              {loc.status === 'locating' && <p className="flex items-center gap-2"><Loader2 size={18} className="animate-spin" aria-hidden /> Getting your location…</p>}
+              {loc.status === 'locating' && <p className="flex items-center gap-2"><Loader2 size={18} className="animate-spin" aria-hidden /> Getting your location</p>}
               {loc.status === 'ok' && <p>Location found{loc.fix.accuracy > 0 ? `: accurate to about ${Math.round(loc.fix.accuracy)} m` : ''}. It is in the messages below.</p>}
               {loc.status === 'failed' && <p>{loc.fix ? 'Current location not available. Messages use your last known location and say so.' : 'Location not available. Messages say so; tell the person where you are.'}</p>}
             </section>

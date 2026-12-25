@@ -132,7 +132,7 @@ def _facts(it: dict, wish: Wish) -> list[str]:
 def reasons(items: list, wish: Wish) -> dict:
     """One line per dish: the facts as text, or AI wording of those facts (numbers must all be in the facts)."""
     facts = {it["menu_item_id"]: _facts(it, wish) for it in items}
-    out = {k: " · ".join(v) for k, v in facts.items()}
+    out = {k: ", ".join(v) for k, v in facts.items()}
     if not items:
         return out
     try:

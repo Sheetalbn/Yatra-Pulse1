@@ -21,7 +21,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Gass Forest Museum is a government run natural history museum situated at Coimbatore, Tamil Nadu, India.",
   "website": "https://en.wikipedia.org/wiki/Gass_Forest_Museum",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -44,7 +44,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-amber-300 to-rose-400",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Gauss museum.jpg",
@@ -73,7 +73,7 @@ export const places = [
   "address": "About 13 km from Coimbatore",
   "short_desc": "The Marudhamalai Murugan Temple, or the Maruthamalai Marudhachalamurthy Temple, is a 12th-century hill temple situated in Coimbatore, Tamil Nadu, India.",
   "website": "https://en.wikipedia.org/wiki/Maruthamalai_Marudhachalamurthy_Temple",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -94,7 +94,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Maruthamalai Rajagopuram.jpg",
@@ -123,7 +123,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "The Athar Jamad Mosque (Arabic: اثار جماعة المسجد; Tamil: அத்தார் ஜமாத் மஸ்ஜித்), also known as the Athar Jamaath Masjid and colloquially as The Big Mosque, is a mosque located on Oppanakara Street within the Coimbatore district of the…",
   "website": "https://en.wikipedia.org/wiki/Athar_Jamad_Mosque",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -146,7 +146,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Athar Jamaath Masjid2.JPG",
@@ -175,7 +175,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Arulmigu Koniamman Temple, is a historic Hindu temple located on the northern bank of the Noyyal River of Coimbatore, Tamil Nadu, India.",
   "website": "https://en.wikipedia.org/wiki/Arulmigu_Koniamman_Temple",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -198,7 +198,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "titles": [
@@ -226,7 +226,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "The Kottaimedu Mosque, also known as the Kottai Hidayathul Islam Safia Jamath Mosque, is a mosque in Kottaimedu within the Coimbatore district of the state of Tamil Nadu in India.",
   "website": "https://en.wikipedia.org/wiki/Kottaimedu_Mosque",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -247,7 +247,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Utpuram.jpg",
@@ -276,7 +276,7 @@ export const places = [
   "address": "About 6 km from Coimbatore",
   "short_desc": "Perur Pateeswarar Temple is a Hindu temple dedicated to Lord Shiva located at Perur, in western part of Coimbatore in state of Tamil Nadu in India.",
   "website": "https://en.wikipedia.org/wiki/Perur_Pateeswarar_Temple,_Coimbatore",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -299,7 +299,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Perur Patteeswarar1.jpg",
@@ -328,7 +328,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Ukkadam Lake is a lake in Ukkadam, Coimbatore, South India.",
   "website": "https://en.wikipedia.org/wiki/Ukkadam_Lake",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -351,7 +351,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "CSI church and LIC building, Coimbatore.jpg",
@@ -380,7 +380,7 @@ export const places = [
   "address": "About 10 km from Coimbatore",
   "short_desc": "Eachanari Vinayagar Temple is a temple dedicated to Hindu god Vinayagar, situated in the village Eachanari near Coimbatore, Tamil Nadu, India.",
   "website": "https://en.wikipedia.org/wiki/Eachanari_Vinayagar_Temple",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -403,7 +403,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Panorama view of Eachanari Vinayakar Temple Coimbatore.jpg",
@@ -432,7 +432,7 @@ export const places = [
   "address": "About 7 km from Coimbatore",
   "short_desc": "Singanallur Lake is a lake in Singanallur, Coimbatore, South India.",
   "website": "https://en.wikipedia.org/wiki/Singanallur_Lake",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -453,7 +453,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "titles": [
@@ -481,7 +481,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "V O Chidambaranar park and zoo (abbreviated VOC park and zoo) is a zoo and amusement park located in Coimbatore, India.",
   "website": "https://en.wikipedia.org/wiki/VOC_park_and_zoo",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -502,7 +502,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "VOCFountain.jpg",
@@ -531,7 +531,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Valankulam Lake is one of the lakes in Coimbatore, South India.",
   "website": "https://en.wikipedia.org/wiki/Valankulam_Lake",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -554,7 +554,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Valankulam Lake at Sunset.jpg",
@@ -583,7 +583,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Gedee Car Museum is a private vintage car museum in Coimbatore, India.",
   "website": "https://en.wikipedia.org/wiki/Gedee_Car_Museum",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -606,7 +606,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-amber-300 to-rose-400",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "1956 Plymouth Plaza, Gedee Car Museum, Coimbatore, IND (1).jpg",
@@ -635,7 +635,7 @@ export const places = [
   "address": "About 6 km from Coimbatore",
   "short_desc": "The Theneeswarar Temple is a Hindu temple dedicated to Shiva located in Vellalore, near Coimbatore city in Coimbatore District, western part of Tamil Nadu in state of southeastern India.",
   "website": "https://en.wikipedia.org/wiki/Theneeswarar_Temple",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -656,7 +656,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-orange-300 to-yellow-200",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "file": "Theneeswarar Temple (2).jpg",
@@ -685,7 +685,7 @@ export const places = [
   "address": "About 6 km from Coimbatore",
   "short_desc": "Vellalore Lake is a lake in Coimbatore, Tamil Nadu.",
   "website": "https://en.wikipedia.org/wiki/Vellalore_Lake",
-  "website_label": "Read more · en.wikipedia.org",
+  "website_label": "Read more: en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -706,7 +706,7 @@ export const places = [
   "story": null,
   "header_gradient": "from-emerald-500 to-lime-300",
   "data_status": "unverified",
-  "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata",
+  "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata",
   "updated_at": "2026-12-25",
   "photo": {
    "titles": [
@@ -734,7 +734,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Museum documenting the history of Tamil Nadu policing through uniforms, equipment, medals and vehicles.",
   "website": "https://coimbatore.nic.in/places-of-interest/",
-  "website_label": "Read more · coimbatore.nic.in",
+  "website_label": "Read more: coimbatore.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -785,7 +785,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Historic clock tower and recognisable landmark in Coimbatore’s old commercial centre.",
   "website": "https://timesofindia.indiatimes.com/city/coimbatore/",
-  "website_label": "Read more · timesofindia.indiatimes.com",
+  "website_label": "Read more: timesofindia.indiatimes.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -835,7 +835,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Major city sports stadium used for athletics, football and other sporting events.",
   "website": "https://www.ccmc.gov.in/index.php/department/zoo",
-  "website_label": "Read more · ccmc.gov.in",
+  "website_label": "Read more: ccmc.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -885,7 +885,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Major city shopping and entertainment complex with food, retail and cinema options.",
   "website": "https://www.brookefields.com/",
-  "website_label": "Read more · brookefields.com",
+  "website_label": "Read more: brookefields.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -935,7 +935,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Regional museum with archaeological, historical, cultural and natural-history collections.",
   "website": "https://coimbatore.nic.in/places-of-interest/",
-  "website_label": "Read more · coimbatore.nic.in",
+  "website_label": "Read more: coimbatore.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -987,7 +987,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Neighbourhood public park listed by the city/district as a Coimbatore park.",
   "website": "https://coimbatore.nic.in/places-of-interest/",
-  "website_label": "Read more · coimbatore.nic.in",
+  "website_label": "Read more: coimbatore.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1038,7 +1038,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Neighbourhood green space listed among Coimbatore’s public parks.",
   "website": "https://coimbatore.nic.in/places-of-interest/",
-  "website_label": "Read more · coimbatore.nic.in",
+  "website_label": "Read more: coimbatore.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1089,7 +1089,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Historic industrial landmark associated with Coimbatore’s textile and mill history.",
   "website": "https://coimbatore.nic.in/",
-  "website_label": "Read more · coimbatore.nic.in",
+  "website_label": "Read more: coimbatore.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -1139,7 +1139,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Temple known for its monumental single-stone Ganesha idol.",
   "website": "https://www.incredibleindia.gov.in/en/tamil-nadu/coimbatore",
-  "website_label": "Read more · incredibleindia.gov.in",
+  "website_label": "Read more: incredibleindia.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1190,7 +1190,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Specialist museum showcasing insect diversity and educational displays.",
   "website": "https://tnau.ac.in/",
-  "website_label": "Read more · tnau.ac.in",
+  "website_label": "Read more: tnau.ac.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1241,7 +1241,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Botanical garden with labelled plant collections, trees, seasonal flowers and landscaped sections.",
   "website": "https://coimbatore.nic.in/places-of-interest/",
-  "website_label": "Read more · coimbatore.nic.in",
+  "website_label": "Read more: coimbatore.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1292,7 +1292,7 @@ export const places = [
   "address": "About 6 km from Coimbatore",
   "short_desc": "Shopping and entertainment centre with retail, food and cinema options.",
   "website": "https://www.incredibleindia.gov.in/en/tamil-nadu/coimbatore",
-  "website_label": "Read more · incredibleindia.gov.in",
+  "website_label": "Read more: incredibleindia.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -1342,7 +1342,7 @@ export const places = [
   "address": "About 6 km from Coimbatore",
   "short_desc": "Memorial site associated with Mahatma Gandhi in the Podanur part of the city.",
   "website": "https://coimbatore.nic.in/places-of-interest/",
-  "website_label": "Read more · coimbatore.nic.in",
+  "website_label": "Read more: coimbatore.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -1391,7 +1391,7 @@ export const places = [
   "address": "About 7 km from Coimbatore",
   "short_desc": "Large shopping and entertainment mall in the north-east urban area of Coimbatore.",
   "website": "https://www.prozonemall.com/",
-  "website_label": "Read more · prozonemall.com",
+  "website_label": "Read more: prozonemall.com",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [],
@@ -1440,7 +1440,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Well-known Amman temple included in Coimbatore’s official worship listings.",
   "website": "https://www.ccmc.gov.in/index.php/createpage/worship",
-  "website_label": "Read more · ccmc.gov.in",
+  "website_label": "Read more: ccmc.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1491,7 +1491,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Historic Catholic cathedral and architectural landmark in the old city centre.",
   "website": "https://www.incredibleindia.gov.in/en/tamil-nadu/coimbatore",
-  "website_label": "Read more · incredibleindia.gov.in",
+  "website_label": "Read more: incredibleindia.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1543,7 +1543,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Temple identified in Coimbatore’s official places-of-worship listings.",
   "website": "https://www.ccmc.gov.in/index.php/createpage/worship",
-  "website_label": "Read more · ccmc.gov.in",
+  "website_label": "Read more: ccmc.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1594,7 +1594,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Temple listed among Coimbatore’s places of worship.",
   "website": "https://www.ccmc.gov.in/index.php/createpage/worship",
-  "website_label": "Read more · ccmc.gov.in",
+  "website_label": "Read more: ccmc.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1645,7 +1645,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Church identified in historical city references and local worship listings.",
   "website": "https://censusindia.gov.in/nada/index.php/catalog/43762/download/47468/DH_33_2001_COI.pdf",
-  "website_label": "Read more · censusindia.gov.in",
+  "website_label": "Read more: censusindia.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1696,7 +1696,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Church listed among Coimbatore’s religious landmarks.",
   "website": "https://www.ccmc.gov.in/index.php/createpage/worship",
-  "website_label": "Read more · ccmc.gov.in",
+  "website_label": "Read more: ccmc.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1747,7 +1747,7 @@ export const places = [
   "address": "Coimbatore",
   "short_desc": "Prominent Sai Baba place of worship listed by the city corporation.",
   "website": "https://www.ccmc.gov.in/index.php/createpage/worship",
-  "website_label": "Read more · ccmc.gov.in",
+  "website_label": "Read more: ccmc.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [
@@ -1798,7 +1798,7 @@ export const places = [
   "address": "About 5 km from Coimbatore",
   "short_desc": "Church included in the city’s places-of-worship directory.",
   "website": "https://www.ccmc.gov.in/index.php/createpage/worship",
-  "website_label": "Read more · ccmc.gov.in",
+  "website_label": "Read more: ccmc.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
   "tags": [

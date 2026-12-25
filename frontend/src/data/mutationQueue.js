@@ -12,8 +12,8 @@ const uuid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID()
   : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = (Math.random() * 16) | 0; return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16) }))
 
 /**
- * scope: user id or 'guest' (each user has a separate queue) · executors: { [type]: async (payload) => any }
- * online(): false skips sending · onReject(item, error) · onChange(items) · storage: localStorage-like
+ * scope: user id or 'guest' (each user has a separate queue), executors: { [type]: async (payload) => any }
+ * online(): false skips sending, onReject(item, error), onChange(items), storage: localStorage-like
  */
 export function createQueue({ scope, executors, storage = globalThis.localStorage, online = () => globalThis.navigator?.onLine !== false,
   onReject = () => {}, onChange = () => {}, now = () => Date.now() }) {

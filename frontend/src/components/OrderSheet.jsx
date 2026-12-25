@@ -57,7 +57,7 @@ export default function OrderSheet({ restaurant: r, order = {}, onClose, regionI
             <h2 id="order-h" className="mt-1 text-xl font-bold">
               {step === 1 ? 'How do you want it?' : step === 2 ? 'Where do you want to order?' : `Order on ${app.label}`}
             </h2>
-            <p className="truncate text-sm text-black/60">{r.name}{modeLabel ? ` · ${modeLabel}` : ''}</p>
+            <p className="break-words text-sm text-black/60">{r.name}{modeLabel ? `, ${modeLabel}` : ''}</p>
           </div>
           <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className="grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-black/5"><X size={20} aria-hidden /></button>
         </header>
@@ -110,7 +110,7 @@ export default function OrderSheet({ restaurant: r, order = {}, onClose, regionI
                       <button type="button" onClick={() => setApp(a)}
                         className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl bg-white p-4 text-left ring-1 ring-black/10 transition hover:ring-[#147D70]">
                         <span className="text-lg font-bold">{a.label}</span>
-                        <span className="text-sm text-emerald-800">Its page · open</span>
+                        <span className="text-sm text-emerald-800">Its page, open</span>
                       </button>
                     </li>
                   ))}
@@ -134,7 +134,7 @@ export default function OrderSheet({ restaurant: r, order = {}, onClose, regionI
                   <ul className="mt-2 grid gap-2">
                     {groups.other.map((x) => (
                       <AppRow key={x.app.id} x={x} muted
-                        line={x.state === 'not_here' ? `Only serves ${x.only}` : x.state === 'no_link' ? x.app.area.note : `Serves ${cityName}: Not known${x.app.area.note ? ` · ${x.app.area.note}` : ''}`} />
+                        line={x.state === 'not_here' ? `Only serves ${x.only}` : x.state === 'no_link' ? x.app.area.note : `Serves ${cityName}: Not known${x.app.area.note ? `, ${x.app.area.note}` : ''}`} />
                     ))}
                   </ul>
                 </details>

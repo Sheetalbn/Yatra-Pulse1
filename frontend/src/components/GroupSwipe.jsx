@@ -36,7 +36,7 @@ export default function GroupSwipe({ onClose }) {
         }
       />
       {loading ? (
-        <LoadingState label="Loading places…" />
+        <LoadingState label="Loading places" />
       ) : loadError ? (
         <ErrorState title="Couldn't load places for the group" message={errorText(loadError)} onRetry={() => window.location.reload()} />
       ) : group ? (
@@ -220,7 +220,7 @@ function GroupSession({ places, group, setGroup, announce }) {
             {Object.entries(group.members).map(([id, m]) => (
               <li key={id} className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 text-sm">
                 <span className="font-semibold text-slate-900">{m.name}{id === group.meId && ' (you)'}</span>
-                <span className="text-right text-slate-600">{needsLabel(m.needs ?? m.preset, { short: true })} · {Object.keys(group.swipes[id] || {}).length} swipes</span>
+                <span className="text-right text-slate-600">{needsLabel(m.needs ?? m.preset, { short: true })}, {Object.keys(group.swipes[id] || {}).length} swipes</span>
               </li>
             ))}
           </ul>

@@ -160,7 +160,7 @@ export function placeFacts(place = {}, observations = [], now = Date.now()) {
       f.verified_at = o.observed_at
     } else if (f.value === 'unknown') {
       // nothing was known before: the report becomes the (unverified) fact
-      Object.assign(f, { value: o.value, detail: [o.note, detailText(o.detail)].filter(Boolean).join(' · '), source_type: 'community', source_label: SOURCE_LABEL.community, observed_at: o.observed_at, confirmations: 0, disputes: 0, pending_review: o.moderation === 'pending' })
+      Object.assign(f, { value: o.value, detail: [o.note, detailText(o.detail)].filter(Boolean).join(', '), source_type: 'community', source_label: SOURCE_LABEL.community, observed_at: o.observed_at, confirmations: 0, disputes: 0, pending_review: o.moderation === 'pending' })
     } else if (o.value !== f.value) {
       // someone says it changed: keep the old fact, mark it disputed, show the new claim
       f.disputes = (f.disputes || 0) + 1
@@ -215,7 +215,7 @@ export const DETAIL_FIELDS = {
   door_width: [{ key: 'width_cm', label: 'Door width (cm)', type: 'number' }],
   lift: [{ key: 'status', label: 'Lift status', options: ['Working', 'Out of order', 'No lift'] }],
 }
-export const detailText = (d) => (d && typeof d === 'object' ? Object.entries(d).filter(([, v]) => v !== '' && v != null).map(([k, v]) => `${k.replace('_cm', '').replace('_', ' ')}: ${v}${k.endsWith('_cm') ? ' cm' : ''}`).join(' · ') : '')
+export const detailText = (d) => (d && typeof d === 'object' ? Object.entries(d).filter(([, v]) => v !== '' && v != null).map(([k, v]) => `${k.replace('_cm', '').replace('_', ' ')}: ${v}${k.endsWith('_cm') ? ' cm' : ''}`).join(', ') : '')
 
 /** Facts that can strand someone if wrong: a change to these goes to a moderator first (plan §1.4). */
 export const SAFETY_CRITICAL = new Set(['step_free_entrance', 'ramp', 'door_width', 'lift'])

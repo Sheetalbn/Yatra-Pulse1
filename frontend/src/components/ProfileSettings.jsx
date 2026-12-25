@@ -39,7 +39,7 @@ function useStatus() {
 
 function Status({ st }) {
   if (!st.kind) return null
-  if (st.kind === 'busy') return <p role="status" className="mt-3 flex items-center gap-2 text-sm text-slate-600"><Loader2 size={15} className="animate-spin" aria-hidden /> Saving…</p>
+  if (st.kind === 'busy') return <p role="status" className="mt-3 flex items-center gap-2 text-sm text-slate-600"><Loader2 size={15} className="animate-spin" aria-hidden /> Saving</p>
   if (st.kind === 'ok') return <p role="status" className="mt-3 flex items-center gap-2 text-sm font-semibold text-brand-700"><Check size={16} aria-hidden /> {st.text || 'Saved'}</p>
   if (st.kind === 'info') return <p role="status" className="mt-3 rounded-xl bg-gold-100 p-3 text-sm text-brand-900 ring-1 ring-gold-300">{st.text}</p>
   return <p role="alert" className="mt-3 rounded-xl bg-rose-50 p-3 text-sm text-[#8c2f39] ring-1 ring-rose-200">{st.text}</p>
@@ -507,7 +507,7 @@ function DangerZone() {
         <p className="flex items-center gap-2 font-semibold text-[#8c2f39]"><Trash2 size={16} aria-hidden /> Delete account</p>
         <p className="mt-1 text-sm text-slate-600">Removes your profile, saved places and trip plans. Your community reports stay, without your name. This can’t be undone.</p>
         {!open ? (
-          <button type="button" onClick={() => setOpen(true)} className="mt-3 min-h-11 rounded-xl px-4 text-sm font-bold text-[#8c2f39] ring-1 ring-rose-300 hover:bg-rose-50">Delete my account…</button>
+          <button type="button" onClick={() => setOpen(true)} className="mt-3 min-h-11 rounded-xl px-4 text-sm font-bold text-[#8c2f39] ring-1 ring-rose-300 hover:bg-rose-50">Delete my account</button>
         ) : (
           <form onSubmit={del} className="mt-3 flex flex-wrap gap-2">
             <input value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Type DELETE" aria-label="Type DELETE to confirm" className={`${input} max-w-[200px]`} />

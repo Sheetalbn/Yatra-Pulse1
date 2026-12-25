@@ -58,7 +58,7 @@ export default function AccessFacts({ place, className = '' }) {
   // Your requirements first, then anything known; the rest only on "Show all".
   const visible = showAll ? facts : facts.filter((f) => requirements.includes(f.key) || f.value !== 'unknown')
 
-  const statusLines = new Set(visible.filter((f) => f.value !== 'unknown').map((f) => `${FRESHNESS[f.status].label} · ${f.confidence_label} confidence`))
+  const statusLines = new Set(visible.filter((f) => f.value !== 'unknown').map((f) => `${FRESHNESS[f.status].label}, ${f.confidence_label} confidence`))
   const sharedStatus = statusLines.size === 1 ? [...statusLines][0] : null
   return (
     <section className={`rounded-2xl bg-white p-3 ring-1 ring-slate-200 ${className}`} aria-label={`Accessibility facts for ${place.name}`}>
@@ -84,7 +84,7 @@ export default function AccessFacts({ place, className = '' }) {
 
       {match.total > 0 && (
         <p className="mt-2 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-800" data-testid="access-match">
-          <strong>For your needs:</strong> {match.met.length} met · {match.partly.length} partly · {match.notMet.length} not met · {match.unknown.length} not known
+          <strong>For your needs:</strong> {match.met.length} met, {match.partly.length} partly, {match.notMet.length} not met, {match.unknown.length} not known
         </p>
       )}
 
@@ -97,7 +97,7 @@ export default function AccessFacts({ place, className = '' }) {
               <li key={s.key}>
                 {s.text}{' '}
                 <span className="text-xs text-slate-500">
-                  {s.citations.map((c, i) => <span key={c.id}>{i ? ', ' : ''}report {c.id.slice(-6)} · {formatDate(c.observed_at)}{c.photo ? ' · photo' : ''}</span>)}
+                  {s.citations.map((c, i) => <span key={c.id}>{i ? ', ' : ''}report {c.id.slice(-6)}, {formatDate(c.observed_at)}{c.photo ? ', photo' : ''}</span>)}
                 </span>
               </li>
             ))}
@@ -144,7 +144,7 @@ function FactRow({ fact: f, place, mine, sharedStatus }) {
           </span>
           {/* When the panel already shows the shared status, keep it for screen readers only. */}
           <span className={sharedStatus && f.value !== 'unknown' ? 'sr-only' : `block text-xs ${STATUS_CLS[f.status]}`}>
-            {f.value === 'unknown' ? 'Not reported yet' : `${status.label} · ${f.confidence_label} confidence`}
+            {f.value === 'unknown' ? 'Not reported yet' : `${status.label}, ${f.confidence_label} confidence`}
           </span>
         </span>
         <ValueTag value={f.status === 'outdated' ? 'unknown' : f.value} />
@@ -211,7 +211,7 @@ function FactDetail({ id, fact: f, place }) {
           <dt className="font-semibold">Status</dt><dd>{FRESHNESS[f.status].label}: {FRESHNESS[f.status].help}</dd>
           <dt className="font-semibold">Source</dt><dd>{SOURCE_LABEL[f.source_type] || f.source_label || 'Unknown'}</dd>
           <dt className="font-semibold">Seen</dt><dd>{f.observed_at ? formatDate(f.observed_at) : 'Date not recorded'}</dd>
-          {f.verified_at && (<><dt className="font-semibold">Confirmed</dt><dd>{formatDate(f.verified_at)} · {f.confirmations} confirmation{f.confirmations === 1 ? '' : 's'}</dd></>)}
+          {f.verified_at && (<><dt className="font-semibold">Confirmed</dt><dd>{formatDate(f.verified_at)}, {f.confirmations} confirmation{f.confirmations === 1 ? '' : 's'}</dd></>)}
           <dt className="font-semibold">Recheck by</dt><dd>{f.expires_at ? formatDate(f.expires_at) : 'N/A'}</dd>
           <dt className="font-semibold">Confidence</dt><dd>{f.confidence_label} ({Math.round(f.confidence * 100)}%)</dd>
         </dl>

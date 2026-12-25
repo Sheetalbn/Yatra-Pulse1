@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { shortDesc } from '../utils/text.js'
 import { AnimatePresence, motion, useMotionValue } from 'motion/react'
 import { Compass, Navigation, Heart, Info, Flame, Leaf, SlidersHorizontal, RotateCcw, Undo2, Users, X, MapPin, Droplets, Toilet, IndianRupee, Loader2, Map as MapIcon, Flag, List } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
@@ -240,7 +241,7 @@ export default function SwipeDeck() {
             <button type="button" onClick={() => setShowFilters((s) => !s)} aria-expanded={showFilters}
               className="inline-flex min-h-12 items-center gap-2 rounded-xl px-2 text-sm font-semibold text-[#e9e1cc] hover:bg-white/5 hover:text-white">
               <SlidersHorizontal size={18} aria-hidden /> Filters
-              <span className="text-[#b7c6bd]">· {budgetText(budgetMax)} · {radiusKm ? `${radiusKm} km` : 'any distance'}</span>
+              <span className="text-[#b7c6bd]">{budgetText(budgetMax)}, {radiusKm ? `${radiusKm} km` : 'any distance'}</span>
             </button>
             {showFilters && (
               <div className="mt-2 space-y-4 rounded-2xl bg-white/[.06] p-4 ring-1 ring-white/10">
@@ -425,11 +426,11 @@ export function PlaceDetails({ place, compact = false }) {
           <h3 className={`${compact ? 'text-lg' : 'text-xl'} font-bold text-slate-900`}>{place.name}</h3>
           <DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} hideVerified />
         </div>
-        <p className="mt-1 text-sm text-slate-600">{place.short_desc}</p>
+        <p className="mt-1 text-sm text-slate-600">{shortDesc(place.short_desc)}</p>
         <PlaceNotes place={place} className="mt-1.5" />
         <AddressLine place={place} className="mt-1.5" />
         {place.website && <WebsiteLink place={place} className="mt-2" />}
-        <p className="mt-2 text-sm text-slate-700"><strong>Typical spend:</strong> {placeSpend(place)} · <strong>Quiet:</strong> {place.quiet_hours}</p>
+        <p className="mt-2 text-sm text-slate-700"><strong>Typical spend:</strong> {placeSpend(place)}, <strong>Quiet:</strong> {place.quiet_hours}</p>
         <EntranceLine place={place} detail className="mt-2" />
       </div>
 
@@ -453,11 +454,11 @@ export function PlaceDetails({ place, compact = false }) {
                 <li key={f.id} className="flex items-center gap-3 rounded-xl bg-slate-50 p-2.5">
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-white" style={{ background: FACILITY_TYPES[f.type]?.color }}><Icon size={18} aria-hidden /></span>
                   <div className="min-w-0 flex-1 text-sm">
-                    <p className="truncate font-semibold text-slate-900">{f.name}</p>
+                    <p className="break-words font-semibold text-slate-900">{f.name}</p>
                     <p className={`${!f.is_open || f.not_usable ? 'text-rose-700' : 'text-slate-600'}`}>
                       {far ? `${(f.distance_m / 1000).toFixed(1)} km away` : formatWalk(f.distance_m, profile)}
-                      {!f.is_open && ' · Closed'}
-                      {f.is_open && f.not_usable && ' · Not usable for you'}
+                      {!f.is_open && ', Closed'}
+                      {f.is_open && f.not_usable && ', Not usable for you'}
                     </p>
                   </div>
                   <button type="button" onClick={() => focusFacilityOnMap(f.id)} aria-label={`Show ${f.name} on map`} className="grid h-12 w-12 place-items-center rounded-lg text-brand-700 hover:bg-white">

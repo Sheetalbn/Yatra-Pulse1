@@ -11,7 +11,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
 export const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty'
 const TERRAIN_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
-export const MAP3D_CREDIT = 'OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors · Terrain: Mapzen Joerd (AWS Terrain Tiles) · Routes: Geoapify, OpenRouteService, OSRM'
+export const MAP3D_CREDIT = 'OpenFreeMap © OpenMapTiles, Data © OpenStreetMap contributors, Terrain: Mapzen Joerd (AWS Terrain Tiles), Routes: Geoapify, OpenRouteService, OSRM'
 const TILT = 58
 const BEARING = -18
 
@@ -90,7 +90,7 @@ export default function Map3D({ center, zoom, bounds, minZoom = 12, maxZoom = 19
       } catch (e) { onFail?.(String(e?.message || e)); return }
       mapRef.current = map
       // Credits: required by the licences; compact "i" in the corner, closed until tapped.
-      map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Terrain: <a href="https://github.com/tilezen/joerd" target="_blank" rel="noopener">Mapzen Joerd</a> (AWS Terrain Tiles) · Routes: Geoapify, OpenRouteService, OSRM' }), 'bottom-left')
+      map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Terrain: <a href="https://github.com/tilezen/joerd" target="_blank" rel="noopener">Mapzen Joerd</a> (AWS Terrain Tiles), Routes: Geoapify, OpenRouteService, OSRM' }), 'bottom-left')
       map.once('load', () => box.current?.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'))
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showCompass: true }), 'bottom-right')
       // Any error before the style has loaded means the map can't start here: switch to the flat map at once.
@@ -233,7 +233,7 @@ export default function Map3D({ center, zoom, bounds, minZoom = 12, maxZoom = 19
           {flat ? '3D' : '2D'}
         </button>
       )}
-      {!ready && <p className="pointer-events-none absolute inset-0 grid place-items-center text-sm font-semibold text-slate-600">Loading 3D map…</p>}
+      {!ready && <p className="pointer-events-none absolute inset-0 grid place-items-center text-sm font-semibold text-slate-600">Loading 3D map</p>}
     </div>
   )
 }

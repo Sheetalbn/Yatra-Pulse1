@@ -212,8 +212,8 @@ function QuickCheck() {
                 {trip && (
                   <p className="flex items-start gap-2 rounded-xl bg-white p-2.5 text-sm text-slate-800 ring-1 ring-slate-200" aria-live="polite">
                     <RouteIcon size={16} className="mt-0.5 shrink-0 text-brand-700" aria-hidden />
-                    {trip.loading ? 'Measuring the road distance…' : (
-                      <span><strong>{trip.km} km by road</strong>{trip.minutes ? ` · about ${trip.minutes} min` : ''}<span className="block text-xs text-slate-600">{trip.provider}{trip.approximate ? '. Couldn’t reach the route service' : ''}</span></span>
+                    {trip.loading ? 'Measuring the road distance' : (
+                      <span><strong>{trip.km} km by road</strong>{trip.minutes ? `, about ${trip.minutes} min` : ''}<span className="block text-xs text-slate-600">{trip.provider}{trip.approximate ? '. Couldn’t reach the route service' : ''}</span></span>
                     )}
                   </p>
                 )}
@@ -256,7 +256,7 @@ function QuickCheck() {
 
       <div>
         {result ? (
-          <VerdictCard benchmarkId={item?.id} result={result} quoted={Number(quoted)} itemName={isAuto ? `${shortName(item)} · ${km} km${distMode === 'places' && from && to ? ` (${from.name.split(',')[0]} → ${to.name.split(',')[0]})` : ''}` : item?.item_name}
+          <VerdictCard benchmarkId={item?.id} result={result} quoted={Number(quoted)} itemName={isAuto ? `${shortName(item)}, ${km} km${distMode === 'places' && from && to ? ` (${from.name.split(',')[0]} → ${to.name.split(',')[0]})` : ''}` : item?.item_name}
             onReport={() => openReport({ target_type: 'price', target_id: item?.id, name: item?.item_name, issue: 'wrong_price' })} />
         ) : (
           <HowItWorks />
@@ -271,10 +271,10 @@ function VerdictCard({ benchmarkId, result, quoted, itemName, onReport }) {
   return (
     <section className={`card-surface rounded-3xl p-5 ring-2 ${s.cls}`} aria-live="polite">
       <p className="flex items-center gap-2 text-xl font-black"><s.Icon size={26} aria-hidden /> {s.title || result.verdict}</p>
-      <p className="mt-1 text-sm opacity-90">{itemName} · you were quoted <strong>{inr(quoted)}</strong>{result.pct_over > 0 && <> · {result.pct_over}% above the usual top price</>}</p>
+      <p className="mt-1 text-sm opacity-90">{itemName}, you were quoted <strong>{inr(quoted)}</strong>{result.pct_over > 0 && <>, {result.pct_over}% above the usual top price</>}</p>
       {result.fair_max != null && (
         <div className="mt-4 rounded-2xl bg-white/70 p-3">
-          <p className="text-xs font-semibold uppercase tracking-wide opacity-80">Usual local range{result.indicative ? ' · indicative' : ''}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide opacity-80">Usual local range{result.indicative ? ', indicative' : ''}</p>
           <p className="text-2xl font-black">{inr(result.fair_min)} to {inr(result.fair_max)}</p>
           {result.median_inr != null && <p className="text-sm font-semibold">Median {inr(result.median_inr)}</p>}
           <RangeBar min={result.fair_min} max={result.fair_max} value={quoted} />
@@ -283,7 +283,7 @@ function VerdictCard({ benchmarkId, result, quoted, itemName, onReport }) {
       <p className="mt-4 flex items-start gap-2 text-sm font-medium"><MessageCircleHeart size={18} className="mt-0.5 shrink-0" aria-hidden />{result.advice}</p>
       <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
         <DataBadge status={result.data_status} updatedAt={result.updated_at} sourceLabel={result.source_label} />
-        <span className="opacity-80">Based on {result.sample_size} price{result.sample_size === 1 ? '' : 's'} · {result.source_label}{result.updated_at ? ` · updated ${formatDate(result.updated_at)}` : ''}</span>
+        <span className="opacity-80">Based on {result.sample_size} price{result.sample_size === 1 ? '' : 's'}, {result.source_label}{result.updated_at ? `, updated ${formatDate(result.updated_at)}` : ''}</span>
       </div>
       {result.indicative && result.verdict !== VERDICTS.INSUFFICIENT && (
         <p className="mt-2 rounded-xl bg-white/70 p-2 text-xs font-semibold">Indicative only: fewer than {ESTABLISHED_SAMPLE_SIZE} prices so far.</p>

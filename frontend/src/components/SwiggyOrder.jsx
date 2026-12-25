@@ -9,7 +9,7 @@ import { swiggy, newKey, SwiggyError } from '../api/swiggy.js'
 const rupees = (n) => (n == null ? 'Not known' : `₹${Math.round(n).toLocaleString('en-IN')}`)
 const EXAMPLES = ['Find chicken biryani under ₹250', 'Veg dosa under ₹120', 'Masala dosa']
 const DONE = new Set(['DELIVERED', 'CANCELLED', 'FAILED', 'PAYMENT_FAILED'])
-const STATUS_TEXT = { PLACING: 'Placing…', PENDING_PAYMENT: 'Waiting for your UPI payment', CONFIRMED: 'Order confirmed', PREPARING: 'Being prepared', OUT_FOR_DELIVERY: 'Out for delivery', DELIVERED: 'Delivered', FAILED: 'Not placed', PAYMENT_FAILED: 'Payment failed: no order placed', UNKNOWN: 'Status unclear: check your Swiggy app' }
+const STATUS_TEXT = { PLACING: 'Placing', PENDING_PAYMENT: 'Waiting for your UPI payment', CONFIRMED: 'Order confirmed', PREPARING: 'Being prepared', OUT_FOR_DELIVERY: 'Out for delivery', DELIVERED: 'Delivered', FAILED: 'Not placed', PAYMENT_FAILED: 'Payment failed: no order placed', UNKNOWN: 'Status unclear: check your Swiggy app' }
 const Veg = ({ veg }) => (veg == null ? null : <span title={veg ? 'Veg' : 'Non-veg'} className={`inline-block h-3 w-3 shrink-0 rounded-sm border-2 ${veg ? 'border-emerald-600' : 'border-rose-600'}`}><span className={`m-[1px] block h-1.5 w-1.5 rounded-full ${veg ? 'bg-emerald-600' : 'bg-rose-600'}`} /></span>)
 
 export default function SwiggyOrder() {
@@ -191,7 +191,7 @@ export default function SwiggyOrder() {
             <p className="flex items-center gap-2 font-bold"><ShoppingBag size={18} aria-hidden />Swiggy cart{mock ? ' (demo)' : ''}</p>
             {!cart?.item_count ? <p className="mt-2 text-sm text-white/70">Add a dish to start.</p> : (
               <>
-                <p className="mt-1 text-xs text-white/70">{cart.restaurant?.name}{cart.restaurant?.deliverySubtitle ? ` · ${cart.restaurant.deliverySubtitle}` : ''}</p>
+                <p className="mt-1 text-xs text-white/70">{cart.restaurant?.name}{cart.restaurant?.deliverySubtitle ? `, ${cart.restaurant.deliverySubtitle}` : ''}</p>
                 <ul className="mt-3 space-y-2 text-sm">
                   {cart.items.map((i) => (
                     <li key={i.menu_item_id} className="flex items-center gap-2">
@@ -297,8 +297,8 @@ function OrderCard({ o, refresh }) {
         <p className="flex items-center gap-1.5 font-bold text-[var(--eat-ink)]">{ok ? <CheckCircle2 size={16} className="text-emerald-700" aria-hidden /> : o.status === 'PENDING_PAYMENT' ? <Smartphone size={16} aria-hidden /> : <Bike size={16} aria-hidden />}{STATUS_TEXT[o.status] || o.status}</p>
         {o.mock && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">Demo order: not real</span>}
       </div>
-      <p className="mt-1 text-sm text-[var(--eat-deep)]">{o.restaurant} · {(o.items || []).map((i) => `${i.quantity} × ${i.name}`).join(', ')}</p>
-      <p className="mt-1 text-xs text-[var(--eat-deep)]/75">Order {o.order_id || 'not issued'} · {rupees(o.to_pay)}{o.eta ? ` · ETA ${o.eta}` : ''}</p>
+      <p className="mt-1 text-sm text-[var(--eat-deep)]">{o.restaurant}, {(o.items || []).map((i) => `${i.quantity} × ${i.name}`).join(', ')}</p>
+      <p className="mt-1 text-xs text-[var(--eat-deep)]/75">Order {o.order_id || 'not issued'}, {rupees(o.to_pay)}{o.eta ? `, ETA ${o.eta}` : ''}</p>
       {typeof o.progress === 'number' && <div className="mt-2 h-2 overflow-hidden rounded-full bg-white" role="progressbar" aria-valuenow={o.progress} aria-valuemin={0} aria-valuemax={100} aria-label="Delivery progress"><div className="h-full rounded-full bg-[var(--eat-deep)]" style={{ width: `${o.progress}%` }} /></div>}
       {o.status === 'PENDING_PAYMENT' && (
         <div className="mt-2 text-sm">

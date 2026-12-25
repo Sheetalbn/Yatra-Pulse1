@@ -63,7 +63,7 @@ export function checkFacilityForProfile(f, profile = []) {
     meets: checks.every((c) => c.meets),
     hard: checks.some((c) => c.hard),
     penalty: checks.reduce((s, c) => s + c.penalty, 0),
-    reason: checks.map((c) => c.reason).filter(Boolean).join(' · '),
+    reason: checks.map((c) => c.reason).filter(Boolean).join(', '),
   }
 }
 
@@ -89,7 +89,7 @@ export function rankFacilities(facilities = [], userLatLng, profile = []) {
         effective_m,
         meets_profile: check.meets,
         not_usable: check.hard,
-        reason: reasons.join(' · '),
+        reason: reasons.join(', '),
       }
     })
     .sort((a, b) => a.effective_m - b.effective_m)

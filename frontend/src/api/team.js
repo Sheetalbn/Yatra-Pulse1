@@ -87,7 +87,7 @@ export async function menuBenchmark(dish) {
     portion: r.portion || null,
     aliases: [q.toLowerCase()],
     data_status: 'community',
-    source_label: `${MENU_SOURCE} · ${n} prices${similar ? ' of similar dishes' : ''}`,
+    source_label: `${MENU_SOURCE}, ${n} prices${similar ? ' of similar dishes' : ''}`,
     updated_at: r.observed_to || today(),
     offers: Array.isArray(r.offers) ? r.offers : [],
   }
@@ -194,7 +194,7 @@ export function shopToEatery(p) {
     lat: Number(p.lat), lng: Number(p.lng),
     address: p.address || '',
     address_verified: Boolean(p.address),
-    short_desc: [cuisines, p.zone].filter(Boolean).join(' · ') || 'Restaurant',
+    short_desc: [cuisines, p.zone].filter(Boolean).join(', ') || 'Restaurant',
     est_spend_inr: pp ? { min: round10(pp * 0.8), max: round10(pp * 1.2) } : { min: 0, max: 0 },
     tags: ['restaurant'],
     accessibility: { wheelchair: 'unknown' }, // not surveyed: every fact shows as Not known

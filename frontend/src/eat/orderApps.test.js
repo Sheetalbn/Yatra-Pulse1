@@ -32,12 +32,51 @@ describe('order apps', () => {
   })
   it('copies the same dishes and total, unknown prices stay unknown', () => {
     const t = orderText(r, order, 'delivery')
-    expect(t).toContain('Test Mess · Delivery')
+    expect(t).toContain('Test Mess, Delivery')
     expect(t).toContain('2 × Dosa - ₹180')
     expect(t).toContain('1 × Special (price not known)')
     expect(t).toContain('Menu total: ₹180')
   })
   it('no links means no apps', () => {
     expect(appLinks({ name: 'x' })).toEqual([])
+  })
+})
+
+import { dietOf } from './eatModel.js'
+describe('veg / non-veg from the menu', () => {
+  it('every dish veg → veg; any non-veg dish → nonveg; not every dish marked → not known', () => {
+    expect(dietOf({ dishes: [{ veg: true }, { veg: true }] })).toBe('veg')
+    expect(dietOf({ dishes: [{ veg: true }, { veg: false }] })).toBe('nonveg')
+    expect(dietOf({ dishes: [{ veg: true }, { veg: null }] })).toBeNull()
+    expect(dietOf({ dishes: [] })).toBeNull()
+  })
+})
+
+import { FAMOUS_FOODS, famousFoodsFor, onMenus } from '../data/famousFoods.js'
+describe('famous foods', () => {
+  it('every region has sourced foods with no AI dots', () => {
+    for (const id of ['puducherry', 'chennai', 'mahabalipuram', 'madurai', 'rameswaram', 'kanyakumari', 'ooty', 'kodaikanal', 'thanjavur', 'coimbatore', 'yercaud', 'courtallam']) {
+      expect(FAMOUS_FOODS[id]?.length).toBeGreaterThan(0)
+      for (const f of FAMOUS_FOODS[id]) {
+        expect(f.source.url).toMatch(/^https:\/\//)
+        expect(`${f.name} ${f.why}`).not.toMatch(/[·…—–]/)
+        expect([true, false, null]).toContain(f.veg)
+      }
+    }
+  })
+  it('diet filter and menu match', () => {
+    expect(famousFoodsFor('madurai', 'veg').every((f) => f.veg === true)).toBe(true)
+    expect(famousFoodsFor('madurai', 'nonveg').every((f) => f.veg === false)).toBe(true)
+    expect(famousFoodsFor('nowhere')).toEqual([])
+    const rs = [
+      { id: 'a', dishes: [{ name: 'Jigarthanda Special', price: 90 }, { name: 'Jigar Thanda', price: 70, estimate: true }] },
+      { id: 'b', dishes: [{ name: 'Jigarthanda', price: 60 }] },
+      { id: 'c', dishes: [{ name: 'Dosa', price: 40 }] },
+    ]
+    const m = onMenus(FAMOUS_FOODS.madurai[0], rs)
+    expect(m.count).toBe(2)
+    expect(m.best.price).toBe(60)
+    expect(m.best.restaurant.id).toBe('b')
+    expect(onMenus(FAMOUS_FOODS.madurai[0], []).count).toBe(0)
   })
 })

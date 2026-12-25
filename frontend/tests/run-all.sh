@@ -99,6 +99,12 @@ serve dist-test-3d 4314
 run "3D map, flag on" python3 tests/e2e/map3d.py --url http://127.0.0.1:4314 --flag on $CHROME_ARG
 run "3D map, flag off" python3 tests/e2e/map3d.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
 
+# Live map + navigation (Mapbox answers replaced by documented-shape fixtures; fake public token), flag on and off
+VITE_FEATURE_LIVE_NAV=true VITE_FEATURE_REGIONS=true VITE_MAPBOX_TOKEN=pk.eyJ1IjoidGVzdCIsImEiOiJ0ZXN0In0.test build mock dist-test-live-nav
+serve dist-test-live-nav 4320
+run "live map and navigation, flag on" python3 tests/e2e/livenav.py --url http://127.0.0.1:4320 --flag on $CHROME_ARG
+run "live map and navigation, flag off" python3 tests/e2e/livenav.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
+
 rm -rf dist-test-sf dist-test-sos dist-test-3d dist-test-dest dist-test-sw dist-test-dp dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat dist-test-trip
 echo
 if [ "$FAILED" -eq 0 ]; then echo "ALL TEST RUNS PASSED"; else echo "$FAILED TEST RUN(S) FAILED"; fi

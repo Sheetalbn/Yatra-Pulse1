@@ -146,6 +146,50 @@ async def run():
                 await page.keyboard.press("Escape")
             await step("Order on a dish, the book and the reel: every app listed with what we know, never guessed", all_apps())
 
+            async def diet():
+                sw = page.get_by_test_id("eat-diet")
+                await expect(sw.locator("[data-diet=all]")).to_contain_text("All 31")
+                await expect(sw.locator("[data-diet=veg]")).to_contain_text("Veg 11")
+                await expect(sw.locator("[data-diet=nonveg]")).to_contain_text("Non-veg 20")
+                book = page.get_by_test_id("eat-book").get_by_role("combobox")
+                await sw.locator("[data-diet=veg]").click()
+                opts = await book.locator("option").all_inner_texts()
+                assert len(opts) == 11 and "Atherai Veg Restaurant" in opts and "Bistro Restaurant" not in opts, opts
+                await expect(page.get_by_test_id("eat-table")).not_to_contain_text("Bistro Restaurant")
+                await sw.locator("[data-diet=nonveg]").click()
+                opts = await book.locator("option").all_inner_texts()
+                assert len(opts) == 20 and "Bistro Restaurant" in opts and "Atherai Veg Restaurant" not in opts, opts
+                await page.reload(); await page.wait_for_timeout(1500)
+                await expect(page.get_by_test_id("eat-diet").locator("[data-diet=nonveg]")).to_have_attribute("aria-checked", "true")
+                await page.get_by_test_id("eat-diet").locator("[data-diet=all]").click()
+                assert await page.get_by_test_id("eat-book").get_by_role("combobox").locator("option").count() == 31
+            await step("Veg / Non-veg: veg shows only all-veg menus (11), non-veg only menus with non-veg dishes (20); kept on reload", diet())
+
+            async def famous():
+                f = page.get_by_test_id("eat-famous")
+                await expect(f).to_contain_text("Famous foods of Puducherry")
+                cards = f.get_by_test_id("eat-famous-card")
+                assert await cards.count() == 5, await cards.count()
+                txt = await f.inner_text()
+                assert "·" not in txt and "…" not in txt and "—" not in txt, txt
+                assert await f.get_by_role("link", name=re.compile("^Source: ")).count() == 5
+                for t in await f.get_by_test_id("eat-famous-menus").all_inner_texts():
+                    assert re.match(r"^(Not on the menus we have|On \d+ menus? here(, from ₹[\d,]+)?)$", t), t
+                sw = page.get_by_test_id("eat-diet")
+                await sw.locator("[data-diet=nonveg]").click()
+                assert await cards.count() == 2
+                await expect(cards.first).to_contain_text("Creole fish curry")
+                await expect(f.get_by_test_id("eat-famous-card").filter(has_text="Fresh seafood")).to_contain_text(re.compile(r"On \d+ menus here, from ₹"))
+                await f.get_by_test_id("famous-order").first.click()
+                await expect(page.get_by_test_id("order-sheet")).to_be_visible()
+                await page.keyboard.press("Escape")
+                await sw.locator("[data-diet=veg]").click()
+                assert await cards.count() == 3
+                await expect(f).not_to_contain_text("Creole")
+                await sw.locator("[data-diet=all]").click()
+                assert await cards.count() == 5
+            await step("Famous foods: 5 Puducherry dishes, each with a source and real menu match; follows Veg / Non-veg", famous())
+
             async def book():
                 bk = page.get_by_test_id("eat-book")
                 await bk.get_by_role("combobox").select_option(label="#Dilliwaala6")
@@ -177,6 +221,7 @@ async def run():
                 await expect(page.get_by_test_id("eat-saved-copy")).to_contain_text("Saved copy of Chennai menus from IndiaRestros")
                 await expect(page.get_by_test_id("eat-credit").first).to_contain_text("IndiaRestros")
                 assert await page.get_by_text("Bistro Restaurant").count() == 0
+                await expect(page.get_by_test_id("eat-famous")).to_contain_text("Chicken 65")
             await step("Chennai: live source unreachable → its dated IndiaRestros copy, said so, no Puducherry data", chennai())
 
             async def yercaud():
@@ -185,6 +230,8 @@ async def run():
                 await page.goto(A.url + "/#eat"); await page.wait_for_timeout(1000)
                 await expect(page.get_by_test_id("eat-empty")).to_be_visible()
                 await expect(page.get_by_test_id("eat-empty")).to_contain_text("Not known")
+                await expect(page.get_by_test_id("eat-famous")).to_contain_text("Yercaud coffee")
+                await expect(page.get_by_test_id("eat-famous-menus").first).to_have_text("On menus here: Not known")
                 assert await page.get_by_text("Bistro Restaurant").count() == 0
                 await page.get_by_role("button", name="See Puducherry menus").click()
                 await expect(page.get_by_test_id("eat-guide")).to_be_visible()
@@ -196,6 +243,7 @@ async def run():
                 await page.goto(A.url + "/#eat"); await page.wait_for_timeout(1000)
                 await expect(page.get_by_test_id("eat-spots")).to_be_visible()
                 await expect(page.get_by_test_id("eat-spot")).to_have_count(19)
+                await expect(page.get_by_test_id("eat-famous")).to_contain_text("Ooty varkey")
                 await page.get_by_role("radio", name="Budget").click()
                 await expect(page.get_by_test_id("eat-spot")).to_have_count(4)
                 await expect(page.get_by_test_id("eat-saved-copy")).to_contain_text("Ooty menus")

@@ -32,7 +32,7 @@ export default function LiveClock({ variant = 'bar', dark = false, className = '
       className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-sm ring-1 ${dark ? 'bg-white/5 text-gold-100 ring-gold-500/25' : 'bg-white text-brand-900 ring-gold-200'} ${className}`}>
       <Clock size={15} className={dark ? 'text-gold-300' : 'text-gold-600'} aria-hidden />
       <span className="font-bold tabular-nums">{time}</span>
-      <span className={`hidden text-xs xl:inline ${dark ? 'text-gold-100/70' : 'text-slate-500'}`}>{date} · IST</span>
+      <span className={`hidden text-xs xl:inline ${dark ? 'text-gold-100/70' : 'text-slate-500'}`}>{date}, IST</span>
     </time>
   )
 }

@@ -10,7 +10,7 @@ const LOOK = {
   sample: { label: 'Sample data', cls: 'bg-gold-100 text-gold-700 ring-gold-300', Icon: FlaskConical },
   offline: { label: 'Sample data (offline demo)', cls: 'bg-gold-100 text-gold-700 ring-gold-300', Icon: FlaskConical },
   error: { label: 'Server problem', cls: 'bg-rose-100 text-rose-900 ring-rose-300', Icon: AlertTriangle },
-  connecting: { label: 'Connecting…', cls: 'bg-slate-100 text-slate-700 ring-slate-300', Icon: Loader2 },
+  connecting: { label: 'Connecting', cls: 'bg-slate-100 text-slate-700 ring-slate-300', Icon: Loader2 },
 }
 
 const ENDPOINT_NAMES = {
@@ -64,7 +64,7 @@ export default function DataSourcePill({ compact = false }) {
           <p className="mt-1 text-xs text-slate-600">
             {snap.mode === 'mock'
               ? 'Offline demo: every screen uses built-in sample data marked “Demo”.'
-              : <>Server: <code className="break-all">{snap.apiUrl}</code> · {snap.health.ok ? 'reachable' : snap.health.checkedAt ? 'not reachable' : 'checking…'}</>}
+              : <>Server: <code className="break-all">{snap.apiUrl}</code>, {snap.health.ok ? 'reachable' : snap.health.checkedAt ? 'not reachable' : 'checking'}</>}
           </p>
           {snap.entries.length > 0 && (
             <ul className="mt-3 max-h-64 space-y-1 overflow-y-auto">

@@ -1,6 +1,7 @@
 // List and search view for Discover (Improvements plan §1.5, §7): the same places as the card
 // deck, with no swiping. Works with keyboard and screen readers; every action is a button.
 import { useMemo, useState } from 'react'
+import { shortDesc } from '../utils/text.js'
 import { useRegion } from '../regions/current.js'
 import { regionLabel } from '../regions/registry.js'
 import { Search, Heart, Info, LayoutGrid } from 'lucide-react'
@@ -49,7 +50,7 @@ export default function PlaceList({ feed, loading, mode, setMode, categories, to
       </div>
       <CategoryTips tips={tipsFor(categories)} className="mt-2" />
 
-      <p className="mt-3 text-sm text-slate-700" role="status">{loading ? 'Loading places…' : `${rows.length} place${rows.length === 1 ? '' : 's'}`}</p>
+      <p className="mt-3 text-sm text-slate-700" role="status">{loading ? 'Loading places' : `${rows.length} place${rows.length === 1 ? '' : 's'}`}</p>
       <ul className="mt-2 space-y-3">
         {rows.map((p) => {
           const saved = savedIds.includes(p.id)
@@ -59,15 +60,15 @@ export default function PlaceList({ feed, loading, mode, setMode, categories, to
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <h2 className="text-lg font-bold text-slate-900">{p.name}</h2>
-                  <p className="text-sm text-slate-600">{p.stay_type || p.collections?.[0] || CATEGORY_LABEL[p.category] || 'Place'} · {placeSpend(p)}</p>
+                  <p className="text-sm text-slate-600">{p.stay_type || p.collections?.[0] || CATEGORY_LABEL[p.category] || 'Place'}, {placeSpend(p)}</p>
                   <EntranceLine place={p} className="mt-1" />
                 </div>
                 <DataBadge status={p.data_status} updatedAt={p.updated_at} sourceLabel={p.source_label} hideVerified />
               </div>
-              {p.short_desc && <p className="mt-1 text-sm text-slate-700">{p.short_desc}</p>}
+              {p.short_desc && <p className="mt-1 text-sm text-slate-700">{shortDesc(p.short_desc)}</p>}
               <PlaceNotes place={p} className="mt-1" />
               <div className="mt-2"><AccessBadges accessibility={p.accessibility} small /></div>
-              {m && <p className="mt-2 text-sm text-slate-800">For your needs: {m.met.length} met · {m.notMet.length} not met · {m.unknown.length} not known</p>}
+              {m && <p className="mt-2 text-sm text-slate-800">For your needs: {m.met.length} met, {m.notMet.length} not met, {m.unknown.length} not known</p>}
               <div className="mt-3 flex flex-wrap gap-2">
                 <button type="button" onClick={() => onDetails(p)} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50">
                   <Info size={16} aria-hidden /> Details and access facts

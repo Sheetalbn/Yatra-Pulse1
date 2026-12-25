@@ -47,7 +47,7 @@ for i, p in enumerate(sorted(S["places"], key=lambda p: (p["name"] != "Governmen
             im = ImageOps.exif_transpose(Image.open(os.path.join(SRC_IMG, os.path.basename(meta["local"])))).convert("RGB"); im.thumbnail((1100, 1100)); im.save(jpg, quality=82)
         artist = re.sub(r"\s*\(talk\)$", "", meta["artist"]).strip() or "Unknown author"
         artist = re.sub(r"\S+@\S+", "", artist).strip() or "Unknown author"   # no e-mail addresses in the app
-        credits[sid] = {"credit": f"{artist} · {meta['licence']}", "link": meta["page"]}
+        credits[sid] = {"credit": f"{artist}, {meta['licence']}", "link": meta["page"]}
     has_photo = os.path.exists(jpg)
     team = TEAM.get(n); wiki = p.get("wiki")
     desc = NOTE.get(n) if n in NOTE_ONLY or not p.get("extract") else first_sentence(p["extract"])
@@ -60,14 +60,14 @@ for i, p in enumerate(sorted(S["places"], key=lambda p: (p["name"] != "Governmen
         "address": "Ooty" if d <= 4 else f"About {round(d)} km from Ooty",
         "short_desc": desc,
         "website": wiki or (team["source"] if team else p["loc_src"]),
-        "website_label": "Read more · en.wikipedia.org" if wiki else ("Read more · " + urlparse(team["source"]).hostname.removeprefix("www.") if team else None) or ("Source · wikidata.org" if "wikidata" in p["loc_src"] else "Map · openstreetmap.org"), "website_kind": "source",
+        "website_label": "Read more: en.wikipedia.org" if wiki else ("Read more: " + urlparse(team["source"]).hostname.removeprefix("www.") if team else None) or ("Source: wikidata.org" if "wikidata" in p["loc_src"] else "Map: openstreetmap.org"), "website_kind": "source",
         "est_spend_inr": None, "tags": (["hidden-gem"] if hidden else ["popular"]) if team else [],
         "accessibility": {"wheelchair": "unknown", "step_free_entry": None, "seating": None, "shade": None, "effort": None},
         # Not a measured popularity or peace score: only the deck order above.
         "popularity_score": 80 - i, "peace_score": (8 if hidden else 4) if team else 5,
         "quiet_hours": "Not listed", "local_vouches": 0, "is_hidden_gem": hidden, "daily_exposure_cap": None,
         "etiquette_note": team["notes"] if team else None, "story": None, "header_gradient": GRAD[cat],
-        "data_status": "unverified", "source_label": ("Yatra Pulse note · Wikipedia link" if n in NOTE_ONLY else "Wikipedia (CC BY-SA 4.0) · Wikidata") if wiki else "Yatra Pulse team list" if team else ("Wikidata · Yatra Pulse note" if "wikidata" in p["loc_src"] else "OpenStreetMap · Yatra Pulse note"), "updated_at": "2026-12-25",
+        "data_status": "unverified", "source_label": ("Yatra Pulse note, Wikipedia link" if n in NOTE_ONLY else "Wikipedia (CC BY-SA 4.0), Wikidata") if wiki else "Yatra Pulse team list" if team else ("Wikidata, Yatra Pulse note" if "wikidata" in p["loc_src"] else "OpenStreetMap: Yatra Pulse note"), "updated_at": "2026-12-25",
         "photo": {**({"file": PHOTO[n]} if has_photo else {}), "titles": [unquote(wiki.rsplit("/", 1)[1]).replace("_", " ") if wiki else n, n],
                   "query": f"{n} Ooty", "match": [w for w in re.findall(r"[a-z]+", n.lower()) if len(w) > 3][:1]},
     })

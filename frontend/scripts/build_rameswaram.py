@@ -43,7 +43,7 @@ for i, p in enumerate(sorted(S["places"], key=lambda p: (p["name"] != "Ramanatha
             im = ImageOps.exif_transpose(Image.open(os.path.join(SRC_IMG, os.path.basename(meta["local"])))).convert("RGB"); im.thumbnail((1100, 1100)); im.save(jpg, quality=82)
         artist = re.sub(r"\s*\(talk\)$", "", meta["artist"]).strip() or "Unknown author"
         artist = re.sub(r"\S+@\S+", "", artist).strip() or "Unknown author"   # no e-mail addresses in the app
-        credits[sid] = {"credit": f"{artist} · {meta['licence']}", "link": meta["page"]}
+        credits[sid] = {"credit": f"{artist}, {meta['licence']}", "link": meta["page"]}
     has_photo = os.path.exists(jpg)
     wiki = p.get("wiki"); desc = first_sentence(p.get("extract")) if p.get("extract") else NOTE[n]
     d = dist(p)
@@ -52,14 +52,14 @@ for i, p in enumerate(sorted(S["places"], key=lambda p: (p["name"] != "Ramanatha
         "lat": round(p["lat"], 6), "lng": round(p["lng"], 6), "location_approx": False, "location_source": p["loc_src"],
         "address": "Rameswaram" if d <= 4 else f"Rameswaram island, about {round(d)} km from the town",
         "short_desc": desc,
-        "website": wiki or p["loc_src"], "website_label": "Read more · en.wikipedia.org" if wiki else "Map · openstreetmap.org", "website_kind": "source",
+        "website": wiki or p["loc_src"], "website_label": "Read more: en.wikipedia.org" if wiki else "Map: openstreetmap.org", "website_kind": "source",
         "est_spend_inr": None, "tags": [],
         "accessibility": {"wheelchair": "unknown", "step_free_entry": None, "seating": None, "shade": None, "effort": None},
         # Not a measured popularity or peace score: only the deck order above.
         "popularity_score": 80 - i, "peace_score": 5,
         "quiet_hours": "Not listed", "local_vouches": 0, "is_hidden_gem": False, "daily_exposure_cap": None,
         "etiquette_note": None, "story": None, "header_gradient": GRAD[cat],
-        "data_status": "unverified", "source_label": "Wikipedia (CC BY-SA 4.0) · Wikidata" if wiki else "OpenStreetMap · Yatra Pulse note", "updated_at": "2026-12-25",
+        "data_status": "unverified", "source_label": "Wikipedia (CC BY-SA 4.0), Wikidata" if wiki else "OpenStreetMap: Yatra Pulse note", "updated_at": "2026-12-25",
         "photo": {**({"file": PHOTO[n]} if has_photo else {}), "titles": [unquote(wiki.rsplit("/", 1)[1]).replace("_", " ") if wiki else n, n],
                   "query": f"{n} Rameswaram", "match": [w for w in re.findall(r"[a-z]+", n.lower()) if len(w) > 3][:1]},
     })

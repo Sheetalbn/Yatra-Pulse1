@@ -217,7 +217,7 @@
       {
         "id": "from-chennai",
         "label": "Chennai → Puducherry",
-        "hint": "About 3½ hours by road · government and private buses through the day",
+        "hint": "About 3½ hours by road, government and private buses through the day",
         "links": [
           {
             "name": "redBus",
@@ -254,7 +254,7 @@
         "hint": "PRTC is Puducherry’s own government bus company",
         "links": [
           {
-            "name": "redBus · all Puducherry buses",
+            "name": "redBus, all Puducherry buses",
             "note": "Search any route to or from Puducherry",
             "url": "https://www.redbus.in/buses/pondicherry-bus-tickets"
           },

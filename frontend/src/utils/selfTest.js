@@ -397,7 +397,7 @@ export function runSelfTest() {
   check('Suggest: nothing saved → still suggests, weather unknown is fine', suggestPlaces({ places, likedIds: [], startHour: 10, weather: null }).suggestions.length > 0)
   check('Suggest: start time → part of day', slotOf(6) === 'early' && slotOf(9) === 'morning' && slotOf(13) === 'midday' && slotOf(18) === 'evening' && slotOf(22) === 'night')
   check('Place photos: every bundled one credited with a free licence and its Commons page', Object.values(placePhotoCreditsJson).length >= 40
-    && Object.values(placePhotoCreditsJson).every((c) => /· (CC0|CC BY(-SA)? [\d.]+|Public domain)$/i.test(c.credit) && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(c.link)))
+    && Object.values(placePhotoCreditsJson).every((c) => /, (CC0|CC BY(-SA)? [\d.]+|Public domain)$/i.test(c.credit) && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(c.link)))
   check('Needs: Parents + Baby removed, Senior citizens label, old saved value dropped', needsLabel(['senior_visual']) === 'Senior citizens' && needsLabel(['parent']) === 'Standard')
   const failed = results.filter((r) => !r.pass).length
   console.log(`\n${results.length - failed}/${results.length} checks passed`)

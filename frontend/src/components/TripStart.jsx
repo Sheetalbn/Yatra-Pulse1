@@ -126,14 +126,14 @@ function TripSummary({ trip, onEdit, picker = false, showSuggestions = true }) {
 }
 
 function WeatherLine({ weather, slot }) {
-  if (!weather) return <p className="flex items-center gap-2 text-sm text-slate-600"><Loader2 size={15} className="animate-spin" aria-hidden /> Checking the forecast…</p>
+  if (!weather) return <p className="flex items-center gap-2 text-sm text-slate-600"><Loader2 size={15} className="animate-spin" aria-hidden /> Checking the forecast</p>
   if (weather.unknown) return <p className="flex items-center gap-2 text-sm text-slate-600"><Info size={15} aria-hidden /> Weather: not known. {weather.reason}</p>
   const Icon = weather.rain_chance >= 60 ? CloudRain : weather.rain_chance >= 30 ? CloudSun : Sun
   return (
     <p className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
       <Icon size={17} className="text-gold-600" aria-hidden />
       <strong>Forecast at {weather.hour}:00:</strong> {Math.round(weather.temp_c)}°C, {weather.rain_chance}% chance of rain
-      <span className="text-xs text-slate-500">· Open-Meteo, checked {new Date(weather.fetched_at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}</span>
+      <span className="text-xs text-slate-500">(Open-Meteo, checked {new Date(weather.fetched_at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })})</span>
     </p>
   )
 }
@@ -183,7 +183,7 @@ function Suggestions({ trip, pack }) {
       </p>
       <div className="mt-3 rounded-2xl bg-ivory px-4 py-3 ring-1 ring-gold-200"><WeatherLine weather={weather} slot={slotOf(hour)} /></div>
       {!result ? (
-        <p className="mt-4 flex items-center gap-2 text-sm text-slate-600"><Loader2 size={16} className="animate-spin" aria-hidden /> Finding places…</p>
+        <p className="mt-4 flex items-center gap-2 text-sm text-slate-600"><Loader2 size={16} className="animate-spin" aria-hidden /> Finding places</p>
       ) : result.suggestions.length === 0 ? (
         <p className="mt-4 text-sm text-slate-700">Nothing fits this time and weather well. Try another start time.</p>
       ) : (
@@ -211,7 +211,7 @@ function SuggestionCard({ s, reason, ai, saved, onSave }) {
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <h3 className="line-clamp-2 text-base font-bold leading-snug text-brand-900">{p.name}</h3>
+            <h3 className="text-base font-bold leading-snug text-brand-900">{p.name}</h3>
             <p className="text-xs text-slate-500">{CATEGORY_LABEL[p.category] || 'Place'}</p>
           </div>
           <button type="button" onClick={onSave} aria-pressed={saved} aria-label={saved ? `Unsave ${p.name}` : `Save ${p.name}`}

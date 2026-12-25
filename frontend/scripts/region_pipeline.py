@@ -283,7 +283,7 @@ def build(rid):
             im = None
         if im is not None:
             im.thumbnail((1100, 1100)); im.save(jpg, quality=82)
-            credits[sid] = {"credit": f"{m['artist'] or 'Unknown author'} · {m['licence']}", "link": m["page"]}
+            credits[sid] = {"credit": f"{m['artist'] or 'Unknown author'}, {m['licence']}", "link": m["page"]}
             th = im.copy(); th.thumbnail((240, 170)); thumbs.append((sid, th))
         elif os.path.exists(jpg):
             os.remove(jpg); credits.pop(sid, None)
@@ -294,13 +294,13 @@ def build(rid):
             "lat": round(p["lat"], 6), "lng": round(p["lng"], 6), "location_approx": False, "location_source": p["loc_src"],
             "address": P["name"] if d <= 4 else f"About {round(d)} km from {P['name']}",
             "short_desc": desc, "website": (p.get("team_article") or team.get("source") or p["loc_src"]) if added else p.get("article") or p["loc_src"],
-            "website_label": ("Read more · " + urllib.parse.urlparse(p.get("team_article") or team.get("source") or p["loc_src"]).hostname.removeprefix("www.")) if added else "Read more · en.wikipedia.org" if p.get("article") else "Map · openstreetmap.org", "website_kind": "source",
+            "website_label": ("Read more: " + urllib.parse.urlparse(p.get("team_article") or team.get("source") or p["loc_src"]).hostname.removeprefix("www.")) if added else "Read more: en.wikipedia.org" if p.get("article") else "Map: openstreetmap.org", "website_kind": "source",
             "est_spend_inr": None, "tags": (["hidden-gem"] if lk else ["popular"] if team["category"].startswith("Popular") else []) if team else ["hidden-gem"] if lk else [],
             "accessibility": {"wheelchair": "unknown", "step_free_entry": None, "seating": None, "shade": None, "effort": None},
             "popularity_score": 80 - len(out), "peace_score": 8 if lk else 4,
             "quiet_hours": "Not listed", "local_vouches": 0, "is_hidden_gem": lk, "daily_exposure_cap": None,
             "etiquette_note": team["notes"] if team else None, "story": None, "header_gradient": GRAD[p["cat"]],
-            "data_status": "unverified", "source_label": ("Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list" if p.get("team_article") else "Yatra Pulse team list") if added else "OpenStreetMap · lesser-known" if p.get("lesser_known") else "Wikipedia (CC BY-SA 4.0) · Wikidata",
+            "data_status": "unverified", "source_label": ("Wikipedia (CC BY-SA 4.0), Yatra Pulse team list" if p.get("team_article") else "Yatra Pulse team list") if added else "OpenStreetMap: lesser-known" if p.get("lesser_known") else "Wikipedia (CC BY-SA 4.0), Wikidata",
             "updated_at": time.strftime("%Y-%m-%d"),
             "photo": {**({"file": f} if has else {}), "titles": [t or p["name"], p["name"]], "query": f"{p['name']} {P['name']}",
                       "match": [w for w in re.findall(r"[a-z]+", p["name"].lower()) if len(w) > 3][:1]},

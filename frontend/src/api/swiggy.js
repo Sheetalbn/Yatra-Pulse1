@@ -116,7 +116,7 @@ async function demo(method, path, body) {
     const searched = hits.length
     if (w.max_price) hits = hits.filter((h) => h.price <= w.max_price)
     hits.sort((a, b) => (b.isBestseller - a.isBestseller) || (b.rating - a.rating) || (a.price - b.price))
-    const reasons = Object.fromEntries(hits.map((h) => [h.menu_item_id, [`₹${h.price} at ${h.restaurant_name}`, `Rated ${h.rating}`, h.isBestseller && 'A bestseller there', w.max_price && `Within your ₹${w.max_price} budget`].filter(Boolean).join(' · ')]))
+    const reasons = Object.fromEntries(hits.map((h) => [h.menu_item_id, [`₹${h.price} at ${h.restaurant_name}`, `Rated ${h.rating}`, h.isBestseller && 'A bestseller there', w.max_price && `Within your ₹${w.max_price} budget`].filter(Boolean).join(', ')]))
     return { wish: w, understood_by: 'rules', items: hits, reasons, searched, mock: true }
   }
   if (p === '/menu') {

@@ -28,7 +28,7 @@ export const places = [
   {
     id: 'promenade-beach',
     website: 'https://tourism.py.gov.in',
-    website_label: 'Puducherry Tourism · official site',
+    website_label: 'Puducherry Tourism, official site',
     photo: { titles: ['Promenade Beach'], query: 'Promenade Beach Pondicherry' },
     name: 'Promenade Beach (Rock Beach)',
     featured_rank: 2,
@@ -57,7 +57,7 @@ export const places = [
   {
     id: 'white-town',
     website: 'https://tourism.py.gov.in',
-    website_label: 'Puducherry Tourism · official site',
+    website_label: 'Puducherry Tourism, official site',
     photo: { file: 'Puducherry EFEO.jpg', titles: ['White Town, Pondicherry', 'White Town, Puducherry', 'French Quarter, Pondicherry'], query: 'White Town Pondicherry street' },
     name: 'French Colony (White Town)',
     featured_rank: 1,
@@ -85,7 +85,7 @@ export const places = [
   {
     id: 'aurobindo-ashram',
     website: 'https://www.sriaurobindoashram.org',
-    website_label: 'Sri Aurobindo Ashram · official site',
+    website_label: 'Sri Aurobindo Ashram, official site',
     photo: { titles: ['Sri Aurobindo Ashram'], query: 'Sri Aurobindo Ashram Pondicherry' },
     name: 'Sri Aurobindo Ashram',
     category: 'spiritual',
@@ -105,7 +105,7 @@ export const places = [
     id: 'goubert-market',
     ...teamPhoto('goubert-market.jpg'),
     website: 'https://tourism.py.gov.in',
-    website_label: 'Puducherry Tourism · official site',
+    website_label: 'Puducherry Tourism, official site',
     photo: { titles: ['Goubert Market'], query: 'Goubert market Pondicherry' },
     name: 'Goubert (Big) Market',
     category: 'market',
@@ -124,7 +124,7 @@ export const places = [
   {
     id: 'botanical-garden',
     website: 'https://tourism.py.gov.in',
-    website_label: 'Puducherry Tourism · official site',
+    website_label: 'Puducherry Tourism, official site',
     photo: { titles: ['Botanical Garden, Puducherry', 'Botanical Garden, Pondicherry'], query: 'Botanical Garden Pondicherry' },
     name: 'Botanical Garden',
     category: 'nature',
@@ -144,7 +144,7 @@ export const places = [
     id: 'bharathi-park',
     ...teamPhoto('bharathi-park.jpg'),
     website: 'https://tourism.py.gov.in',
-    website_label: 'Puducherry Tourism · official site',
+    website_label: 'Puducherry Tourism, official site',
     photo: { titles: ['Bharathi Park', 'Bharathi Park, Puducherry', 'Aayi Mandapam'], query: 'Bharathi Park Pondicherry' },
     name: 'Bharathi Park',
     category: 'nature',
@@ -163,7 +163,7 @@ export const places = [
   {
     id: 'sacred-heart',
     website: 'https://tourism.py.gov.in',
-    website_label: 'Puducherry Tourism · official site',
+    website_label: 'Puducherry Tourism, official site',
     photo: { titles: ['Basilica of the Sacred Heart of Jesus, Puducherry', 'Sacred Heart Basilica, Puducherry'], query: 'Sacred Heart Basilica Pondicherry' },
     name: 'Sacred Heart Basilica',
     category: 'heritage',
@@ -182,7 +182,7 @@ export const places = [
   {
     id: 'paradise-beach',
     website: 'https://tourism.py.gov.in',
-    website_label: 'Puducherry Tourism · official site',
+    website_label: 'Puducherry Tourism, official site',
     photo: { titles: ['Paradise Beach (Puducherry)', 'Paradise Beach, Puducherry', 'Chunnambar'], query: 'Paradise Beach Pondicherry' },
     name: 'Paradise Beach (Chunnambar)',
     category: 'beach',
@@ -201,7 +201,7 @@ export const places = [
   {
     id: 'serenity-beach',
     website: 'https://tourism.py.gov.in',
-    website_label: 'Puducherry Tourism · official site',
+    website_label: 'Puducherry Tourism, official site',
     photo: { titles: ['Serenity Beach', 'Serenity Beach, Puducherry'], query: 'Serenity Beach Pondicherry' },
     name: 'Serenity Beach',
     category: 'beach',
@@ -221,7 +221,7 @@ export const places = [
     id: 'arikamedu',
     collections: ['Beyond the usual'], featured_rank: 47,
     website: 'https://tourism.py.gov.in',
-    website_label: 'Puducherry Tourism · official site',
+    website_label: 'Puducherry Tourism, official site',
     photo: { titles: ['Arikamedu'], query: 'Arikamedu' },
     name: 'Arikamedu Indo-Roman site',
     category: 'hidden_gem',
@@ -249,7 +249,7 @@ export const places = [
     id: 'ousteri-lake',
     collections: ['Beyond the usual'], featured_rank: 48,
     website: 'https://tourism.py.gov.in',
-    website_label: 'Puducherry Tourism · official site',
+    website_label: 'Puducherry Tourism, official site',
     photo: { titles: ['Ousteri Lake'], query: 'Ousteri Lake' },
     name: 'Ousteri Lake',
     category: 'hidden_gem',
@@ -268,7 +268,7 @@ export const places = [
   {
     id: 'villianur-temple',
     website: 'https://tourism.py.gov.in',
-    website_label: 'Puducherry Tourism · official site',
+    website_label: 'Puducherry Tourism, official site',
     photo: { titles: ['Thirukameeswarar Temple, Villianur', 'Villianur'], query: 'Villianur temple' },
     name: 'Sri Gokilambal Thirukameswar Temple, Villianur',
     category: 'spiritual',
@@ -303,7 +303,7 @@ export const places = [
     etiquette_note: 'Small place. Share tables and leave soon after eating at peak times.',
     story: null,
     header_gradient: 'from-yellow-400 to-orange-300',
-    data_status: 'verified', source_label: 'Real shop · address checked Dec 2026 (restaurant listings) · prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
+    data_status: 'verified', source_label: 'Real shop, address checked Dec 2026 (restaurant listings), prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
   },
   {
     id: 'filter-coffee-kiosk',
@@ -321,7 +321,7 @@ export const places = [
     etiquette_note: null,
     story: null,
     header_gradient: 'from-amber-700 to-amber-300',
-    data_status: 'verified', source_label: 'Real shop · address checked Dec 2026 (restaurant listings) · prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
+    data_status: 'verified', source_label: 'Real shop, address checked Dec 2026 (restaurant listings), prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
   },
   {
     id: 'french-bakery-white-town', must_try: 'Croissants & coffee', budget_note: 'per person',
@@ -341,7 +341,7 @@ export const places = [
     etiquette_note: null,
     story: null,
     header_gradient: 'from-rose-300 to-amber-200',
-    data_status: 'verified', source_label: 'Real shop · address checked Dec 2026 (bakery listings) · prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
+    data_status: 'verified', source_label: 'Real shop, address checked Dec 2026 (bakery listings), prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
   },
   {
     id: 'seafood-shack-beach-road',
@@ -361,7 +361,7 @@ export const places = [
     etiquette_note: null,
     story: null,
     header_gradient: 'from-blue-500 to-cyan-300',
-    data_status: 'verified', source_label: 'Real shop · address checked Dec 2026 (PTDC / travel listings) · prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
+    data_status: 'verified', source_label: 'Real shop, address checked Dec 2026 (PTDC / travel listings), prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
   },
   {
     id: 'sunday-market-mg-road',
@@ -380,7 +380,7 @@ export const places = [
     etiquette_note: 'Very crowded after 5 PM. Keep bags in front.',
     story: null,
     header_gradient: 'from-red-400 to-yellow-300',
-    data_status: 'verified', source_label: 'Real shop · address checked Dec 2026 (city & travel listings) · prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
+    data_status: 'verified', source_label: 'Real shop, address checked Dec 2026 (city & travel listings), prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
   },
   {
     id: 'terracotta-workshop-villianur',
@@ -398,7 +398,7 @@ export const places = [
     etiquette_note: 'A working home studio. Ask before touching wet pieces.',
     story: null,
     header_gradient: 'from-orange-700 to-amber-300',
-    data_status: 'verified', source_label: 'Real shop · address checked Dec 2026 (GI registry & travel listings) · prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
+    data_status: 'verified', source_label: 'Real shop, address checked Dec 2026 (GI registry & travel listings), prices, hours & access are team estimates', updated_at: '2026-12-16', address_verified: true,
   },
 ]
 
@@ -415,7 +415,7 @@ const pick = (rank, p) => ({
   popularity_score: 70, peace_score: 5, quiet_hours: 'Mornings',
   local_vouches: 0, is_hidden_gem: false, daily_exposure_cap: null,
   etiquette_note: null, story: null,
-  data_status: 'demo', source_label: 'Team pick · address from public listings · spend, hours & access are team estimates', updated_at: '2026-12-18',
+  data_status: 'demo', source_label: 'Team pick, address from public listings, spend, hours & access are team estimates', updated_at: '2026-12-18',
   ...p,
 })
 
@@ -608,14 +608,14 @@ export const featuredPlaces = [
     lat: 11.951, lng: 79.835, address: 'Pondicherry, between White Town and Serenity Beach (exact address to be added)', location_approx: true,
     short_desc: 'Budget-friendly stay with clean rooms and peaceful vibes, near Serenity Beach and White Town. About ₹1,500–₹3,000 a night.',
     est_spend_inr: { min: 1500, max: 3000 }, tags: ['budget-stay'], popularity_score: 40, peace_score: 7, quiet_hours: 'All day',
-    source_label: 'Team pick · details from the team, not yet checked · rate is approximate', header_gradient: 'from-sky-600 to-cyan-200',
+    source_label: 'Team pick, details from the team, not yet checked, rate is approximate', header_gradient: 'from-sky-600 to-cyan-200',
   }),
   pick(27, {
     id: 'east-coast-home', name: '4 East Coast Home', category: 'stay', stay_type: 'Nature stay near Auroville',
     lat: 11.985, lng: 79.826, address: 'Off Auroville Main Road, between Auroville and Pondicherry (exact address shared on booking)', location_approx: true,
     short_desc: 'Artistic homestay with aesthetic interiors in a quiet, green complex between Auroville and Pondicherry. Made for slow living and relaxing. About ₹2,500–₹5,000 a night.',
     est_spend_inr: { min: 2500, max: 5000 }, tags: ['homestay', 'nature', 'aesthetic'], popularity_score: 38, peace_score: 9, quiet_hours: 'All day',
-    source_label: 'Team pick · details from the team and the host listing · rate is approximate', header_gradient: 'from-emerald-600 to-amber-100',
+    source_label: 'Team pick, details from the team and the host listing, rate is approximate', header_gradient: 'from-emerald-600 to-amber-100',
   }),
   /* ---------------- Where to eat ---------------- */
   pick(29, {
@@ -825,7 +825,7 @@ export const featuredPlaces = [
     short_desc: 'Family-run mess for real South Indian meals: idli and dosa for breakfast, then fish and mutton thalis at lunch. Opens 7 AM.',
     team_says: 'Best authentic non-veg meal', must_try: 'Fish lunch thali', budget_note: 'per person',
     est_spend_inr: { min: 200, max: 400 }, tags: ['tamil-food', 'non-veg', 'budget'], popularity_score: 45, peace_score: 4, quiet_hours: '11 AM–12 PM',
-    source_label: 'Team pick · details from the team · address not yet checked', header_gradient: 'from-red-700 to-yellow-200',
+    source_label: 'Team pick, details from the team, address not yet checked', header_gradient: 'from-red-700 to-yellow-200',
   }),
   pick(60, {
     id: 'tree-top-kafe', name: 'The Tree Top Kafe (Auroville)', category: 'food', collections: ['Insta-worthy café'], ...teamPhoto('tree-top-kafe.jpg'),
@@ -839,7 +839,7 @@ export const featuredPlaces = [
     id: 'cherrypond-garden-cafe', name: 'Cherrypond Garden Café & Bar', category: 'food', collections: ['Insta-worthy café'],
     lat: 11.9331, lng: 79.835, address: '10 Suffren Street, White Town, Puducherry 605001',
     short_desc: 'Garden café and bar with indoor and outdoor seating: breakfasts, Asian plates and cocktails. Open from 8 AM.',
-    team_says: 'Team rating 8/10 · Most peaceful café', budget_note: 'per person',
+    team_says: 'Team rating 8/10, Most peaceful café', budget_note: 'per person',
     est_spend_inr: { min: 400, max: 1600 }, tags: ['garden', 'cocktails', 'calm'], popularity_score: 60, peace_score: 8, quiet_hours: '8–10 AM',
     header_gradient: 'from-rose-500 to-emerald-200',
   }),
@@ -857,9 +857,9 @@ export const featuredPlaces = [
     id: 'live-art-museum', name: 'Live Art Museum', category: 'experience', collections: ['Things to do'],
     lat: 11.9325, lng: 79.8365, address: 'La Moon building, 4th floor, near Rock Beach, Puducherry', location_approx: true,
     short_desc: 'Selfie museum with lifelike silicone figures you can pose with. Tickets about ₹290. Closes about 8:30 PM. Reservations: 86080 88093.',
-    team_says: 'Team rating 9/10 · Selfie museum', budget_note: 'ticket',
+    team_says: 'Team rating 9/10, Selfie museum', budget_note: 'ticket',
     est_spend_inr: { min: 290, max: 290 }, tags: ['indoor', 'photo-spot', 'rainy-day'], popularity_score: 50, peace_score: 5, quiet_hours: 'Weekday afternoons',
-    source_label: 'Team pick · details from the team · not yet checked', header_gradient: 'from-fuchsia-600 to-amber-200',
+    source_label: 'Team pick, details from the team, not yet checked', header_gradient: 'from-fuchsia-600 to-amber-200',
   }),
   pick(64, {
     id: 'beach-sunrise-date', name: 'Beach sunrise date', category: 'experience', collections: ['Things to do'],
