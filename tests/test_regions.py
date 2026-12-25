@@ -9,8 +9,9 @@ from backend.app.main import app
 from backend.app.services import regions
 
 ROOT = Path(__file__).resolve().parents[1] / "regions"
-PLANNED = ["chennai",
-           "thanjavur", "coimbatore", "yercaud", "courtallam"]
+PLANNED = []   # every region is surveyed now (places only outside Puducherry)
+PIPELINE = ["chennai", "thanjavur", "coimbatore", "yercaud", "courtallam"]   # built by frontend/scripts/region_pipeline.py
+ALL = ["puducherry", "mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", "kodaikanal", *PIPELINE]
 client = TestClient(app)
 
 
@@ -26,14 +27,14 @@ def test_index_lists_twelve_packs_with_puducherry_default():
     idx = regions.index()
     ids = [r["id"] for r in idx["regions"]]
     assert idx["default_region"] == "puducherry"
-    assert sorted(ids) == sorted(["puducherry", "mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", "kodaikanal", *PLANNED])
+    assert sorted(ids) == sorted(ALL)
     assert len(ids) == 12
 
 
 def test_every_pack_matches_json_schema():
     jsonschema = pytest.importorskip("jsonschema")
     schema = json.loads((ROOT / "schema" / "region-pack.schema.json").read_text(encoding="utf-8"))
-    for rid in ["puducherry", "mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", "kodaikanal", *PLANNED]:
+    for rid in ALL:
         pack = json.loads((ROOT / rid / "region.json").read_text(encoding="utf-8"))
         jsonschema.validate(pack, schema)
 
@@ -51,7 +52,7 @@ def test_only_puducherry_is_live_and_planned_packs_hold_no_data():
 import pytest
 
 
-@pytest.mark.parametrize("rid", ["mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", "kodaikanal"])
+@pytest.mark.parametrize("rid", ["mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", "kodaikanal", *PIPELINE])
 def test_places_only_regions_are_live(rid):
     pack = regions.get_pack(rid)
     assert pack["status"] == "live" and pack["datasets"]["places"]["status"] == "available"
@@ -63,7 +64,7 @@ def test_places_only_regions_are_live(rid):
 
 
 def test_every_record_has_source_date_and_verification():
-    for rid in ["puducherry", "mahabalipuram", "madurai", "rameswaram", "kanyakumari", "ooty", "kodaikanal", *PLANNED]:
+    for rid in ALL:
         pack = regions.get_pack(rid)
         blocks = [pack["map"]["provenance"]] + [d["provenance"] for d in pack["datasets"].values()]
         for p in blocks:
@@ -72,8 +73,8 @@ def test_every_record_has_source_date_and_verification():
             assert p["source"] or p["verification"] == "not_known", (rid, p)
 
 
-def test_planned_map_centres_come_from_wikidata_and_sit_inside_bounds():
-    for rid in PLANNED:
+def test_map_centres_come_from_wikidata_and_sit_inside_bounds():
+    for rid in ALL[1:]:
         m = regions.get_pack(rid)["map"]
         assert "wikidata.org" in (m["provenance"]["source_url"] or "")
         (s, w), (n, e) = m["bounds"]
@@ -81,7 +82,11 @@ def test_planned_map_centres_come_from_wikidata_and_sit_inside_bounds():
 
 
 def test_validator_rejects_a_planned_pack_that_borrows_data():
-    pack = json.loads(json.dumps(regions.get_pack("chennai")))
+    pack = json.loads(json.dumps(regions.get_pack("chennai")))   # made into a planned pack with no data, then given some
+    pack["status"], pack["transport"] = "planned", None
+    for d in pack["datasets"].values():
+        d.update(status="not_known"); d["provenance"].update(verification="not_known", source=None, source_url=None, licence=None)
+    assert not [e for e in regions.validate_pack(pack) if "planned region has data" in e]
     pack["datasets"]["menus"]["provenance"]["verification"] = "unverified"
     assert "planned region has data for menus" in regions.validate_pack(pack)
 
@@ -144,8 +149,8 @@ def test_list_regions(on):
     body = r.json()
     assert body["count"] == 12 and body["default_region"] == "puducherry"
     chennai = next(i for i in body["items"] if i["id"] == "chennai")
-    assert chennai["status"] == "planned"
-    assert set(chennai["coverage"].values()) == {"not_known"}
+    assert chennai["status"] == "live" and chennai["coverage"]["places"] != "not_known"
+    assert {v for k, v in chennai["coverage"].items() if k != "places"} == {"not_known"}
 
 
 def test_get_region_and_unknown(on):
@@ -155,9 +160,10 @@ def test_get_region_and_unknown(on):
     assert client.get("/api/places/", params={"region": "../etc"}).status_code == 404
 
 
-def test_planned_region_never_falls_back_to_puducherry(on):
-    places = client.get("/api/places/", params={"region": "chennai"}).json()
-    assert places["count"] == 0 and places["items"] == [] and places["verification"] == "not_known"
+def test_other_regions_never_fall_back_to_puducherry(on):
+    for rid in ALL[1:]:   # their places are bundled with the app; the API never lends them Puducherry's database
+        places = client.get("/api/places/", params={"region": rid}).json()
+        assert places["count"] == 0 and places["items"] == [] and places["verification"] == "not_known", rid
 
     pid = _some_place_id()
     menu = client.get(f"/api/menus/{pid}", params={"region": "chennai"}).json()

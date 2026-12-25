@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "pack_version": "2026.12.21",
+  "pack_version": "2026.12.25",
   "id": "yercaud",
   "name": "Yercaud",
-  "status": "planned",
+  "status": "live",
   "kind": "city",
   "state": "Tamil Nadu",
   "district": "Salem district",
@@ -33,19 +33,19 @@
     "zoom": 14,
     "bounds": [
       [
-        11.6994,
-        78.1234
+        11.734,
+        78.16
       ],
       [
-        11.8594,
-        78.2834
+        11.869,
+        78.297
       ]
     ],
     "search_rect": {
-      "west": 78.1234,
-      "south": 11.6994,
-      "east": 78.2834,
-      "north": 11.8594
+      "west": 78.16,
+      "south": 11.734,
+      "east": 78.297,
+      "north": 11.869
     },
     "provenance": {
       "source": "Wikidata",
@@ -53,22 +53,33 @@
       "as_of": "2026-12-21",
       "verification": "unverified",
       "licence": "CC0 1.0",
-      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window around it, not an official boundary."
+      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window around the places, not an official boundary."
     }
   },
   "labels": {},
-  "transport": null,
+  "transport": {
+    "status": "not_known",
+    "provenance": {
+      "source": null,
+      "source_url": null,
+      "as_of": "2026-12-25",
+      "verification": "not_known",
+      "licence": null,
+      "note": "No ride, bus or auto prices collected for Yercaud yet: the app shows no estimates."
+    }
+  },
   "booking": null,
   "datasets": {
     "places": {
-      "status": "not_known",
+      "status": "available",
+      "location": "frontend:src/data/yercaudPlaces.js#places",
       "provenance": {
-        "source": null,
-        "source_url": null,
-        "as_of": "2026-12-21",
-        "verification": "not_known",
-        "licence": null,
-        "note": "No places collected for this region yet."
+        "source": "Wikidata and OpenStreetMap (places, positions); Wikipedia (descriptions); Wikimedia Commons (photos)",
+        "source_url": "https://www.wikidata.org/",
+        "as_of": "2026-12-25",
+        "verification": "unverified",
+        "licence": "Wikidata CC0; OpenStreetMap ODbL; Wikipedia text CC BY-SA 4.0; photos credited per file",
+        "note": "14 places from scripts/region_pipeline.py. Each place links its source. Spend, access, hours and ratings are not known."
       }
     },
     "facilities": {

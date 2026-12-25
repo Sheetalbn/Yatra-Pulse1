@@ -4,7 +4,7 @@
 import { MapPin, ArrowRight, Check } from 'lucide-react'
 import BrandMark from './BrandMark.jsx'
 import { allPacks, isLive } from '../regions/registry.js'
-import { regionCoverage } from '../regions/data.js'
+import { regionCoverage, regionData } from '../regions/data.js'
 import { setRegion, useRegion } from '../regions/current.js'
 import { chooseDestination, getHomeTown } from '../state/trip.js'
 import { bundledPlacePhoto } from '../data/placePhotos.js'
@@ -32,7 +32,8 @@ export default function DestinationPicker() {
           {packs.map((p) => {
             const live = isLive(p)
             const n = regionCoverage(p.id).places
-            const photo = COVER[p.id] ? bundledPlacePhoto(COVER[p.id]) : null
+            const coverId = COVER[p.id] || regionData(p.id).places.find((x) => x.photo?.file)?.id   // pipeline regions: their first photo
+            const photo = coverId ? bundledPlacePhoto(coverId) : null
             const isCurrent = current?.id === p.id
             return (
               <li key={p.id} className="min-w-0">

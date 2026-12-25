@@ -7,7 +7,7 @@ import { useRegion } from '../regions/current.js'
 import { regionLabel } from '../regions/registry.js'
 import { motion, useMotionValue, useMotionValueEvent, useTransform, animate } from 'motion/react'
 import {
-  Heart, X, MapPin, Flag, Navigation, BadgeCheck, Gem, Sparkles, Accessibility, Leaf, Sun, Armchair,
+  Heart, X, MapPin, Flag, Navigation, Gem, Sparkles, Accessibility, Leaf, Sun, Armchair,
   Footprints, Clock, Users, AlertTriangle, Store,
 } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
@@ -155,7 +155,7 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
             </span>
             <span className="flex flex-col items-end gap-1.5">
             {isTop && <EntranceLine place={place} glass small className="pointer-events-auto" />}
-            {place.data_status !== 'demo' && isTop && (
+            {place.data_status !== 'demo' && place.data_status !== 'verified' && isTop && (
               <SourceInfo status={place.data_status} sourceLabel={place.source_label} updatedAt={place.updated_at} glass
                 className={`pointer-events-auto inline-flex min-h-8 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ring-1 backdrop-blur-md ${
                   place.data_status === 'verified' ? 'bg-emerald-500/30 text-emerald-50 ring-emerald-300/40'
@@ -191,7 +191,7 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
             <h2 className="mt-1 flex flex-wrap items-baseline gap-x-2.5 text-[36px] leading-[1.02] text-[#fbf6ea]">
               <span>{place.name}</span>
               <span className="font-sans text-[22px] font-light text-gold-200">{mode === 'quiet' ? `${place.peace_score}/10` : spendLabel(place.est_spend_inr)}</span>
-              {place.data_status === 'verified' && <BadgeCheck size={22} className="self-center text-sky-400" aria-label="Verified" />}
+              
             </h2>
             {isTop && <AddressLine place={place} glass className="mt-1.5" />}
             {isTop && <PlaceNotes place={place} glass className="mt-1.5" />}

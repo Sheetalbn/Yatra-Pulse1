@@ -62,7 +62,7 @@ export default function PlaceList({ feed, loading, mode, setMode, categories, to
                   <p className="text-sm text-slate-600">{p.stay_type || p.collections?.[0] || CATEGORY_LABEL[p.category] || 'Place'} · {placeSpend(p)}</p>
                   <EntranceLine place={p} className="mt-1" />
                 </div>
-                <DataBadge status={p.data_status} updatedAt={p.updated_at} sourceLabel={p.source_label} />
+                <DataBadge status={p.data_status} updatedAt={p.updated_at} sourceLabel={p.source_label} hideVerified />
               </div>
               {p.short_desc && <p className="mt-1 text-sm text-slate-700">{p.short_desc}</p>}
               <PlaceNotes place={p} className="mt-1" />

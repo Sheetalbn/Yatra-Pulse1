@@ -1,0 +1,12 @@
+{
+ "drop": [
+  "yc-sankagiri-fort",
+  "yc-government-museum-salem",
+  "yc-kurumbapatti-zoological-park",
+  "yc-csi-immanuel-church",
+  "yc-elcot-it-park-salem",
+  "yc-kodandaramaswamy-temple-ayodhyapatinam"
+ ],
+ "reject_photo": [],
+ "why": "Reviewed by eye on 25 Dec 2026: drop = not a place to visit, a duplicate, outside the region or a wrong Wikidata position; reject_photo = signboard instead of the place."
+}

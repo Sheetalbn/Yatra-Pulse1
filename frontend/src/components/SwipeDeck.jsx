@@ -420,7 +420,7 @@ export function PlaceDetails({ place, compact = false }) {
       <div>
         <div className="flex items-start justify-between gap-2">
           <h3 className={`${compact ? 'text-lg' : 'text-xl'} font-bold text-slate-900`}>{place.name}</h3>
-          <DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} />
+          <DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} hideVerified />
         </div>
         <p className="mt-1 text-sm text-slate-600">{place.short_desc}</p>
         <PlaceNotes place={place} className="mt-1.5" />

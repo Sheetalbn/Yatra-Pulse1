@@ -194,7 +194,7 @@ const SwipeCard = forwardRef(function SwipeCard(
           {isTop && (
             <span className="absolute right-3 top-6 z-[2] flex flex-col items-end gap-1.5">
               <EntranceLine place={place} small className="shadow-sm" />
-              {place.data_status !== 'demo' && <DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} compact />}
+              {place.data_status !== 'demo' && <DataBadge status={place.data_status} updatedAt={place.updated_at} sourceLabel={place.source_label} compact hideVerified />}
             </span>
           )}
 

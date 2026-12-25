@@ -125,7 +125,7 @@ function TripView() {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-bold text-slate-900">{p.name}</h3>
-                  <DataBadge status={p.data_status} compact />
+                  <DataBadge status={p.data_status} compact hideVerified />
                 </div>
                 <p className="text-sm text-slate-600">{p.stay_type || p.collections?.[0] || CATEGORY_LABEL[p.category]} · {placeSpend(p)} · {formatWalk(walkDistance(userLocation, p), profile)} from you</p>
                 {p.community_closed && <p className="mt-1 text-sm font-semibold text-rose-700">⚠ Reported closed by the community</p>}

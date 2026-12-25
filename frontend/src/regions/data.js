@@ -10,6 +10,12 @@ import { places as rameswaramPlaces } from '../data/rameswaramPlaces.js'
 import { places as kanyakumariPlaces } from '../data/kanyakumariPlaces.js'
 import { places as ootyPlaces } from '../data/ootyPlaces.js'
 import { places as kodaikanalPlaces } from '../data/kodaikanalPlaces.js'
+import { GENERATED } from './generated.js'
+// Places that passed scripts/verify_places.py (second-source position, text and photo checks), with what was checked.
+import VERIFIED from '../data/verification.json' with { type: 'json' }
+
+const checked = (list) => list.map((p) => (VERIFIED[p.id] && p.data_status === 'unverified'
+  ? { ...p, data_status: 'verified', updated_at: VERIFIED[p.id].checked, verification: VERIFIED[p.id] } : p))
 import { currentRegionId } from './current.js'
 
 const EMPTY = Object.freeze({
@@ -33,33 +39,35 @@ const BUNDLED = {
   // Places only (team spreadsheet, 24 Dec 2026). Facilities, menus, prices and buses are not surveyed yet.
   mahabalipuram: {
     ...EMPTY,
-    places: mahabalipuramPlaces,
+    places: checked(mahabalipuramPlaces),
   },
   // Places only (Wikidata + Wikipedia + Commons, 25 Dec 2026). Facilities, menus, prices and buses are not surveyed yet.
   madurai: {
     ...EMPTY,
-    places: maduraiPlaces,
+    places: checked(maduraiPlaces),
   },
   // Places only (Wikidata, OpenStreetMap, Wikipedia, Commons; 25 Dec 2026). Facilities, menus, prices and buses are not surveyed yet.
   rameswaram: {
     ...EMPTY,
-    places: rameswaramPlaces,
+    places: checked(rameswaramPlaces),
   },
   // Places only (Wikidata, OpenStreetMap, Wikipedia, Commons; 25 Dec 2026). Facilities, menus, prices and buses are not surveyed yet.
   kanyakumari: {
     ...EMPTY,
-    places: kanyakumariPlaces,
+    places: checked(kanyakumariPlaces),
   },
   // Places only (Wikidata, OpenStreetMap, Wikipedia, Commons; 25 Dec 2026). Facilities, menus, prices and buses are not surveyed yet.
   ooty: {
     ...EMPTY,
-    places: ootyPlaces,
+    places: checked(ootyPlaces),
   },
   // Places only (team research sheet + Wikidata / OpenStreetMap / Commons; 25 Dec 2026). Facilities, menus, prices and buses are not surveyed yet.
   kodaikanal: {
     ...EMPTY,
-    places: kodaikanalPlaces,
+    places: checked(kodaikanalPlaces),
   },
+  // Regions built by scripts/region_pipeline.py (Wikidata + Wikipedia + OpenStreetMap + Commons). Places only.
+  ...Object.fromEntries(Object.entries(GENERATED).map(([id, places]) => [id, { ...EMPTY, places: checked(places) }])),
 }
 
 /** The current (or given) region's bundled data; empty lists for a region without data. */

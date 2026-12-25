@@ -69,39 +69,21 @@ async def run():
                     await expect(root.get_by_role("button", name=f"Explore {n}")).to_be_visible()
                 await expect(root.get_by_text("You're exploring Puducherry")).to_be_visible()
                 await expect(root.get_by_text("18 of 75 places")).to_be_visible()
-                assert await root.get_by_text("Not surveyed").count() >= 10
-                await expect(root.get_by_text("53 places", exact=True)).to_be_visible()  # Mahabalipuram (live)
-                await expect(root.get_by_text("27 places", exact=True)).to_be_visible()  # Madurai (live)
-                await expect(root.get_by_text("17 places", exact=True)).to_be_visible()  # Rameswaram (live)
-                await expect(root.get_by_text("21 places", exact=True)).to_be_visible()  # Kanyakumari (live)
-                await expect(root.get_by_text("31 places", exact=True)).to_be_visible()  # Ooty (live)
-                await expect(root.get_by_text("24 places", exact=True)).to_be_visible()  # Kodaikanal (live)
+                assert await root.get_by_text("Not surveyed").count() == 1   # only the page's own explanation: every place is surveyed now
+                # Mahabalipuram 53, Madurai 27, Rameswaram 17, Kanyakumari 21 and Coimbatore 21, Ooty 31, Kodaikanal 24,
+                # Chennai 29, Thanjavur 17, Yercaud 8, Courtallam 11
+                for n, times in {53: 1, 27: 1, 17: 2, 21: 1, 36: 1, 31: 1, 24: 1, 29: 1, 14: 1, 11: 1}.items():
+                    assert await root.get_by_text(f"{n} places", exact=True).count() == times, n
                 assert await root.get_by_text(re.compile("coming soon|· pack ", re.I)).count() == 0, "coming soon / map pack line still shown"
             await step("Explore lists 12 regions, Puducherry live with its counts", explore())
 
             async def pick():
                 api.clear()
                 await page.get_by_role("button", name="Explore Chennai").click()
-                cs = page.get_by_test_id("region-coming-soon")
-                await expect(cs).to_be_visible()
-                await expect(cs.get_by_role("heading", name="Chennai: not surveyed yet")).to_be_visible()
-                await expect(cs.get_by_text("Not known")).to_be_visible()
+                await expect(page.get_by_role("heading", name="Discover Chennai")).to_be_visible()
+                assert await page.get_by_test_id("region-coming-soon").count() == 0
                 await expect(page.get_by_role("heading", name="Discover Puducherry")).to_have_count(0)
-            await step("Chennai on Discover: not surveyed yet, no Puducherry cards", pick())
-
-            async def plan_price():
-                for tab in ("plan", "price"):
-                    await page.goto(A.url + f"/#{tab}"); await page.wait_for_timeout(700)
-                    await expect(page.get_by_test_id("region-coming-soon")).to_be_visible()
-            await step("Chennai on Plan and Price: not surveyed yet", plan_price())
-
-            async def map_overlay():
-                await page.goto(A.url + "/#access"); await page.wait_for_timeout(1200)
-                ov = page.get_by_test_id("region-not-surveyed")
-                await expect(ov).to_be_visible()
-                await expect(ov).to_contain_text("0 places surveyed")
-                await expect(page.get_by_text("Facilities (0)")).to_be_visible()
-            await step("Chennai map: not surveyed, zero facilities", map_overlay())
+            await step("Chennai on Discover: its own places, no Puducherry cards", pick())
 
             async def no_calls():
                 bad = [u for u in api if any(s in u for s in DATA_PATHS)]
@@ -111,25 +93,24 @@ async def run():
             async def persists():
                 await page.reload(); await page.wait_for_timeout(1200)
                 await page.goto(A.url + "/#discover"); await page.wait_for_timeout(800)
-                await expect(page.get_by_test_id("region-coming-soon")).to_be_visible()
+                await expect(page.get_by_role("heading", name="Discover Chennai")).to_be_visible()
             await step("choice survives a reload", persists())
 
             async def back():
-                await page.get_by_role("button", name="Back to Puducherry").click()
+                await page.get_by_role("button", name="Explore regions").first.click()
+                await page.get_by_role("button", name="Explore Puducherry").click()
                 await expect(page.get_by_role("heading", name="Discover Puducherry")).to_be_visible()
-                await page.goto(A.url + "/#access"); await page.wait_for_timeout(1000)
-                assert await page.get_by_test_id("region-not-surveyed").count() == 0
-            await step("Back to Puducherry restores the city", back())
+            await step("switching back to Puducherry restores the city", back())
 
             async def phone():
                 await page.set_viewport_size({"width": 360, "height": 740})
                 for tab in ("explore",):
                     await page.goto(A.url + f"/#{tab}"); await page.wait_for_timeout(800)
                     assert not await page.evaluate("document.documentElement.scrollWidth > innerWidth")
-                await page.get_by_role("button", name="Explore Thanjavur").click()
-                await expect(page.get_by_test_id("region-coming-soon")).to_be_visible()
+                await page.get_by_role("button", name="Explore Courtallam").click()
+                await expect(page.get_by_text(re.compile("Thirukutralam|Kasi Viswanathar|Aintharuvi")).first).to_be_visible()
+                assert await page.get_by_test_id("region-coming-soon").count() == 0
                 assert not await page.evaluate("document.documentElement.scrollWidth > innerWidth")
-                await page.get_by_role("button", name="Back to Puducherry").click()
             await step("phone 360 px: no sideways scroll", phone())
 
         async def clean():

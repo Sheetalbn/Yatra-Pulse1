@@ -573,7 +573,7 @@ function PlaceCard({ p, profile, saved, onSave, onClose, onRoute, onReport }) {
   const { userLocation } = useApp()
   const fit = placeMeetsProfile(p, profile)
   return (
-    <CardShell title={p.name} onClose={onClose} badge={<div className="mt-1 flex flex-wrap gap-1.5"><DataBadge status={p.data_status} updatedAt={p.updated_at} sourceLabel={p.source_label} />{isStore(p) && <Tag cls="bg-gold-100 text-gold-700">Store / eatery</Tag>}</div>}>
+    <CardShell title={p.name} onClose={onClose} badge={<div className="mt-1 flex flex-wrap gap-1.5"><DataBadge status={p.data_status} updatedAt={p.updated_at} sourceLabel={p.source_label} hideVerified />{isStore(p) && <Tag cls="bg-gold-100 text-gold-700">Store / eatery</Tag>}</div>}>
       <AddressLine place={p} className="mt-1.5" />
       {p.location_approx && <p className="mt-1 text-xs font-semibold text-amber-900">Map pin is approximate. Confirm the address with the host.</p>}
       <p className="mt-2 text-sm text-slate-600">{p.short_desc}</p>

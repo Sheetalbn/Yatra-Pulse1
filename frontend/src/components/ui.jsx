@@ -85,8 +85,9 @@ export function SourceInfo({ status = 'unverified', sourceLabel, updatedAt, clas
   )
 }
 
-export function DataBadge({ status = 'demo', updatedAt, sourceLabel, compact = false }) {
+export function DataBadge({ status = 'demo', updatedAt, sourceLabel, compact = false, hideVerified = false }) {
   if (status === 'demo') return null // no "Demo" labels in the UI (sources still say "estimate")
+  if (hideVerified && status === 'verified') return null // places: a checked place carries no badge (team choice, 25 Dec 2026)
   const s = STATUS[status] || STATUS.unverified
   return (
     <SourceInfo status={status} sourceLabel={sourceLabel} updatedAt={updatedAt}>

@@ -1,0 +1,335 @@
+{
+ "about": "The team's research sheet yercaud_tourist_spots_research.xlsx (25 Dec 2026). match: sheet row -> place already in the list (Pakoda Point is the same spot as Pagoda Point). new: added, with a position from OpenStreetMap and a Commons photo picked by eye. not_added: left out, with the reason. photos: Commons photos (geotagged at the spot) picked by eye for places already here that had none.",
+ "rows": [
+  {
+   "category": "Popular",
+   "place": "Yercaud Lake / Big Lake (Emerald Lake)",
+   "location": "Central Yercaud",
+   "why": "Natural hill lake and the town’s main attraction, with boating and a lakeside promenade.",
+   "best_for": "Boating, cycling/walking nearby, families",
+   "notes": "Often busy on weekends and holidays. Confirm current boat-house hours and rates locally.",
+   "source": "https://salem.nic.in/tourist-place/images-of-yercaudlake/"
+  },
+  {
+   "category": "Popular",
+   "place": "Anna Park",
+   "location": "Beside Yercaud Lake",
+   "why": "Landscaped garden known for seasonal flower displays and its Japanese garden section.",
+   "best_for": "Gardens, families, flower photography",
+   "notes": "May flower-show period can be crowded; confirm current entry details.",
+   "source": "https://salem.nic.in/tourist-place/images-of-yercaudlake/"
+  },
+  {
+   "category": "Popular",
+   "place": "Government Botanical Garden / Orchidarium",
+   "location": "Yercaud town",
+   "why": "Botanical Survey of India garden with a range of plants and an unusual Bell Rock feature.",
+   "best_for": "Plants, gardens, photography, learning",
+   "notes": "Check current opening hours and access before visiting.",
+   "source": "https://salem.nic.in/yercaud-tourist-places-salem/"
+  },
+  {
+   "category": "Popular",
+   "place": "Lady’s Seat",
+   "location": "South side of Yercaud, Ladies Seat Road",
+   "why": "Cliffside viewpoint overlooking Salem plains and the winding ghat road.",
+   "best_for": "Panoramic views, sunset, photography",
+   "notes": "Views depend on weather; stay behind barriers and supervise children.",
+   "source": "https://salem.nic.in/yercaud-tourist-places-salem/"
+  },
+  {
+   "category": "Popular",
+   "place": "Pagoda Point / Pyramid Point",
+   "location": "Eastern side of Yercaud, about 5 km from town",
+   "why": "Distinctive pagoda-shaped stone structures and views towards Attur and Ayothiapattinam.",
+   "best_for": "Valley views, sunrise/sunset, photography",
+   "notes": "Can be misty; avoid standing near unprotected edges.",
+   "source": "https://salem.nic.in/yercaud-tourist-places-salem/"
+  },
+  {
+   "category": "Popular",
+   "place": "Kiliyur Falls",
+   "location": "About 3 km from Yercaud Lake",
+   "why": "Waterfall fed by surplus water from the lake and surrounding Shevaroy hills; strongest after monsoon.",
+   "best_for": "Waterfall, nature, short trek",
+   "notes": "Seasonal flow. The descent involves steps/uneven terrain; avoid slippery rocks and check flow locally.",
+   "source": "https://salem.nic.in/yercaud-tourist-places-salem/"
+  },
+  {
+   "category": "Popular",
+   "place": "Shevaroyan / Servarayan Temple",
+   "location": "Shevaroy Hills, near the high point of Yercaud",
+   "why": "Cave temple dedicated to Lord Servarayan; important local religious and cultural site.",
+   "best_for": "Culture, temple visit, hill views",
+   "notes": "Respect worship practices and check festival-day crowding and access.",
+   "source": "https://salem.nic.in/yercaud-tourist-places-salem/"
+  },
+  {
+   "category": "Popular",
+   "place": "Gent’s Seat & Children’s Seat",
+   "location": "Near Lady’s Seat, south side of Yercaud",
+   "why": "Nearby natural rock viewpoints forming a cluster with Lady’s Seat.",
+   "best_for": "Short stops, views, photography",
+   "notes": "The viewpoints are close together; take care near steep drops.",
+   "source": "https://salem.nic.in/yercaud-tourist-places-salem/"
+  },
+  {
+   "category": "Popular",
+   "place": "32-km Loop Road",
+   "location": "Scenic circuit around Yercaud and nearby villages",
+   "why": "A winding drive through coffee estates, forested slopes, villages and viewpoints.",
+   "best_for": "Scenic drive, motorbike/car trip, photography",
+   "notes": "Allow time for slow roads and stops; avoid night driving in poor visibility. Route description is supported by tourism listings.",
+   "source": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/06/17805765351722.pdf"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Manjakuttai Sunrise View Point",
+   "location": "Manjakuttai area, on the Loop Road side",
+   "why": "Quieter sunrise lookout over valleys and forested hills.",
+   "best_for": "Sunrise, photography, peaceful views",
+   "notes": "Early-morning mist can obscure views; check road and weather conditions.",
+   "source": "https://salem.nic.in/yercaud-tourist-places-salem/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Karadiyur View Point",
+   "location": "Karadiyoor, Nagloor–Kolakoor Road",
+   "why": "Less-commercialised viewpoint with broad valley panoramas.",
+   "best_for": "Quiet viewpoints, photography",
+   "notes": "Access road may be narrow; use safe parking and keep away from edges.",
+   "source": "https://salem.nic.in/yercaud-tourist-places-salem/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Pakoda Point",
+   "location": "Eastern Yercaud hills",
+   "why": "Viewpoint named for its pagoda-like stone formations, with views across the plains.",
+   "best_for": "Views, short stop, photography",
+   "notes": "Sometimes used as another name for/near Pagoda Point in travel listings; confirm exact map pin before navigating.",
+   "source": "https://salem.nic.in/yercaud-tourist-places-salem/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Tipperary View Point",
+   "location": "Southern Yercaud",
+   "why": "Viewpoint known for views across the rocky landscape and Salem plains.",
+   "best_for": "Photography, quiet scenic stop",
+   "notes": "Confirm current road access and safe stopping points before visiting.",
+   "source": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/06/17805765351722.pdf"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Arthur Seat",
+   "location": "Yercaud town viewpoint area",
+   "why": "A named viewpoint included in district tourism references; can be added to a relaxed viewpoint circuit.",
+   "best_for": "Short scenic stop, photography",
+   "notes": "On-ground signage and public access may vary; verify locally before making a special trip.",
+   "source": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/06/17805765351722.pdf"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Bear’s Cave",
+   "location": "Near Norton Bungalow area, Yercaud",
+   "why": "A locally known cave feature associated with Yercaud folklore.",
+   "best_for": "Local history, brief stop",
+   "notes": "Do not enter caves or restricted/private areas; confirm whether the site is accessible to visitors.",
+   "source": "https://salem.nic.in/tourist-place/images-of-yercaudlake/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Kottachedu Teak Forest",
+   "location": "Kottachedu area, Yercaud region",
+   "why": "Forest landscape mentioned in district tourism references, away from the central lake circuit.",
+   "best_for": "Nature, forest scenery, birdwatching",
+   "notes": "Forest access may be regulated; do not enter without permission or wander off marked roads.",
+   "source": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2026/06/17805765351722.pdf"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Nallur Falls",
+   "location": "Nallur area, Yercaud region",
+   "why": "A lesser-known waterfall named in Tamil Nadu tourism event information for Yercaud.",
+   "best_for": "Waterfall, nature, photography",
+   "notes": "Confirm exact access, current water flow and local safety advice before travelling; facilities may be limited.",
+   "source": "https://www.utsav.gov.in/view-event/yercaud-summer-festival-1"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Seritourism Centre / Government Silk Farm",
+   "location": "Between Rose Garden and Lady’s Seat area",
+   "why": "Department of Sericulture visitor centre explaining mulberry cultivation, silkworm rearing, cocoon sorting, reeling and weaving.",
+   "best_for": "Educational visit, families, local industry",
+   "notes": "Check visitor hours and whether demonstrations are running before visiting.",
+   "source": "https://tnsericulture.tn.gov.in/seritourism.html"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Silk Farm & Rose Garden",
+   "location": "About 2 km from Yercaud town (approx.)",
+   "why": "Experience linked to mulberry cultivation, silkworm rearing and rose-growing; nursery plants may be available.",
+   "best_for": "Gardens, learning, photography",
+   "notes": "Some descriptions combine the silk farm and rose garden; verify which sections are open on the day.",
+   "source": "https://salem.nic.in/yercaud-tourist-places-salem/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Sri Raja Rajeswari Temple",
+   "location": "About 4 km from Yercaud town, on the way to Servarayan Temple",
+   "why": "Temple stop on the route towards the Shevaroy hills.",
+   "best_for": "Culture, temple visit",
+   "notes": "Observe temple etiquette and verify current darshan timings locally.",
+   "source": "https://salem.nic.in/yercaud-tourist-places-salem/"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Horticulture Research Station",
+   "location": "Along the Loop Road, near Yercaud Lake",
+   "why": "Agricultural research site associated with fruit varieties and improved cultivation techniques.",
+   "best_for": "Agriculture, plants, educational interest",
+   "notes": "Not necessarily a regular tourist attraction; access may require prior permission.",
+   "source": "https://cdn.s3waas.gov.in/s3c81e728d9d4c2f636f067f89cc14862c/uploads/2021/03/2021031774.pdf"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "Peeku Park",
+   "location": "Near Pagoda View Point, Yercaud",
+   "why": "Small bird-and-animal park that offers a family-oriented alternative to viewpoints and gardens.",
+   "best_for": "Families, children, bird/animal viewing",
+   "notes": "Privately operated attraction; confirm current opening, animal-welfare practices and ticket details before visiting.",
+   "source": "https://www.google.com/maps/search/?api=1&query=Peeku+Park+Yercaud"
+  },
+  {
+   "category": "Underrated / quieter",
+   "place": "SkyPark Yercaud",
+   "location": "Firs Estate, Pagoda Point Road",
+   "why": "Adventure and entertainment park with activity options for visitors looking for something beyond nature sightseeing.",
+   "best_for": "Adventure activities, families, groups",
+   "notes": "Check activity availability, age/height limits, safety arrangements and current prices directly before booking.",
+   "source": "https://www.google.com/maps/search/?api=1&query=SkyPark+Yercaud"
+  }
+ ],
+ "match": {
+  "Lady’s Seat": "Lady's Seat",
+  "Pagoda Point / Pyramid Point": "Pagoda Point",
+  "Pakoda Point": "Pagoda Point",
+  "Kiliyur Falls": "Kiliyur Falls",
+  "Manjakuttai Sunrise View Point": "Manjakuttai Sunrise View Point"
+ },
+ "new": {
+  "Yercaud Lake / Big Lake (Emerald Lake)": {
+   "name": "Yercaud Lake",
+   "lat": 11.78331,
+   "lng": 78.20926,
+   "loc_src": "https://www.openstreetmap.org/relation/3458277",
+   "cat": "nature",
+   "file": "Boat House at Yercaud Lake.jpg"
+  },
+  "Anna Park": {
+   "name": "Anna Park",
+   "lat": 11.78467,
+   "lng": 78.21152,
+   "loc_src": "https://www.openstreetmap.org/way/381681331",
+   "cat": "nature",
+   "file": "Yercaud 48Th Flowershow-8-yercaud-salem-India.jpg"
+  },
+  "Shevaroyan / Servarayan Temple": {
+   "name": "Servarayan Temple",
+   "lat": 11.81498,
+   "lng": 78.21801,
+   "loc_src": "https://www.openstreetmap.org/node/354952646",
+   "cat": "spiritual",
+   "file": "Shervaroyan temple-20-yercaud-salem-India.jpg"
+  },
+  "Karadiyur View Point": {
+   "name": "Karadiyur View Point",
+   "lat": 11.83884,
+   "lng": 78.18985,
+   "loc_src": "https://www.openstreetmap.org/node/4229410394",
+   "cat": "nature",
+   "file": "Karadiyur view point-8-karadiyur-yercaud-salem-India.jpg"
+  },
+  "Seritourism Centre / Government Silk Farm": {
+   "name": "Seritourism Centre & Silk Farm",
+   "lat": 11.77324,
+   "lng": 78.20041,
+   "loc_src": "https://www.openstreetmap.org/way/1328608908",
+   "cat": "experience",
+   "file": "Silk farm-10-yercaud-salem-India.jpg"
+  },
+  "Silk Farm & Rose Garden": {
+   "name": "Rose Garden, Yercaud",
+   "lat": 11.7738,
+   "lng": 78.20203,
+   "loc_src": "https://www.openstreetmap.org/way/1328608907",
+   "cat": "nature",
+   "file": "Rose garden-19-yercaud-salem-India.jpg"
+  }
+ },
+ "files": {
+  "Boat House at Yercaud Lake.jpg": {
+   "licence": "Public domain",
+   "artist": "Mandayamr",
+   "page": "https://commons.wikimedia.org/wiki/File:Boat_House_at_Yercaud_Lake.jpg"
+  },
+  "Yercaud 48Th Flowershow-8-yercaud-salem-India.jpg": {
+   "licence": "CC BY 4.0",
+   "artist": "Yercaud-elango",
+   "page": "https://commons.wikimedia.org/wiki/File:Yercaud_48Th_Flowershow-8-yercaud-salem-India.jpg"
+  },
+  "Shervaroyan temple-20-yercaud-salem-India.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Yercaud-elango",
+   "page": "https://commons.wikimedia.org/wiki/File:Shervaroyan_temple-20-yercaud-salem-India.jpg"
+  },
+  "Karadiyur view point-8-karadiyur-yercaud-salem-India.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Yercaud-elango",
+   "page": "https://commons.wikimedia.org/wiki/File:Karadiyur_view_point-8-karadiyur-yercaud-salem-India.jpg"
+  },
+  "Silk farm-10-yercaud-salem-India.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Yercaud-elango",
+   "page": "https://commons.wikimedia.org/wiki/File:Silk_farm-10-yercaud-salem-India.jpg"
+  },
+  "Rose garden-19-yercaud-salem-India.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Yercaud-elango",
+   "page": "https://commons.wikimedia.org/wiki/File:Rose_garden-19-yercaud-salem-India.jpg"
+  },
+  "Telescope tower-2-ladys seat-yercaud-salem-India.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Yercaud-elango",
+   "page": "https://commons.wikimedia.org/wiki/File:Telescope_tower-2-ladys_seat-yercaud-salem-India.jpg"
+  },
+  "Pagoda shaped temple-8-yercaud-salem-India.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Yercaud-elango",
+   "page": "https://commons.wikimedia.org/wiki/File:Pagoda_shaped_temple-8-yercaud-salem-India.jpg"
+  },
+  "Manjakkudai view point-3-yercaud-salem-India.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Yercaud-elango",
+   "page": "https://commons.wikimedia.org/wiki/File:Manjakkudai_view_point-3-yercaud-salem-India.jpg"
+  }
+ },
+ "not_added": {
+  "Government Botanical Garden / Orchidarium": "no map position in OpenStreetMap or Wikidata",
+  "Gent’s Seat & Children’s Seat": "no map position",
+  "32-km Loop Road": "a 32 km road circuit, not one spot",
+  "Tipperary View Point": "no map position",
+  "Arthur Seat": "no map position; the sheet says public access may vary",
+  "Bear’s Cave": "no map position (an unnamed OSM cave near the Servarayan Temple is not near Norton Bungalow)",
+  "Kottachedu Teak Forest": "no map position; forest access regulated",
+  "Nallur Falls": "no map position",
+  "Sri Raja Rajeswari Temple": "no map position",
+  "Horticulture Research Station": "no map position; not a regular visitor site",
+  "Peeku Park": "no map position; the sheet's only source is a Google Maps search",
+  "SkyPark Yercaud": "no map position; the sheet's only source is a Google Maps search"
+ },
+ "photos": {
+  "Lady's Seat": "Telescope tower-2-ladys seat-yercaud-salem-India.jpg",
+  "Pagoda Point": "Pagoda shaped temple-8-yercaud-salem-India.jpg",
+  "Manjakuttai Sunrise View Point": "Manjakkudai view point-3-yercaud-salem-India.jpg"
+ }
+}

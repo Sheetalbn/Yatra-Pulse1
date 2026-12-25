@@ -139,6 +139,12 @@ def is_planned(region_id: str) -> bool:
     return bool(pack) and pack["status"] != "live"
 
 
+def has_db_data(region_id: str) -> bool:
+    """Only Puducherry's places, menus and prices live in this backend's database. Every other region's places are
+    bundled with the app (its pack says where), so the API answers "nothing here" for it and never lends it Puducherry's."""
+    return region_id == DEFAULT_REGION
+
+
 def not_known_benchmark(item: str, region_id: str) -> dict:
     """Same keys as a Puducherry benchmark, with nothing filled in: no data, so no range."""
     return {

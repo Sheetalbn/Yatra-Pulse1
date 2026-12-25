@@ -28,3 +28,6 @@ dist-ssr
 .env.local
 test-results
 dist-test-*
+
+# region pipeline downloads (re-creatable)
+scripts/cache/

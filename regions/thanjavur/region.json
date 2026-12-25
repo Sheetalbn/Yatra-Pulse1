@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "pack_version": "2026.12.21",
+  "pack_version": "2026.12.25",
   "id": "thanjavur",
   "name": "Thanjavur",
-  "status": "planned",
+  "status": "live",
   "kind": "city",
   "state": "Tamil Nadu",
   "district": "Thanjavur district",
@@ -33,19 +33,19 @@
     "zoom": 13,
     "bounds": [
       [
-        10.687,
-        79.0378
+        10.753,
+        78.996
       ],
       [
-        10.887,
-        79.2378
+        10.952,
+        79.229
       ]
     ],
     "search_rect": {
-      "west": 79.0378,
-      "south": 10.687,
-      "east": 79.2378,
-      "north": 10.887
+      "west": 78.996,
+      "south": 10.753,
+      "east": 79.229,
+      "north": 10.952
     },
     "provenance": {
       "source": "Wikidata",
@@ -53,22 +53,33 @@
       "as_of": "2026-12-21",
       "verification": "unverified",
       "licence": "CC0 1.0",
-      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window around it, not an official boundary."
+      "note": "Centre is Wikidata's coordinate (P625). The map area is a viewing window around the places, not an official boundary."
     }
   },
   "labels": {},
-  "transport": null,
+  "transport": {
+    "status": "not_known",
+    "provenance": {
+      "source": null,
+      "source_url": null,
+      "as_of": "2026-12-25",
+      "verification": "not_known",
+      "licence": null,
+      "note": "No ride, bus or auto prices collected for Thanjavur yet: the app shows no estimates."
+    }
+  },
   "booking": null,
   "datasets": {
     "places": {
-      "status": "not_known",
+      "status": "available",
+      "location": "frontend:src/data/thanjavurPlaces.js#places",
       "provenance": {
-        "source": null,
-        "source_url": null,
-        "as_of": "2026-12-21",
-        "verification": "not_known",
-        "licence": null,
-        "note": "No places collected for this region yet."
+        "source": "Wikidata and OpenStreetMap (places, positions); Wikipedia (descriptions); Wikimedia Commons (photos)",
+        "source_url": "https://www.wikidata.org/",
+        "as_of": "2026-12-25",
+        "verification": "unverified",
+        "licence": "Wikidata CC0; OpenStreetMap ODbL; Wikipedia text CC BY-SA 4.0; photos credited per file",
+        "note": "17 places from scripts/region_pipeline.py. Each place links its source. Spend, access, hours and ratings are not known."
       }
     },
     "facilities": {

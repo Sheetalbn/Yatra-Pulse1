@@ -14,8 +14,8 @@
     {
       "id": "chennai",
       "name": "Chennai",
-      "status": "planned",
-      "pack_version": "2026.12.21",
+      "status": "live",
+      "pack_version": "2026.12.25",
       "district": "Chennai district",
       "state": "Tamil Nadu"
     },
@@ -70,32 +70,32 @@
     {
       "id": "thanjavur",
       "name": "Thanjavur",
-      "status": "planned",
-      "pack_version": "2026.12.21",
+      "status": "live",
+      "pack_version": "2026.12.25",
       "district": "Thanjavur district",
       "state": "Tamil Nadu"
     },
     {
       "id": "coimbatore",
       "name": "Coimbatore",
-      "status": "planned",
-      "pack_version": "2026.12.21",
+      "status": "live",
+      "pack_version": "2026.12.25",
       "district": "Coimbatore district",
       "state": "Tamil Nadu"
     },
     {
       "id": "yercaud",
       "name": "Yercaud",
-      "status": "planned",
-      "pack_version": "2026.12.21",
+      "status": "live",
+      "pack_version": "2026.12.25",
       "district": "Salem district",
       "state": "Tamil Nadu"
     },
     {
       "id": "courtallam",
       "name": "Courtallam",
-      "status": "planned",
-      "pack_version": "2026.12.21",
+      "status": "live",
+      "pack_version": "2026.12.25",
       "district": "Tenkasi taluk",
       "state": "Tamil Nadu"
     }

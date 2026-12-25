@@ -7,6 +7,9 @@ import { places as rmPlaces } from '../data/rameswaramPlaces.js'
 import { places as kkPlaces } from '../data/kanyakumariPlaces.js'
 import { places as otPlaces } from '../data/ootyPlaces.js'
 import { places as kdPlaces } from '../data/kodaikanalPlaces.js'
+import { GENERATED } from '../regions/generated.js'
+import VERIFIED from '../data/verification.json' with { type: 'json' }
+import { allRegionPlaces } from '../regions/data.js'
 import { evaluateFairPrice, explainBill } from './priceRules.js'
 import { rankFacilities, recommendedAlternative, comfortScore } from './mobilityRules.js'
 import { buildFeed, tipsFor } from './feedRules.js'
@@ -236,7 +239,7 @@ export function runSelfTest() {
   const packs = allPacks()
   const bad = packs.map((p) => [p.id, validatePack(p)]).filter(([, e]) => e.length)
   check('Region packs: all 12 listed and every pack passes the schema rules', packs.length === 12 && REGION_INDEX.regions.length === 12 && !bad.length, JSON.stringify(bad).slice(0, 200))
-  check('Region packs: Puducherry is the default; live regions are Puducherry, Mahabalipuram, Madurai, Rameswaram, Kanyakumari, Ooty and Kodaikanal', DEFAULT_REGION_ID === 'puducherry' && packs.filter((p) => p.status === 'live').map((p) => p.id).join() === 'puducherry,mahabalipuram,madurai,rameswaram,kanyakumari,ooty,kodaikanal')
+  check('Region packs: Puducherry is the default and first; every live region has bundled places, every planned one has none', DEFAULT_REGION_ID === 'puducherry' && packs[0].id === 'puducherry' && packs.filter((p) => p.status === 'live').map((p) => p.id).join() === packs.filter((p) => regionData(p.id).places.length).map((p) => p.id).join() && ['puducherry', 'mahabalipuram', 'madurai', 'rameswaram', 'kanyakumari', 'ooty', 'kodaikanal'].every((id) => getPack(id).status === 'live'))
   check('Region packs: planned regions hold no data at all (every dataset Not known)', packs.filter((p) => p.status === 'planned').every((p) => Object.values(p.datasets).every((d) => d.status === 'not_known' && d.provenance.verification === 'not_known') && !p.transport && !p.booking))
   check('Region packs: every planned map centre is sourced (Wikidata, CC0) and inside its bounds', packs.filter((p) => p.status === 'planned').every((p) => /wikidata\.org\/wiki\/Q\d+/.test(p.map.provenance.source_url) && p.map.provenance.licence === 'CC0 1.0' && !validatePack(p).length))
   const pud = getPack('puducherry')
@@ -263,8 +266,8 @@ export function runSelfTest() {
     && JSON.stringify(pud.booking.trips.flatMap((t) => t.links.map((l) => l.url))) === JSON.stringify(OLD_LINKS))
   check('Golden: Puducherry wording unchanged', regionLabel(pud, 'discover_title') === 'Discover Puducherry' && regionLabel(pud, 'clock_place') === 'Puducherry' && regionLabel(pud, 'ask_scope') === 'Anywhere in Puducherry'
     && regionLabel(pud, 'sample_bill') === 'Or try a sample Puducherry bill' && regionLabel(pud, 'pilot_note') === 'Pilot city: Puducherry' && regionLabel(pud, 'start_place') === 'Promenade')
-  check('Region data: Puducherry uses its original datasets; Chennai has none (never Puducherry\'s)', regionData('puducherry').places === pudSeed.places && regionData('puducherry').benchmarks === pudSeed.benchmarks
-    && regionData('chennai').places.length === 0 && regionData('chennai').benchmarks.length === 0 && regionData('nowhere').places.length === 0 && getPack('nowhere') === null && getPack('__proto__') === null)
+  check('Region data: Puducherry uses its original datasets; Chennai has only its own places (never Puducherry\'s)', regionData('puducherry').places === pudSeed.places && regionData('puducherry').benchmarks === pudSeed.benchmarks
+    && regionData('chennai').places.length > 0 && regionData('chennai').places.every((p) => p.region === 'chennai') && regionData('chennai').benchmarks.length === 0 && regionData('nowhere').places.length === 0 && getPack('nowhere') === null && getPack('__proto__') === null)
   check('Region flag off: always Puducherry, switching is ignored', currentRegionId() === 'puducherry' && setRegion('chennai') === false && currentRegionId() === 'puducherry')
   check('Labels for a planned region are plain and honest', regionLabel(getPack('chennai'), 'discover_title') === 'Discover Chennai' && regionLabel(getPack('madurai'), 'ask_scope') === 'Anywhere in Madurai')
 
@@ -342,6 +345,30 @@ export function runSelfTest() {
     && kdPlaces.every((p) => p.region === 'kodaikanal' && p.lat > kdS && p.lat < kdN && p.lng > kdW && p.lng < kdE && p.est_spend_inr === null && /^https:\/\//.test(p.website)
       && (p.location_approx ? p.location_source === null : /^https:\/\/www\.(wikidata|openstreetmap)\.org\//.test(p.location_source)))
     && kdPlaces.filter((p) => p.location_approx).length === 1 && kdPlaces.filter((p) => p.photo.file).every((p) => placePhotoCreditsJson[p.id]))
+  const genBad = Object.entries(GENERATED).flatMap(([rid, list]) => {
+    const [[s, w], [n, e]] = getPack(rid).map.bounds
+    return list.filter((p) => !(p.region === rid && p.lat > s && p.lat < n && p.lng > w && p.lng < e && p.est_spend_inr === null && p.short_desc
+      && /^https:\/\/www\.(wikidata|openstreetmap)\.org\//.test(p.location_source) && /^https:\/\//.test(p.website)
+      && (p.source_label === 'Yatra Pulse team list' ? /^https:\/\/www\.(openstreetmap|wikidata)\.org\//.test(p.location_source)
+        : /OpenStreetMap/.test(p.source_label) ? /openstreetmap/.test(p.website) : /^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website))
+      && (!p.photo.file || placePhotoCreditsJson[p.id]))).map((p) => p.id)
+  })
+  check('Pipeline regions (Chennai, Thanjavur, Coimbatore, Yercaud, Courtallam): every place sourced, inside its map, credited, no spend invented',
+    ['chennai', 'thanjavur', 'coimbatore', 'yercaud', 'courtallam'].every((r) => GENERATED[r]?.length && getPack(r).status === 'live')
+    && new Set(Object.values(GENERATED).flat().map((p) => p.id)).size === Object.values(GENERATED).flat().length && !genBad.length, genBad.join(','))
+  const yc = GENERATED.yercaud || [], ycTeam = yc.filter((p) => p.source_label === 'Yatra Pulse team list')
+  check("Yercaud team sheet: 6 places added (OSM position, the sheet's line), labels and notes on the 4 it shares, Pakoda Point not a second place",
+    yc.length === 14 && ycTeam.length === 6 && yc.filter((p) => p.etiquette_note).length === 10 && !yc.some((p) => /pakoda/i.test(p.name))
+    && ['yc-ladys-seat', 'yc-pagoda-point', 'yc-kiliyur-falls', 'yc-manjakuttai-sunrise-view-point'].every((id) => yc.find((p) => p.id === id)?.tags.length), `${yc.length}/${ycTeam.length}`)
+  const cb = GENERATED.coimbatore || [], cbC = getPack('coimbatore').map.center
+  const cbKm = (p) => Math.hypot((p.lat - cbC.lat) * 111, (p.lng - cbC.lng) * 111 * Math.cos(cbC.lat * Math.PI / 180))
+  check('Coimbatore city-only sheet: 22 places added, all places within 15 km of the centre, VOC toy train and Anthoniar Church not repeated',
+    cb.length === 36 && cb.filter((p) => p.source_label === 'Yatra Pulse team list').length === 22 && cb.every((p) => cbKm(p) <= 15)
+    && !cb.some((p) => /toy train|anthoniar/i.test(p.name)), `${cb.length}, farthest ${Math.max(...cb.map(cbKm)).toFixed(1)} km`)
+  const allIds = new Set(allRegionPlaces().map((p) => p.id))
+  check('Verification ledger: every entry is a real place with a date and passed position + text checks; verified places carry it',
+    Object.entries(VERIFIED).every(([id, v]) => allIds.has(id) && /^\d{4}-\d{2}-\d{2}$/.test(v.checked) && v.position && v.text)
+    && allRegionPlaces().filter((p) => p.region && p.data_status === 'verified').every((p) => p.verification && VERIFIED[p.id]), String(Object.keys(VERIFIED).length))
   check('Entrance: every fee names a place that exists and a source', Object.entries(ENTRANCE).every(([id, e]) => (byId(id) || mbPlaces.some((p) => p.id === id)) && e.source?.label && (e.free || e.adult > 0)))
   const ids = (r) => r.suggestions.map((x) => x.place.id)
   const cat = (id) => places.find((p) => p.id === id)?.category

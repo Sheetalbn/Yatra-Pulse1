@@ -1,0 +1,832 @@
+{
+ "about": "The team's research sheet coimbatore_city_only_expanded_research.xlsx (25 Dec 2026), a city-only list. match: sheet row -> place already in the list. new: added, positioned from OpenStreetMap or Wikidata (named per place), photos picked by eye where Commons has a free one. not_added: left out, with the reason. Places in the old list more than 15 km from the city centre are dropped in scripts/review/coimbatore.json.",
+ "rows": [
+  {
+   "category": "Popular attraction",
+   "place": "Perur Pateeswarar Temple",
+   "location": "Perur, west Coimbatore",
+   "why": "Historic Shiva temple known for its sculpted pillars, Dravidian architecture and Kanaka Sabha.",
+   "best_for": "Heritage, architecture, religious visit",
+   "notes": "Within Coimbatore city area; an active place of worship. Follow dress and photography rules.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "Eachanari Vinayagar Temple",
+   "location": "Eachanari, south Coimbatore",
+   "why": "Well-known Vinayagar temple recognised for its large idol and pilgrimage significance.",
+   "best_for": "Temple visit, culture",
+   "notes": "Within the city’s southern area; expect festival crowds and check pooja timings.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "Puliakulam Munthi Vinayagar Temple",
+   "location": "Puliakulam",
+   "why": "Temple known for its monumental single-stone Ganesha idol.",
+   "best_for": "Architecture, religious visit",
+   "notes": "Active temple; follow worship and photography rules.",
+   "source": "https://www.incredibleindia.gov.in/en/tamil-nadu/coimbatore"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "Koniamman Temple",
+   "location": "Town Hall / Big Bazaar Street",
+   "why": "Historic city-centre temple associated with Coimbatore’s local traditions and festivals.",
+   "best_for": "Culture, heritage, temple visit",
+   "notes": "Busy market streets; plan parking or walk from nearby areas.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "Gedee Car Museum",
+   "location": "Race Course / Avinashi Road",
+   "why": "Museum displaying classic and vintage automobiles from different countries and eras.",
+   "best_for": "Cars, engineering, families",
+   "notes": "Check museum days, ticket prices and current galleries before visiting.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "Gass Forest Museum",
+   "location": "Cowley Brown Road, R.S. Puram",
+   "why": "Natural-history and forestry museum with preserved specimens and exhibits about forests and wildlife.",
+   "best_for": "Nature, science, education",
+   "notes": "Confirm current opening hours and gallery access.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "TNAU Botanical Garden",
+   "location": "Tamil Nadu Agricultural University, Marudhamalai Road",
+   "why": "Botanical garden with labelled plant collections, trees, seasonal flowers and landscaped sections.",
+   "best_for": "Gardens, plants, families, photography",
+   "notes": "Inside the university campus; check visitor hours and access rules.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "Semmozhi Poonga",
+   "location": "Dr Nanjappa Road, Gopalapuram / Gandhipuram",
+   "why": "Large urban botanical park with themed gardens and landscaped walking paths.",
+   "best_for": "Gardens, walks, families",
+   "notes": "Check current entry arrangements, timings and facilities.",
+   "source": "https://coimbatore.nic.in/tourist-places/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "VOC Park and Zoo",
+   "location": "Gopalapuram / VOC Park area",
+   "why": "Established public recreation park; the corporation lists the park, zoo, children’s park and toy train facilities.",
+   "best_for": "Families, children, relaxed outing",
+   "notes": "Zoo and individual facilities may have changing operating status; verify what is open.",
+   "source": "https://www.ccmc.gov.in/index.php/department/zoo"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "Regional Science Centre and Planetarium",
+   "location": "CODISSIA Trade Fair Complex area, Avinashi Road",
+   "why": "Interactive science exhibits and planetarium programmes for students and families.",
+   "best_for": "Science, education, children",
+   "notes": "Check show schedules, ticketing and weekly closure days.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "Government Museum, Coimbatore",
+   "location": "Semmozhi Poonga campus, Gopalapuram",
+   "why": "Regional museum with archaeological, historical, cultural and natural-history collections.",
+   "best_for": "History, archaeology, indoor visit",
+   "notes": "Confirm current galleries, hours and entry arrangements.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "Tamil Nadu Police Museum",
+   "location": "State Bank Road, Gopalapuram",
+   "why": "Museum documenting the history of Tamil Nadu policing through uniforms, equipment, medals and vehicles.",
+   "best_for": "History, unusual museums, families",
+   "notes": "Confirm opening days and photography rules.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "GD Science Museum",
+   "location": "President Hall Building, Avinashi Road, Race Course",
+   "why": "Hands-on and interpretive science exhibits within the GD Museums campus.",
+   "best_for": "Science, technology, families",
+   "notes": "Check current ticketing and opening hours; distinguish this from the car museum in the same complex.",
+   "source": "https://www.gdmuseum.com/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "GD Naidu Industrial Museum",
+   "location": "President Hall Building, Avinashi Road, Race Course",
+   "why": "Exhibits on engineering, inventions, industrial development and the work of G.D. Naidu.",
+   "best_for": "Technology, engineering, local history",
+   "notes": "Part of the GD Museums campus; verify exhibits and combined ticket options.",
+   "source": "https://www.gdmuseum.com/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "Experimenta Science Centre",
+   "location": "President Hall Building, Avinashi Road, Race Course",
+   "why": "Interactive science centre with hands-on demonstrations and learning installations.",
+   "best_for": "Children, students, interactive learning",
+   "notes": "Check current opening days and activity availability.",
+   "source": "https://www.gdmuseum.com/"
+  },
+  {
+   "category": "Popular attraction",
+   "place": "TNAU Insect Museum",
+   "location": "TNAU campus, Marudhamalai Road",
+   "why": "Specialist museum showcasing insect diversity and educational displays.",
+   "best_for": "Science, students, families, nature",
+   "notes": "Campus visitor access may be limited; contact TNAU before visiting.",
+   "source": "https://tnau.ac.in/"
+  },
+  {
+   "category": "Popular outdoor spot",
+   "place": "Ukkadam Periyakulam Lakefront",
+   "location": "Ukkadam, central Coimbatore",
+   "why": "Restored lakefront promenade with walking areas and views over Periyakulam.",
+   "best_for": "Sunset, walks, photography",
+   "notes": "Use designated paths and follow waterfront safety notices.",
+   "source": "https://coimbatore.nic.in/"
+  },
+  {
+   "category": "Popular outdoor spot",
+   "place": "Valankulam Lakefront",
+   "location": "Sungam / Trichy Road side",
+   "why": "Urban lake and bird habitat with a public lakeside promenade.",
+   "best_for": "Birdwatching, photography, evening walks",
+   "notes": "Bird activity varies seasonally; avoid littering and keep away from water edges.",
+   "source": "https://coimbatore.nic.in/"
+  },
+  {
+   "category": "Popular outdoor spot",
+   "place": "Race Course Walking Loop",
+   "location": "Race Course, Gopalapuram",
+   "why": "Tree-lined urban walking and jogging circuit popular with residents.",
+   "best_for": "Walking, jogging, people-watching",
+   "notes": "Public urban space rather than a ticketed attraction; busier in mornings and evenings.",
+   "source": "https://www.incredibleindia.gov.in/en/tamil-nadu/coimbatore"
+  },
+  {
+   "category": "Popular outdoor spot",
+   "place": "Gandhi Park",
+   "location": "R.S. Puram",
+   "why": "Neighbourhood public park listed by the city/district as a Coimbatore park.",
+   "best_for": "Quiet walk, families, local life",
+   "notes": "Check maintenance and public access locally.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "Popular outdoor spot",
+   "place": "Bharathi Park",
+   "location": "Saibaba Colony",
+   "why": "Neighbourhood green space listed among Coimbatore’s public parks.",
+   "best_for": "Quiet walk, families",
+   "notes": "Check current facilities and access locally.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "Popular outdoor spot",
+   "place": "VOC Park Children’s Park and Toy Train",
+   "location": "VOC Park, Gopalapuram",
+   "why": "Children’s recreation area and toy train facilities associated with VOC Park.",
+   "best_for": "Children, families",
+   "notes": "Availability of rides and train service can change; confirm before visiting.",
+   "source": "https://www.ccmc.gov.in/index.php/department/zoo"
+  },
+  {
+   "category": "Popular outdoor spot",
+   "place": "Memorial Garden",
+   "location": "VOC Park area / corporation park listing",
+   "why": "Small public garden included in the Coimbatore Corporation’s parks and facilities listing.",
+   "best_for": "Quiet stop, local public space",
+   "notes": "Confirm exact on-ground location and current public access.",
+   "source": "https://www.ccmc.gov.in/index.php/department/zoo"
+  },
+  {
+   "category": "Underrated outdoor spot",
+   "place": "Srinivasa Nagar Park",
+   "location": "Srinivasa Nagar, Coimbatore",
+   "why": "Neighbourhood park recorded in a Tamil Nadu parks-maintenance location list.",
+   "best_for": "Quiet walk, local recreation",
+   "notes": "A local neighbourhood park, not a major managed tourist attraction; confirm exact map pin.",
+   "source": "https://tncdw.org/webroot/images/Aboutus/Announcement-18-Parks%20Maintenance%20-%20EO.pdf"
+  },
+  {
+   "category": "Underrated outdoor spot",
+   "place": "Gandhi Ma Nagar Park",
+   "location": "Gandhi Ma Nagar, Coimbatore",
+   "why": "Neighbourhood green space recorded in a government parks list.",
+   "best_for": "Quiet walk, local recreation",
+   "notes": "Confirm exact park entrance and public access.",
+   "source": "https://tncdw.org/webroot/images/Aboutus/Announcement-18-Parks%20Maintenance%20-%20EO.pdf"
+  },
+  {
+   "category": "Underrated outdoor spot",
+   "place": "Elango Nagar Park",
+   "location": "Elango Nagar, Coimbatore",
+   "why": "Local public park listed in a government parks-maintenance document.",
+   "best_for": "Quiet walk, families",
+   "notes": "Facilities may be basic; confirm exact location locally.",
+   "source": "https://tncdw.org/webroot/images/Aboutus/Announcement-18-Parks%20Maintenance%20-%20EO.pdf"
+  },
+  {
+   "category": "Underrated outdoor spot",
+   "place": "HUDCO Colony PSG Park",
+   "location": "HUDCO Colony / PSG area, Coimbatore",
+   "why": "Neighbourhood park identified in the government parks list.",
+   "best_for": "Quiet walk, local recreation",
+   "notes": "Confirm exact location and public access.",
+   "source": "https://tncdw.org/webroot/images/Aboutus/Announcement-18-Parks%20Maintenance%20-%20EO.pdf"
+  },
+  {
+   "category": "Underrated outdoor spot",
+   "place": "Chitrambalam Layout Park",
+   "location": "Chitrambalam Layout, Coimbatore",
+   "why": "Small neighbourhood park recorded in the government parks list.",
+   "best_for": "Quiet walk, local recreation",
+   "notes": "Not a formal sightseeing attraction; check access and maintenance.",
+   "source": "https://tncdw.org/webroot/images/Aboutus/Announcement-18-Parks%20Maintenance%20-%20EO.pdf"
+  },
+  {
+   "category": "Underrated outdoor spot",
+   "place": "Anna Park, Sornambika Layout",
+   "location": "Sornambika Layout, Coimbatore",
+   "why": "Neighbourhood park included in the government parks-maintenance listing.",
+   "best_for": "Quiet walk, families",
+   "notes": "Do not confuse with similarly named parks outside the city; verify map pin.",
+   "source": "https://tncdw.org/webroot/images/Aboutus/Announcement-18-Parks%20Maintenance%20-%20EO.pdf"
+  },
+  {
+   "category": "Underrated outdoor spot",
+   "place": "Balu Garden Park",
+   "location": "Balu Garden area, Coimbatore",
+   "why": "Local green space recorded in the government parks list.",
+   "best_for": "Quiet walk, local recreation",
+   "notes": "Confirm exact entrance and current facilities.",
+   "source": "https://tncdw.org/webroot/images/Aboutus/Announcement-18-Parks%20Maintenance%20-%20EO.pdf"
+  },
+  {
+   "category": "Underrated outdoor spot",
+   "place": "Tex Tool Colony Park",
+   "location": "Tex Tool Colony, Coimbatore",
+   "why": "Neighbourhood park listed in a Tamil Nadu government parks document.",
+   "best_for": "Quiet walk, local recreation",
+   "notes": "Small local park; confirm public access.",
+   "source": "https://tncdw.org/webroot/images/Aboutus/Announcement-18-Parks%20Maintenance%20-%20EO.pdf"
+  },
+  {
+   "category": "Underrated outdoor spot",
+   "place": "Thendral and Anna Nagar Park",
+   "location": "Thendral / Anna Nagar area, Coimbatore",
+   "why": "Public park location recorded in the government parks list.",
+   "best_for": "Quiet walk, families",
+   "notes": "Confirm exact site and access locally.",
+   "source": "https://tncdw.org/webroot/images/Aboutus/Announcement-18-Parks%20Maintenance%20-%20EO.pdf"
+  },
+  {
+   "category": "Underrated outdoor spot",
+   "place": "Vidya Colony Park",
+   "location": "Vidya Colony, Coimbatore",
+   "why": "Neighbourhood park identified in the government parks-maintenance listing.",
+   "best_for": "Quiet walk, local recreation",
+   "notes": "Small local park; facilities and access may vary.",
+   "source": "https://tncdw.org/webroot/images/Aboutus/Announcement-18-Parks%20Maintenance%20-%20EO.pdf"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Jagannath Temple",
+   "location": "Coimbatore city (verify exact branch pin before travel)",
+   "why": "Temple included in the city’s official places-of-worship listings.",
+   "best_for": "Culture, temple visit",
+   "notes": "Check exact location and darshan timings; use the correct Coimbatore branch.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Saibaba Temple",
+   "location": "Saibaba Colony / Coimbatore",
+   "why": "Prominent Sai Baba place of worship listed by the city corporation.",
+   "best_for": "Temple visit, quiet reflection",
+   "notes": "Follow local worship and photography rules.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Thandu Mariamman Temple",
+   "location": "Avinashi Road / Uppilipalayam area",
+   "why": "Well-known Amman temple included in Coimbatore’s official worship listings.",
+   "best_for": "Culture, temple visit",
+   "notes": "Expect festival crowds; check local timings.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Kamatchi Amman Temple",
+   "location": "R.S. Puram",
+   "why": "Temple listed among Coimbatore’s places of worship.",
+   "best_for": "Culture, temple visit",
+   "notes": "Check exact entrance and timings locally.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Saradambal Temple",
+   "location": "Race Course area",
+   "why": "Temple identified in Coimbatore’s official places-of-worship listings.",
+   "best_for": "Culture, temple visit",
+   "notes": "Active place of worship; check access and timings.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Ramar Kovil",
+   "location": "Coimbatore city (city listing; verify branch)",
+   "why": "Rama temple named in the Coimbatore Corporation’s places-of-worship list.",
+   "best_for": "Culture, temple visit",
+   "notes": "The listing does not give a full address; verify the exact temple before travelling.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Srinivasa Perumal Temple",
+   "location": "Coimbatore city (verify exact location)",
+   "why": "Perumal temple named in the Coimbatore Corporation worship directory.",
+   "best_for": "Culture, architecture, temple visit",
+   "notes": "Confirm exact location and visitor timings before visiting.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Akilandeshwari Temple",
+   "location": "Coimbatore city (verify exact location)",
+   "why": "Temple included in the city corporation’s worship listing.",
+   "best_for": "Culture, temple visit",
+   "notes": "The official listing gives no full address; verify the correct branch locally.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Gurudwara Sahib",
+   "location": "R.S. Puram",
+   "why": "Sikh place of worship listed by the Coimbatore Corporation.",
+   "best_for": "Culture, architecture, community visit",
+   "notes": "Respect religious customs and ask before taking photographs.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Jain Temple",
+   "location": "R.S. Puram",
+   "why": "Jain place of worship listed in the city corporation directory.",
+   "best_for": "Architecture, culture, religious visit",
+   "notes": "Check visitor access and photography etiquette.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Athar Jamad Mosque / Big Mosque",
+   "location": "Town Hall area",
+   "why": "Historic mosque in the old-city area, named in Coimbatore worship listings.",
+   "best_for": "Heritage, architecture, local culture",
+   "notes": "Respect prayer times; visitor access may be limited.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Mettupalayam Road Mosque",
+   "location": "Mettupalayam Road, Coimbatore",
+   "why": "Mosque included in the city corporation’s places-of-worship list.",
+   "best_for": "Architecture, local culture",
+   "notes": "Official listing gives no precise address; verify exact location and access.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "St. Michael’s Cathedral",
+   "location": "Big Bazaar Street, Town Hall",
+   "why": "Historic Catholic cathedral and architectural landmark in the old city centre.",
+   "best_for": "Architecture, heritage, quiet visit",
+   "notes": "Active place of worship; avoid disrupting services.",
+   "source": "https://www.incredibleindia.gov.in/en/tamil-nadu/coimbatore"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "St. Antony’s Church",
+   "location": "Puliakulam",
+   "why": "Church listed among Coimbatore’s religious landmarks.",
+   "best_for": "Architecture, culture, religious visit",
+   "notes": "Check service times and visitor etiquette.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Immanuel Church",
+   "location": "Uppilipalayam / Coimbatore",
+   "why": "Church included in the city’s places-of-worship directory.",
+   "best_for": "Architecture, culture",
+   "notes": "Respect service times and photography rules.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Christ Church",
+   "location": "Trichy Road, Coimbatore",
+   "why": "Church named in the city’s official worship listings.",
+   "best_for": "Architecture, heritage, culture",
+   "notes": "An active place of worship; check access outside service times.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Fathima Church",
+   "location": "Gandhipuram",
+   "why": "Church identified in historical city references and local worship listings.",
+   "best_for": "Culture, architecture",
+   "notes": "Verify current visitor access and service timings.",
+   "source": "https://censusindia.gov.in/nada/index.php/catalog/43762/download/47468/DH_33_2001_COI.pdf"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Kings Church",
+   "location": "Coimbatore city (verify exact branch)",
+   "why": "Church named in the Coimbatore Corporation worship listing.",
+   "best_for": "Culture, religious visit",
+   "notes": "Confirm exact address and visitor access before travelling.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Carmel Prayer Tower",
+   "location": "Coimbatore city",
+   "why": "Prayer centre listed among Coimbatore religious institutions.",
+   "best_for": "Spiritual visit",
+   "notes": "Check public visiting hours and event schedules.",
+   "source": "https://www.ccmc.gov.in/index.php/createpage/worship"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Anthoniar Church",
+   "location": "Puliakulam area",
+   "why": "Church named in the Coimbatore district worship list.",
+   "best_for": "Culture, religious visit",
+   "notes": "Verify exact branch and service timings.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "Underrated cultural / religious spot",
+   "place": "Puri Jagannath Temple",
+   "location": "Coimbatore city (verify exact location)",
+   "why": "Jagannath temple included in the district’s worship directory.",
+   "best_for": "Culture, temple visit",
+   "notes": "Confirm exact map pin and public visiting arrangements.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "City landmark / activity",
+   "place": "Manikoondu (Town Hall Clock Tower)",
+   "location": "Big Bazaar Street, Town Hall",
+   "why": "Historic clock tower and recognisable landmark in Coimbatore’s old commercial centre.",
+   "best_for": "Heritage walk, photography, city history",
+   "notes": "Public street landmark; traffic and market crowds can be heavy.",
+   "source": "https://timesofindia.indiatimes.com/city/coimbatore/"
+  },
+  {
+   "category": "City landmark / activity",
+   "place": "Mahatma Gandhi Memorial",
+   "location": "Podanur, Coimbatore",
+   "why": "Memorial site associated with Mahatma Gandhi in the Podanur part of the city.",
+   "best_for": "History, heritage",
+   "notes": "Check site access and opening arrangements locally.",
+   "source": "https://coimbatore.nic.in/places-of-interest/"
+  },
+  {
+   "category": "City landmark / activity",
+   "place": "Nehru Stadium",
+   "location": "VOC Park / Gopalapuram area",
+   "why": "Major city sports stadium used for athletics, football and other sporting events.",
+   "best_for": "Sports, events, architecture",
+   "notes": "Entry depends on event schedules and permissions; not a daily sightseeing venue.",
+   "source": "https://www.ccmc.gov.in/index.php/department/zoo"
+  },
+  {
+   "category": "City landmark / activity",
+   "place": "Coimbatore Race Course – Media Tree / promenade section",
+   "location": "Race Course, Gopalapuram",
+   "why": "Recognisable section of the Race Course walking loop and urban public realm.",
+   "best_for": "Urban walk, photography, local life",
+   "notes": "Public area; avoid blocking traffic and respect pedestrian routes.",
+   "source": "https://www.incredibleindia.gov.in/en/tamil-nadu/coimbatore"
+  },
+  {
+   "category": "City landmark / activity",
+   "place": "Brookefields Mall",
+   "location": "Dr Krishnasamy Mudaliar Road, R.S. Puram",
+   "why": "Major city shopping and entertainment complex with food, retail and cinema options.",
+   "best_for": "Shopping, food, cinema, families",
+   "notes": "Commercial venue; individual store and cinema hours vary.",
+   "source": "https://www.brookefields.com/"
+  },
+  {
+   "category": "City landmark / activity",
+   "place": "Prozone Mall",
+   "location": "Sathy Road, Saravanampatti",
+   "why": "Large shopping and entertainment mall in the north-east urban area of Coimbatore.",
+   "best_for": "Shopping, food, cinema, families",
+   "notes": "Commercial venue; check current store and cinema listings.",
+   "source": "https://www.prozonemall.com/"
+  },
+  {
+   "category": "City landmark / activity",
+   "place": "Fun Republic Mall",
+   "location": "Avinashi Road, Peelamedu",
+   "why": "Shopping and entertainment centre with retail, food and cinema options.",
+   "best_for": "Shopping, food, cinema",
+   "notes": "Commercial venue; verify current operations and listings.",
+   "source": "https://www.incredibleindia.gov.in/en/tamil-nadu/coimbatore"
+  },
+  {
+   "category": "City landmark / activity",
+   "place": "Lakshmi Mills Junction / heritage mill precinct",
+   "location": "Avinashi Road, Puliakulam side",
+   "why": "Historic industrial landmark associated with Coimbatore’s textile and mill history.",
+   "best_for": "Industrial heritage, urban photography",
+   "notes": "The mill/industrial premises are not generally open as a tourist attraction; view public-facing areas only.",
+   "source": "https://coimbatore.nic.in/"
+  },
+  {
+   "category": "City landmark / activity",
+   "place": "Coimbatore Central Jail Memorial / prison heritage area",
+   "location": "Gopalapuram, former Central Prison site / Semmozhi Poonga precinct",
+   "why": "Historic former prison grounds, now associated with the Semmozhi Poonga redevelopment area.",
+   "best_for": "Urban history, public-space heritage",
+   "notes": "Do not assume any separate prison museum or restricted site is open; explore only public park areas.",
+   "source": "https://coimbatore.nic.in/tourist-places/"
+  }
+ ],
+ "match": {
+  "Perur Pateeswarar Temple": "Perur Pateeswarar Temple",
+  "Eachanari Vinayagar Temple": "Eachanari Vinayagar Temple",
+  "Koniamman Temple": "Arulmigu Koniamman Temple",
+  "Gedee Car Museum": "Gedee Car Museum",
+  "Gass Forest Museum": "Gass Forest Museum",
+  "VOC Park and Zoo": "VOC Park and Zoo",
+  "VOC Park Children’s Park and Toy Train": "VOC Park and Zoo",
+  "Ukkadam Periyakulam Lakefront": "Ukkadam Lake",
+  "Valankulam Lakefront": "Valankulam Lake",
+  "Athar Jamad Mosque / Big Mosque": "Athar Jamad Masjid",
+  "Anthoniar Church": "St. Antony's Church, Puliakulam"
+ },
+ "new": {
+  "Puliakulam Munthi Vinayagar Temple": {
+   "name": "Puliakulam Vinayagar Temple",
+   "lat": 11.00423,
+   "lng": 76.99302,
+   "loc_src": "https://www.openstreetmap.org/node/4402392298",
+   "cat": "spiritual",
+   "file": null
+  },
+  "TNAU Botanical Garden": {
+   "name": "TNAU Botanical Garden",
+   "lat": 11.016,
+   "lng": 76.93185,
+   "loc_src": "https://www.openstreetmap.org/way/476862100",
+   "cat": "nature",
+   "file": null
+  },
+  "Government Museum, Coimbatore": {
+   "name": "Government Museum, Coimbatore",
+   "lat": 11.007297,
+   "lng": 76.970036,
+   "loc_src": "https://www.wikidata.org/wiki/Q16308619",
+   "cat": "heritage",
+   "file": "051 Government Museum, Coimbatore July 2022.jpg"
+  },
+  "Tamil Nadu Police Museum": {
+   "name": "Tamil Nadu Police Museum",
+   "lat": 10.99696,
+   "lng": 76.96834,
+   "loc_src": "https://www.openstreetmap.org/node/12830024797",
+   "cat": "heritage",
+   "file": null
+  },
+  "TNAU Insect Museum": {
+   "name": "TNAU Insect Museum",
+   "lat": 11.012408,
+   "lng": 76.932681,
+   "loc_src": "https://www.wikidata.org/wiki/Q131594069",
+   "cat": "experience",
+   "file": null
+  },
+  "Gandhi Park": {
+   "name": "Gandhi Park",
+   "lat": 11.00076,
+   "lng": 76.9496,
+   "loc_src": "https://www.openstreetmap.org/way/29983268",
+   "cat": "nature",
+   "file": null
+  },
+  "Bharathi Park": {
+   "name": "Bharathi Park",
+   "lat": 11.02065,
+   "lng": 76.94773,
+   "loc_src": "https://www.openstreetmap.org/way/461698801",
+   "cat": "nature",
+   "file": null
+  },
+  "Saibaba Temple": {
+   "name": "Saibaba Temple",
+   "lat": 11.02773,
+   "lng": 76.95025,
+   "loc_src": "https://www.openstreetmap.org/node/1464278693",
+   "cat": "spiritual",
+   "file": null
+  },
+  "Thandu Mariamman Temple": {
+   "name": "Thandu Mariamman Temple",
+   "lat": 11.0025,
+   "lng": 76.967778,
+   "loc_src": "https://www.wikidata.org/wiki/Q24947510",
+   "cat": "spiritual",
+   "file": null
+  },
+  "Kamatchi Amman Temple": {
+   "name": "Kamatchi Amman Temple",
+   "lat": 11.00958,
+   "lng": 76.9455,
+   "loc_src": "https://www.openstreetmap.org/node/330069961",
+   "cat": "spiritual",
+   "file": null
+  },
+  "Saradambal Temple": {
+   "name": "Saradambal Temple",
+   "lat": 10.99904,
+   "lng": 76.97646,
+   "loc_src": "https://www.openstreetmap.org/node/1467928833",
+   "cat": "spiritual",
+   "file": null
+  },
+  "St. Michael’s Cathedral": {
+   "name": "St. Michael's Cathedral, Coimbatore",
+   "lat": 10.995,
+   "lng": 76.965,
+   "loc_src": "https://www.wikidata.org/wiki/Q15129656",
+   "cat": "spiritual",
+   "file": "St. Micheal's church, Coimbatore1.JPG"
+  },
+  "St. Antony’s Church": {
+   "name": "St. Antony's Church, Puliakulam",
+   "lat": 11.00404,
+   "lng": 76.99055,
+   "loc_src": "https://www.openstreetmap.org/way/442528851",
+   "cat": "spiritual",
+   "file": null
+  },
+  "Immanuel Church": {
+   "name": "Immanuel Church, Coimbatore",
+   "lat": 11.01241,
+   "lng": 77.00521,
+   "loc_src": "https://www.openstreetmap.org/way/1528971766",
+   "cat": "spiritual",
+   "file": null
+  },
+  "Fathima Church": {
+   "name": "Fathima Church, Gandhipuram",
+   "lat": 11.02304,
+   "lng": 76.96745,
+   "loc_src": "https://www.openstreetmap.org/way/133940321",
+   "cat": "spiritual",
+   "file": null
+  },
+  "Manikoondu (Town Hall Clock Tower)": {
+   "name": "Manikoondu (Town Hall Clock Tower)",
+   "lat": 10.99403,
+   "lng": 76.96294,
+   "loc_src": "https://www.openstreetmap.org/way/405629514",
+   "cat": "heritage",
+   "file": "Town hall coimbatore.jpg"
+  },
+  "Mahatma Gandhi Memorial": {
+   "name": "Mahatma Gandhi Memorial, Podanur",
+   "lat": 10.952262,
+   "lng": 76.994865,
+   "loc_src": "https://www.wikidata.org/wiki/Q142573216",
+   "cat": "heritage",
+   "file": null
+  },
+  "Nehru Stadium": {
+   "name": "Nehru Stadium",
+   "lat": 11.00658,
+   "lng": 76.96941,
+   "loc_src": "https://www.openstreetmap.org/way/134949278",
+   "cat": "experience",
+   "file": "Jawaharlal Nehru stadium, coimbatore.jpg"
+  },
+  "Brookefields Mall": {
+   "name": "Brookefields Mall",
+   "lat": 11.00887,
+   "lng": 76.9594,
+   "loc_src": "https://www.openstreetmap.org/node/5724054575",
+   "cat": "experience",
+   "file": "Brookefields coimbatore 1.jpg"
+  },
+  "Prozone Mall": {
+   "name": "Prozone Mall",
+   "lat": 11.05586,
+   "lng": 76.99394,
+   "loc_src": "https://www.openstreetmap.org/way/134821406",
+   "cat": "experience",
+   "file": null
+  },
+  "Fun Republic Mall": {
+   "name": "Fun Republic Mall",
+   "lat": 11.02438,
+   "lng": 77.01066,
+   "loc_src": "https://www.openstreetmap.org/way/264275807",
+   "cat": "experience",
+   "file": "Fun CBE.JPG"
+  },
+  "Lakshmi Mills Junction / heritage mill precinct": {
+   "name": "Lakshmi Mills Junction",
+   "lat": 11.01294,
+   "lng": 76.98611,
+   "loc_src": "https://www.openstreetmap.org/way/1272355392",
+   "cat": "heritage",
+   "file": "Lakshmi Mills, Coimbatore Northern Gate.JPG"
+  }
+ },
+ "files": {
+  "051 Government Museum, Coimbatore July 2022.jpg": {
+   "licence": "CC0",
+   "artist": "Info-farmer",
+   "page": "https://commons.wikimedia.org/wiki/File:051_Government_Museum,_Coimbatore_July_2022.jpg"
+  },
+  "Brookefields coimbatore 1.jpg": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Kryptobium",
+   "page": "https://commons.wikimedia.org/wiki/File:Brookefields_coimbatore_1.jpg"
+  },
+  "Fun CBE.JPG": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Faheem9333",
+   "page": "https://commons.wikimedia.org/wiki/File:Fun_CBE.JPG"
+  },
+  "Jawaharlal Nehru stadium, coimbatore.jpg": {
+   "licence": "CC BY-SA 3.0",
+   "artist": "Sueellen72",
+   "page": "https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_stadium,_coimbatore.jpg"
+  },
+  "Lakshmi Mills, Coimbatore Northern Gate.JPG": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ask27",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakshmi_Mills,_Coimbatore_Northern_Gate.JPG"
+  },
+  "St. Micheal's church, Coimbatore1.JPG": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Ssriram mt",
+   "page": "https://commons.wikimedia.org/wiki/File:St._Micheal%27s_church,_Coimbatore1.JPG"
+  },
+  "Town hall coimbatore.jpg": {
+   "licence": "CC BY-SA 4.0",
+   "artist": "Nandhan k dinesh",
+   "page": "https://commons.wikimedia.org/wiki/File:Town_hall_coimbatore.jpg"
+  }
+ },
+ "not_added": {
+  "Semmozhi Poonga": "the two OpenStreetMap pins named after it are 2–3 km from its address (Gandhipuram, former Central Prison land); left out until a pin agrees",
+  "Regional Science Centre and Planetarium": "no map position in OpenStreetMap or Wikidata",
+  "GD Science Museum": "no map position in OpenStreetMap or Wikidata",
+  "GD Naidu Industrial Museum": "no map position in OpenStreetMap or Wikidata",
+  "Experimenta Science Centre": "no map position in OpenStreetMap or Wikidata",
+  "Race Course Walking Loop": "a walking circuit, not one spot",
+  "Memorial Garden": "the sheet says its location needs confirming",
+  "Coimbatore Race Course – Media Tree / promenade section": "part of the Race Course loop, not one spot",
+  "Coimbatore Central Jail Memorial / prison heritage area": "the sheet says it is now part of the Semmozhi Poonga area; no separate visitor site",
+  "Jagannath Temple": "no map position in OpenStreetMap or Wikidata; the sheet says verify the branch",
+  "Puri Jagannath Temple": "no map position in OpenStreetMap or Wikidata",
+  "Ramar Kovil": "the city list gives no address and several Rama temples match",
+  "Srinivasa Perumal Temple": "two OpenStreetMap temples of this name; the sheet gives no address",
+  "Akilandeshwari Temple": "no map position in OpenStreetMap or Wikidata",
+  "Gurudwara Sahib": "no map position in OpenStreetMap or Wikidata",
+  "Jain Temple": "several OpenStreetMap Jain temples; the sheet gives no address",
+  "Mettupalayam Road Mosque": "the sheet gives no address",
+  "Christ Church": "no map position in OpenStreetMap or Wikidata",
+  "Kings Church": "no map position in OpenStreetMap or Wikidata",
+  "Carmel Prayer Tower": "no map position in OpenStreetMap or Wikidata",
+  "Srinivasa Nagar Park": "neighbourhood park with no map position (the sheet asks to confirm the pin)",
+  "Gandhi Ma Nagar Park": "neighbourhood park with no map position (the sheet asks to confirm the pin)",
+  "Elango Nagar Park": "neighbourhood park with no map position (the sheet asks to confirm the pin)",
+  "HUDCO Colony PSG Park": "neighbourhood park with no map position (the sheet asks to confirm the pin)",
+  "Chitrambalam Layout Park": "neighbourhood park with no map position (the sheet asks to confirm the pin)",
+  "Anna Park, Sornambika Layout": "neighbourhood park with no map position (the sheet asks to confirm the pin)",
+  "Balu Garden Park": "neighbourhood park with no map position (the sheet asks to confirm the pin)",
+  "Tex Tool Colony Park": "neighbourhood park with no map position (the sheet asks to confirm the pin)",
+  "Thendral and Anna Nagar Park": "neighbourhood park with no map position (the sheet asks to confirm the pin)",
+  "Vidya Colony Park": "neighbourhood park with no map position (the sheet asks to confirm the pin)"
+ }
+}

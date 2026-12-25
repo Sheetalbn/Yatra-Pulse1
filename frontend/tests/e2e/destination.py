@@ -37,7 +37,8 @@ async def run():
             for rid in ("puducherry", "chennai", "madurai", "rameswaram", "mahabalipuram"):
                 await expect(dp.get_by_test_id(f"dest-{rid}")).to_be_visible()
             await expect(dp.get_by_test_id("dest-mahabalipuram")).to_contain_text("53 places to explore")
-            await expect(dp.get_by_test_id("dest-chennai")).to_contain_text("Not surveyed yet")
+            await expect(dp.get_by_test_id("dest-chennai")).to_contain_text("29 places to explore")
+            assert await dp.get_by_test_id("dest-chennai").locator("img").count() == 1
             assert await dp.get_by_test_id("dest-puducherry").locator("img").count() == 1
         await step("after login: a page of every place (photo tile + name), with honest coverage", shown())
 

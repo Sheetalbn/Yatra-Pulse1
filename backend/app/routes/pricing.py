@@ -16,7 +16,7 @@ def compare(request: PriceCompareRequest):
 def benchmark(response: Response, item: str = Query(..., min_length=2, description="Dish name to benchmark against Puducherry menus"),
               region: str | None = Query(None, description="Region pack id; default puducherry")):
     rid = regions.resolve(region)
-    if regions.is_planned(rid):
+    if not regions.has_db_data(rid):
         # No menus surveyed there: never fall back to another region's prices.
         return regions.not_known_benchmark(item, rid)
     if cache.enabled():
