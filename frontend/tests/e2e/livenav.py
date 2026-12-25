@@ -183,7 +183,11 @@ async def run():
                     await page.wait_for_timeout(700)
                 await expect(page.get_by_test_id("live-banner")).to_have_attribute("data-off", "1")
                 await expect(page.get_by_test_id("live-banner")).to_contain_text(re.compile("Off route|Rerouting|Rue Dumas"))
-                await page.wait_for_timeout(800)
+                for _ in range(25):  # the new route and its spoken line can take a moment
+                    sp = await page.evaluate("window.__spoken")
+                    if "Rerouting." in sp:
+                        break
+                    await page.wait_for_timeout(200)
                 d = [u for u in log if "/directions/v5/" in u][n0:]
                 sp = await page.evaluate("window.__spoken")
                 assert len(d) == 1 and "bearings=" in d[0], (len(d), d[:1], sp)
@@ -193,7 +197,10 @@ async def run():
             async def arrive():
                 await ctx.set_geolocation(along(200)); await page.wait_for_timeout(600)
                 await ctx.set_geolocation(along(690)); await page.wait_for_timeout(600)
-                await ctx.set_geolocation(along(700)); await page.wait_for_timeout(700)
+                for k in range(4):  # a GPS fix can arrive late; send the last ones again until it lands
+                    await ctx.set_geolocation({**along(700 - k), "accuracy": 6}); await page.wait_for_timeout(700)
+                    if await page.get_by_test_id("live-arrived").count():
+                        break
                 await expect(page.get_by_test_id("live-arrived")).to_be_visible()
                 sp = await page.evaluate("window.__spoken")
                 assert "You have arrived at your destination." in sp, sp

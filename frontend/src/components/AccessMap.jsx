@@ -28,7 +28,6 @@ import PlacePop from './PlacePop.jsx'
 import { useRegion } from '../regions/current.js'
 import { SectionTitle, Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, formatDate, CATEGORY_LABEL, ErrorState, LoadingState, errorText, AddressLine } from './ui.jsx'
 import { MenuButton } from './MenuSheet.jsx'
-import AccessFacts from './AccessFacts.jsx'
 import { CATEGORY_ICON } from './SwipeCard.jsx'
 import ReportStatus, { ISSUE_LABEL, timeAgo, VerifyBar } from './ReportStatus.jsx'
 
@@ -662,7 +661,6 @@ function FacilityCard({ f, profile, onClose, onRoute, onNavigate, onReport }) {
         <p className="flex items-center gap-2"><ShieldCheck size={15} aria-hidden />{Math.round(rel * 100)}% reliable, last checked {formatDate(f.last_verified_at)}</p>
         {f.reason && <p className={`font-medium ${f.not_usable || !f.is_open ? 'text-rose-700' : 'text-slate-700'}`}>{f.reason}</p>}
       </div>
-      <AccessFacts place={f} className="mt-3" />
       <div className="mt-3"><ReportStatus targetId={f.id} targetType="facility" targetName={f.name} baseCount={f.base_report_count || 0} compact /></div>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={onRoute} className="inline-flex min-h-12 items-center gap-1.5 rounded-xl bg-brand-700 px-4 text-sm font-bold text-white"><Navigation size={16} aria-hidden />Route here</button>
@@ -687,7 +685,6 @@ function PlaceCard({ p, profile, saved, onSave, onClose, onRoute, onNavigate, on
       {!isStandard(profile) && !fit.ok && <p className="mt-1 text-sm font-medium text-rose-700">⚠ {fit.reason}</p>}
       {p.community_closed && <p className="mt-1 text-sm font-semibold text-rose-700">Reported closed by the community</p>}
       <div className="mt-2"><AccessBadges accessibility={p.accessibility} small /></div>
-      <AccessFacts place={p} className="mt-3" />
       <div className="mt-3"><ReportStatus targetId={p.id} targetType="place" targetName={p.name} compact /></div>
       <PlaceSources p={p} />
       <div className="mt-3 flex flex-wrap gap-2">
