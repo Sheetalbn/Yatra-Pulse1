@@ -48,10 +48,18 @@ export default function SwiggyOrder() {
   useEffect(() => { load() }, [load])
   useEffect(() => { if (addressId) swiggy.cart(addressId).then(setCart).catch(() => {}) }, [addressId])
   useEffect(() => {
-    const on = (e) => { setQuery(e.detail?.query || ''); rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+    const on = (e) => { setQuery(e.detail?.query || ''); setAutoQuery(e.detail?.query || ''); rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
     window.addEventListener('yp:swiggy-search', on)
     return () => window.removeEventListener('yp:swiggy-search', on)
   }, [])
+  // An "Order here with Swiggy" tap from a dish or restaurant searches Swiggy right away, once an address is set.
+  const [autoQuery, setAutoQuery] = useState('')
+  useEffect(() => {
+    if (!autoQuery.trim() || !addressId) return
+    setAutoQuery('')
+    setBusy('search'); setError('')
+    swiggy.search(autoQuery, addressId).then(setResults).catch(fail).finally(() => setBusy(''))
+  }, [autoQuery, addressId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Order tracking: poll active orders (UPI payments at Swiggy's polling interval, others every 20 s).
   useEffect(() => {

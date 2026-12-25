@@ -101,8 +101,9 @@ async def run():
             await page.get_by_test_id("place-order").click()
             await page.get_by_test_id("order-sheet").get_by_role("button", name=re.compile("^Delivery")).click()
             await page.get_by_test_id("order-in-app").click()
-            await expect(sw.locator("#swiggy-q")).to_have_value("Gobi 65")
-        await step("Place order → 'Order with Swiggy inside Yatra Pulse' fills the search", from_sheet())
+            await expect(sw.locator("#swiggy-q")).to_have_value(re.compile("^Gobi 65 "))
+            await expect(sw.get_by_test_id("swiggy-results")).to_be_visible(timeout=8000)
+        await step("Order → 'Order here with Swiggy' searches Swiggy right away", from_sheet())
 
         async def phone():
             await page.set_viewport_size({"width": 360, "height": 800}); await page.wait_for_timeout(300)

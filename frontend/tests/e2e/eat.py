@@ -91,7 +91,7 @@ async def run():
                 for m in ("Delivery", "Takeaway", "Dine-in"):
                     await expect(sh.get_by_role("button", name=re.compile("^" + m))).to_be_visible()
                 await sh.get_by_role("button", name=re.compile("^Delivery")).click()
-                await expect(sh.get_by_role("heading", name="Which app do you want to use?")).to_be_visible()
+                await expect(sh.get_by_role("heading", name="Where do you want to order?")).to_be_visible()
                 await sh.get_by_role("button", name=re.compile("^magicpin")).click()
                 await expect(sh.get_by_role("heading", name="Order on magicpin")).to_be_visible()
                 lines = sh.get_by_test_id("order-lines")
@@ -104,14 +104,47 @@ async def run():
                 assert href.startswith("https://magicpin.in/") and "/store/" in href, href
                 assert await go.get_attribute("target") == "_blank"
                 await sh.get_by_role("button", name="Back").click()
-                await expect(sh.get_by_role("heading", name="Which app do you want to use?")).to_be_visible()
+                await expect(sh.get_by_role("heading", name="Where do you want to order?")).to_be_visible()
                 await sh.get_by_role("button", name="Back").click()
                 await sh.get_by_role("button", name=re.compile("^Dine-in")).click()
-                await expect(sh.get_by_role("heading", name="Which app do you want to use?")).to_be_visible()
+                await expect(sh.get_by_role("heading", name="Where do you want to order?")).to_be_visible()
                 await page.keyboard.press("Escape")
                 await expect(page.get_by_test_id("order-sheet")).to_have_count(0)
                 await expect(page.get_by_test_id("eat-total")).to_have_text("₹510")  # the table is unchanged
             await step("place order: mode → app → same dishes → continue to the app's own page to pay", place_order())
+
+            async def all_apps():
+                await page.get_by_test_id("hero-order").click()
+                sh = page.get_by_test_id("order-sheet")
+                await sh.get_by_role("button", name=re.compile("^Delivery")).click()
+                await expect(sh.get_by_test_id("order-delivery-status")).to_contain_text(re.compile("Delivery from .+: (Offered|Not offered|Not known)"))
+                await expect(sh.get_by_test_id("order-listed")).to_contain_text("magicpin")
+                area = sh.get_by_test_id("order-in-area")
+                for n in ("Swiggy", "Zomato", "EatSure", "Flyer Eats"):
+                    await expect(area.locator(f"[data-app]", has_text=n).first).to_contain_text("Not known if")
+                more = sh.get_by_test_id("order-more-apps")
+                await more.locator("summary").click()
+                await expect(more.locator("[data-app=ratoo]")).to_contain_text("Only serves Thiruppuvanam")
+                await expect(more.locator("[data-app=getngo]")).to_contain_text("Only serves Coimbatore")
+                await expect(more.locator("[data-app=pickap]")).to_contain_text("No link")
+                await expect(more.locator("[data-app=cookr]")).to_contain_text("Serves Puducherry: Not known")
+                shown = await sh.locator("[data-app]").count() + await sh.get_by_test_id("order-listed").locator("li").count()
+                assert shown == 19, shown   # 18 apps asked for + magicpin; magicpin also appears as the restaurant's page
+                for a in await sh.locator("[data-app] a").all():
+                    assert (await a.get_attribute("href")).startswith("https://") and await a.get_attribute("target") == "_blank"
+                await sh.get_by_role("button", name=re.compile("^magicpin")).click()
+                await expect(sh.get_by_test_id("order-lines")).to_contain_text("1 × ")
+                await page.keyboard.press("Escape")
+                await page.get_by_test_id("eat-book").get_by_test_id("book-order").click()
+                await sh.get_by_role("button", name=re.compile("^Delivery")).click()
+                await sh.get_by_role("button", name=re.compile("^magicpin")).click()
+                await expect(sh).to_contain_text("Choose your dishes on")
+                assert await sh.get_by_test_id("order-lines").count() == 0
+                await page.keyboard.press("Escape")
+                await page.get_by_test_id("reel-order").first.click()
+                await expect(page.get_by_test_id("order-sheet")).to_be_visible()
+                await page.keyboard.press("Escape")
+            await step("Order on a dish, the book and the reel: every app listed with what we know, never guessed", all_apps())
 
             async def book():
                 bk = page.get_by_test_id("eat-book")

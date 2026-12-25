@@ -70,7 +70,7 @@ function Eyebrow({ children, light = false }) {
 
 /* =============================== 1. Spinning table =============================== */
 
-function SpinningTable({ picks, cityName, count, onOpenMenu, onAddToTable }) {
+function SpinningTable({ picks, cityName, count, onOpenMenu, onAddToTable, onOrder }) {
   const wide = useWide()
   const n = picks.length
   const step = 360 / n
@@ -141,6 +141,7 @@ function SpinningTable({ picks, cityName, count, onOpenMenu, onAddToTable }) {
               className="inline-flex min-h-12 items-center gap-2 rounded-full px-5 font-bold text-white ring-2 ring-white/40 hover:bg-white/10">
               <Plus size={18} aria-hidden /> Add to my table
             </button>
+            {onOrder && <button type="button" onClick={() => onOrder(pick.restaurant.id, pick.dish)} data-testid="hero-order" className="inline-flex min-h-12 items-center gap-2 rounded-full px-5 font-bold text-white ring-2 ring-white/40 hover:bg-white/10"><ShoppingBag size={16} aria-hidden /> Order</button>}
           </div>
           <div className="mt-6 flex items-center gap-3">
             <button type="button" aria-label="Previous dish" onClick={() => setTurn((t) => t - 1)} className="grid h-12 w-12 place-items-center rounded-full bg-white/10 ring-1 ring-white/25 hover:bg-white/20"><ChevronLeft size={22} aria-hidden /></button>
@@ -176,7 +177,7 @@ function SpinningTable({ picks, cityName, count, onOpenMenu, onAddToTable }) {
 
 /* =============================== 2. Set your own table =============================== */
 
-function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPrice }) {
+function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPrice, regionId, cityName }) {
   const r = restaurants.find((x) => x.id === tableId) || restaurants[0]
   const chapters = useMemo(() => menuChapters(r), [r])
   const [picked, setPicked] = useState({ rid: r.id, tab: chapters[0]?.id })
@@ -279,7 +280,7 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
           <button type="button" onClick={goPrice} className={`mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 font-bold ${FEATURES.orderApps && ticket.lines.length > 0 ? 'text-[var(--eat-sun)] ring-1 ring-[var(--eat-sun)]/50 hover:bg-white/5' : 'mt-4 bg-[var(--eat-sun)] text-[var(--eat-night)] hover:bg-[var(--eat-sun-2)]'}`}>
             <Receipt size={17} aria-hidden /> Check the real bill later
           </button>
-          {ordering && <OrderSheet restaurant={r} order={order} onClose={() => setOrdering(false)} />}
+          {ordering && <OrderSheet restaurant={r} order={order} regionId={regionId} cityName={cityName} onClose={() => setOrdering(false)} />}
         </aside>
       </div>
     </section>
@@ -288,7 +289,7 @@ function SetYourTable({ restaurants, tableId, setTableId, order, setOrder, goPri
 
 /* =============================== 3. Dining strips =============================== */
 
-function Strip({ r, open, onOpen, onMenu, wide }) {
+function Strip({ r, open, onOpen, onMenu, onOrder, wide }) {
   const lead = r.dishes.find((d) => d.price != null && d.chapter !== 'drinks') || r.dishes[0]
   const photo = useDishPhoto(lead?.name)
   const priced = r.dishes.filter((d) => d.price != null)
@@ -309,6 +310,7 @@ function Strip({ r, open, onOpen, onMenu, wide }) {
           <p className="mt-1 text-sm text-white/85">{[r.area, r.cuisines.slice(0, 3).join(', ')].filter(Boolean).join(' · ')}</p>
           <p className="mt-1 text-sm text-white/85">{r.cost_for_two != null ? `About ${rupees(r.cost_for_two)} for two · ` : ''}{priced.length} dishes priced</p>
           <button type="button" onClick={onMenu} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--eat-sun)] px-4 font-bold text-[var(--eat-night)]"><BookOpen size={16} aria-hidden /> Open the menu</button>
+          {onOrder && <button type="button" onClick={onOrder} data-testid="strip-order" className="ml-2 mt-3 inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-bold text-white ring-1 ring-white/50 hover:bg-white/10"><ShoppingBag size={16} aria-hidden /> Order</button>}
           {r.menu_source && <SourceCredit r={r} />}
         </div>
       )}
@@ -332,7 +334,7 @@ function SourceCredit({ r }) {
   )
 }
 
-function DiningStrips({ restaurants, cityName, onMenu }) {
+function DiningStrips({ restaurants, cityName, onMenu, onOrder }) {
   const wide = useWide(900)
   const list = useMemo(() => [...restaurants].sort((a, b) => b.dishes.length - a.dishes.length || a.name.localeCompare(b.name)).slice(0, 8), [restaurants])
   const [open, setOpen] = useState(list[0]?.id)
@@ -341,7 +343,7 @@ function DiningStrips({ restaurants, cityName, onMenu }) {
       <Eyebrow>Where to eat</Eyebrow>
       <h2 id="eat-strips-h" className="eat-wide mt-2 text-3xl uppercase text-[var(--eat-deep)] md:text-5xl">Dining in {cityName}</h2>
       <ul className={`mt-6 ${wide ? 'flex gap-3' : 'space-y-2.5'}`}>
-        {list.map((r) => <Strip key={r.id} r={r} wide={wide} open={open === r.id} onOpen={() => setOpen(r.id)} onMenu={() => onMenu(r.id)} />)}
+        {list.map((r) => <Strip key={r.id} r={r} wide={wide} open={open === r.id} onOpen={() => setOpen(r.id)} onMenu={() => onMenu(r.id)} onOrder={onOrder ? () => onOrder(r.id) : null} />)}
       </ul>
     </section>
   )
@@ -394,7 +396,7 @@ function CoverPage({ r }) {
   )
 }
 
-function MenuBook({ restaurants, bookId, setBookId }) {
+function MenuBook({ restaurants, bookId, setBookId, onOrder }) {
   const wide = useWide()
   const r = restaurants.find((x) => x.id === bookId) || restaurants[0]
   const chapters = useMemo(() => menuChapters(r), [r])
@@ -425,6 +427,7 @@ function MenuBook({ restaurants, bookId, setBookId }) {
             {restaurants.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
           </select>
         </label>
+        {onOrder && <button type="button" onClick={() => onOrder(r.id)} data-testid="book-order" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--eat-deep)] px-5 font-bold text-white"><ShoppingBag size={16} aria-hidden /> Order</button>}
       </div>
 
       <div className="eat-book relative mx-auto mt-6" style={{ maxWidth: wide ? 920 : 420 }}>
@@ -541,7 +544,7 @@ function Moods({ restaurants, onMenu }) {
 
 /* =============================== 6. One dish, every price =============================== */
 
-function DishReel({ restaurants, cityName, onMenu }) {
+function DishReel({ restaurants, cityName, onMenu, onOrder }) {
   const [q, setQ] = useState('biryani')
   const res = useMemo(() => dishOffers(restaurants, q), [restaurants, q])
   const reel = useRef(null)
@@ -584,6 +587,7 @@ function DishReel({ restaurants, cityName, onMenu }) {
                 <p className="eat-wide mt-1 text-3xl tabular-nums">{rupees(o.dish.price)}</p>
                 <p className="mt-2 text-sm text-white/80">{o.restaurant.name}{o.restaurant.area ? ` · ${o.restaurant.area}` : ''}</p>
                 <button type="button" onClick={() => onMenu(o.restaurant.id)} className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-bold ring-1 ring-white/30 hover:bg-white/20"><BookOpen size={15} aria-hidden /> Menu</button>
+                {onOrder && <button type="button" onClick={() => onOrder(o.restaurant.id, o.dish)} data-testid="reel-order" className="ml-2 mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--eat-sun)] px-4 text-sm font-bold text-[var(--eat-night)]"><ShoppingBag size={16} aria-hidden /> Order</button>}
               </li>
             ))}
           </ol>
@@ -695,6 +699,11 @@ export default function EatGuide() {
 
   const scrollTo = (id) => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }))
   const openMenu = (id) => { setBookId(id); scrollTo('eat-book') }
+  const [orderReq, setOrderReq] = useState(null)
+  const openOrder = FEATURES.orderApps ? (rid, dish) => {
+    const r = restaurants.find((x) => x.id === rid)
+    if (r) setOrderReq({ r, order: dish ? { [dish.name]: { dish, qty: 1, at: Date.now() } } : {} })
+  } : null
   const addToTable = (id, dish) => {
     const same = id === (tableId || restaurants[0]?.id)
     setTableId(id)
@@ -750,18 +759,19 @@ export default function EatGuide() {
           Saved copy of {cityName} menus from IndiaRestros{shortDate(state.as_of) ? `, ${shortDate(state.as_of)}` : ''}: the live source couldn't be reached. Prices may have changed.
         </p>
       )}
-      {picks.length >= 3 && <SpinningTable picks={picks} cityName={cityName} count={restaurants.length} onOpenMenu={openMenu} onAddToTable={addToTable} />}
-      <SetYourTable restaurants={restaurants} tableId={tableId || restaurants[0].id} setTableId={setTableId} order={order} setOrder={setOrder} goPrice={() => setActiveTab('price')} />
+      {picks.length >= 3 && <SpinningTable picks={picks} cityName={cityName} count={restaurants.length} onOpenMenu={openMenu} onAddToTable={addToTable} onOrder={openOrder} />}
+      <SetYourTable restaurants={restaurants} tableId={tableId || restaurants[0].id} setTableId={setTableId} order={order} setOrder={setOrder} goPrice={() => setActiveTab('price')} regionId={region?.id} cityName={cityName} />
       {FEATURES.swiggy && <SwiggyOrder />}
-      <DiningStrips restaurants={restaurants} cityName={cityName} onMenu={openMenu} />
+      <DiningStrips restaurants={restaurants} cityName={cityName} onMenu={openMenu} onOrder={openOrder} />
       {spots && <FoodSpots data={spots} cityName={cityName} />}
-      <MenuBook restaurants={restaurants} bookId={bookId || restaurants[0].id} setBookId={setBookId} />
+      <MenuBook restaurants={restaurants} bookId={bookId || restaurants[0].id} setBookId={setBookId} onOrder={openOrder} />
       <Moods restaurants={restaurants} onMenu={openMenu} />
-      <DishReel restaurants={restaurants} cityName={cityName} onMenu={openMenu} />
+      <DishReel restaurants={restaurants} cityName={cityName} onMenu={openMenu} onOrder={openOrder} />
       {/* Photo licences (CC BY / BY-SA) require the authors to be credited, so this small list stays. */}
       <footer className="rounded-2xl bg-[var(--eat-night)] px-5 py-2.5 text-sm text-white/80">
         <PhotoCredits />
       </footer>
+      {orderReq && <OrderSheet restaurant={orderReq.r} order={orderReq.order} regionId={region?.id} cityName={cityName} onClose={() => setOrderReq(null)} />}
     </div>
   )
 }
