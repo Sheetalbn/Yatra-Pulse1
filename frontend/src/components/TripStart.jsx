@@ -128,7 +128,7 @@ function WeatherLine({ weather, slot }) {
 }
 
 function Suggestions({ trip, pack }) {
-  const { savedIds, toggleSave } = useApp()
+  const { savedIds, toggleSave, announce } = useApp()
   const [places, setPlaces] = useState(null)
   const [weather, setWeather] = useState(null)
   const [reasons, setReasons] = useState({ method: 'rules', reasons: {} })
@@ -179,7 +179,7 @@ function Suggestions({ trip, pack }) {
         <ul className="mt-4 grid gap-3 md:grid-cols-2" aria-label="Suggested places">
           {result.suggestions.map((s) => (
             <SuggestionCard key={s.place.id} s={s} reason={reasons.reasons[s.place.id]} ai={reasons.method === 'ai' && reasons.ai_ids?.includes(s.place.id)}
-              saved={savedIds.includes(s.place.id)} onSave={() => toggleSave(s.place.id)} />
+              saved={savedIds.includes(s.place.id)} onSave={() => { const was = savedIds.includes(s.place.id); toggleSave(s.place.id); announce(was ? `Removed ${s.place.name}` : `Saved ${s.place.name}`) }} />
           ))}
         </ul>
       )}
@@ -200,11 +200,11 @@ function SuggestionCard({ s, reason, ai, saved, onSave }) {
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <h3 className="truncate text-base font-bold text-brand-900">{p.name}</h3>
+            <h3 className="line-clamp-2 text-base font-bold leading-snug text-brand-900">{p.name}</h3>
             <p className="text-xs text-slate-500">{CATEGORY_LABEL[p.category] || 'Place'}</p>
           </div>
           <button type="button" onClick={onSave} aria-pressed={saved} aria-label={saved ? `Unsave ${p.name}` : `Save ${p.name}`}
-            className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ring-1 ${saved ? 'bg-rose-50 text-rose-600 ring-rose-200' : 'text-slate-500 ring-slate-200 hover:text-rose-600'}`}>
+            className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ring-1 ${saved ? 'bg-rose-50 text-rose-600 ring-rose-200' : 'text-slate-500 ring-slate-200 hover:text-rose-600'}`}>
             <Heart size={18} fill={saved ? 'currentColor' : 'none'} aria-hidden />
           </button>
         </div>

@@ -195,25 +195,28 @@ export default function SwipeDeck() {
     <>
     <div className="yp-stage relative -mx-3 -mt-4 overflow-hidden px-3 pb-8 font-display text-white md:-mx-8 md:-mt-6 md:px-8">
       {/* ================= Hero ================= */}
-      <section className="yp-hero relative z-[2] mx-auto max-w-[1344px] pt-4 md:pt-8" aria-label="Welcome">
-        <div className="yp-copy mx-auto max-w-[720px] text-center">
-          <h1 className="reveal d1 text-[clamp(36px,9.2vw,56px)] font-bold leading-[1.04] tracking-[-0.025em] md:text-[clamp(38px,3.6vw,56px)]">
-            {(() => { const [first, ...rest] = regionLabel(region, 'discover_title').split(' '); return <>{first}<br />{rest.join(' ')}</> })()}
-          </h1>
-          <p className="reveal d2 mt-4 text-[clamp(17px,1.65vw,22px)] leading-[1.55] text-[#b7c6bd] md:mt-[26px]">
-            Swipe right to save a place, left to skip it.
-          </p>
-          <div className="reveal d3 mt-[26px] flex flex-wrap items-center justify-center gap-3 md:mt-9 md:justify-start">
-            <button type="button" onClick={startSwiping} className="btn-try">Start swiping</button>
+      {/* Compact hero: title, one line of help and the two actions in one band, so the deck shows without scrolling */}
+      <section className="yp-hero relative z-[2] mx-auto max-w-6xl pt-4 md:pt-6" aria-label="Welcome">
+        <div className="yp-copy mx-auto max-w-[720px] text-center lg:flex lg:max-w-none lg:items-end lg:justify-between lg:gap-6 lg:text-left">
+          <div className="min-w-0">
+            <h1 className="reveal d1 text-[clamp(36px,9.2vw,56px)] font-bold leading-[1.04] tracking-[-0.025em] md:text-[clamp(34px,3.2vw,46px)]">
+              {(() => { const [first, ...rest] = regionLabel(region, 'discover_title').split(' '); return <>{first}<br className="lg:hidden" />{' '}{rest.join(' ')}</> })()}
+            </h1>
+            <p className="reveal d2 mt-3 text-[clamp(16px,1.4vw,19px)] leading-[1.5] text-[#b7c6bd]">
+              Swipe right to save a place, left to skip it.
+            </p>
+          </div>
+          <div className="reveal d3 mt-5 flex flex-wrap items-center justify-center gap-3 lg:mt-0 lg:shrink-0 lg:justify-end">
+            <button type="button" onClick={startSwiping} className="btn-try btn-try-compact">Start swiping</button>
             <button type="button" onClick={() => setGroupOpen(true)}
-              className="inline-flex h-[54px] items-center gap-2 rounded-full px-6 text-base font-semibold text-[#e9e1cc] ring-1 ring-white/15 transition hover:bg-white/5 hover:text-white">
+              className="inline-flex h-[52px] items-center gap-2 rounded-full px-6 text-base font-semibold text-[#e9e1cc] ring-1 ring-white/15 transition hover:bg-white/5 hover:text-white">
               <Users size={18} aria-hidden /> Group Swipe
             </button>
           </div>
         </div>
       </section>
 
-      <div ref={deckRef} className="relative z-[2] mx-auto mt-8 grid max-w-6xl scroll-mt-28 gap-6 lg:grid-cols-[1fr_380px]">
+      <div ref={deckRef} className="relative z-[2] mx-auto mt-6 grid max-w-6xl scroll-mt-28 gap-6 lg:grid-cols-[1fr_380px]">
         {/* -------- Left: controls + deck -------- */}
         <div className="mx-auto w-full min-w-0 max-w-md lg:max-w-none">
           {/* Mode toggle */}

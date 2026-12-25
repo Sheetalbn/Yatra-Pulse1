@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Navigation, Heart, MapPin, Trash2, Toilet, Droplets, Sun, AlertTriangle, Compass, Wallet, ShieldCheck } from 'lucide-react'
+import { Navigation, Heart, MapPin, Trash2, Toilet, Droplets, Sun, AlertTriangle, Compass, Wallet, ShieldCheck, Route } from 'lucide-react'
 import { useApp } from '../state/AppContext.jsx'
 import { getSavedPlaces, getFacilities } from '../api/client.js'
 import { comfortScore, placeMeetsProfile } from '../utils/mobilityRules.js'
@@ -64,8 +64,13 @@ function TripView() {
     return (
       <div>
         <SectionTitle icon={Heart} title="Saved trip" />
-        <EmeraldPanel Icon={Heart} title="Nothing saved yet" className="min-h-[62vh]"
-          action={<button type="button" onClick={() => setActiveTab('discover')} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold-500 px-6 font-semibold text-brand-900"><Compass size={18} aria-hidden /> Start discovering</button>}>
+        <EmeraldPanel Icon={Heart} title="Nothing saved yet" className="min-h-80"
+          action={(
+            <div className="flex flex-wrap justify-center gap-2">
+              <button type="button" onClick={() => setActiveTab('discover')} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold-500 px-6 font-semibold text-brand-900"><Compass size={18} aria-hidden /> Start discovering</button>
+              <button type="button" onClick={() => setActiveTab('plan')} className="inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-semibold text-gold-100 ring-1 ring-gold-200/30 hover:bg-white/10"><Route size={18} aria-hidden /> Plan a trip</button>
+            </div>
+          )}>
           Swipe right on places you love. Your trip appears here with a Comfort Score, total budget and the nearest toilets and water at every stop.
         </EmeraldPanel>
       </div>

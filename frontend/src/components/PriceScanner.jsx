@@ -10,7 +10,7 @@ import { getBenchmarks, checkPrice, getAutoDistance, getBusRoutes } from '../api
 import { busPlan } from '../utils/tripRules.js'
 import BusDetails from './BusDetails.jsx'
 import { VERDICTS, ESTABLISHED_SAMPLE_SIZE, PRICE_DISCLAIMER } from '../utils/priceRules.js'
-import { SectionTitle, Chip, DataBadge, inr, formatDate, ErrorState, errorText, EmeraldPanel } from './ui.jsx'
+import { SectionTitle, Chip, DataBadge, inr, formatDate, ErrorState, errorText } from './ui.jsx'
 import ReportStatus from './ReportStatus.jsx'
 import LocationPicker from './LocationPicker.jsx'
 
@@ -30,6 +30,32 @@ const VERDICT_STYLE = {
   [VERDICTS.INSUFFICIENT]: { cls: 'bg-slate-50 text-slate-900 ring-slate-300', chip: 'bg-slate-500 text-white', Icon: HelpCircle, short: 'Not enough data' },
   [VERDICTS.TAX]: { cls: 'bg-sky-50 text-sky-950 ring-sky-200', chip: 'bg-sky-600 text-white', Icon: Receipt, short: 'Tax' },
   [VERDICTS.OPTIONAL]: { cls: 'bg-brand-50 text-brand-900 ring-gold-300', chip: 'bg-brand-700 text-white', Icon: Info, short: 'Optional' },
+}
+
+/** Before a check: three short steps instead of a paragraph (and no tall empty panel). */
+function HowItWorks() {
+  const steps = [
+    ['Pick what you\'re paying for', 'Transport, food & drink or rentals.'],
+    ['Enter the trip and the price', 'Where from and to, and what you were quoted.'],
+    ['See if it\'s fair', 'The usual local range, how many prices it\'s based on, and a polite way to ask.'],
+  ]
+  return (
+    <section aria-label="How Fair Price works" className="relative overflow-hidden rounded-3xl bg-linear-to-br from-brand-700 via-brand-800 to-brand-900 p-6 text-gold-100 ring-1 ring-gold-500/30 lg:sticky lg:top-24">
+      <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gold-400/15 blur-3xl" aria-hidden />
+      <div className="relative flex items-center gap-3">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold-500 text-brand-900"><Scale size={22} aria-hidden /></span>
+        <h2 className="text-2xl text-gold-100">Is it a fair price?</h2>
+      </div>
+      <ol className="relative mt-5 space-y-4">
+        {steps.map(([title, body], i) => (
+          <li key={title} className="flex gap-3">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-sm font-bold text-gold-300 ring-1 ring-gold-500/30" aria-hidden>{i + 1}</span>
+            <span><span className="block font-semibold text-gold-100">{title}</span><span className="block text-sm text-gold-100/75">{body}</span></span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
 }
 
 export default function PriceScanner() {
@@ -233,9 +259,7 @@ function QuickCheck() {
           <VerdictCard benchmarkId={item?.id} result={result} quoted={Number(quoted)} itemName={isAuto ? `${shortName(item)} · ${km} km${distMode === 'places' && from && to ? ` (${from.name.split(',')[0]} → ${to.name.split(',')[0]})` : ''}` : item?.item_name}
             onReport={() => openReport({ target_type: 'price', target_id: item?.id, name: item?.item_name, issue: 'wrong_price' })} />
         ) : (
-          <EmeraldPanel Icon={Scale} title="Is it a fair price?">
-            Enter what you were quoted and we'll show the usual local range, how many prices it's based on, and a polite way to ask if it's high.
-          </EmeraldPanel>
+          <HowItWorks />
         )}
       </div>
     </div>

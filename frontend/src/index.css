@@ -80,6 +80,7 @@ h1, h2, .font-serif-display {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.22); transition: transform .25s, filter .25s;
 }
 .btn-try:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn-try.btn-try-compact { height: 52px; padding: 0 30px; font-size: 18px; }
 @media (max-width: 480px) { .btn-try { height: 54px; padding: 0 32px; font-size: 18px; } }
 .reveal { opacity: 0; transform: translateY(18px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
 .reveal.d1 { animation-delay: .08s } .reveal.d2 { animation-delay: .2s } .reveal.d3 { animation-delay: .32s }
@@ -281,3 +282,33 @@ html[data-theme="dark"]:not(.hc) .glass-stage :is(.bg-white\/80, .bg-white\/90, 
   }
 }
 html[data-theme="light"] .glass-ambient, html.hc .glass-ambient { background: var(--color-ivory); }
+
+/* Text over photos (Discover cards): a soft shadow keeps white text readable on bright skies and walls */
+.card-legible :is(h2, p, span) { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 18px rgba(0, 0, 0, .35); }
+.card-legible :is(button, a) :is(span, p) { text-shadow: none; }
+
+/* Chip rows that scroll sideways fade at the edge that has more, so a cut-off chip reads as "scroll for more".
+   Uses a scroll-driven animation: a row that fits (nothing to scroll) gets no fade at all. Browsers without
+   scroll timelines simply show the row as before. */
+@property --fade-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@supports (animation-timeline: scroll()) {
+  .no-scrollbar.overflow-x-auto {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+    animation: yp-edge-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+  @keyframes yp-edge-fade {
+    0% { --fade-l: 0px; --fade-r: 36px; }
+    8% { --fade-l: 24px; --fade-r: 36px; }
+    92% { --fade-l: 24px; --fade-r: 36px; }
+    100% { --fade-l: 24px; --fade-r: 0px; }
+  }
+}
+
+/* Short on-screen confirmation (see Toast in App.jsx); no movement when "Reduce motion" is on */
+.yp-toast { animation: yp-toast-in .22s ease-out both; }
+@keyframes yp-toast-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .yp-toast { animation: none; } }
+html.yp-reduce-motion .yp-toast { animation: none; }

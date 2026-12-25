@@ -181,8 +181,9 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
           )}
 
           {/* bottom scrim + content */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-linear-to-t from-[#041611]/95 via-[#06201a]/60 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 pb-4 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_input]:pointer-events-auto">
+          {/* taller, denser scrim so the name, area and price stay readable on bright photos */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[80%] bg-[linear-gradient(to_top,rgba(4,22,17,.97)_0%,rgba(4,22,17,.9)_42%,rgba(6,32,26,.6)_68%,transparent_100%)]" />
+          <div className="card-legible pointer-events-none absolute inset-x-0 bottom-0 p-5 pb-4 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_input]:pointer-events-auto">
             <div className="flex items-center justify-between gap-2">
               <p className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-white/85">
                 <MapPin size={14} className="shrink-0" aria-hidden /> <span className="truncate">{area} · {formatWalk(place.distance_m, profile)}</span>

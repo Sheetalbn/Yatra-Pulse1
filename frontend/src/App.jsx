@@ -1,8 +1,8 @@
 import { AppProvider, useApp } from './state/AppContext.jsx'
 import Navbar, { PresetBar } from './components/Navbar.jsx'
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { checkHealth } from './api/http.js'
-import { Loader2 } from 'lucide-react'
+import { Loader2, CheckCircle2 } from 'lucide-react'
 import SwipeDeck from './components/SwipeDeck.jsx'
 import ReportModal from './components/ReportModal.jsx'
 import LoginPage from './components/LoginPage.jsx'
@@ -55,6 +55,27 @@ const SCREENS = {
   safety: SafetyCenter,
 }
 
+/** Visible confirmation of the same short messages screen readers hear ("Saved …", "Location updated").
+ *  aria-hidden: the live region below already reads them out, so they are not read twice. */
+function Toast({ text }) {
+  const [shown, setShown] = useState(null)
+  useEffect(() => {
+    if (!text) return undefined
+    setShown(text)
+    const t = setTimeout(() => setShown(null), 2600)
+    return () => clearTimeout(t)
+  }, [text])
+  if (!shown) return null
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+76px)] z-[60] flex justify-center px-4 md:top-6 md:pl-24 lg:pl-64" data-testid="toast">
+      <p className="yp-toast inline-flex max-w-md items-center gap-2 rounded-full bg-brand-900/95 px-4 py-2.5 text-sm font-semibold text-gold-100 shadow-[0_14px_30px_-12px_rgba(6,32,26,.6)] ring-1 ring-gold-500/30 backdrop-blur">
+        <CheckCircle2 size={16} className="shrink-0 text-gold-300" />
+        <span className="line-clamp-2">{shown}</span>
+      </p>
+    </div>
+  )
+}
+
 function Shell() {
   const { activeTab, announcement, reportTarget, immersive, darkPage } = useApp()
   useEffect(() => { checkHealth() }, []) // find out early whether the FastAPI backend is up
@@ -70,8 +91,8 @@ function Shell() {
       </a>
       <Navbar immersive={immersive} />
 
-      <div className={`relative isolate min-h-screen overflow-x-clip md:pl-64 ${darkPage ? 'md:bg-brand-900' : ''} ${glass ? 'glass-stage' : ''}`}>
-        {glass && <div className="glass-ambient pointer-events-none fixed inset-0 -z-10 md:left-64" aria-hidden data-testid="glass-ambient" />}
+      <div className={`relative isolate min-h-screen overflow-x-clip md:pl-24 lg:pl-64 ${darkPage ? 'md:bg-brand-900' : ''} ${glass ? 'glass-stage' : ''}`}>
+        {glass && <div className="glass-ambient pointer-events-none fixed inset-0 -z-10 md:left-24 lg:left-64" aria-hidden data-testid="glass-ambient" />}
         <div className={`${immersive ? 'max-md:hidden' : ''} sticky top-[65px] z-20 border-b ${darkPage ? 'md:border-gold-500/15 md:bg-brand-900/90' : ''} border-gold-200/60 bg-ivory/90 px-3 backdrop-blur md:top-0 md:px-8`}>
           <div className="mx-auto flex max-w-6xl items-center gap-3 py-1.5">
             <RegionChip dark={darkPage} />
@@ -96,6 +117,8 @@ function Shell() {
       </div>
 
       {reportTarget && <ReportModal />}
+
+      <Toast text={announcement} />
 
       {/* Visual Assist: swipe results and verdicts are announced here */}
       <div aria-live="polite" role="status" className="sr-only">
