@@ -788,9 +788,7 @@ export const places = [
   "website_label": "Read more · timesofindia.indiatimes.com",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [
-   "popular"
-  ],
+  "tags": [],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -840,9 +838,7 @@ export const places = [
   "website_label": "Read more · ccmc.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [
-   "popular"
-  ],
+  "tags": [],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -892,9 +888,7 @@ export const places = [
   "website_label": "Read more · brookefields.com",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [
-   "popular"
-  ],
+  "tags": [],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -1098,9 +1092,7 @@ export const places = [
   "website_label": "Read more · coimbatore.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [
-   "popular"
-  ],
+  "tags": [],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -1303,9 +1295,7 @@ export const places = [
   "website_label": "Read more · incredibleindia.gov.in",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [
-   "popular"
-  ],
+  "tags": [],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -1355,9 +1345,7 @@ export const places = [
   "website_label": "Read more · coimbatore.nic.in",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [
-   "popular"
-  ],
+  "tags": [],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -1406,9 +1394,7 @@ export const places = [
   "website_label": "Read more · prozonemall.com",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [
-   "popular"
-  ],
+  "tags": [],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,

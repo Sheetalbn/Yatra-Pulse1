@@ -3,6 +3,8 @@
 // that carry their own photo or description. short_desc: the opening of the Wikipedia article (CC BY-SA 4.0) or the OSM description.
 // Photos: Wikimedia Commons (free licences only), credited in img/places/credits.json. Spend, access, hours, ratings: not known.
 // Order: places covered by more Wikipedia languages first, lesser-known spots after; not a measured popularity score.
+// Team sheet (scripts/data/thanjavur_team_sheet.json): Popular / Underrated labels and notes ("Good to know"); 30 places added from it,
+// positioned from OpenStreetMap, text = the sheet's line ("Yatra Pulse team list"). Left out, with reasons: see not_added there.
 export const places = [
  {
   "id": "tj-prahadisvarar-temple",
@@ -22,7 +24,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -72,7 +76,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -122,7 +128,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -472,7 +480,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -522,7 +532,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -772,7 +784,9 @@ export const places = [
   "website_label": "Read more · en.wikipedia.org",
   "website_kind": "source",
   "est_spend_inr": null,
-  "tags": [],
+  "tags": [
+   "popular"
+  ],
   "accessibility": {
    "wheelchair": "unknown",
    "step_free_entry": null,
@@ -850,6 +864,1541 @@ export const places = [
    "query": "Kallaperambur Lake Bird Sanctuary Thanjavur",
    "match": [
     "kallaperambur"
+   ]
+  }
+ },
+ {
+  "id": "tj-sivaganga-park-and-tank",
+  "name": "Sivaganga Park and Tank",
+  "region": "thanjavur",
+  "category": "nature",
+  "collections": [
+   "nature"
+  ],
+  "lat": 10.78387,
+  "lng": 79.13144,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/way/43165950",
+  "address": "Thanjavur",
+  "short_desc": "A park and historic tank in Thanjavur.",
+  "website": "https://thanjavur.nic.in/tourist-places/",
+  "website_label": "Read more · thanjavur.nic.in",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 63,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-emerald-500 to-lime-300",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Sivaganga Park and Tank",
+    "Sivaganga Park and Tank"
+   ],
+   "query": "Sivaganga Park and Tank Thanjavur",
+   "match": [
+    "sivaganga"
+   ]
+  }
+ },
+ {
+  "id": "tj-rajarajan-mani-mandapam",
+  "name": "Rajarajan Mani Mandapam",
+  "region": "thanjavur",
+  "category": "heritage",
+  "collections": [
+   "heritage"
+  ],
+  "lat": 10.77077,
+  "lng": 79.13123,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/way/133133004",
+  "address": "Thanjavur",
+  "short_desc": "A memorial with a small museum and park in Thanjavur.",
+  "website": "https://thanjavur.nic.in/tourist-places/",
+  "website_label": "Read more · thanjavur.nic.in",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 62,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-amber-300 to-rose-400",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Rajarajan Mani Mandapam",
+    "Rajarajan Mani Mandapam"
+   ],
+   "query": "Rajarajan Mani Mandapam Thanjavur",
+   "match": [
+    "rajarajan"
+   ]
+  }
+ },
+ {
+  "id": "tj-punnainallur-mariamman-temple",
+  "name": "Punnainallur Mariamman Temple",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.785319,
+  "lng": 79.189593,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q7260454",
+  "address": "About 6 km from Thanjavur",
+  "short_desc": "The Punnai Nallur Mariamman Temple, temple of goddess Mariamman, is a Hindu temple located at Punnainallur near Thanjavur in the state of Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Punnainallur_Mariamman_Temple",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 61,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Punnainallur Mariamman Entrance.jpg",
+   "titles": [
+    "Punnainallur Mariamman Temple",
+    "Punnainallur Mariamman Temple"
+   ],
+   "query": "Punnainallur Mariamman Temple Thanjavur",
+   "match": [
+    "punnainallur"
+   ]
+  }
+ },
+ {
+  "id": "tj-hara-saabha-vimochana-perumal-temple",
+  "name": "Hara Saabha Vimochana Perumal Temple",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.86,
+  "lng": 79.108333,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q7585834",
+  "address": "About 9 km from Thanjavur",
+  "short_desc": "Hara Saabha Vimochana Perumal Temple in Thirukandiyur, a village in the outskirts of Thiruvayaru in the South Indian state of Tamil Nadu, is dedicated to the Hindu god Vishnu.",
+  "website": "https://en.wikipedia.org/wiki/Hara_Saabha_Vimocchana_Perumal_Temple",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 60,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Hara Saabha Vimochana Perumal .jpg",
+   "titles": [
+    "Hara Saabha Vimochana Perumal Temple",
+    "Hara Saabha Vimochana Perumal Temple"
+   ],
+   "query": "Hara Saabha Vimochana Perumal Temple Thanjavur",
+   "match": [
+    "hara"
+   ]
+  }
+ },
+ {
+  "id": "tj-thyagaraja-samadhi-thiruvaiyaru",
+  "name": "Thyagaraja Samadhi, Thiruvaiyaru",
+  "region": "thanjavur",
+  "category": "heritage",
+  "collections": [
+   "heritage"
+  ],
+  "lat": 10.87966,
+  "lng": 79.1096,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/way/482317685",
+  "address": "About 11 km from Thanjavur",
+  "short_desc": "The samadhi (memorial) of Saint Thyagaraja in Thiruvaiyaru.",
+  "website": "https://www.openstreetmap.org/way/482317685",
+  "website_label": "Read more · openstreetmap.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 59,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-amber-300 to-rose-400",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Thyagaraja Samadhi, Thiruvaiyaru",
+    "Thyagaraja Samadhi, Thiruvaiyaru"
+   ],
+   "query": "Thyagaraja Samadhi, Thiruvaiyaru Thanjavur",
+   "match": [
+    "thyagaraja"
+   ]
+  }
+ },
+ {
+  "id": "tj-sri-maha-ganapathi-temple-ganapathi-agraharam",
+  "name": "Sri Maha Ganapathi Temple, Ganapathi Agraharam",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.91777,
+  "lng": 79.1816,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/way/1078863140",
+  "address": "About 15 km from Thanjavur",
+  "short_desc": "An ancient temple in Ganapathi Agraharam with Ganapathi as the main deity.",
+  "website": "https://thanjavurtourism.org/places-of-worships/",
+  "website_label": "Read more · thanjavurtourism.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 58,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Sri Maha Ganapathi Temple, Ganapathi Agraharam",
+    "Sri Maha Ganapathi Temple, Ganapathi Agraharam"
+   ],
+   "query": "Sri Maha Ganapathi Temple, Ganapathi Agraharam Thanjavur",
+   "match": [
+    "maha"
+   ]
+  }
+ },
+ {
+  "id": "tj-garbharakshambigai-temple-thirukarukavur",
+  "name": "Garbharakshambigai Temple, Thirukarukavur",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.868056,
+  "lng": 79.275556,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q5522028",
+  "address": "About 18 km from Thanjavur",
+  "short_desc": "Garbharakshambigai Temple is a Hindu temple dedicated to Shiva located in Thirukarukavoor, Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Garbharakshambigai_Temple",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 57,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Gopuram view from Temple tank.JPG",
+   "titles": [
+    "Garbharakshambigai Temple, Thirukarukavur",
+    "Garbharakshambigai Temple, Thirukarukavur"
+   ],
+   "query": "Garbharakshambigai Temple, Thirukarukavur Thanjavur",
+   "match": [
+    "garbharakshambigai"
+   ]
+  }
+ },
+ {
+  "id": "tj-palaivananathar-temple-papanasam",
+  "name": "Palaivananathar Temple, Papanasam",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.933333,
+  "lng": 79.283333,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q7126617",
+  "address": "About 23 km from Thanjavur",
+  "short_desc": "Palaivananathar Temple is a Hindu temple to the deity Shiva in Papanasam, Thanjavur district, in the Indian state of Tamil Nadu.",
+  "website": "https://en.wikipedia.org/wiki/Palaivananathar_Temple",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 56,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Palaivananathar.jpg",
+   "titles": [
+    "Palaivananathar Temple, Papanasam",
+    "Palaivananathar Temple, Papanasam"
+   ],
+   "query": "Palaivananathar Temple, Papanasam Thanjavur",
+   "match": [
+    "palaivananathar"
+   ]
+  }
+ },
+ {
+  "id": "tj-poondi-matha-basilica",
+  "name": "Poondi Matha Basilica",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.861111,
+  "lng": 78.938333,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q7228714",
+  "address": "About 23 km from Thanjavur",
+  "short_desc": "Basilica of Our Lady of Lourdes, also known as Poondi Madha Basilica, is a Catholic pilgrimage centre located in Tamil Nadu, South India.",
+  "website": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Lourdes,_Poondi",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 55,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "PoondiMathaBasilica.JPG",
+   "titles": [
+    "Poondi Matha Basilica",
+    "Poondi Matha Basilica"
+   ],
+   "query": "Poondi Matha Basilica Thanjavur",
+   "match": [
+    "poondi"
+   ]
+  }
+ },
+ {
+  "id": "tj-dhenupureeswarar-temple-patteeswaram",
+  "name": "Dhenupureeswarar Temple, Patteeswaram",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.9167,
+  "lng": 79.3333,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q7781411",
+  "address": "About 26 km from Thanjavur",
+  "short_desc": "Thenupuriswarar Temple is a Hindu temple dedicated to the god Shiva located in the village of Patteeswaram, Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Thenupuriswarar_Temple,_Patteeswaram",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 54,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Patteswaram.jpg",
+   "titles": [
+    "Dhenupureeswarar Temple, Patteeswaram",
+    "Dhenupureeswarar Temple, Patteeswaram"
+   ],
+   "query": "Dhenupureeswarar Temple, Patteeswaram Thanjavur",
+   "match": [
+    "dhenupureeswarar"
+   ]
+  }
+ },
+ {
+  "id": "tj-swaminatha-swamy-temple-swamimalai",
+  "name": "Swaminatha Swamy Temple, Swamimalai",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.9568,
+  "lng": 79.3258,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q7653286",
+  "address": "About 28 km from Thanjavur",
+  "short_desc": "Swaminatha Swamy Temple is a Hindu temple dedicated to god Murugan.",
+  "website": "https://en.wikipedia.org/wiki/Swaminatha_Swamy_Temple",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 53,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Swamimalai temple.jpg",
+   "titles": [
+    "Swaminatha Swamy Temple, Swamimalai",
+    "Swaminatha Swamy Temple, Swamimalai"
+   ],
+   "query": "Swaminatha Swamy Temple, Swamimalai Thanjavur",
+   "match": [
+    "swaminatha"
+   ]
+  }
+ },
+ {
+  "id": "tj-airavatesvara-temple",
+  "name": "Airavatesvara Temple",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.94841,
+  "lng": 79.356708,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q3437182",
+  "address": "About 30 km from Thanjavur",
+  "short_desc": "Airavatesvara Temple is a Hindu temple of Chola architecture located in Darasuram, a suburb of Kumbakonam, Thanjavur District in the South Indian state of Tamil Nadu.",
+  "website": "https://en.wikipedia.org/wiki/Airavatesvara_Temple",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 52,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "\"A beautiful angle of Airavatesvara Temple\".JPG",
+   "titles": [
+    "Airavatesvara Temple",
+    "Airavatesvara Temple"
+   ],
+   "query": "Airavatesvara Temple Thanjavur",
+   "match": [
+    "airavatesvara"
+   ]
+  }
+ },
+ {
+  "id": "tj-abathsahayeswarar-temple-alangudi",
+  "name": "Abathsahayeswarar Temple, Alangudi",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.83007,
+  "lng": 79.41078,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/way/157745949",
+  "address": "About 30 km from Thanjavur",
+  "short_desc": "Apatsahayesvarar Temple, Alangudi or Guru Sthalam or Tiru Irum Poolai is a Hindu temple dedicated to Shiva located in the village of Alangudi, in the Valangaiman taluk of Tiruvarur district, Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Apatsahayesvarar_Temple,_Alangudi",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 51,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Aalangudi Temple.jpg",
+   "titles": [
+    "Abathsahayeswarar Temple, Alangudi",
+    "Abathsahayeswarar Temple, Alangudi"
+   ],
+   "query": "Abathsahayeswarar Temple, Alangudi Thanjavur",
+   "match": [
+    "abathsahayeswarar"
+   ]
+  }
+ },
+ {
+  "id": "tj-adi-kumbeswarar-temple-kumbakonam",
+  "name": "Adi Kumbeswarar Temple, Kumbakonam",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.958333,
+  "lng": 79.371111,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q4682610",
+  "address": "About 32 km from Thanjavur",
+  "short_desc": "Adi Kumbeswarar Temple, Kumbakonam is a Hindu temple to Shiva in the town of Kumbakonam in Thanjavur District, Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Adi_Kumbeswarar_Temple,_Kumbakonam",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 50,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Kumbakonam, Kumbeshwara Temple (6868014624).jpg",
+   "titles": [
+    "Adi Kumbeswarar Temple, Kumbakonam",
+    "Adi Kumbeswarar Temple, Kumbakonam"
+   ],
+   "query": "Adi Kumbeswarar Temple, Kumbakonam Thanjavur",
+   "match": [
+    "kumbeswarar"
+   ]
+  }
+ },
+ {
+  "id": "tj-ramaswamy-temple-kumbakonam",
+  "name": "Ramaswamy Temple, Kumbakonam",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.957208,
+  "lng": 79.373659,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q15271554",
+  "address": "About 32 km from Thanjavur",
+  "short_desc": "Ramaswamy Temple is a Hindu temple dedicated to Rama, an avatar (incarnation) of Vishnu, in Kumbakonam, Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Ramaswamy_Temple,_Kumbakonam",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 49,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Kumbakonam Ramaswamy Temple.jpg",
+   "titles": [
+    "Ramaswamy Temple, Kumbakonam",
+    "Ramaswamy Temple, Kumbakonam"
+   ],
+   "query": "Ramaswamy Temple, Kumbakonam Thanjavur",
+   "match": [
+    "ramaswamy"
+   ]
+  }
+ },
+ {
+  "id": "tj-chakrapani-temple-kumbakonam",
+  "name": "Chakrapani Temple, Kumbakonam",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.963351,
+  "lng": 79.37317,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q5068407",
+  "address": "About 32 km from Thanjavur",
+  "short_desc": "Chakrapani Temple is a Hindu temple dedicated to God Vishnu located in Kumbakonam, Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Chakrapani_Temple",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 48,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Chakrapani Temple, Kumbakonam.JPG",
+   "titles": [
+    "Chakrapani Temple, Kumbakonam",
+    "Chakrapani Temple, Kumbakonam"
+   ],
+   "query": "Chakrapani Temple, Kumbakonam Thanjavur",
+   "match": [
+    "chakrapani"
+   ]
+  }
+ },
+ {
+  "id": "tj-mahamaham-tank-kumbakonam",
+  "name": "Mahamaham Tank, Kumbakonam",
+  "region": "thanjavur",
+  "category": "heritage",
+  "collections": [
+   "heritage"
+  ],
+  "lat": 10.96,
+  "lng": 79.38,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q6733002",
+  "address": "About 33 km from Thanjavur",
+  "short_desc": "Mahamaham tank is a huge temple tank located in Kumbakonam, Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Mahamaham_tank",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 47,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-amber-300 to-rose-400",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Mahamaham tank panorama (2).jpg",
+   "titles": [
+    "Mahamaham Tank, Kumbakonam",
+    "Mahamaham Tank, Kumbakonam"
+   ],
+   "query": "Mahamaham Tank, Kumbakonam Thanjavur",
+   "match": [
+    "mahamaham"
+   ]
+  }
+ },
+ {
+  "id": "tj-sarangapani-temple-kumbakonam",
+  "name": "Sarangapani Temple, Kumbakonam",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.958661,
+  "lng": 79.381928,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q7423098",
+  "address": "About 33 km from Thanjavur",
+  "short_desc": "The Sharngapani Temple, also known as Thirukudanthai or Kumbakonam koyil, is a Hindu temple dedicated to Vishnu, located in Kumbakonam, Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Sarangapani_Temple",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 46,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Gopuras in Kumbakonam - India.JPG",
+   "titles": [
+    "Sarangapani Temple, Kumbakonam",
+    "Sarangapani Temple, Kumbakonam"
+   ],
+   "query": "Sarangapani Temple, Kumbakonam Thanjavur",
+   "match": [
+    "sarangapani"
+   ]
+  }
+ },
+ {
+  "id": "tj-nageswaraswamy-temple-kumbakonam",
+  "name": "Nageswaraswamy Temple, Kumbakonam",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.983333,
+  "lng": 79.366667,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q6958787",
+  "address": "About 33 km from Thanjavur",
+  "short_desc": "Nageswaraswamy Temple is a Hindu temple to Shiva in Kumbakonam in Thanjavur district, Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Nageswaraswamy_Temple",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 45,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "9th century Nageswaraswami Temple, Shiva, Chola heritage, Kumbakonam Tamil Nadu India (6).jpg",
+   "titles": [
+    "Nageswaraswamy Temple, Kumbakonam",
+    "Nageswaraswamy Temple, Kumbakonam"
+   ],
+   "query": "Nageswaraswamy Temple, Kumbakonam Thanjavur",
+   "match": [
+    "nageswaraswamy"
+   ]
+  }
+ },
+ {
+  "id": "tj-kallanai",
+  "name": "Kallanai (Grand Anicut)",
+  "region": "thanjavur",
+  "category": "heritage",
+  "collections": [
+   "heritage"
+  ],
+  "lat": 10.831,
+  "lng": 78.8189,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q3534498",
+  "address": "About 35 km from Thanjavur",
+  "short_desc": "Kallanai is an ancient dam built by Karikala of Chola dynasty in 150 CE. It was built across the Kaveri river flowing from Tiruchirapalli District to Thanjavur district, Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Kallanai_Dam",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 44,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": "Check exact district boundary and approach point; some map results may resolve toward Trichy.",
+  "story": null,
+  "header_gradient": "from-amber-300 to-rose-400",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Grand Anicut kallanai.JPG",
+   "titles": [
+    "Kallanai (Grand Anicut)",
+    "Kallanai (Grand Anicut)"
+   ],
+   "query": "Kallanai (Grand Anicut) Thanjavur",
+   "match": [
+    "kallanai"
+   ]
+  }
+ },
+ {
+  "id": "tj-oppiliappan-temple",
+  "name": "Oppiliappan Temple",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.9616,
+  "lng": 79.4316,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q7899087",
+  "address": "About 37 km from Thanjavur",
+  "short_desc": "Oppiliappan Temple, is a Hindu temple to Vishnu, located near Thirunageswaram a village in the outskirts of the Kumbakonam in the Indian state of Tamil Nadu.",
+  "website": "https://en.wikipedia.org/wiki/Oppiliappan_Temple",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 43,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Uppliyappan Kovil.jpg",
+   "titles": [
+    "Oppiliappan Temple",
+    "Oppiliappan Temple"
+   ],
+   "query": "Oppiliappan Temple Thanjavur",
+   "match": [
+    "oppiliappan"
+   ]
+  }
+ },
+ {
+  "id": "tj-kampaheswarar-temple-thirubuvanam",
+  "name": "Kampaheswarar Temple, Thirubuvanam",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.9902,
+  "lng": 79.43383,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/way/135174643",
+  "address": "About 39 km from Thanjavur",
+  "short_desc": "The Kampaheswarar Temple or kampa-hara-ishvarar is a Hindu temple dedicated to the god Shiva.",
+  "website": "https://en.wikipedia.org/wiki/Kampaheswarar_Temple,_Thirubuvanam",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 42,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Kampaheswarar Temple.JPG",
+   "titles": [
+    "Kampaheswarar Temple, Thirubuvanam",
+    "Kampaheswarar Temple, Thirubuvanam"
+   ],
+   "query": "Kampaheswarar Temple, Thirubuvanam Thanjavur",
+   "match": [
+    "kampaheswarar"
+   ]
+  }
+ },
+ {
+  "id": "tj-naganathaswamy-temple-thirunageswaram",
+  "name": "Naganathaswamy Temple, Thirunageswaram",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.966667,
+  "lng": 79.45,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q7283571",
+  "address": "About 39 km from Thanjavur",
+  "short_desc": "Tirunageswaram Naganathar Temple also known as Rahu Stalam is a Hindu temple dedicated to the deity Shiva, located in Tirunageswaram, a village in the outskirts of Kumbakonam, a town in Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Tirunageswaram_Naganathar_Temple",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 41,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Thirunageswaram gopuram.JPG",
+   "titles": [
+    "Naganathaswamy Temple, Thirunageswaram",
+    "Naganathaswamy Temple, Thirunageswaram"
+   ],
+   "query": "Naganathaswamy Temple, Thirunageswaram Thanjavur",
+   "match": [
+    "naganathaswamy"
+   ]
+  }
+ },
+ {
+  "id": "tj-mahalingeswarar-temple-thiruvidaimarudur",
+  "name": "Mahalingeswarar Temple, Thiruvidaimarudur",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 10.995,
+  "lng": 79.45208,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/way/135174642",
+  "address": "About 41 km from Thanjavur",
+  "short_desc": "Mahalingeswaraswamy Temple, Thiruvidaimarudur is a Hindu temple dedicated to the deity Shiva, located in Tiruvidaimaruthur, a village in the South Indian state of Tamil Nadu.",
+  "website": "https://en.wikipedia.org/wiki/Mahalingeswarar_Temple,_Thiruvidaimarudur",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 40,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Tiruvidaimaruthur.jpg",
+   "titles": [
+    "Mahalingeswarar Temple, Thiruvidaimarudur",
+    "Mahalingeswarar Temple, Thiruvidaimarudur"
+   ],
+   "query": "Mahalingeswarar Temple, Thiruvidaimarudur Thanjavur",
+   "match": [
+    "mahalingeswarar"
+   ]
+  }
+ },
+ {
+  "id": "tj-pandurangan-temple-govindapuram",
+  "name": "Pandurangan Temple, Govindapuram",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 11.00703,
+  "lng": 79.46282,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/way/360502306",
+  "address": "About 43 km from Thanjavur",
+  "short_desc": "Panduranga Vittal Rukmini temple and pilgrimage place in Govindapuram.",
+  "website": "https://thanjavurtourism.org/places-of-worships/",
+  "website_label": "Read more · thanjavurtourism.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 39,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Pandurangan Temple, Govindapuram",
+    "Pandurangan Temple, Govindapuram"
+   ],
+   "query": "Pandurangan Temple, Govindapuram Thanjavur",
+   "match": [
+    "pandurangan"
+   ]
+  }
+ },
+ {
+  "id": "tj-suryanar-kovil",
+  "name": "Suryanar Kovil",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 11.0297,
+  "lng": 79.4778,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q11149940",
+  "address": "About 46 km from Thanjavur",
+  "short_desc": "Suryanar Kovil is a Hindu temple dedicated to the deity Hindu Sun-God, Surya, located in the village of Suryanar Koil, nearby Aduthurai, Thanjavur District in Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Suryanar_Kovil",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 38,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": "Confirm whether listing refers to Suryanar Koil village temple; keep distinct from Mahalingeswarar Temple.",
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Suryanar Koil in Tamil Nadu JEG6875.jpg",
+   "titles": [
+    "Suryanar Kovil",
+    "Suryanar Kovil"
+   ],
+   "query": "Suryanar Kovil Thanjavur",
+   "match": [
+    "suryanar"
+   ]
+  }
+ },
+ {
+  "id": "tj-agneeswarar-temple-kanjanur",
+  "name": "Agneeswarar Temple, Kanjanur",
+  "region": "thanjavur",
+  "category": "spiritual",
+  "collections": [
+   "spiritual"
+  ],
+  "lat": 11.065833,
+  "lng": 79.495833,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q4693267",
+  "address": "About 50 km from Thanjavur",
+  "short_desc": "The Agniswarar Temple is a Hindu temple in the village of Kanjanur, Tamil Nadu, India, 18 kilometres north-east of Kumbakonam.",
+  "website": "https://en.wikipedia.org/wiki/Agniswarar_Temple,_Kanjanur",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 37,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-orange-300 to-yellow-200",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "Kanjanur Sukkiran Temple.jpg",
+   "titles": [
+    "Agneeswarar Temple, Kanjanur",
+    "Agneeswarar Temple, Kanjanur"
+   ],
+   "query": "Agneeswarar Temple, Kanjanur Thanjavur",
+   "match": [
+    "agneeswarar"
+   ]
+  }
+ },
+ {
+  "id": "tj-manora-fort",
+  "name": "Manora Fort",
+  "region": "thanjavur",
+  "category": "heritage",
+  "collections": [
+   "heritage"
+  ],
+  "lat": 10.268,
+  "lng": 79.304,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q13646574",
+  "address": "About 60 km from Thanjavur",
+  "short_desc": "The Manora Fort is situated 20 km (12 mi) away from Pattukkottai, Tamil Nadu, India and 60 km (37 mi) away from Thanjavur.",
+  "website": "https://en.wikipedia.org/wiki/Manora_Fort,_Thanjavur",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "popular"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 36,
+  "peace_score": 4,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": false,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-amber-300 to-rose-400",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "file": "MANORA 01.JPG",
+   "titles": [
+    "Manora Fort",
+    "Manora Fort"
+   ],
+   "query": "Manora Fort Thanjavur",
+   "match": [
+    "manora"
+   ]
+  }
+ },
+ {
+  "id": "tj-rajagopal-cannon",
+  "name": "Rajagopal Cannon",
+  "region": "thanjavur",
+  "category": "heritage",
+  "collections": [
+   "heritage"
+  ],
+  "lat": 10.793514,
+  "lng": 79.138964,
+  "location_approx": false,
+  "location_source": "https://www.wikidata.org/wiki/Q19807264",
+  "address": "Thanjavur",
+  "short_desc": "The Thanjavur cannon is one of the largest early modern cannons located in Thanjavur, Thanjavur district, Tamil Nadu, India.",
+  "website": "https://en.wikipedia.org/wiki/Thanjavur_cannon",
+  "website_label": "Read more · en.wikipedia.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "hidden-gem"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 35,
+  "peace_score": 8,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": true,
+  "daily_exposure_cap": null,
+  "etiquette_note": null,
+  "story": null,
+  "header_gradient": "from-amber-300 to-rose-400",
+  "data_status": "unverified",
+  "source_label": "Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Rajagopal Cannon",
+    "Rajagopal Cannon"
+   ],
+   "query": "Rajagopal Cannon Thanjavur",
+   "match": [
+    "rajagopal"
+   ]
+  }
+ },
+ {
+  "id": "tj-rice-granary-thirupalathurai",
+  "name": "Rice Granary, Thirupalathurai",
+  "region": "thanjavur",
+  "category": "heritage",
+  "collections": [
+   "heritage"
+  ],
+  "lat": 10.93091,
+  "lng": 79.27048,
+  "location_approx": false,
+  "location_source": "https://www.openstreetmap.org/way/375251459",
+  "address": "About 22 km from Thanjavur",
+  "short_desc": "A historic rice granary near the Palaivananathar Temple at Thirupalathurai, Papanasam.",
+  "website": "https://thanjavurtourism.org/monuments/",
+  "website_label": "Read more · thanjavurtourism.org",
+  "website_kind": "source",
+  "est_spend_inr": null,
+  "tags": [
+   "hidden-gem"
+  ],
+  "accessibility": {
+   "wheelchair": "unknown",
+   "step_free_entry": null,
+   "seating": null,
+   "shade": null,
+   "effort": null
+  },
+  "popularity_score": 34,
+  "peace_score": 8,
+  "quiet_hours": "Not listed",
+  "local_vouches": 0,
+  "is_hidden_gem": true,
+  "daily_exposure_cap": null,
+  "etiquette_note": "Separate structure near Palaivananathar temple; access needs confirmation.",
+  "story": null,
+  "header_gradient": "from-amber-300 to-rose-400",
+  "data_status": "unverified",
+  "source_label": "Yatra Pulse team list",
+  "updated_at": "2026-12-25",
+  "photo": {
+   "titles": [
+    "Rice Granary, Thirupalathurai",
+    "Rice Granary, Thirupalathurai"
+   ],
+   "query": "Rice Granary, Thirupalathurai Thanjavur",
+   "match": [
+    "rice"
    ]
   }
  }

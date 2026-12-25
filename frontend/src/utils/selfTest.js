@@ -349,7 +349,7 @@ export function runSelfTest() {
     const [[s, w], [n, e]] = getPack(rid).map.bounds
     return list.filter((p) => !(p.region === rid && p.lat > s && p.lat < n && p.lng > w && p.lng < e && p.est_spend_inr === null && p.short_desc
       && /^https:\/\/www\.(wikidata|openstreetmap)\.org\//.test(p.location_source) && /^https:\/\//.test(p.website)
-      && (p.source_label === 'Yatra Pulse team list' ? /^https:\/\/www\.(openstreetmap|wikidata)\.org\//.test(p.location_source)
+      && (/Yatra Pulse team list/.test(p.source_label) ? /^https:\/\/www\.(openstreetmap|wikidata)\.org\//.test(p.location_source)
         : /OpenStreetMap/.test(p.source_label) ? /openstreetmap/.test(p.website) : /^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website))
       && (!p.photo.file || placePhotoCreditsJson[p.id]))).map((p) => p.id)
   })
@@ -365,6 +365,10 @@ export function runSelfTest() {
   check('Coimbatore city-only sheet: 22 places added, all places within 15 km of the centre, VOC toy train and Anthoniar Church not repeated',
     cb.length === 36 && cb.filter((p) => p.source_label === 'Yatra Pulse team list').length === 22 && cb.every((p) => cbKm(p) <= 15)
     && !cb.some((p) => /toy train|anthoniar/i.test(p.name)), `${cb.length}, farthest ${Math.max(...cb.map(cbKm)).toFixed(1)} km`)
+  const tj = GENERATED.thanjavur || [], tjTeam = tj.filter((p) => /Yatra Pulse team list/.test(p.source_label))
+  check('Thanjavur district sheet: 30 places added, Wikipedia text credited where used, palace museums not repeated',
+    tj.length === 47 && tjTeam.length === 30 && tjTeam.filter((p) => /^Wikipedia/.test(p.source_label)).every((p) => /^https:\/\/en\.wikipedia\.org\/wiki\//.test(p.website))
+    && !tj.some((p) => /royal palace museum|sangeetha/i.test(p.name)), `${tj.length}/${tjTeam.length}`)
   const allIds = new Set(allRegionPlaces().map((p) => p.id))
   check('Verification ledger: every entry is a real place with a date and passed position + text checks; verified places carry it',
     Object.entries(VERIFIED).every(([id, v]) => allIds.has(id) && /^\d{4}-\d{2}-\d{2}$/.test(v.checked) && v.position && v.text)

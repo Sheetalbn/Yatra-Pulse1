@@ -2481,6 +2481,150 @@
   "failed": []
  },
  {
+  "id": "yc-servarayan-hills",
+  "region": "yercaud",
+  "name": "Servarayan Hills",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-kiliyur-falls",
+  "region": "yercaud",
+  "name": "Kiliyur Falls",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": []
+ },
+ {
+  "id": "yc-holy-trinity-church-yercaud",
+  "region": "yercaud",
+  "name": "Holy Trinity Church, Yercaud",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "yc-yercaud-lake",
+  "region": "yercaud",
+  "name": "Yercaud Lake",
+  "verified": true,
+  "position": "checked by hand: geotagged Commons photos by three photographers within 160 m: 'Boat House at Yercaud Lake', 'Yercaud lake,tamilnadu - panoramio', 'Indian pond heron-6-yercaud lake'",
+  "text": "the source page (salem.nic.in) names the place",
+  "photo": "Commons file, Public domain",
+  "failed": []
+ },
+ {
+  "id": "yc-anna-park",
+  "region": "yercaud",
+  "name": "Anna Park",
+  "verified": true,
+  "position": "42 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (salem.nic.in) names the place",
+  "photo": "Commons file, CC BY 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-servarayan-temple",
+  "region": "yercaud",
+  "name": "Servarayan Temple",
+  "verified": true,
+  "position": "checked by hand: OpenStreetMap node 4229411192 (chevarayan temple), mapped separately, is 30 m away; over ten geotagged 'Shervaroyan temple' Commons photos within 30 m",
+  "text": "the source page (salem.nic.in) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-rose-garden-yercaud",
+  "region": "yercaud",
+  "name": "Rose Garden, Yercaud",
+  "verified": true,
+  "position": "15 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (salem.nic.in) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-seritourism-centre-silk-farm",
+  "region": "yercaud",
+  "name": "Seritourism Centre & Silk Farm",
+  "verified": true,
+  "position": "14 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page (tnsericulture.tn.gov.in) names the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-ladys-seat",
+  "region": "yercaud",
+  "name": "Lady's Seat",
+  "verified": true,
+  "position": "59 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-salem-view",
+  "region": "yercaud",
+  "name": "Salem view",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "yc-pagoda-point",
+  "region": "yercaud",
+  "name": "Pagoda Point",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "yc-manjakuttai-view-point",
+  "region": "yercaud",
+  "name": "Manjakuttai view point",
+  "verified": true,
+  "position": "50 geotagged Commons photos of it taken here (nearest 0.7 km)",
+  "text": "a note from its map entry, which is still there under this name",
+  "failed": []
+ },
+ {
+  "id": "yc-manjakuttai-sunrise-view-point",
+  "region": "yercaud",
+  "name": "Manjakuttai Sunrise View Point",
+  "verified": true,
+  "position": "57 geotagged Commons photos of it taken here (nearest 0.2 km)",
+  "text": "a note from its map entry, which is still there under this name",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "yc-karadiyur-view-point",
+  "region": "yercaud",
+  "name": "Karadiyur View Point",
+  "verified": false,
+  "position": "9 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "the source page does not name the place",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": [
+   "text"
+  ]
+ },
+ {
   "id": "tj-prahadisvarar-temple",
   "region": "thanjavur",
   "name": "Prahadisvarar Temple",
@@ -2652,9 +2796,27 @@
   "failed": []
  },
  {
-  "id": "yc-servarayan-hills",
-  "region": "yercaud",
-  "name": "Servarayan Hills",
+  "id": "tj-sivaganga-park-and-tank",
+  "region": "thanjavur",
+  "name": "Sivaganga Park and Tank",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Sivaganga Park' (0.1 km)",
+  "text": "the source page (thanjavur.nic.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "tj-rajarajan-mani-mandapam",
+  "region": "thanjavur",
+  "name": "Rajarajan Mani Mandapam",
+  "verified": true,
+  "position": "3 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "the source page (thanjavur.nic.in) names the place",
+  "failed": []
+ },
+ {
+  "id": "tj-punnainallur-mariamman-temple",
+  "region": "thanjavur",
+  "name": "Punnainallur Mariamman Temple",
   "verified": true,
   "position": "matches the Wikipedia article (0.0 km)",
   "text": "still the opening of the Wikipedia article",
@@ -2662,19 +2824,47 @@
   "failed": []
  },
  {
-  "id": "yc-kiliyur-falls",
-  "region": "yercaud",
-  "name": "Kiliyur Falls",
+  "id": "tj-hara-saabha-vimochana-perumal-temple",
+  "region": "thanjavur",
+  "name": "Hara Saabha Vimochana Perumal Temple",
   "verified": true,
   "position": "matches the Wikipedia article (0.0 km)",
   "text": "still the opening of the Wikipedia article",
-  "photo": "Commons file, CC BY 2.0",
+  "photo": "Commons file, CC BY-SA 4.0",
   "failed": []
  },
  {
-  "id": "yc-holy-trinity-church-yercaud",
-  "region": "yercaud",
-  "name": "Holy Trinity Church, Yercaud",
+  "id": "tj-thyagaraja-samadhi-thiruvaiyaru",
+  "region": "thanjavur",
+  "name": "Thyagaraja Samadhi, Thiruvaiyaru",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Thiruvaiyaru' (1.0 km)",
+  "text": "its map / Wikidata entry is still there",
+  "failed": []
+ },
+ {
+  "id": "tj-sri-maha-ganapathi-temple-ganapathi-agraharam",
+  "region": "thanjavur",
+  "name": "Sri Maha Ganapathi Temple, Ganapathi Agraharam",
+  "verified": true,
+  "position": "matches the Wikipedia article 'Ganapathi Agraharam' (0.1 km)",
+  "text": "the source page (thanjavurtourism.org) names the place",
+  "failed": []
+ },
+ {
+  "id": "tj-garbharakshambigai-temple-thirukarukavur",
+  "region": "thanjavur",
+  "name": "Garbharakshambigai Temple, Thirukarukavur",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-palaivananathar-temple-papanasam",
+  "region": "thanjavur",
+  "name": "Palaivananathar Temple, Papanasam",
   "verified": true,
   "position": "matches the Wikipedia article (0.0 km)",
   "text": "still the opening of the Wikipedia article",
@@ -2682,117 +2872,230 @@
   "failed": []
  },
  {
-  "id": "yc-yercaud-lake",
-  "region": "yercaud",
-  "name": "Yercaud Lake",
+  "id": "tj-poondi-matha-basilica",
+  "region": "thanjavur",
+  "name": "Poondi Matha Basilica",
   "verified": true,
-  "position": "checked by hand: geotagged Commons photos by three photographers within 160 m: 'Boat House at Yercaud Lake', 'Yercaud lake,tamilnadu - panoramio', 'Indian pond heron-6-yercaud lake'",
-  "text": "the source page (salem.nic.in) names the place",
-  "photo": "Commons file, Public domain",
+  "position": "17 geotagged Commons photos of it taken here (nearest 0.4 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
   "failed": []
  },
  {
-  "id": "yc-anna-park",
-  "region": "yercaud",
-  "name": "Anna Park",
+  "id": "tj-dhenupureeswarar-temple-patteeswaram",
+  "region": "thanjavur",
+  "name": "Dhenupureeswarar Temple, Patteeswaram",
   "verified": true,
-  "position": "42 geotagged Commons photos of it taken here (nearest 0.0 km)",
-  "text": "the source page (salem.nic.in) names the place",
-  "photo": "Commons file, CC BY 4.0",
+  "position": "2 geotagged Commons photos of it taken here (nearest 0.9 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
   "failed": []
  },
  {
-  "id": "yc-servarayan-temple",
-  "region": "yercaud",
-  "name": "Servarayan Temple",
+  "id": "tj-swaminatha-swamy-temple-swamimalai",
+  "region": "thanjavur",
+  "name": "Swaminatha Swamy Temple, Swamimalai",
   "verified": true,
-  "position": "checked by hand: OpenStreetMap node 4229411192 (chevarayan temple), mapped separately, is 30 m away; over ten geotagged 'Shervaroyan temple' Commons photos within 30 m",
-  "text": "the source page (salem.nic.in) names the place",
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-airavatesvara-temple",
+  "region": "thanjavur",
+  "name": "Airavatesvara Temple",
+  "verified": true,
+  "position": "172 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-abathsahayeswarar-temple-alangudi",
+  "region": "thanjavur",
+  "name": "Abathsahayeswarar Temple, Alangudi",
+  "verified": true,
+  "position": "2 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-adi-kumbeswarar-temple-kumbakonam",
+  "region": "thanjavur",
+  "name": "Adi Kumbeswarar Temple, Kumbakonam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.0",
+  "failed": []
+ },
+ {
+  "id": "tj-ramaswamy-temple-kumbakonam",
+  "region": "thanjavur",
+  "name": "Ramaswamy Temple, Kumbakonam",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
   "photo": "Commons file, CC BY-SA 4.0",
   "failed": []
  },
  {
-  "id": "yc-rose-garden-yercaud",
-  "region": "yercaud",
-  "name": "Rose Garden, Yercaud",
+  "id": "tj-chakrapani-temple-kumbakonam",
+  "region": "thanjavur",
+  "name": "Chakrapani Temple, Kumbakonam",
   "verified": true,
-  "position": "15 geotagged Commons photos of it taken here (nearest 0.0 km)",
-  "text": "the source page (salem.nic.in) names the place",
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-mahamaham-tank-kumbakonam",
+  "region": "thanjavur",
+  "name": "Mahamaham Tank, Kumbakonam",
+  "verified": true,
+  "position": "129 geotagged Commons photos of it taken here (nearest 0.1 km)",
+  "text": "still the opening of the Wikipedia article",
   "photo": "Commons file, CC BY-SA 4.0",
   "failed": []
  },
  {
-  "id": "yc-seritourism-centre-silk-farm",
-  "region": "yercaud",
-  "name": "Seritourism Centre & Silk Farm",
+  "id": "tj-sarangapani-temple-kumbakonam",
+  "region": "thanjavur",
+  "name": "Sarangapani Temple, Kumbakonam",
   "verified": true,
-  "position": "14 geotagged Commons photos of it taken here (nearest 0.0 km)",
-  "text": "the source page (tnsericulture.tn.gov.in) names the place",
-  "photo": "Commons file, CC BY-SA 4.0",
+  "position": "matches OpenStreetMap (0.8 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
   "failed": []
  },
  {
-  "id": "yc-ladys-seat",
-  "region": "yercaud",
-  "name": "Lady's Seat",
-  "verified": true,
-  "position": "59 geotagged Commons photos of it taken here (nearest 0.0 km)",
-  "text": "a note from its map entry, which is still there under this name",
-  "photo": "Commons file, CC BY-SA 4.0",
-  "failed": []
- },
- {
-  "id": "yc-salem-view",
-  "region": "yercaud",
-  "name": "Salem view",
+  "id": "tj-nageswaraswamy-temple-kumbakonam",
+  "region": "thanjavur",
+  "name": "Nageswaraswamy Temple, Kumbakonam",
   "verified": false,
   "position": "no second source puts it here",
-  "text": "a note from its map entry, which is still there under this name",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY 2.0",
   "failed": [
    "position"
   ]
  },
  {
-  "id": "yc-pagoda-point",
-  "region": "yercaud",
-  "name": "Pagoda Point",
+  "id": "tj-kallanai",
+  "region": "thanjavur",
+  "name": "Kallanai (Grand Anicut)",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-oppiliappan-temple",
+  "region": "thanjavur",
+  "name": "Oppiliappan Temple",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-kampaheswarar-temple-thirubuvanam",
+  "region": "thanjavur",
+  "name": "Kampaheswarar Temple, Thirubuvanam",
+  "verified": true,
+  "position": "146 geotagged Commons photos of it taken here (nearest 0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-naganathaswamy-temple-thirunageswaram",
+  "region": "thanjavur",
+  "name": "Naganathaswamy Temple, Thirunageswaram",
   "verified": false,
   "position": "no second source puts it here",
-  "text": "a note from its map entry, which is still there under this name",
-  "photo": "Commons file, CC BY-SA 4.0",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
   "failed": [
    "position"
   ]
  },
  {
-  "id": "yc-manjakuttai-view-point",
-  "region": "yercaud",
-  "name": "Manjakuttai view point",
+  "id": "tj-mahalingeswarar-temple-thiruvidaimarudur",
+  "region": "thanjavur",
+  "name": "Mahalingeswarar Temple, Thiruvidaimarudur",
   "verified": true,
-  "position": "50 geotagged Commons photos of it taken here (nearest 0.7 km)",
-  "text": "a note from its map entry, which is still there under this name",
-  "failed": []
- },
- {
-  "id": "yc-manjakuttai-sunrise-view-point",
-  "region": "yercaud",
-  "name": "Manjakuttai Sunrise View Point",
-  "verified": true,
-  "position": "57 geotagged Commons photos of it taken here (nearest 0.2 km)",
-  "text": "a note from its map entry, which is still there under this name",
+  "position": "matches the Wikipedia article 'Mahalingeswarar Temple, Thiruvidaimarudur' (0.2 km)",
+  "text": "still the opening of the Wikipedia article",
   "photo": "Commons file, CC BY-SA 4.0",
   "failed": []
  },
  {
-  "id": "yc-karadiyur-view-point",
-  "region": "yercaud",
-  "name": "Karadiyur View Point",
+  "id": "tj-pandurangan-temple-govindapuram",
+  "region": "thanjavur",
+  "name": "Pandurangan Temple, Govindapuram",
   "verified": false,
-  "position": "9 geotagged Commons photos of it taken here (nearest 0.0 km)",
-  "text": "the source page does not name the place",
-  "photo": "Commons file, CC BY-SA 4.0",
+  "position": "no second source puts it here",
+  "text": "the source page (thanjavurtourism.org) names the place",
   "failed": [
-   "text"
+   "position"
+  ]
+ },
+ {
+  "id": "tj-suryanar-kovil",
+  "region": "thanjavur",
+  "name": "Suryanar Kovil",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-agneeswarar-temple-kanjanur",
+  "region": "thanjavur",
+  "name": "Agneeswarar Temple, Kanjanur",
+  "verified": true,
+  "position": "matches the Wikipedia article (0.0 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 4.0",
+  "failed": []
+ },
+ {
+  "id": "tj-manora-fort",
+  "region": "thanjavur",
+  "name": "Manora Fort",
+  "verified": true,
+  "position": "matches OpenStreetMap (0.1 km)",
+  "text": "still the opening of the Wikipedia article",
+  "photo": "Commons file, CC BY-SA 3.0",
+  "failed": []
+ },
+ {
+  "id": "tj-rajagopal-cannon",
+  "region": "thanjavur",
+  "name": "Rajagopal Cannon",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "still the opening of the Wikipedia article",
+  "failed": [
+   "position"
+  ]
+ },
+ {
+  "id": "tj-rice-granary-thirupalathurai",
+  "region": "thanjavur",
+  "name": "Rice Granary, Thirupalathurai",
+  "verified": false,
+  "position": "no second source puts it here",
+  "text": "the source page (thanjavurtourism.org) names the place",
+  "failed": [
+   "position"
   ]
  }
 ]

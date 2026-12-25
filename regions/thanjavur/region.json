@@ -33,19 +33,19 @@
     "zoom": 13,
     "bounds": [
       [
-        10.753,
-        78.996
+        10.238,
+        78.789
       ],
       [
-        10.952,
-        79.229
+        11.096,
+        79.526
       ]
     ],
     "search_rect": {
-      "west": 78.996,
-      "south": 10.753,
-      "east": 79.229,
-      "north": 10.952
+      "west": 78.789,
+      "south": 10.238,
+      "east": 79.526,
+      "north": 11.096
     },
     "provenance": {
       "source": "Wikidata",
@@ -79,7 +79,7 @@
         "as_of": "2026-12-25",
         "verification": "unverified",
         "licence": "Wikidata CC0; OpenStreetMap ODbL; Wikipedia text CC BY-SA 4.0; photos credited per file",
-        "note": "17 places from scripts/region_pipeline.py. Each place links its source. Spend, access, hours and ratings are not known."
+        "note": "47 places from scripts/region_pipeline.py. Each place links its source. Spend, access, hours and ratings are not known."
       }
     },
     "facilities": {

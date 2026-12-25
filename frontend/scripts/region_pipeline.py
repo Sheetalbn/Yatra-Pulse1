@@ -263,7 +263,7 @@ def build(rid):
             if r["place"] in T["match"]: TEAM.setdefault(T["match"][r["place"]], r)
             elif r["place"] in T["new"]:
                 n = T["new"][r["place"]]; TEAM[n["name"]] = r
-                rows.append({"name": n["name"], "lat": n["lat"], "lng": n["lng"], "loc_src": n["loc_src"], "cat": n["cat"], "team_file": n.get("file"), "team_added": True,
+                rows.append({"name": n["name"], "lat": n["lat"], "lng": n["lng"], "loc_src": n["loc_src"], "cat": n["cat"], "team_file": n.get("file"), "team_added": True, "team_text": n.get("text"), "team_article": n.get("article"),
                              "dist": km((n["lat"], n["lng"]), ctr), "lesser_known": r["category"].startswith("Underrated")})
     rows.sort(key=lambda p: (bool(p.get("lesser_known")), -p.get("links", 0), p["dist"]))
     for p in rows:
@@ -272,7 +272,7 @@ def build(rid):
         t = urllib.parse.unquote(p["article"].rsplit("/", 1)[1]).replace("_", " ") if p.get("article") else None
         team = TEAM.get(p["name"])
         desc = first_sentence(E["extracts"].get(t)) if t else (p.get("osm_desc") or "").strip() or None
-        if p.get("team_added"): desc = team["why"].rstrip(".") + "."        # added by the team's sheet: its own line, marked as such
+        if p.get("team_added"): desc = p.get("team_text") or team["why"].rstrip(".") + "."   # Wikipedia opening if the sheet's place has an article        # added by the team's sheet: its own line, marked as such
         if not desc: continue                                      # nothing verified to say: leave it out
         seen_names.add(sid)
         tf = p.get("team_file") or (T or {}).get("photos", {}).get(p["name"]) if not (p.get("team_added") and not p.get("team_file")) else None    # photo picked by eye from the team sheet's file list
@@ -293,14 +293,14 @@ def build(rid):
             "id": sid, "name": p["name"], "region": rid, "category": p["cat"], "collections": [p["cat"]],
             "lat": round(p["lat"], 6), "lng": round(p["lng"], 6), "location_approx": False, "location_source": p["loc_src"],
             "address": P["name"] if d <= 4 else f"About {round(d)} km from {P['name']}",
-            "short_desc": desc, "website": team["source"] if added else p.get("article") or p["loc_src"],
-            "website_label": ("Read more · " + urllib.parse.urlparse(team["source"]).hostname.removeprefix("www.")) if added else "Read more · en.wikipedia.org" if p.get("article") else "Map · openstreetmap.org", "website_kind": "source",
-            "est_spend_inr": None, "tags": (["hidden-gem"] if lk else ["popular"]) if team else ["hidden-gem"] if lk else [],
+            "short_desc": desc, "website": (p.get("team_article") or team.get("source") or p["loc_src"]) if added else p.get("article") or p["loc_src"],
+            "website_label": ("Read more · " + urllib.parse.urlparse(p.get("team_article") or team.get("source") or p["loc_src"]).hostname.removeprefix("www.")) if added else "Read more · en.wikipedia.org" if p.get("article") else "Map · openstreetmap.org", "website_kind": "source",
+            "est_spend_inr": None, "tags": (["hidden-gem"] if lk else ["popular"] if team["category"].startswith("Popular") else []) if team else ["hidden-gem"] if lk else [],
             "accessibility": {"wheelchair": "unknown", "step_free_entry": None, "seating": None, "shade": None, "effort": None},
             "popularity_score": 80 - len(out), "peace_score": 8 if lk else 4,
             "quiet_hours": "Not listed", "local_vouches": 0, "is_hidden_gem": lk, "daily_exposure_cap": None,
             "etiquette_note": team["notes"] if team else None, "story": None, "header_gradient": GRAD[p["cat"]],
-            "data_status": "unverified", "source_label": "Yatra Pulse team list" if added else "OpenStreetMap · lesser-known" if p.get("lesser_known") else "Wikipedia (CC BY-SA 4.0) · Wikidata",
+            "data_status": "unverified", "source_label": ("Wikipedia (CC BY-SA 4.0) · Yatra Pulse team list" if p.get("team_article") else "Yatra Pulse team list") if added else "OpenStreetMap · lesser-known" if p.get("lesser_known") else "Wikipedia (CC BY-SA 4.0) · Wikidata",
             "updated_at": time.strftime("%Y-%m-%d"),
             "photo": {**({"file": f} if has else {}), "titles": [t or p["name"], p["name"]], "query": f"{p['name']} {P['name']}",
                       "match": [w for w in re.findall(r"[a-z]+", p["name"].lower()) if len(w) > 3][:1]},
