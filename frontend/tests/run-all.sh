@@ -33,6 +33,7 @@ serve dist-test-auto 4302
 serve dist-test-live 4303
 
 run "offline demo (mock)" python3 tests/e2e/smoke.py --url http://127.0.0.1:4301 --expect offline $CHROME_ARG --shots test-results
+run "trip route: place search for every stop, A included" python3 tests/e2e/route_pick.py --url http://127.0.0.1:4301 $CHROME_ARG
 
 run "auto, no backend → sample" python3 tests/e2e/smoke.py --url http://127.0.0.1:4302 --expect sample $CHROME_ARG --shots test-results
 run "live, no backend → error screens" python3 tests/e2e/smoke.py --url http://127.0.0.1:4303 --expect error $CHROME_ARG --shots test-results

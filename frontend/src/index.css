@@ -361,3 +361,6 @@ html.yp-reduce-motion .yp-sos-flash { animation: none; }
 .leaflet-tooltip.yp-pop-tip { background: transparent; border: 0; box-shadow: none; padding: 0; white-space: normal; }
 .leaflet-tooltip.yp-pop-tip::before { display: none; }
 .leaflet-tooltip.yp-pop-tip { z-index: 2000; }
+
+/* An open place search (LocationPicker) must sit above the cards that follow it, or they cover its list. */
+.card-surface:has([role="listbox"]):not(.fixed, .absolute, .sticky) { position: relative; z-index: 40; }

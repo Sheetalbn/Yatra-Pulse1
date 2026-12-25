@@ -44,7 +44,7 @@ export default function LocationPicker({ label, value, onChange, myLocation, idK
         placeholder="Search a place, street or landmark" role="combobox" aria-expanded={open} aria-controls={`${id}-list`}
         className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 text-base" />
       {open && (
-        <ul id={`${id}-list`} role="listbox" className="absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-y-auto rounded-xl bg-white p-1 shadow-xl ring-1 ring-slate-200">
+        <ul id={`${id}-list`} role="listbox" className="no-glass absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-y-auto rounded-xl bg-white p-1 shadow-xl ring-1 ring-slate-200">
           <li role="option" aria-selected={false}>
             <button type="button" onClick={() => pick(myLocation)} className="flex min-h-12 w-full items-center gap-2 rounded-lg px-3 text-left text-sm font-semibold text-brand-800 hover:bg-brand-50">
               <LocateFixed size={16} aria-hidden /> {myLocation.name}
@@ -62,7 +62,7 @@ export default function LocationPicker({ label, value, onChange, myLocation, idK
             </li>
           ))}
           {loading && <li className="px-3 py-2 text-sm text-slate-500">Searching</li>}
-          {!loading && q.trim().length >= 3 && results.length === 0 && <li className="px-3 py-2 text-sm text-slate-500">No matches near Puducherry</li>}
+          {!loading && q.trim().length >= 3 && results.length === 0 && <li className="px-3 py-2 text-sm text-slate-500">No matches. Try a street or landmark name.</li>}
           <li>
             <button type="button" onClick={() => setOpen(false)} className="min-h-10 w-full rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-50">Close</button>
           </li>
