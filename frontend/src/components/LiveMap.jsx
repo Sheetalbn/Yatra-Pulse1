@@ -11,7 +11,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { createPortal } from 'react-dom'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import { ArrowUp, ArrowUpLeft, ArrowUpRight, CornerUpLeft, CornerUpRight, RotateCcw, RotateCw, Flag, Navigation, Crosshair, Search, X, Volume2, VolumeX, Car, Footprints, Bike, Loader2, ExternalLink, TrafficCone, LocateFixed } from 'lucide-react'
-import { MAPBOX_TOKEN } from '../config/env.js'
+import { MAPBOX_TOKEN, FEATURES } from '../config/env.js'
+import PlacePop from './PlacePop.jsx'
+import { liftDestination, clearLift } from '../nav/lift.js'
 import { fetchRoute, searchPlaces, googleMapsUrl, PROFILES } from '../nav/mapbox.js'
 import { prepareRoute, progress, nextAnnouncement, currentBanner, shouldReroute, haversine, bearing as bearingOf, formatDistance, formatDuration, arrivalTime } from '../nav/engine.js'
 
@@ -87,6 +89,9 @@ export default function LiveMap({ center, pins = [], target, onFail, onPick }) {
   const pinMarkers = useRef(new Map())
   const puckRef = useRef(null)
   const destRef = useRef(null)
+  const [popEl, setPopEl] = useState(null)
+  const holdUntil = useRef(0)
+  const highlighted = useRef(null)
   const readyRef = useRef(false)
   const [ready, setReady] = useState(false)
 
@@ -284,8 +289,27 @@ export default function LiveMap({ center, pins = [], target, onFail, onPick }) {
     if (!ready || !map || !lib) return
     destRef.current?.remove()
     destRef.current = null
+    setPopEl(null)
+    clearLift(map)
+    try { if (highlighted.current) { map.setFeatureState(highlighted.current, { highlight: false }); highlighted.current = null } } catch { /* no featureset */ }
     if (!dest) return
     const el = document.createElement('div')
+    if (FEATURES.placePop) {
+      // Pop-up: fly to the place, lift it, show the card; the route is shown after a short hold.
+      el.style.zIndex = '4000'
+      setPopEl(el)
+      destRef.current = new lib.Marker({ element: el, anchor: 'bottom' }).setLngLat([dest.lng, dest.lat]).addTo(map)
+      const quick = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      holdUntil.current = Date.now() + (quick ? 0 : 3200)
+      map.once('moveend', () => {
+        try {
+          const f = map.queryRenderedFeatures(map.project([dest.lng, dest.lat]), { target: { featuresetId: 'buildings', importId: 'basemap' } })?.[0]
+          if (f) { map.setFeatureState(f, { highlight: true }); highlighted.current = f } else liftDestination(map, dest.lat, dest.lng)
+        } catch { try { liftDestination(map, dest.lat, dest.lng) } catch { /* plain style */ } }
+      })
+      map.flyTo({ center: [dest.lng, dest.lat], zoom: 17.4, pitch: 62, bearing: map.getBearing() - 30, duration: quick ? 0 : 1800, essential: true, padding: { top: 160, bottom: 200, left: 0, right: 0 } })
+      return
+    }
     el.className = 'yp-dest'
     el.setAttribute('role', 'img')
     el.setAttribute('aria-label', `Destination: ${dest.name}`)
@@ -297,11 +321,15 @@ export default function LiveMap({ center, pins = [], target, onFail, onPick }) {
   useEffect(() => {
     if (mode !== 'preview' || !dest || !fix) return
     loadRoute(fix.pos, [dest.lng, dest.lat], profile).then((r) => {
-      const map = mapRef.current
-      const lib = libRef.current
-      if (!r || !map || !lib) return
-      const b = r.coords.reduce((acc, c) => acc.extend(c), new lib.LngLatBounds(r.coords[0], r.coords[0]))
-      map.fitBounds(b, { padding: { top: 90, bottom: 230, left: 50, right: 50 }, pitch: 45, duration: 900, maxZoom: 17 })
+      if (!r) return
+      // With the pop-up, let the place be seen first; then show the whole route.
+      setTimeout(() => {
+        const map = mapRef.current
+        const lib = libRef.current
+        if (!map || !lib || modeRef.current !== 'preview') return
+        const b = r.coords.reduce((acc, c) => acc.extend(c), new lib.LngLatBounds(r.coords[0], r.coords[0]))
+        map.fitBounds(b, { padding: { top: FEATURES.placePop ? 230 : 90, bottom: 230, left: 50, right: 50 }, pitch: 45, duration: 900, maxZoom: 17 })
+      }, Math.max(0, holdUntil.current - Date.now()))
     })
   }, [mode, dest, profile, haveFix, loadRoute]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -418,6 +446,7 @@ export default function LiveMap({ center, pins = [], target, onFail, onPick }) {
     <div data-testid="live-map" data-mode={mode} className="relative h-full w-full overflow-hidden">
       <div ref={box} className="yp-live h-full w-full" />
       {!ready && <p className="pointer-events-none absolute inset-0 grid place-items-center text-sm font-semibold text-slate-600">Loading live map</p>}
+      {popEl && dest && mode !== 'nav' && createPortal(<PlacePop place={dest} summary={route && !routing ? `${formatDuration(route.duration)}, ${formatDistance(route.distance)}` : ''} loading={routing} />, popEl)}
 
       {/* Search (not while navigating) */}
       {ready && !navigating && (

@@ -100,10 +100,19 @@ run "3D map, flag on" python3 tests/e2e/map3d.py --url http://127.0.0.1:4314 --f
 run "3D map, flag off" python3 tests/e2e/map3d.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
 
 # Live map + navigation (Mapbox answers replaced by documented-shape fixtures; fake public token), flag on and off
-VITE_FEATURE_LIVE_NAV=true VITE_FEATURE_REGIONS=true VITE_MAPBOX_TOKEN=pk.eyJ1IjoidGVzdCIsImEiOiJ0ZXN0In0.test build mock dist-test-live-nav
+VITE_FEATURE_LIVE_NAV=true VITE_FEATURE_PLACE_POP=true VITE_FEATURE_REGIONS=true VITE_MAPBOX_TOKEN=pk.eyJ1IjoidGVzdCIsImEiOiJ0ZXN0In0.test build mock dist-test-live-nav
 serve dist-test-live-nav 4320
 run "live map and navigation, flag on" python3 tests/e2e/livenav.py --url http://127.0.0.1:4320 --flag on $CHROME_ARG
 run "live map and navigation, flag off" python3 tests/e2e/livenav.py --url http://127.0.0.1:4301 --flag off $CHROME_ARG
+
+# Destination pop-up after Route here, on the 3D map and the flat map, flag on and off
+VITE_FEATURE_PLACE_POP=true VITE_FEATURE_MAP3D=true build mock dist-test-pop3d
+serve dist-test-pop3d 4330
+VITE_FEATURE_PLACE_POP=true build mock dist-test-popflat
+serve dist-test-popflat 4331
+run "place pop-up, 3D map" python3 tests/e2e/placepop.py --url http://127.0.0.1:4330 --map 3d --flag on $CHROME_ARG
+run "place pop-up, flat map" python3 tests/e2e/placepop.py --url http://127.0.0.1:4331 --map flat --flag on $CHROME_ARG
+run "place pop-up, flag off" python3 tests/e2e/placepop.py --url http://127.0.0.1:4301 --map flat --flag off $CHROME_ARG
 
 rm -rf dist-test-sf dist-test-sos dist-test-3d dist-test-dest dist-test-sw dist-test-dp dist-test-mock dist-test-auto dist-test-live dist-test-rl dist-test-rg dist-test-eat dist-test-trip
 echo

@@ -346,3 +346,18 @@ html.yp-reduce-motion .yp-sos-flash { animation: none; }
 .yp-dest { width: 26px; height: 34px; background: #d93025; clip-path: path('M13 0C5.8 0 0 5.8 0 13c0 9.8 13 21 13 21s13-11.2 13-21C26 5.8 20.2 0 13 0z'); box-shadow: 0 2px 6px rgba(0,0,0,.35); }
 .yp-dest::after { content: ''; position: absolute; left: 8px; top: 8px; width: 10px; height: 10px; border-radius: 9999px; background: #fff; }
 .yp-navigating .yp-live-pin { display: none; }
+
+/* ---------- Destination pop-up (PlacePop.jsx) ---------- */
+.yp-pop { position: relative; display: flex; flex-direction: column; align-items: center; pointer-events: none; animation: yp-pop-in .55s cubic-bezier(.2,1.4,.4,1) both; }
+.yp-pop-card { pointer-events: auto; width: max-content; max-width: min(78vw, 300px); background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 18px 40px -12px rgba(6,32,26,.45), 0 2px 6px rgba(0,0,0,.12); }
+.yp-pop-tail { width: 14px; height: 14px; background: #fff; transform: rotate(45deg); margin-top: -8px; box-shadow: 4px 4px 6px -3px rgba(0,0,0,.15); }
+.yp-pop-pin { margin-top: 6px; width: 30px; height: 40px; background: #e8710a; clip-path: path('M15 0C6.7 0 0 6.7 0 15c0 11.2 15 25 15 25s15-13.8 15-25C30 6.7 23.3 0 15 0z'); position: relative; animation: yp-pop-bob 1.8s ease-in-out .6s infinite; }
+.yp-pop-pin::after { content: ''; position: absolute; left: 9px; top: 9px; width: 12px; height: 12px; border-radius: 9999px; background: #fff; }
+.yp-pop-pulse { width: 46px; height: 16px; margin-top: -6px; border-radius: 50%; background: rgba(232,113,10,.35); animation: yp-pop-ring 1.8s ease-out infinite; }
+@keyframes yp-pop-in { from { opacity: 0; transform: translateY(18px) scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes yp-pop-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes yp-pop-ring { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .yp-pop, .yp-pop-pin, .yp-pop-pulse { animation: none; } }
+.leaflet-tooltip.yp-pop-tip { background: transparent; border: 0; box-shadow: none; padding: 0; white-space: normal; }
+.leaflet-tooltip.yp-pop-tip::before { display: none; }
+.leaflet-tooltip.yp-pop-tip { z-index: 2000; }

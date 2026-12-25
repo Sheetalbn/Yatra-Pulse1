@@ -24,6 +24,7 @@ import { toNeeds } from '../utils/needs.js'
 import { effectiveReliability } from '../utils/trustRules.js'
 import { CITY, GEOAPIFY_TILES_KEY, MAPBOX_TOKEN } from '../config/env.js'
 import { googleMapsUrl } from '../nav/mapbox.js'
+import PlacePop from './PlacePop.jsx'
 import { useRegion } from '../regions/current.js'
 import { SectionTitle, Chip, DataBadge, AccessBadges, placeSpend, PlaceNotes, formatDate, CATEGORY_LABEL, ErrorState, LoadingState, errorText, AddressLine } from './ui.jsx'
 import { MenuButton } from './MenuSheet.jsx'
@@ -43,6 +44,7 @@ import { facilityIcon, placeIcon, userIcon, routeStartIcon, routeEndIcon, PLACE_
 /* ---------------- custom L.divIcon markers (never default PNGs) ---------------- */
 // 3D map (VITE_FEATURE_MAP3D): MapLibre, loaded only when used; the flat Leaflet map stays the fallback.
 const Map3D = lazy(() => import('./Map3D.jsx'))
+const POP_ANCHOR = L.divIcon({ className: '', html: '', iconSize: [0, 0] })
 const LiveMap = lazy(() => import('./LiveMap.jsx'))
 
 /* ---------------- base map tiles ---------------- */
@@ -108,10 +110,10 @@ function FlyTo({ target, zoom = 17 }) {
   return null
 }
 
-function FitTo({ points, nonce }) {
+function FitTo({ points, nonce, roomTop = 80 }) {
   const map = useMap()
   useEffect(() => {
-    if (points?.length >= 2) map.flyToBounds(L.latLngBounds(points), { padding: [80, 80], duration: 0.8, maxZoom: 17 })
+    if (points?.length >= 2) map.flyToBounds(L.latLngBounds(points), { paddingTopLeft: [80, roomTop], paddingBottomRight: [80, 80], duration: 0.8, maxZoom: 17 })
   }, [nonce]) // eslint-disable-line react-hooks/exhaustive-deps
   return null
 }
@@ -138,6 +140,8 @@ export default function AccessMap() {
   const [openOnly, setOpenOnly] = useState(false)
   const [layers, setLayers] = useState({ facilities: true, tourist: true, stores: true, walk: true })
   const [selected, setSelected] = useState(null) // { kind: 'facility'|'place', id }
+  // Destination pop-up after Route here (flag): which target it is for.
+  const [popFor, setPopFor] = useState(null)
   const [route, setRoute] = useState(null) // { from, to, nonce, loading, coords, distance_m, duration_min, steps, provider, approximate, note }
   const routeReq = useRef(0)
   const handledFocus = useRef(null)
@@ -235,6 +239,10 @@ export default function AccessMap() {
     else window.open(googleMapsUrl(t), '_blank', 'noopener')
   } : null
   const use3d = FEATURES.map3d && !flat2d && !useLive
+  const popActive = Boolean(FEATURES.placePop && popFor && route && route.to === popFor.target)
+  const popKind = popActive ? (CATEGORY_LABEL[popFor.target.category] || FACILITY_TYPES[popFor.target.type]?.label || '') : ''
+  const popSummary = popActive && !route.loading && route.duration_min != null ? `${route.duration_min} min, ${formatDistance(route.distance_m)}${route.approximate ? ' (approx.)' : ''}` : ''
+  const popNode = popActive ? <PlacePop place={popFor.target} kind={popKind} summary={popSummary} loading={route.loading} /> : null
 
   // Barriers reported on the current route (§4.1).
   const routeBarriers = useMemo(() => (route?.coords ? barriersOnRoute(route.coords, barriers) : []), [route, barriers])
@@ -266,6 +274,7 @@ export default function AccessMap() {
   }, [selPlace?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const routeTo = async (target) => {
+    if (FEATURES.placePop) setPopFor({ target, nonce: Date.now() })
     const req = ++routeReq.current
     const from = { lat: userLocation.lat, lng: userLocation.lng }
     setSelected({ kind: target.type ? 'facility' : 'place', id: target.id })
@@ -361,7 +370,8 @@ export default function AccessMap() {
             <Suspense fallback={<p className="grid h-full place-items-center text-sm font-semibold text-slate-600">Loading 3D map</p>}>
               <Map3D center={view.center} zoom={view.zoom} bounds={view.bounds} onZoom={setZoom} onFail={() => setFlat2d(true)}
                 flyTarget={flyTarget}
-                fit={flyBounds && (!route || flyBounds.nonce > (route.nonce || 0)) ? flyBounds : route ? { points: route.coords || [[route.from.lat, route.from.lng], [route.to.lat, route.to.lng]], nonce: route.nonce } : null}
+                fit={flyBounds && (!route || flyBounds.nonce > (route.nonce || 0)) ? flyBounds : route && !popActive ? { points: route.coords || [[route.from.lat, route.from.lng], [route.to.lat, route.to.lng]], nonce: route.nonce } : null}
+                pop={popActive ? { lat: popFor.target.lat, lng: popFor.target.lng, nonce: popFor.nonce, node: popNode, fitPoints: route.coords || null } : null}
                 circle={userLocation.accuracy ? { lat: userLocation.lat, lng: userLocation.lng, radius: userLocation.accuracy } : null}
                 lines={[
                   ...(walkOn ? [{ id: 'walk', coords: walkStops.map((p) => [p.lat, p.lng]), strokes: [{ color: '#0F3D33', width: 9, opacity: 0.55 }, { color: '#F3C75F', width: 5 }] }] : []),
@@ -402,7 +412,12 @@ export default function AccessMap() {
             )}
             <ZoomWatch onZoom={setZoom} />
             <FlyTo target={flyTarget} />
-            {route && <FitTo points={route.coords || [[route.from.lat, route.from.lng], [route.to.lat, route.to.lng]]} nonce={route.nonce} />}
+            {route && <FitTo points={route.coords || [[route.from.lat, route.from.lng], [route.to.lat, route.to.lng]]} nonce={route.nonce} roomTop={popActive ? 240 : 80} />}
+            {popActive && (
+              <Marker position={[popFor.target.lat, popFor.target.lng]} icon={POP_ANCHOR} interactive={false} keyboard={false} zIndexOffset={1300}>
+                <Tooltip permanent direction="top" offset={[0, 0]} opacity={1} className="yp-pop-tip" interactive>{popNode}</Tooltip>
+              </Marker>
+            )}
 
             {userLocation.accuracy && <Circle center={[userLocation.lat, userLocation.lng]} radius={userLocation.accuracy} pathOptions={{ color: '#0a5c48', weight: 1, fillOpacity: 0.08 }} />}
             <Marker position={[userLocation.lat, userLocation.lng]} icon={userIcon} keyboard={false} title="You are here" zIndexOffset={1000} />
@@ -567,7 +582,7 @@ function FacilityRow({ f, profile, active, onClick }) {
   const rel = f.reliability_effective ?? effectiveReliability(f)
   return (
     <li>
-      <button type="button" onClick={onClick} aria-current={active || undefined}
+      <button type="button" onClick={onClick} aria-current={active || undefined} data-testid="facility-row"
         className={`card-surface flex w-full items-center gap-3 rounded-2xl bg-white p-3 text-left ring-1 transition ${active ? 'ring-2 ring-brand-600' : 'ring-slate-200 hover:ring-slate-300'}`}>
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white" style={{ background: f.is_open ? FACILITY_TYPES[f.type]?.color : '#94a3b8' }}><Icon size={20} aria-hidden /></span>
         <span className="min-w-0 flex-1">
@@ -594,7 +609,7 @@ function PlaceRow({ p, profile, active, onClick }) {
   const Icon = CATEGORY_ICON[p.category] || MapPin
   return (
     <li>
-      <button type="button" onClick={onClick} aria-current={active || undefined}
+      <button type="button" onClick={onClick} aria-current={active || undefined} data-testid="place-row"
         className={`card-surface flex w-full items-center gap-3 rounded-2xl bg-white p-3 text-left ring-1 transition ${active ? 'ring-2 ring-brand-600' : 'ring-slate-200 hover:ring-slate-300'}`}>
         <span className={`grid h-11 w-11 shrink-0 place-items-center text-white ${isStore(p) ? 'rounded-xl' : 'rounded-full'}`} style={{ background: PLACE_COLOR[p.category] }}><Icon size={20} aria-hidden /></span>
         <span className="min-w-0 flex-1">

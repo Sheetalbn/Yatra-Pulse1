@@ -5,6 +5,8 @@
 // Drag to move, right-drag / two-finger drag to tilt and turn; "2D" flattens it. Without WebGL it calls onFail
 // and the flat map is shown instead. maplibre-gl is loaded only when this map opens.
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { liftDestination, clearLift } from '../nav/lift.js'
 import 'maplibre-gl/dist/maplibre-gl.css'
 // MapLibre 6 runs its tile work in a separate worker file; bundle it with Vite and tell MapLibre where it is.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
@@ -23,6 +25,7 @@ export function webglAvailable() {
 }
 
 const ll = ([lat, lng]) => [lng, lat]
+const reducedMotion = () => typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 function circlePolygon(lat, lng, radiusM, steps = 64) {
   const pts = []
   const dLat = radiusM / 111320
@@ -53,7 +56,7 @@ function paint(el, m) {
 }
 const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
-export default function Map3D({ center, zoom, bounds, minZoom = 12, maxZoom = 19, markers = [], lines = [], circle, flyTarget, fit, onZoom, onFail, onReady }) {
+export default function Map3D({ center, zoom, bounds, minZoom = 12, maxZoom = 19, markers = [], lines = [], circle, flyTarget, fit, pop, onZoom, onFail, onReady }) {
   const box = useRef(null)
   const wrap = useRef(null)
   const mapRef = useRef(null)
@@ -62,6 +65,10 @@ export default function Map3D({ center, zoom, bounds, minZoom = 12, maxZoom = 19
   const [ready, setReady] = useState(false)
   const readyRef = useRef(false)
   const [flat, setFlat] = useState(false)
+  const [popEl, setPopEl] = useState(null)
+  const popRef = useRef(pop)
+  popRef.current = pop
+  const popStage = useRef({ held: false, fitted: false })
 
   // Create the map once.
   useEffect(() => {
@@ -207,6 +214,44 @@ export default function Map3D({ center, zoom, bounds, minZoom = 12, maxZoom = 19
     map.fitBounds(b, { padding: 80, maxZoom: 17, duration: 900, pitch: map.getPitch(), bearing: map.getBearing() })
   }, [fit?.nonce, ready]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Destination pop-up: fly to the place, lift its building, show the card; then show the whole route.
+  useEffect(() => {
+    const map = mapRef.current
+    const lib = libRef.current
+    if (!ready || !map || !lib || !pop) return undefined
+    const el = document.createElement('div')
+    el.className = 'yp3d-pop-host'
+    const mk = new lib.Marker({ element: el, anchor: 'bottom', pitchAlignment: 'viewport', rotationAlignment: 'viewport' }).setLngLat([pop.lng, pop.lat]).addTo(map)
+    el.style.zIndex = '4000'
+    setPopEl(el)
+    popStage.current = { held: false, fitted: false }
+    const quick = reducedMotion()
+    let timer
+    const fitRoute = () => {
+      const pts = popRef.current?.fitPoints
+      if (!pts || pts.length < 2 || popStage.current.fitted) return
+      popStage.current.fitted = true
+      const b = pts.reduce((acc, p) => acc.extend(ll(p)), new lib.LngLatBounds(ll(pts[0]), ll(pts[0])))
+      map.fitBounds(b, { padding: { top: 230, bottom: 50, left: 50, right: 50 }, maxZoom: 17, duration: quick ? 0 : 1200, pitch: 55, bearing: map.getBearing() })
+    }
+    const onEnd = () => {
+      try { liftDestination(map, pop.lat, pop.lng) } catch { /* style without buildings */ }
+      timer = setTimeout(() => { popStage.current.held = true; fitRoute() }, quick ? 0 : 1600)
+    }
+    map.once('moveend', onEnd)
+    map.flyTo({ center: [pop.lng, pop.lat], zoom: 17.4, pitch: 62, bearing: map.getBearing() - 30, duration: quick ? 0 : 1800, essential: true, padding: { top: 160, bottom: 0, left: 0, right: 0 } })
+    popStage.current.fitRoute = fitRoute
+    return () => {
+      clearTimeout(timer)
+      map.off('moveend', onEnd)
+      mk.remove()
+      setPopEl(null)
+      clearLift(map)
+    }
+  }, [pop?.nonce, ready]) // eslint-disable-line react-hooks/exhaustive-deps
+  // The route arrives after the hold: show it then.
+  useEffect(() => { if (popStage.current.held) popStage.current.fitRoute?.() }, [pop?.fitPoints])
+
   // Focusing a pin (keyboard) makes the browser scroll the map's boxes; keep them still so controls stay put.
   useEffect(() => {
     const el = wrap.current
@@ -234,6 +279,7 @@ export default function Map3D({ center, zoom, bounds, minZoom = 12, maxZoom = 19
         </button>
       )}
       {!ready && <p className="pointer-events-none absolute inset-0 grid place-items-center text-sm font-semibold text-slate-600">Loading 3D map</p>}
+      {popEl && pop?.node && createPortal(pop.node, popEl)}
     </div>
   )
 }

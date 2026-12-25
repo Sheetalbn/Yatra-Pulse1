@@ -63,7 +63,7 @@ async def new_ctx(b, *, width=1366, height=900, style="ok", geo=True, log=None):
         kw.update(geolocation={"latitude": LAT0, "longitude": LNG0, "accuracy": 8}, permissions=["geolocation"])
     ctx = await b.new_context(**kw)
     await ctx.add_init_script(SPEECH)
-    for pat in ["**/*cartocdn*/**", "**/tile.openstreetmap.org/**", "**/*wikimedia*/**", "**/*wikipedia*/**", "**/api.open-meteo.com/**", "**/api/interpreter",
+    for pat in ["**/*cartocdn*/**", "**/tile.openstreetmap.org/**", "**/*wikimedia*/**", "**/*wikipedia*/**", "**/api.open-meteo.com/**", "**/air-quality-api.open-meteo.com/**", "**/api/interpreter",
                 "**/elevation-tiles-prod/**", "**/maps.geoapify.com/**", "**/tiles.openfreemap.org/**", "**/events.mapbox.com/**"]:
         await ctx.route(pat, lambda r: r.abort())
 
@@ -142,6 +142,8 @@ async def run():
                 await expect(page.get_by_test_id("live-summary")).to_contain_text("2 min", timeout=8000)
                 await expect(page.get_by_test_id("live-summary")).to_contain_text("700 m")
                 await expect(page.get_by_test_id("live-summary")).to_contain_text("live and typical traffic")
+                await expect(page.get_by_test_id("place-pop")).to_be_visible()
+                await expect(page.get_by_test_id("place-pop-route")).to_have_text("2 min, 700 m")
                 d = [u for u in log if "/directions/v5/" in u][n0:]
                 assert d and "/driving-traffic/" in d[-1] and "voice_instructions=true" in d[-1] and "annotations=congestion" in d[-1], d
                 await pv.locator('[data-profile="walking"]').click()
@@ -159,6 +161,7 @@ async def run():
                 box = await page.get_by_test_id("live-map").bounding_box()
                 assert box["x"] == 0 and box["y"] == 0 and box["width"] >= 1360, box
                 await expect(page.get_by_test_id("live-instruction")).to_have_text("Rue Dumas")
+                assert await page.get_by_test_id("place-pop").count() == 0
                 await page.wait_for_timeout(300)
                 spoken = await page.evaluate("window.__spoken")
                 assert spoken[:1] == ["Head east on Beach Road, then turn left."], spoken
