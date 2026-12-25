@@ -368,7 +368,7 @@ export default function AccessMap() {
           )}
           {use3d && (
             <Suspense fallback={<p className="grid h-full place-items-center text-sm font-semibold text-slate-600">Loading 3D map</p>}>
-              <Map3D center={view.center} zoom={view.zoom} bounds={view.bounds} onZoom={setZoom} onFail={() => setFlat2d(true)}
+              <Map3D key={region?.id || 'default'} regionId={region?.id || 'puducherry'} center={view.center} zoom={view.zoom} bounds={view.bounds} onZoom={setZoom} onFail={(why) => { console.warn('3D map off:', why); setFlat2d(true) }}
                 flyTarget={flyTarget}
                 fit={flyBounds && (!route || flyBounds.nonce > (route.nonce || 0)) ? flyBounds : route && !popActive ? { points: route.coords || [[route.from.lat, route.from.lng], [route.to.lat, route.to.lng]], nonce: route.nonce } : null}
                 pop={popActive ? { lat: popFor.target.lat, lng: popFor.target.lng, nonce: popFor.nonce, node: popNode, fitPoints: route.coords || null } : null}
@@ -401,7 +401,7 @@ export default function AccessMap() {
                 ]} />
             </Suspense>
           )}
-          {!use3d && !useLive && <MapContainer center={[view.center.lat, view.center.lng]} zoom={view.zoom} className={`h-full w-full ${NO_TILES ? 'yp-gridmap' : ''}`} zoomControl={false} attributionControl={false}
+          {!use3d && !useLive && <MapContainer key={region?.id || 'default'} center={[view.center.lat, view.center.lng]} zoom={view.zoom} className={`h-full w-full ${NO_TILES ? 'yp-gridmap' : ''}`} zoomControl={false} attributionControl={false}
             preferCanvas maxBounds={view.bounds} maxBoundsViscosity={0.8} minZoom={12} maxZoom={19}>
             {NO_TILES ? null : GEO_TILES ? (
               <TileLayer url={GEO_TILES} tileSize={512} zoomOffset={-1} maxNativeZoom={20} maxZoom={19} className="yp-tiles"

@@ -31,3 +31,4 @@ dist-test-*
 
 # region pipeline downloads (re-creatable)
 scripts/cache/
+public/map-pack/

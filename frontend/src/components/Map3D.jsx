@@ -7,6 +7,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { liftDestination, clearLift } from '../nav/lift.js'
+import { googleLike, PALETTE } from '../map/googleStyle.js'
+import { ypProtocol, offlineStyle, setPackRegion } from '../map/offlinePack.js'
+
+// The hosted preview can't reach map servers: it reads the street map packed with the page instead.
+const PACKED = import.meta.env.VITE_HOSTED_PREVIEW === 'true'
 import 'maplibre-gl/dist/maplibre-gl.css'
 // MapLibre 6 runs its tile work in a separate worker file; bundle it with Vite and tell MapLibre where it is.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
@@ -56,7 +61,7 @@ function paint(el, m) {
 }
 const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
-export default function Map3D({ center, zoom, bounds, minZoom = 12, maxZoom = 19, markers = [], lines = [], circle, flyTarget, fit, pop, onZoom, onFail, onReady }) {
+export default function Map3D({ regionId, center, zoom, bounds, minZoom = 12, maxZoom = 19, markers = [], lines = [], circle, flyTarget, fit, pop, onZoom, onFail, onReady }) {
   const box = useRef(null)
   const wrap = useRef(null)
   const mapRef = useRef(null)
@@ -74,16 +79,31 @@ export default function Map3D({ center, zoom, bounds, minZoom = 12, maxZoom = 19
   useEffect(() => {
     let cancelled = false
     if (!webglAvailable()) { onFail?.('webgl'); return undefined }
-    import('maplibre-gl').then((mod) => {
+    import('maplibre-gl').then(async (mod) => {
       if (cancelled || !box.current) return
       const maplibregl = mod.default || mod
       try { maplibregl.setWorkerUrl?.(workerUrl) } catch { /* older API */ }
       libRef.current = maplibregl
+      // Street map style: live OpenFreeMap, or the packed copy in the preview; then our familiar colours.
+      let style
+      try {
+        if (PACKED) {
+          setPackRegion(regionId)
+          try { maplibregl.addProtocol('yp', ypProtocol) } catch { /* already added */ }
+          style = await offlineStyle()
+        } else {
+          const res = await fetch(STYLE_URL)
+          if (!res.ok) throw new Error(`style ${res.status}`)
+          style = await res.json()
+        }
+        style = googleLike(style)
+      } catch (e) { console.warn('3D map style:', e?.message || e); if (!cancelled) onFail?.('style'); return }
+      if (cancelled || !box.current) return
       let map
       try {
         map = new maplibregl.Map({
           container: box.current,
-          style: STYLE_URL,
+          style,
           center: [center.lng, center.lat],
           zoom: Math.max(zoom, 15.5),
           pitch: TILT,
@@ -101,24 +121,28 @@ export default function Map3D({ center, zoom, bounds, minZoom = 12, maxZoom = 19
       map.once('load', () => box.current?.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'))
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showCompass: true }), 'bottom-right')
       // Any error before the style has loaded means the map can't start here: switch to the flat map at once.
-      map.on('error', (e) => { if (!readyRef.current || /webgl/i.test(String(e?.error?.message || ''))) onFail?.('style') })
+      map.on('error', (e) => { if (!readyRef.current) console.warn('3D map error:', e?.error?.message || e); if (!readyRef.current || /webgl/i.test(String(e?.error?.message || ''))) onFail?.('style') })
       map.on('zoomend', () => onZoom?.(Math.round(map.getZoom())))
       map.on('style.load', () => {
         try {
-          // Terrain + hill shading (subtle in flat Puducherry, clear in Ooty or Kodaikanal).
-          if (!map.getSource('yp-dem')) map.addSource('yp-dem', { type: 'raster-dem', tiles: [TERRAIN_TILES], tileSize: 256, maxzoom: 14, encoding: 'terrarium' })
-          map.setTerrain({ source: 'yp-dem', exaggeration: 1.35 })
-          const firstSymbol = map.getStyle().layers.find((l) => l.type === 'symbol')?.id
-          if (!map.getLayer('yp-hillshade')) {
-            map.addLayer({ id: 'yp-hillshade', type: 'hillshade', source: 'yp-dem', paint: { 'hillshade-exaggeration': 0.35, 'hillshade-shadow-color': '#4a3b22', 'hillshade-highlight-color': '#fffaf0' } }, firstSymbol)
+          // Terrain + hill shading (subtle in flat Puducherry, clear in Ooty or Kodaikanal). Not in the preview.
+          if (!PACKED) {
+            try {
+              if (!map.getSource('yp-dem')) map.addSource('yp-dem', { type: 'raster-dem', tiles: [TERRAIN_TILES], tileSize: 256, maxzoom: 14, encoding: 'terrarium' })
+              map.setTerrain({ source: 'yp-dem', exaggeration: 1.35 })
+              const firstSymbol = map.getStyle().layers.find((l) => l.type === 'symbol')?.id
+              if (!map.getLayer('yp-hillshade')) {
+                map.addLayer({ id: 'yp-hillshade', type: 'hillshade', source: 'yp-dem', paint: { 'hillshade-exaggeration': 0.3, 'hillshade-shadow-color': '#7d8590', 'hillshade-highlight-color': '#ffffff' } }, firstSymbol)
+              }
+            } catch { /* terrain optional */ }
           }
-          // 3D buildings: warm ivory that deepens with height, a little more solid than the style's default.
+          // 3D buildings: light cool grey, a touch darker for taller ones.
           if (map.getLayer('building-3d')) {
-            map.setPaintProperty('building-3d', 'fill-extrusion-color', ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 0], 0, '#efe6d2', 12, '#e5d6b6', 40, '#d4bf93', 120, '#b99c66'])
-            map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.92)
+            map.setPaintProperty('building-3d', 'fill-extrusion-color', ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 0], 0, PALETTE.building3d, 30, '#dfe0e4', 120, '#cfd2d8'])
+            map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.9)
             map.setLayerZoomRange('building-3d', 14, 24)
           }
-          map.setSky?.({ 'sky-color': '#cfe8f0', 'horizon-color': '#f6efe0', 'fog-color': '#f6efe0', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.25 })
+          map.setSky?.({ 'sky-color': '#d6e6f5', 'horizon-color': '#f1f3f6', 'fog-color': '#f1f3f6', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.25 })
           // Our own layers: accuracy circle, walk and route lines.
           map.addSource('yp-circle', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
           map.addLayer({ id: 'yp-circle', type: 'fill', source: 'yp-circle', paint: { 'fill-color': '#0a5c48', 'fill-opacity': 0.1 } })
