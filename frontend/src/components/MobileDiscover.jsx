@@ -31,7 +31,7 @@ function GlassBtn({ label, onClick, children, badge, disabled }) {
     <button type="button" aria-label={label} onClick={onClick} disabled={disabled}
       className="relative grid h-12 w-12 place-items-center rounded-full bg-white/10 text-gold-100 ring-1 ring-gold-200/25 backdrop-blur-xl transition active:scale-90 disabled:opacity-35">
       {children}
-      {badge ? <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#8c2f39] px-1 text-[11px] font-bold ring-2 ring-[#06201a]">{badge}</span> : null}
+      {badge ? <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#8c2f39] px-1 text-[11px] font-bold ring-2 ring-[#1e2f3a]">{badge}</span> : null}
     </button>
   )
 }
@@ -55,7 +55,7 @@ export default function MobileDiscover({
   const filtersOn = profile.length + (categories.includes('all') ? 0 : categories.length) + (radiusKm ? 1 : 0) + (budgetMax < 3000 ? 1 : 0)
 
   return (
-    <div className="fixed inset-0 z-10 overflow-hidden bg-[#06201a] font-display text-white">
+    <div className="fixed inset-0 z-10 overflow-hidden bg-[#1e2f3a] font-display text-white">
       {/* blurred backdrop taken from the current card */}
       <AnimatePresence>
         {top && (
@@ -179,7 +179,7 @@ export default function MobileDiscover({
               <section className="mt-5">
                 <h3 className="flex justify-between text-sm font-semibold text-white/70"><span>Budget per stop</span><span className="text-white">{budgetMax >= BUDGET_ANY ? 'Any' : inr(budgetMax)}</span></h3>
                 <input type="range" min={100} max={3000} step={100} value={budgetMax} onChange={(e) => setBudgetMax(Number(e.target.value))}
-                  className="mt-2 h-10 w-full accent-[#f8c42e]" aria-label="Budget per stop" aria-valuetext={budgetMax >= BUDGET_ANY ? 'Any budget' : `${budgetMax} rupees`} />
+                  className="mt-2 h-10 w-full accent-[#ccae7f]" aria-label="Budget per stop" aria-valuetext={budgetMax >= BUDGET_ANY ? 'Any budget' : `${budgetMax} rupees`} />
               </section>
 
               <section className="mt-3">
@@ -212,7 +212,7 @@ export default function MobileDiscover({
 function SheetChip({ active, onClick, children }) {
   return (
     <button type="button" aria-pressed={active} onClick={onClick}
-      className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium ring-1 transition ${active ? 'bg-gold-300 text-[#06201a] ring-gold-300' : 'bg-white/[.06] text-white/85 ring-white/15'}`}>
+      className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium ring-1 transition ${active ? 'bg-gold-300 text-[#1e2f3a] ring-gold-300' : 'bg-white/[.06] text-white/85 ring-white/15'}`}>
       {active && <Check size={14} aria-hidden />} {children}
     </button>
   )

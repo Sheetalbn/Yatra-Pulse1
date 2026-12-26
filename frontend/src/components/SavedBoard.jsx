@@ -59,7 +59,7 @@ function PlaceCard({ node, index, selected, onSelect }) {
   const Icon = CATEGORY_ICON[p.category] || Compass
   return (
     <div className="relative h-full w-full rounded-[3px] bg-[#fbf7ec] p-2 pb-2.5 shadow-[0_6px_14px_rgba(60,40,10,.35)]"
-      style={{ transform: `rotate(${((index * 37) % 7) - 3}deg)`, outline: selected ? '3px solid #f8c42e' : 'none' }}>
+      style={{ transform: `rotate(${((index * 37) % 7) - 3}deg)`, outline: selected ? '3px solid #ccae7f' : 'none' }}>
       <Pin />
       <div className="h-[104px] w-full overflow-hidden bg-[#e8e0cc]">
         {photo?.url
@@ -106,7 +106,7 @@ function RouteTracker({ places, onPick }) {
       <rect width="220" height="160" fill="url(#ypglow)" />
       {[40, 80, 120].map((y) => <line key={y} x1="0" x2="220" y1={y} y2={y} stroke="#ffffff10" />)}
       {[55, 110, 165].map((x) => <line key={x} y1="0" y2="160" x1={x} x2={x} stroke="#ffffff10" />)}
-      <polyline points={pts.map((p) => xy(p).join(',')).join(' ')} fill="none" stroke="#f8c42e" strokeWidth="1.6" strokeDasharray="4 3" />
+      <polyline points={pts.map((p) => xy(p).join(',')).join(' ')} fill="none" stroke="#ccae7f" strokeWidth="1.6" strokeDasharray="4 3" />
       {pts.map((p, i) => {
         const [x, y] = xy(p)
         return (

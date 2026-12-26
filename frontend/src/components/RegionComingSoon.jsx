@@ -26,7 +26,7 @@ export default function RegionComingSoon({ screen = 'discover' }) {
       <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-brand-700 via-brand-800 to-brand-900 p-6 text-gold-100 ring-1 ring-gold-500/30 sm:p-9">
         <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gold-400/15 blur-3xl" aria-hidden />
         <div className="relative">
-          <span className="grid h-14 w-14 place-items-center rounded-full bg-gold-500 text-brand-900 shadow-[0_10px_30px_-8px_rgba(248,196,46,.6)]">
+          <span className="grid h-14 w-14 place-items-center rounded-full bg-gold-500 text-brand-900 shadow-[0_10px_30px_-8px_rgba(204,174,127,.6)]">
             <MapPinned size={26} strokeWidth={1.8} aria-hidden />
           </span>
           <h1 id="rcs-title" className="mt-5 font-serif-display text-3xl leading-tight text-gold-100 sm:text-4xl">{region.name}: not surveyed yet</h1>

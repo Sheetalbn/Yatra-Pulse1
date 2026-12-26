@@ -50,7 +50,7 @@ function AccessProfile() {
           <div className="mt-1 grid gap-1 sm:grid-cols-2">
             {ACCESS_ATTRIBUTES.filter((a) => a.group === g).map((a) => (
               <label key={a.key} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl px-2 hover:bg-slate-50">
-                <input type="checkbox" checked={draft.includes(a.key)} onChange={() => toggle(a.key)} className="h-5 w-5 accent-[#0f3d33]" />
+                <input type="checkbox" checked={draft.includes(a.key)} onChange={() => toggle(a.key)} className="h-5 w-5 accent-[#3d5868]" />
                 <span className="text-sm text-slate-900">{a.label}</span>
               </label>
             ))}

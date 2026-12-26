@@ -182,7 +182,7 @@ export default function Navbar({ immersive = false }) {
         aria-label="Main"
         className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-2 pb-[calc(env(safe-area-inset-bottom)+12px)] md:hidden"
       >
-        <div className="flex items-center gap-1 rounded-full bg-[#06201a]/88 p-1.5 shadow-[0_18px_40px_-12px_rgba(6,32,26,.6)] ring-1 ring-gold-500/25 backdrop-blur-xl">
+        <div className="flex items-center gap-1 rounded-full bg-[#1e2f3a]/88 p-1.5 shadow-[0_18px_40px_-12px_rgba(6,32,26,.6)] ring-1 ring-gold-500/25 backdrop-blur-xl">
           {MOBILE_TABS.map(({ id, label, Icon, safety }) => {
             const on = activeTab === id
             return (
@@ -200,7 +200,7 @@ export default function Navbar({ immersive = false }) {
                 <Icon size={22} aria-hidden strokeWidth={on ? 2.3 : 1.9} />
                 {on && <span className="absolute bottom-1.5 h-1 w-1 rounded-full bg-gold-300" aria-hidden />}
                 {id === 'saved' && savedIds.length > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#8c2f39] px-1 text-[10px] font-bold text-white ring-2 ring-[#0a2e26]" aria-hidden>{savedIds.length}</span>
+                  <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#8c2f39] px-1 text-[10px] font-bold text-white ring-2 ring-[#2c4351]" aria-hidden>{savedIds.length}</span>
                 )}
               </button>
             )

@@ -37,7 +37,7 @@ export function liftDestination(map, lat, lng, { source = 'openmaptiles', source
   const data = feat ? { type: 'Feature', properties: {}, geometry: feat.geometry } : circlePolygon(lat, lng, 16)
   map.addSource('yp-lift', { type: 'geojson', data })
   map.addLayer({ id: 'yp-lift', type: 'fill-extrusion', source: 'yp-lift', paint: {
-    'fill-extrusion-color': '#f8c42e', 'fill-extrusion-opacity': 0.95, 'fill-extrusion-base': base, 'fill-extrusion-height': base,
+    'fill-extrusion-color': '#ccae7f', 'fill-extrusion-opacity': 0.95, 'fill-extrusion-base': base, 'fill-extrusion-height': base,
     'fill-extrusion-height-transition': { duration: 900, delay: 0 },
   } })
   requestAnimationFrame(() => { try { map.setPaintProperty('yp-lift', 'fill-extrusion-height', height) } catch { /* map gone */ } })

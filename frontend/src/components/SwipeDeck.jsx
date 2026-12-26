@@ -248,7 +248,7 @@ export default function SwipeDeck() {
                 <label className="block">
                   <span className="flex justify-between text-sm font-semibold text-white"><span>Budget per stop</span><span>{budgetMax >= BUDGET_ANY ? 'Any' : inr(budgetMax)}</span></span>
                   <input type="range" min={100} max={3000} step={100} value={budgetMax} onChange={(e) => setBudgetMax(Number(e.target.value))}
-                    className="mt-2 h-12 w-full accent-[#f8c42e]" aria-valuetext={budgetMax >= BUDGET_ANY ? 'Any budget' : `${budgetMax} rupees`} />
+                    className="mt-2 h-12 w-full accent-[#ccae7f]" aria-valuetext={budgetMax >= BUDGET_ANY ? 'Any budget' : `${budgetMax} rupees`} />
                 </label>
                 <div>
                   <span className="text-sm font-semibold text-white">Distance</span>

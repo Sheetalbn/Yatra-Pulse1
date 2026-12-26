@@ -88,7 +88,7 @@ export const userIcon = L.divIcon({
   className: 'yp-marker',
   iconSize: [24, 24],
   iconAnchor: [12, 12],
-  html: `<div style="position:relative;width:24px;height:24px"><span class="yp-pulse" style="position:absolute;inset:0;border-radius:50%;background:rgba(248,196,46,.45)"></span><span style="position:absolute;inset:4px;border-radius:50%;background:#f8c42e;border:3px solid #fff;box-shadow:0 0 12px 3px rgba(248,196,46,.75)"></span></div>`,
+  html: `<div style="position:relative;width:24px;height:24px"><span class="yp-pulse" style="position:absolute;inset:0;border-radius:50%;background:rgba(204,174,127,.45)"></span><span style="position:absolute;inset:4px;border-radius:50%;background:#ccae7f;border:3px solid #fff;box-shadow:0 0 12px 3px rgba(204,174,127,.75)"></span></div>`,
 })
 
 /** Route start: a glowing gold arrow (like a navigation cursor). */
@@ -96,7 +96,7 @@ export const routeStartIcon = L.divIcon({
   className: 'yp-marker',
   iconSize: [34, 34],
   iconAnchor: [17, 17],
-  html: `<div style="width:34px;height:34px;display:grid;place-items:center;border-radius:50%;box-shadow:0 0 22px 8px rgba(248,196,46,.55)"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z" fill="#fff6d6" stroke="#f8c42e" stroke-width="1.6" stroke-linejoin="round"/></svg></div>`,
+  html: `<div style="width:34px;height:34px;display:grid;place-items:center;border-radius:50%;box-shadow:0 0 22px 8px rgba(204,174,127,.55)"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z" fill="#fff6d6" stroke="#ccae7f" stroke-width="1.6" stroke-linejoin="round"/></svg></div>`,
 })
 
 /** Route end: a white map pin with a soft gold glow. */
@@ -104,7 +104,7 @@ export const routeEndIcon = L.divIcon({
   className: 'yp-marker',
   iconSize: [30, 40],
   iconAnchor: [15, 40],
-  html: `<svg width="30" height="40" viewBox="0 0 30 40" style="filter:drop-shadow(0 0 8px rgba(248,196,46,.8))"><path d="M15 1C7.3 1 1.5 6.9 1.5 14.3 1.5 24.6 15 39 15 39s13.5-14.4 13.5-24.7C28.5 6.9 22.7 1 15 1z" fill="#fff"/><circle cx="15" cy="14.5" r="5" fill="#06201a"/></svg>`,
+  html: `<svg width="30" height="40" viewBox="0 0 30 40" style="filter:drop-shadow(0 0 8px rgba(204,174,127,.8))"><path d="M15 1C7.3 1 1.5 6.9 1.5 14.3 1.5 24.6 15 39 15 39s13.5-14.4 13.5-24.7C28.5 6.9 22.7 1 15 1z" fill="#fff"/><circle cx="15" cy="14.5" r="5" fill="#1e2f3a"/></svg>`,
 })
 
 /** A group of nearby pins (map clustering, plan §4.2): a numbered gold disc. */
@@ -117,7 +117,7 @@ export function clusterIcon(n) {
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
     tooltipAnchor: [0, -size / 2],
-    html: `<div style="width:${size}px;height:${size}px;display:grid;place-items:center;border-radius:50%;background:#0f3d33;color:#fde68a;font:800 ${n >= 20 ? 17 : 15}px/1 system-ui;border:3px solid #f8c42e;box-shadow:0 0 0 5px rgba(248,196,46,.28),0 5px 12px rgba(0,0,0,.35)">${n}</div>`,
+    html: `<div style="width:${size}px;height:${size}px;display:grid;place-items:center;border-radius:50%;background:#3d5868;color:#fde68a;font:800 ${n >= 20 ? 17 : 15}px/1 system-ui;border:3px solid #ccae7f;box-shadow:0 0 0 5px rgba(204,174,127,.28),0 5px 12px rgba(0,0,0,.35)">${n}</div>`,
   })
   cache.set(key, icon)
   return icon

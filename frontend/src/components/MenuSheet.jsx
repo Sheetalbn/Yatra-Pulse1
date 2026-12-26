@@ -210,7 +210,7 @@ function MenuProblem({ menu }) {
             <input value={note} maxLength={280} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-base" />
           </label>
           <label className="flex min-h-11 items-center gap-2 text-slate-800">
-            <input type="checkbox" checked={business} onChange={(e) => setBusiness(e.target.checked)} className="h-5 w-5 accent-[#0f3d33]" /> I run this restaurant
+            <input type="checkbox" checked={business} onChange={(e) => setBusiness(e.target.checked)} className="h-5 w-5 accent-[#3d5868]" /> I run this restaurant
           </label>
           <div className="flex gap-2">
             <button type="submit" className="min-h-11 rounded-xl bg-brand-800 px-4 font-bold text-gold-100">Send</button>

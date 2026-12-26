@@ -138,11 +138,11 @@ function SpinningTable({ picks, cityName, count, onOpenMenu, onAddToTable, onOrd
 
   return (
     <section data-eat-hero data-testid="eat-hero" aria-label={`Dishes from ${cityName} menus`}
-      className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_80%_30%,#2a8670,var(--eat-crimson)_35%,var(--eat-deep)_70%,var(--eat-night))] text-white md:rounded-[2.5rem]">
-      <div className="grid items-center gap-4 px-5 pb-6 pt-7 md:grid-cols-[1fr_auto] md:gap-8 md:px-12 md:py-14">
+      className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_80%_30%,#6f8fa3,var(--eat-crimson)_35%,var(--eat-deep)_70%,var(--eat-night))] text-white md:rounded-[2.5rem]">
+      <div className="grid items-center gap-4 px-5 pb-6 pt-7 xl:grid-cols-[minmax(18rem,1fr)_auto] md:gap-8 md:px-12 md:py-14">
         <div className="relative z-10 min-w-0 md:max-w-[34rem]">
           <Eyebrow light>Eat in {cityName}, {count} kitchens with menus</Eyebrow>
-          <p className="eat-poster mt-3 break-words text-[2.9rem] text-[var(--eat-sun)] md:text-[5.2rem]" aria-live="polite" data-testid="eat-hero-dish">{pick.dish.name}</p>
+          <p className="eat-poster mt-3 [overflow-wrap:normal] [word-break:keep-all] text-[clamp(2.2rem,11vw,2.9rem)] text-[var(--eat-sun)] md:text-[clamp(3rem,6vw,5.2rem)]" aria-live="polite" data-testid="eat-hero-dish">{pick.dish.name}</p>
           <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="eat-wide text-3xl text-white md:text-4xl">{rupees(pick.dish.price)}</span>
             <span className="text-base font-semibold text-white/85">at {pick.restaurant.name}{pick.restaurant.area ? `, ${pick.restaurant.area}` : ''}</span>
@@ -700,7 +700,7 @@ function FoodSpots({ data, cityName }) {
   const [list, setList] = useState('all')
   const shown = data.spots.filter((s) => list === 'all' || s.list === list)
   return (
-    <section aria-labelledby="eat-spots-h" data-testid="eat-spots" className="rounded-[2rem] bg-[radial-gradient(circle_at_85%_10%,#2a8670,var(--eat-crimson)_40%,var(--eat-deep))] px-5 py-8 text-white md:rounded-[2.5rem] md:px-10 md:py-12">
+    <section aria-labelledby="eat-spots-h" data-testid="eat-spots" className="rounded-[2rem] bg-[radial-gradient(circle_at_85%_10%,#6f8fa3,var(--eat-crimson)_40%,var(--eat-deep))] px-5 py-8 text-white md:rounded-[2.5rem] md:px-10 md:py-12">
       <Eyebrow light>Where to eat in {cityName}</Eyebrow>
       <h2 id="eat-spots-h" className="eat-wide mt-2 text-3xl uppercase md:text-5xl">Food spots</h2>
       <p className="mt-2 max-w-2xl text-sm text-white/80">Known dishes and usual prices. Full menus aren’t available yet.</p>

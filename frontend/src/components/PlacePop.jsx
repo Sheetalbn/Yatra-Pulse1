@@ -21,7 +21,7 @@ export default function PlacePop({ place, kind, summary, loading }) {
     <div className="yp-pop" data-testid="place-pop" role="group" aria-label={`Destination: ${place.name}`}>
       <div className="yp-pop-card">
         <div className="flex items-start gap-2.5">
-          <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f8c42e] text-[#0a3d31]"><MapPin size={19} aria-hidden strokeWidth={2.4} /></span>
+          <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#ccae7f] text-[#0a3d31]"><MapPin size={19} aria-hidden strokeWidth={2.4} /></span>
           <div className="min-w-0">
             <p className="text-[15px] font-extrabold leading-tight text-slate-900" data-testid="place-pop-name">{place.name}</p>
             {address && <p className="mt-0.5 text-[12px] leading-snug text-slate-600">{address}</p>}

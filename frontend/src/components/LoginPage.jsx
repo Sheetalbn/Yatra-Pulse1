@@ -1,4 +1,4 @@
-// Sign in (no account creation in the app: team decision, 24 Dec 2026), in Yatra Pulse's emerald + #F8C42E.
+// Sign in (no account creation in the app: team decision, 24 Dec 2026), in Yatra Pulse's emerald + #ccae7f.
 // Desktop: sign-in form beside an emerald panel. Phone: one card. Guests can always continue without an account.
 import { useEffect, useState } from 'react'
 import BrandMark from './BrandMark.jsx'

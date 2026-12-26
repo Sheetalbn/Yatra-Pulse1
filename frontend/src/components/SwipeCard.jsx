@@ -174,7 +174,7 @@ const SwipeCard = forwardRef(function SwipeCard(
             </span>
 
             <span className="absolute inset-x-4 bottom-3 block">
-              <span className="font-serif-display block text-[28px] leading-[1.05] text-[#fbf6ea] drop-shadow-md">{place.name}</span>
+              <span className="font-serif-display block text-[28px] leading-[1.05] text-[#fffaf0] drop-shadow-md">{place.name}</span>
               <span className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
                 <RotateCw size={12} aria-hidden /> Tap for details
               </span>

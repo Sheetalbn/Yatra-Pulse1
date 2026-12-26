@@ -262,7 +262,7 @@ export function EmeraldPanel({ Icon, title, children, action, className = '' }) 
       <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gold-400/15 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-brand-500/25 blur-3xl" aria-hidden />
       <div className="relative">
-        {Icon && <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gold-500 text-brand-900 shadow-[0_10px_30px_-8px_rgba(248,196,46,.6)]"><Icon size={28} strokeWidth={1.75} aria-hidden /></span>}
+        {Icon && <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gold-500 text-brand-900 shadow-[0_10px_30px_-8px_rgba(204,174,127,.6)]"><Icon size={28} strokeWidth={1.75} aria-hidden /></span>}
         {title && <h2 className="mt-4 text-2xl text-gold-100">{title}</h2>}
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-gold-100/75">{children}</p>
         {action && <div className="mt-6 flex justify-center">{action}</div>}

@@ -189,7 +189,7 @@ const ImmersiveCard = forwardRef(function ImmersiveCard(
                 <MapPin size={14} className="shrink-0" aria-hidden /> <span className="break-words">{area}, {formatWalk(place.distance_m, profile)}</span>
               </p>
             </div>
-            <h2 className="mt-1 flex flex-wrap items-baseline gap-x-2.5 text-[36px] leading-[1.02] text-[#fbf6ea]">
+            <h2 className="mt-1 flex flex-wrap items-baseline gap-x-2.5 text-[36px] leading-[1.02] text-[#fffaf0]">
               <span>{place.name}</span>
               <span className="font-sans text-[22px] font-light text-gold-200">{mode === 'quiet' ? `${place.peace_score}/10` : spendLabel(place.est_spend_inr)}</span>
               
@@ -246,7 +246,7 @@ function RoundBtn({ children, label, onClick, badge = 0, accent = false }) {
   return (
     <motion.button type="button" onClick={onClick} aria-label={label} whileTap={{ scale: 0.88 }}
       className={`relative grid h-[58px] w-[58px] place-items-center rounded-full ring-1 backdrop-blur-xl transition-colors ${
-        accent ? 'bg-gold-500 text-brand-900 ring-gold-200 shadow-[0_8px_24px_-6px_rgba(248,196,46,.6)]' : 'bg-white/12 text-gold-100 ring-gold-200/30 hover:bg-white/20'}`}>
+        accent ? 'bg-gold-500 text-brand-900 ring-gold-200 shadow-[0_8px_24px_-6px_rgba(204,174,127,.6)]' : 'bg-white/12 text-gold-100 ring-gold-200/30 hover:bg-white/20'}`}>
       {children}
       {badge > 0 && (
         <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#8c2f39] px-1 text-[11px] font-bold text-white ring-2 ring-black">{badge}</span>

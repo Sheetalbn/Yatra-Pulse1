@@ -65,8 +65,19 @@ export default function PriceScanner() {
   return <PriceScannerLive />
 }
 
+// Scan Bill is hidden unless VITE_FEATURE_SCAN_BILL=true; Fair Price then shows Quick Check only.
+const SCAN_BILL_ON = import.meta.env.VITE_FEATURE_SCAN_BILL === 'true'
+
 function PriceScannerLive() {
   const [tab, setTab] = useState('quick')
+  if (!SCAN_BILL_ON) {
+    return (
+      <div>
+        <SectionTitle icon={IndianRupee} title="Fair Price" />
+        <QuickCheck />
+      </div>
+    )
+  }
   return (
     <div>
       <SectionTitle icon={IndianRupee} title="Fair Price" />

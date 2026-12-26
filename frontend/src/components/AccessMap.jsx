@@ -395,8 +395,8 @@ export default function AccessMap() {
                 lines={[
                   ...(walkOn ? [{ id: 'walk', coords: walkStops.map((p) => [p.lat, p.lng]), strokes: [{ color: '#0F3D33', width: 9, opacity: 0.55 }, { color: '#F3C75F', width: 5 }] }] : []),
                   ...(route?.coords ? [{ id: 'route', coords: route.coords, strokes: [
-                    { color: '#f8c42e', width: 18, opacity: 0.28 }, { color: '#ffffff', width: 10, opacity: 0.95 },
-                    { color: '#0a5c48', width: 6, dash: route.approximate ? [2, 1.5] : null }, { color: '#f8c42e', width: 2, dash: route.approximate ? [6, 4.5] : null }] }] : []),
+                    { color: '#ccae7f', width: 18, opacity: 0.28 }, { color: '#ffffff', width: 10, opacity: 0.95 },
+                    { color: '#0a5c48', width: 6, dash: route.approximate ? [2, 1.5] : null }, { color: '#ccae7f', width: 2, dash: route.approximate ? [6, 4.5] : null }] }] : []),
                 ]}
                 markers={[
                   { key: 'me', lat: userLocation.lat, lng: userLocation.lng, icon: userIcon, title: 'You are here', z: 1000 },
@@ -489,10 +489,10 @@ export default function AccessMap() {
             {route?.coords && (
               <>
                 {/* glow: wide faint layers under a bright core (canvas has no CSS blur) */}
-                <Polyline positions={route.coords} interactive={false} pathOptions={{ color: '#f8c42e', weight: 18, opacity: 0.28, lineCap: 'round', lineJoin: 'round' }} />
+                <Polyline positions={route.coords} interactive={false} pathOptions={{ color: '#ccae7f', weight: 18, opacity: 0.28, lineCap: 'round', lineJoin: 'round' }} />
                 <Polyline positions={route.coords} interactive={false} pathOptions={{ color: '#ffffff', weight: 10, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }} />
                 <Polyline positions={route.coords} interactive={false} pathOptions={{ color: '#0a5c48', weight: 6, opacity: 1, lineCap: 'round', lineJoin: 'round', dashArray: route.approximate ? '12 9' : null }} />
-                <Polyline positions={route.coords} interactive={false} pathOptions={{ color: '#f8c42e', weight: 2, opacity: 1, lineCap: 'round', lineJoin: 'round', dashArray: route.approximate ? '12 9' : null }} />
+                <Polyline positions={route.coords} interactive={false} pathOptions={{ color: '#ccae7f', weight: 2, opacity: 1, lineCap: 'round', lineJoin: 'round', dashArray: route.approximate ? '12 9' : null }} />
                 <Marker position={route.coords[0]} icon={routeStartIcon} interactive={false} keyboard={false} zIndexOffset={1100} />
                 <Marker position={route.coords.at(-1)} icon={routeEndIcon} interactive={false} keyboard={false} zIndexOffset={1200} />
               </>
@@ -932,7 +932,7 @@ function BarrierForm({ route }) {
         </select>
       </label>
       <label className="block text-sm font-semibold text-slate-800">Where on the route? <span className="font-normal text-slate-600">{along}% of the way from the start</span>
-        <input type="range" min="0" max="100" step="5" value={along} onChange={(e) => setAlong(Number(e.target.value))} className="mt-1 h-12 w-full accent-[#0f3d33]" />
+        <input type="range" min="0" max="100" step="5" value={along} onChange={(e) => setAlong(Number(e.target.value))} className="mt-1 h-12 w-full accent-[#3d5868]" />
       </label>
       <label className="block text-sm font-semibold text-slate-800">Note <span className="font-normal text-slate-500">(optional)</span>
         <input value={note} maxLength={280} onChange={(e) => setNote(e.target.value)} placeholder="e.g. 3 steps at the temple gate" className="mt-1 min-h-12 w-full rounded-xl border border-slate-300 px-3 text-base" />

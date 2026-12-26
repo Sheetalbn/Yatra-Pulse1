@@ -1,14 +1,14 @@
 /* Eat guide look: emerald (the app's brand green), sun yellow, cream, white; wide heavy headings, condensed poster names.
    Scoped to .eat so nothing else in the app changes. Fonts are self-hosted (SIL Open Font Licence). */
 .eat {
-  --eat-crimson: #1d6a57;
-  --eat-deep: #0f3d33;
-  --eat-night: #06201a;
-  --eat-sun: #f7b521;
-  --eat-sun-2: #ffcf4d;
+  --eat-crimson: #557587;
+  --eat-deep: #3d5868;
+  --eat-night: #1e2f3a;
+  --eat-sun: #ccae7f;
+  --eat-sun-2: #d7bd93;
   --eat-cream: #f3e6d1;
   --eat-linen: #eadbc2;
-  --eat-ink: #06201a;
+  --eat-ink: #1e2f3a;
   color: var(--eat-ink);
   font-family: var(--font-sans);
 }
@@ -37,7 +37,7 @@
 .eat-table.dragging .eat-seat { transition: none; }
 
 /* dotted leader between dish and price */
-.eat-leader { flex: 1; min-width: 1.25rem; border-bottom: 2px dotted rgba(15, 61, 51, 0.35); transform: translateY(-0.3em); }
+.eat-leader { flex: 1; min-width: 1.25rem; border-bottom: 2px dotted rgba(61, 88, 104, 0.35); transform: translateY(-0.3em); }
 
 /* menu book */
 .eat-book { perspective: 2200px; }
@@ -46,7 +46,7 @@
 .eat-leaf { transform-origin: left center; transform-style: preserve-3d; }
 .eat-leaf > .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .eat-leaf > .face.back { transform: rotateY(180deg); }
-.eat-cover { background: radial-gradient(circle at 30% 20%, #2a8670, #0f3d33 55%, #06201a); box-shadow: inset 0 0 0 10px rgba(247, 181, 33, .14), inset 0 0 0 12px rgba(247, 181, 33, .35); }
+.eat-cover { background: radial-gradient(circle at 30% 20%, #6f8fa3, #3d5868 55%, #1e2f3a); box-shadow: inset 0 0 0 10px rgba(247, 181, 33, .14), inset 0 0 0 12px rgba(247, 181, 33, .35); }
 
 /* mood strip: endless, pauses on hover/focus, stops for reduced motion */
 @keyframes eat-marquee { to { transform: translateX(-50%); } }

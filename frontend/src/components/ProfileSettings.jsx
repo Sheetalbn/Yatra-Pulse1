@@ -456,9 +456,9 @@ function Preferences({ user }) {
 /* -------------------------------- appearance -------------------------------- */
 
 const SWATCH = {
-  default: ['#efe7d5', '#fbf6ea', '#0a2e26'],
-  light: ['#f1f4f2', '#ffffff', '#0a2e26'],
-  dark: ['#0c1a16', '#132722', '#f8c42e'],
+  default: ['#f8f4ea', '#fffaf0', '#2c4351'],
+  light: ['#f1f4f2', '#ffffff', '#2c4351'],
+  dark: ['#0c1a16', '#132722', '#ccae7f'],
 }
 
 function Appearance() {

@@ -8,7 +8,7 @@ export const THEMES = [
   { id: 'dark', label: 'Dark', hint: 'Easy on the eyes at night' },
 ]
 const KEY = 'yp:theme'
-const META = { default: '#0f3d33', light: '#0f3d33', dark: '#0c1a16' }
+const META = { default: '#3d5868', light: '#3d5868', dark: '#0c1a16' }
 const listeners = new Set()
 
 function read() {
