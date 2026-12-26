@@ -1,0 +1,20 @@
+# Render blueprint for the Yatra Pulse API (FastAPI).
+# Render reads this file when you choose New > Blueprint and pick this repository.
+# Secrets are NOT stored here: Render asks for them when the blueprint is created (sync: false).
+services:
+  - type: web
+    name: yatra-pulse-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: yatra_pulse
